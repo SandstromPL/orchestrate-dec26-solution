@@ -188,3 +188,11 @@ def test_usage_summary_reports_thinking_tokens(tmp_path):
     summary = usage_summary(log, requests=2)
     assert summary["models"]["deepseek-flash"]["reasoning_tokens"] == 150
     assert summary["total_reasoning_tokens"] == 150
+
+
+def test_total_of_the_allocations_in_the_rationale_is_supported(ds):
+    trace = _trace(ds, "case_22")
+    amounts = [a["allocation_usd"] for a in trace["final_plan"]["allocations"]]
+    assert len(amounts) >= 2  # the baseline books two $78 scopes
+    trace["final_plan"]["rationale"] = f"Both caps together take ${sum(amounts):g} of the budget."
+    assert not any("rationale numbers" in w for w in evaluate_case(ds, trace).warnings)

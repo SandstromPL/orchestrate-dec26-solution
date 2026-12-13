@@ -86,6 +86,10 @@ def _allowed_numbers(ds: Dataset, req: dict, plan: dict, trace: dict) -> set[flo
     pairs = case_pairs(ds, req)
     totals = [v for p in pairs for v in (p.spend_usd, p.qualifying_outcomes) if v]
     allowed.update(round(a + b, 2) for i, a in enumerate(totals) for b in totals[i + 1:])
+    amounts = [a["allocation_usd"] for a in plan.get("allocations") or []
+               if isinstance(a, dict) and isinstance(a.get("allocation_usd"), (int, float))]
+    allowed.add(round(sum(amounts), 2))  # the total booked, e.g. two $78 scopes -> $156
+    allowed.update(round(a + b, 2) for i, a in enumerate(amounts) for b in amounts[i + 1:])
     limit = float(req["secondary_limit_pct"])
     for pm in pairs:
         values = [v for v in (pm.spend_usd, pm.qualifying_outcomes) if v]
