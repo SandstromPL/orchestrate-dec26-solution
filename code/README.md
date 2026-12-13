@@ -26,8 +26,13 @@ Reproduce `output.csv` (run from the repository root, with `dataset/` in place):
 ```
 
 This writes `output.csv` at the repository root and one trace per request in `code/traces/`. If the media
-catalog is missing or out of date it is built first (one vision call per media file). The run checkpoints
-every finished case, so an interrupted run resumes when started again with the same `--run-id`.
+catalog is missing or out of date it is built first (one vision call per media file).
+
+Running the same command again resumes:
+- Finished cases are kept.
+- Cases that could not reach the model (an outage or an empty balance) are retried.
+- The run folder is named after a fingerprint of the code and prompts, so changed code never reuses old
+  results.
 
 Evaluate the run and write `code/evaluation/evaluation.md` and `code/evaluation/usage_report.md`:
 
@@ -64,7 +69,9 @@ media/ (jpg, mp4) ──────┘                │                 │
 
 1. **Evidence with a cutoff (`data.py`).** Every lookup takes the request's `as_of` date. A report counts
    only if it was published by then. Spend counts only if delivered by then. For repeated snapshots, the
-   latest one before the cutoff wins, so a later revision or a pending count never leaks in.
+   latest one before the cutoff wins, so a later revision or a pending count never leaks in. An ad limit
+   caps spend only once it is in force: one announced for a later window ("next allocation window after
+   the current booking closes") is shown to the agent as context, never used as today's cap.
 2. **Metrics in code (`metrics.py`).** For every ad delivered in each eligible scope, code pools the
    deliveries and computes:
    - spend and qualifying outcomes (only the request's `success_event`; funnel and decoy events are ignored);
@@ -141,7 +148,10 @@ in Sambhajinagar.
 
 ## How the evaluator reviews decisions
 
-`evaluation/main.py` re-checks every case from its trace and the dataset, recomputing rather than trusting:
+`evaluation/main.py` re-checks every case from its trace and the dataset, recomputing rather than trusting.
+Metric values are recomputed **independently**, with SQL window functions over the raw tables
+(`evaluation/independent.py`), not with the code that produced them. `output.csv` is compared row by row
+with the traces.
 
 - **Evidence:** every cited record exists and was published by the cutoff, and the agent retrieved what it cites.
 - **Reasoning:**
@@ -149,8 +159,12 @@ in Sambhajinagar.
   - analyzed comparisons quote results;
   - proposed tests state the secondary limit and carry cost and deadline checks when the request needs them;
   - video timestamps match reported segments, and quoted copy matches the ad;
-  - numbers in the rationale trace back to code-computed values or simple arithmetic on them.
-- **Decision:** the plan passes the gates, and fallbacks and baseline deviations are listed with reasons.
+  - numbers in the rationale, findings and decision rules trace back to code-computed values or simple
+    arithmetic on them;
+  - every `compute_value` call in the trace is re-run, and its contribution term must appear in the evidence.
+- **Decision:** the plan passes the gates. Fallbacks and baseline deviations are listed with reasons; a
+  deviation that does not quote the request is flagged, and so is an exact tie decided without looking at
+  the creatives.
 
 Each case gets PASS, WARN or FAIL in `evaluation.md`. The report also includes the vision catalog's
 accuracy and, with `--sample-csv`, the score on the 37 worked samples.
@@ -165,7 +179,11 @@ accuracy and, with `--sample-csv`, the score on the 37 worked samples.
     ad's own limit records state, so a hallucinated or injected term is refused.
   - Tool arguments containing NaN or Infinity are refused, and the gates fail closed on non-finite amounts.
   - Citations must be records the agent retrieved.
-- **Secrets.** The API key is read from `.env` at the repository root and never logged or written to traces.
+- **Outages never pass for results.** If the provider refuses calls (auth, empty balance, repeated errors),
+  the affected cases get a valid baseline row but no checkpoint, so the next run retries them. After 5 such
+  failures in a row the run stops calling the model and exits with code 2.
+- **Secrets.** The API key is read from `.env` at the repository root. It is never logged, and anything that
+  looks like a key is redacted from trace text.
 
 ## Reproducibility, nondeterminism and cost
 
