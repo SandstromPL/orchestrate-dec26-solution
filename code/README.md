@@ -193,11 +193,29 @@ accuracy and, with `--sample-csv`, the score on the 37 worked samples.
 - Every model call is cached on disk by a hash of the full request (`code/.cache/llm`). Re-running unchanged
   work replays the same answers at no cost. The submitted run used `--no-cache`, so its usage report shows
   real spend.
-- Cost on the samples: about $0.0034 per request (about 23k tokens, mostly DeepSeek cache hits on repeated
-  prompt prefixes), so roughly $1.69 for 500 requests at off-peak prices. About 86% of output tokens are
-  the model's thinking, so the agent runs at DeepSeek's low thinking level (`AGENT_REASONING_EFFORT`); with
-  the default high level and before the tool-result trims it was $0.0047 per request. `evaluation/usage_report.md` has
-  the figures of the run that produced `output.csv`.
+- Cost of the submitted run: $1.35 for 500 requests ($0.0027 per request, about 20k tokens each) at
+  off-peak prices, from 1,008 model calls (990 agent turns and 18 live vision questions), none failed.
+  About 82% of output tokens are the model's thinking, so the agent runs at DeepSeek's low thinking level
+  (`AGENT_REASONING_EFFORT`). With the default high level and before the tool-result trims, the 37 samples
+  cost $0.0047 per request. `evaluation/usage_report.md` has the full figures.
+
+## Results of the submitted run (500 scored requests)
+
+| Measure | Result |
+|---|---|
+| Rows in `output.csv` | 500 of 500, one per scored request; header, JSON cells and encoding checked |
+| Plans from the agent | 500 of 500 (no fallback to the baseline) |
+| Plans failing the final gate | 0 |
+| Model turns per request | 1 turn: 80, 2: 360, 3: 50, 4: 10 |
+| Submissions rejected by the gates, then fixed by the agent | 7 |
+| Allocations changed from the baseline, with the reason quoted | 76 |
+| Evaluator verdicts | 465 PASS, 35 WARN, 0 FAIL |
+| Run time | 8.7 minutes with 16 workers |
+
+The 35 WARNs, for a reviewer to read: 22 numbers in prose that the evaluator cannot derive (mostly correct
+projections and sums the agent worked out itself), 4 proposed tests whose decision rule omits the secondary
+limit, 6 creative references that quote a peer or image headline rather than the ad's copy (one is a real
+misquote), and 4 creative references to a moment outside the portion of the video that ran.
 
 ## Results on the 37 worked samples (development set)
 
@@ -209,7 +227,7 @@ accuracy and, with `--sample-csv`, the score on the 37 worked samples.
 | Comparison statuses and IDs | 37 of 37 |
 | Creative recommendation present when expected | 37 of 37 |
 | Evidence IDs overlap (Jaccard) | 0.91 |
-| Evaluator verdicts | 35 PASS, 2 WARN, 0 FAIL (both WARNs are prose numbers the evaluator does not derive) |
+| Evaluator verdicts | 36 PASS, 1 WARN, 0 FAIL (the WARN is a funnel share in prose) |
 
 ## Limitations
 
@@ -217,6 +235,11 @@ accuracy and, with `--sample-csv`, the score on the 37 worked samples.
   The evaluator flags it as WARN rather than verifying it.
 - An ambiguous instruction is resolved toward the objective. When a request really meant the other reading,
   the plan follows the objective, and the deviation check keeps the agent from guessing.
+- In 4 of 500 requests built around one master video edited into several cuts, the creative reference
+  points at a moment outside the portion that ran. The evaluator flags these.
+- 80 of 500 requests were planned in one model turn with no lookup. All are funding questions that the
+  prepared case summary answers in full (no creative edit or test was asked), so their traces show only
+  `submit_plan`.
 - The vision catalog can misread fine print. `inspect_media` exists for detail questions, but the agent
   relies on the catalog by default.
 - One model does everything. A stronger model could improve test design text, at a higher cost.
