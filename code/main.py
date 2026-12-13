@@ -61,7 +61,7 @@ def _solve(ds: Dataset, case_id: str, mode: str, agent_ctx: dict | None) -> dict
     from agent import run_agent  # imported lazily: baseline runs need no model client
 
     try:
-        result = run_agent(ds, req, agent_ctx["catalog"], agent_ctx["llm"])
+        result = run_agent(ds, req, agent_ctx["catalog"], agent_ctx["llm"], vision_llm=agent_ctx.get("vision_llm"))
         return {"plan": result.plan, "trace": result.trace}
     except Exception as exc:  # any agent failure still yields a valid, labelled row
         record = _baseline_record(ds, req, source="fallback", reason=f"agent error: {type(exc).__name__}: {exc}")
@@ -152,11 +152,11 @@ def main() -> int:
         if not catalog_is_complete():
             print("Media catalog incomplete: indexing media files (one vision call per file)...")
             build_catalog()
-        agent_ctx = {
-            "catalog": load_catalog(),
-            "llm": LLM(config.AGENT_MODEL, usage_log=run_dir / "usage.jsonl",
-                       cache_dir=None if not args.no_cache else run_dir / "fresh_llm_cache"),
-        }
+        cache_dir = run_dir / "fresh_llm_cache" if args.no_cache else None
+        agent_llm = LLM(config.AGENT_MODEL, usage_log=run_dir / "usage.jsonl", cache_dir=cache_dir)
+        vision_llm = agent_llm if config.VISION_MODEL == config.AGENT_MODEL else \
+            LLM(config.VISION_MODEL, usage_log=run_dir / "usage.jsonl", cache_dir=cache_dir)
+        agent_ctx = {"catalog": load_catalog(), "llm": agent_llm, "vision_llm": vision_llm}
     print(f"run {run_id}: {len(case_ids)} cases, mode {args.mode}, model {config.AGENT_MODEL if agent_ctx else 'none'}")
     summary = run_cases(ds, case_ids, args.mode, run_dir, out_csv, traces_dir, args.workers, agent_ctx, args.fresh)
     summary.update({"run_id": run_id, "out_csv": str(out_csv), "traces_dir": str(traces_dir)})

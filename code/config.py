@@ -36,6 +36,8 @@ DEEPSEEK_BASE_URL = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.co
 # deepseek-flash is the only DeepSeek model that accepts images (checked 2026-12-13).
 VISION_MODEL = os.environ.get("VISION_MODEL", "deepseek-flash")
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "deepseek-flash")
+AGENT_THINKING = os.environ.get("AGENT_THINKING", "enabled").lower() != "disabled"
+AGENT_MAX_TOKENS = int(os.environ.get("AGENT_MAX_TOKENS", "12000"))
 
 
 def api_key() -> str:

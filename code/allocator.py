@@ -14,6 +14,8 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from data import Dataset
+from evidence import money as _money
+from evidence import standard_evidence
 from metrics import PairMetrics, case_pairs, to_decision_metric
 
 _EPS = 0.005
@@ -89,10 +91,6 @@ def greedy_allocations(ds: Dataset, req: dict, ranked: list[PairMetrics]) -> tup
     return allocations, round(left, 2)
 
 
-def _money(value: float) -> str:
-    return f"${value:,.2f}".replace(".00", "")
-
-
 def _primary_phrase(pm: PairMetrics) -> str:
     p = pm.primary
     if p["name"] == "cost_per_outcome":
@@ -102,38 +100,15 @@ def _primary_phrase(pm: PairMetrics) -> str:
     return f"{p['value']} confirmed outcomes"
 
 
-def _evidence_for(ds: Dataset, req: dict, pm: PairMetrics, cap_sources: list[str]) -> list[dict]:
-    scope = ds.scopes[pm.scope_id]
-    refs = [{"source_id": pm.scope_id,
-             "detail": f"Eligible {scope['region']} placement for this case; spend cap {_money(scope_cap(ds, pm.scope_id))}."}]
-    for limit_id in cap_sources[1:]:
-        limit = next(l for l in ds._limits[(pm.scope_id, pm.ad_id)] if l["limit_id"] == limit_id)
-        refs.append({"source_id": limit_id, "detail": f"Live limit for {pm.ad_id}: {_money(limit['max_spend_usd'])}. {limit['reason']}"})
-    for source_id in pm.source_ids:
-        if source_id.startswith("outcome-report_"):
-            refs.append({"source_id": source_id, "detail": f"Qualifying outcome report for {pm.ad_id} in {scope['region']}."})
-        elif source_id.startswith("secondary-report_") and pm.secondary_counts:
-            num, den = pm.secondary_counts
-            refs.append({"source_id": source_id,
-                         "detail": f"{req['secondary_metric']} for {pm.ad_id}: {num} of {den} ({pm.secondary['value']}%)."})
-    return refs
-
-
 def baseline_plan(ds: Dataset, req: dict, pairs: list[PairMetrics] | None = None) -> Plan:
     pairs = pairs if pairs is not None else case_pairs(ds, req)
     ranked = sorted((p for p in pairs if fundable(ds, req, p)), key=lambda p: (rank_key(p.primary), p.ad_id, p.scope_id))
     allocations, unallocated = greedy_allocations(ds, req, ranked)
     by_pair = {(p.ad_id, p.scope_id): p for p in pairs}
 
-    evidence = [{"source_id": req["case_id"],
-                 "detail": (f"Budget {_money(req['budget_usd'])}, evidence cutoff {req['as_of']}, objective "
-                            f"{req['objective']}, {req['secondary_metric']} {req['secondary_operator']} "
-                            f"{req['secondary_limit_pct']:g}%.")}]
     lines = []
     for a in allocations:
         pm = by_pair[(a["ad_variant_id"], a["scope"]["scope_id"])]
-        _, cap_sources = pair_cap(ds, req, pm.ad_id, pm.scope_id)
-        evidence.extend(_evidence_for(ds, req, pm, cap_sources))
         region = ds.scopes[pm.scope_id]["region"]
         lines.append(f"Fund {pm.ad_id} in {region} with {_money(a['allocation_usd'])}: {_primary_phrase(pm)}, "
                      f"{req['secondary_metric']} {pm.secondary['value']}% within the limit.")
@@ -146,7 +121,7 @@ def baseline_plan(ds: Dataset, req: dict, pairs: list[PairMetrics] | None = None
         allocations=allocations,
         unallocated_budget_usd=unallocated,
         decision_metrics=[to_decision_metric(p) for p in pairs],
-        evidence_refs=evidence,
+        evidence_refs=standard_evidence(ds, req, pairs, allocations),
         rationale=" ".join(lines),
         source="baseline",
     )

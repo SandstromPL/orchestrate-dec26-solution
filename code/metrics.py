@@ -57,8 +57,13 @@ def _primary(req: dict, spend: float | None, outcomes: int | None, status: str) 
 
 
 def pair_metrics(ds: Dataset, req: dict, ad_id: str, scope_id: str) -> PairMetrics:
+    return metrics_for_deliveries(ds, req, ad_id, scope_id, ds.deliveries(scope_id, ad_id))
+
+
+def metrics_for_deliveries(ds: Dataset, req: dict, ad_id: str, scope_id: str, deliveries: list[dict]) -> PairMetrics:
+    """Pooled metrics over the given deliveries (e.g. one A/B arm), dated by the cutoff."""
     as_of = req["as_of"]
-    deliveries = [d for d in ds.deliveries(scope_id, ad_id) if d["delivery_date"] <= as_of]
+    deliveries = [d for d in deliveries if d["delivery_date"] <= as_of]
     sources = [d["delivery_id"] for d in deliveries]
     spend = round(sum(d["spend_usd"] or 0.0 for d in deliveries), 2) if deliveries else None
 

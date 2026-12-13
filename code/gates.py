@@ -98,12 +98,14 @@ def check_plan(
 
     # Comparisons.
     case_tests = ds.ab_tests_for_case(case_id)
-    for c in plan.comparisons:
+    for i, c in enumerate(plan.comparisons):
         if not isinstance(c, dict) or c.get("status") not in ("analyzed", "proposed"):
-            errors.append("E_COMPARISON: status must be 'analyzed' or 'proposed'.")
+            errors.append(f"E_COMPARISON: comparison {i} status must be 'analyzed' or 'proposed'.")
             continue
-        if not all(_is_str_list(c.get(k)) for k in _COMPARISON_LISTS):
-            errors.append("E_COMPARISON: arms, varied and held_fixed must be non-empty lists of strings.")
+        for key in _COMPARISON_LISTS:
+            if not _is_str_list(c.get(key)) or not c.get(key):
+                errors.append(f"E_COMPARISON: comparison {i} field '{key}' must be a non-empty list of strings "
+                              f"(got {type(c.get(key)).__name__}).")
         if c["status"] == "analyzed":
             arms = {r["arm_id"] for r in case_tests.get(c.get("comparison_id"), [])}
             if not arms:
