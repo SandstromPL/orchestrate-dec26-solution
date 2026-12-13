@@ -91,3 +91,18 @@ def test_rejects_proposed_comparison_without_decision_rule(ds, case_01):
     bad.comparisons = [{"status": "proposed", "comparison_id": None, "arms": ["a", "b"],
                         "varied": ["x"], "held_fixed": ["y"]}]
     assert "E_COMPARISON" in _errors(ds, req, bad)
+
+
+@pytest.mark.parametrize("amount", [float("nan"), float("inf")])
+def test_rejects_non_finite_amounts(ds, case_01, amount):
+    req, plan = case_01
+    bad = copy.deepcopy(plan)
+    bad.allocations[0]["allocation_usd"] = amount
+    assert "E_SHAPE" in _errors(ds, req, bad)
+
+
+def test_rejects_non_finite_unallocated(ds, case_01):
+    req, plan = case_01
+    bad = copy.deepcopy(plan)
+    bad.unallocated_budget_usd = float("nan")
+    assert "E_BUDGET" in _errors(ds, req, bad)

@@ -38,3 +38,12 @@ def test_unknown_case_id_is_rejected_before_running(ds, tmp_path):
     with pytest.raises(KeyError):
         run_cases(ds, ["case_does_not_exist"], mode="baseline", run_dir=tmp_path, out_csv=tmp_path / "o.csv",
                   traces_dir=tmp_path / "t", workers=1)
+
+
+def test_usage_log_travels_with_the_traces(ds, tmp_path):
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    (run_dir / "usage.jsonl").write_text('{"purpose": "agent"}\n')
+    run_cases(ds, ["case_32"], mode="baseline", run_dir=run_dir, out_csv=tmp_path / "o.csv",
+              traces_dir=tmp_path / "traces", workers=1)
+    assert (tmp_path / "traces" / "usage_log.jsonl").read_text() == '{"purpose": "agent"}\n'

@@ -42,6 +42,10 @@ def _as_list(value: Any) -> list:
     return value if isinstance(value, list) else []
 
 
+def _refuse_constant(name: str) -> float:
+    raise ValueError(f"non-finite number {name} is not allowed")
+
+
 def _allocation_set(allocations: list[dict]) -> set[tuple]:
     out = set()
     for a in allocations:
@@ -134,8 +138,8 @@ def run_agent(ds: Dataset, req: dict, catalog: dict, llm, vision_llm=None) -> Ca
         for call in calls:
             name = call["function"]["name"]
             try:
-                args = json.loads(call["function"].get("arguments") or "{}")
-            except json.JSONDecodeError as exc:
+                args = json.loads(call["function"].get("arguments") or "{}", parse_constant=_refuse_constant)
+            except ValueError as exc:  # includes JSONDecodeError and NaN/Infinity
                 reply: dict[str, Any] = {"error": f"arguments were not valid JSON ({exc}); send them again"}
             else:
                 if name == "submit_plan":

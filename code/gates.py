@@ -7,6 +7,7 @@ The agent sees these messages verbatim and gets a chance to fix its plan.
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 
 from allocator import Plan, fundable, pair_cap, scope_cap
@@ -48,8 +49,8 @@ def check_plan(
         except (KeyError, TypeError, ValueError):
             errors.append(f"E_SHAPE: allocation {i} must be {{ad_variant_id, scope: {{scope_id}}, allocation_usd}}.")
             continue
-        if amount <= 0:
-            errors.append(f"E_SHAPE: allocation {i} for {ad_id} has a non-positive amount; drop it instead.")
+        if not math.isfinite(amount) or not amount > 0:
+            errors.append(f"E_SHAPE: allocation {i} for {ad_id} must be a finite positive amount; drop it instead.")
             continue
         if (ad_id, scope_id) in seen:
             errors.append(f"E_DUPLICATE: {ad_id} in {scope_id} is listed twice; merge the amounts.")
@@ -73,19 +74,20 @@ def check_plan(
             errors.append(f"E_PRIMARY: {ad_id} in {scope_id} has no confirmed, positive {primary['name']} to justify funding "
                           f"(status {primary['status']}, value {primary['value']}).")
         cap, _ = pair_cap(ds, req, ad_id, scope_id)
-        if amount > cap + _EPS:
+        if not amount <= cap + _EPS:
             errors.append(f"E_CAP: {ad_id} in {scope_id} gets ${amount:g} but its cap is ${cap:g} (scope cap and live ad limit).")
         per_scope[scope_id] += amount
         total += amount
     for scope_id, spent in per_scope.items():
-        if spent > scope_cap(ds, scope_id) + _EPS:
+        if not spent <= scope_cap(ds, scope_id) + _EPS:
             errors.append(f"E_CAP: {scope_id} receives ${spent:g} in total but its scope cap is ${scope_cap(ds, scope_id):g}.")
 
     # Budget reconciliation (a proposed test's cost is not part of it).
     unallocated = plan.unallocated_budget_usd
-    if not isinstance(unallocated, (int, float)) or unallocated < -_EPS:
-        errors.append("E_BUDGET: unallocated_budget_usd must be a non-negative number.")
-    elif abs(total + unallocated - budget) > _EPS:
+    if isinstance(unallocated, bool) or not isinstance(unallocated, (int, float)) or not math.isfinite(unallocated) \
+            or not unallocated >= -_EPS:
+        errors.append("E_BUDGET: unallocated_budget_usd must be a finite, non-negative number.")
+    elif not abs(total + unallocated - budget) <= _EPS:
         errors.append(f"E_BUDGET: allocations ${total:g} + unallocated ${unallocated:g} must equal the budget ${budget:g}.")
 
     # Citations: only records the agent actually retrieved.

@@ -19,6 +19,9 @@ from creative import describe_media, get_creative
 from data import Dataset
 from metrics import case_pairs, metrics_for_deliveries
 
+_CONTRIBUTION = re.compile(r"contribution[^$]{0,40}\$\s?(\d+(?:\.\d+)?)", re.I)
+_DOLLARS = re.compile(r"\$\s?(\d+(?:,\d{3})*(?:\.\d+)?)")
+
 ID_PATTERN = re.compile(
     r"\b(?:case|campaign|scope|ad|delivery|outcome-report|secondary-report|ad-limit|ab-test|arm|video-segment)_\d+\b")
 
@@ -322,6 +325,29 @@ class ToolBox:
 
     # ------------------------------------------------------------------ calculators
 
+    def _visible_limits(self, ad_id: str | None = None) -> list[dict]:
+        scope_ids = {s["scope_id"] for s in self.ds.case_scopes(self.req["case_id"])}
+        return [l for (scope_id, a), rows in self.ds._limits.items() if scope_id in scope_ids and (ad_id is None or a == ad_id)
+                for l in rows if l["reported_on"] <= self.as_of]
+
+    def stated_terms(self, ad_id: str) -> dict[str, set[float]]:
+        """Amounts the evidence actually states, so model-supplied terms can be checked against them.
+
+        Contribution: this ad's signed terms in its limit reasons (revisions marked not approved are
+        skipped); if it has none, dollar amounts in the question; plus the request's outcome value.
+        """
+        ad_terms = {float(x) for l in self._visible_limits(ad_id) if "not approved" not in l["reason"].lower()
+                    for x in _CONTRIBUTION.findall(l["reason"])}
+        question = {float(x.replace(",", "")) for x in _DOLLARS.findall(self.req["question"])}
+        contribution = set(ad_terms) or set(question)
+        if self.req.get("outcome_value_usd") is not None:
+            contribution.add(float(self.req["outcome_value_usd"]))
+        incentive = {0.0} | question | ({float(self.req["incentive_cost_usd"])} if self.req.get("incentive_cost_usd") else set())
+        reservation = question | {float(self.req["budget_usd"])} | {
+            float(l["max_spend_usd"]) for l in self._visible_limits(ad_id) if l["max_spend_usd"] is not None} | {
+            float(s["max_spend_usd"]) for s in self.ds.case_scopes(self.req["case_id"]) if s["max_spend_usd"] is not None}
+        return {"contribution": contribution, "incentive": incentive, "reservation": reservation}
+
     def compute_value(self, ad_id: str, scope_id: str, contribution_per_outcome_usd: float,
                       incentive_per_outcome_usd: float = 0.0, reservation_usd: float | None = None) -> dict:
         pm = self.pair_map.get((ad_id, scope_id))
@@ -329,6 +355,16 @@ class ToolBox:
             raise ToolError(f"{ad_id} has no delivery evidence in eligible scope {scope_id}")
         if pm.qualifying_outcomes is None or not pm.spend_usd:
             raise ToolError(f"{ad_id} in {scope_id} has no confirmed outcomes and spend to project from")
+        terms = self.stated_terms(ad_id)
+        for label, value, allowed in (("contribution", contribution_per_outcome_usd, terms["contribution"]),
+                                      ("incentive", incentive_per_outcome_usd or 0.0, terms["incentive"]),
+                                      ("reservation", reservation_usd, terms["reservation"])):
+            if value is None:
+                continue
+            if not isinstance(value, (int, float)) or not math.isfinite(value) or \
+                    not any(abs(value - a) < 0.005 for a in allowed):
+                raise ToolError(f"{value} is not a {label} term stated for {ad_id} in the request or its limit records; "
+                                f"stated amounts: {sorted(allowed)}")
         per_outcome = contribution_per_outcome_usd - (incentive_per_outcome_usd or 0.0)
         if reservation_usd is not None:
             outcomes = math.floor(reservation_usd * pm.qualifying_outcomes / pm.spend_usd + 1e-9)

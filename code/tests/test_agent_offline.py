@@ -174,3 +174,37 @@ def test_deviation_from_baseline_needs_a_quoted_reason(ds, catalog):
 def test_matching_the_baseline_needs_no_reason(ds, catalog):
     result = run_agent(ds, ds.request("case_01"), catalog, ScriptedLLM([("submit_plan", GOOD_CASE_01)]))
     assert result.trace["gate_errors"] == [[]] and result.trace["baseline_deviation"] is None
+
+
+def test_compute_value_rejects_a_contribution_nobody_stated(ds, catalog):
+    box = ToolBox(ds, ds.request("case_59"), catalog)
+    out = box.dispatch("compute_value", {"ad_id": "ad_101", "scope_id": "scope_340",
+                                         "contribution_per_outcome_usd": 20, "reservation_usd": 135})
+    assert "not a contribution term stated" in out["error"]
+    assert ("ad_101", "scope_340") not in box.computed_primary
+
+
+def test_compute_value_rejects_another_ads_terms(ds, catalog):
+    box = ToolBox(ds, ds.request("case_59"), catalog)
+    out = box.dispatch("compute_value", {"ad_id": "ad_101", "scope_id": "scope_340",
+                                         "contribution_per_outcome_usd": 6.30, "incentive_per_outcome_usd": 0.55,
+                                         "reservation_usd": 135})
+    assert "error" in out
+
+
+def test_compute_value_accepts_terms_stated_in_the_question(ds, catalog):
+    req = ds.request("case_36")
+    box = ToolBox(ds, req, catalog)
+    scope_id = next(p.scope_id for p in box.pairs if p.ad_id == "ad_09")
+    out = box.dispatch("compute_value", {"ad_id": "ad_09", "scope_id": scope_id, "contribution_per_outcome_usd": 22,
+                                         "reservation_usd": 125})
+    assert "error" not in out and out["status"] == "projected"
+
+
+def test_non_finite_numbers_in_tool_arguments_are_refused(ds, catalog):
+    nan_plan = dict(GOOD_CASE_01, allocations=[{"ad_variant_id": "ad_12", "scope_id": "scope_110",
+                                                 "allocation_usd": float("nan")}])
+    llm = ScriptedLLM([("submit_plan", nan_plan), ("submit_plan", GOOD_CASE_01)])
+    result = run_agent(ds, ds.request("case_01"), catalog, llm)
+    assert "not valid JSON" in llm.requests[1][-1]["content"]
+    assert result.plan.source == "agent" and result.plan.unallocated_budget_usd == 15

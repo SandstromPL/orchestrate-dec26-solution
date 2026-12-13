@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import threading
 import time
@@ -119,6 +120,8 @@ def run_cases(ds: Dataset, case_ids: list[str], mode: str, run_dir: Path, out_cs
     for case_id in case_ids:
         (traces_dir / f"{case_id}.json").write_text(
             json.dumps(results[case_id]["trace"], ensure_ascii=False, indent=1), encoding="utf-8")
+    if (run_dir / "usage.jsonl").exists():  # the usage report is rebuilt from the traces folder
+        shutil.copyfile(run_dir / "usage.jsonl", traces_dir / "usage_log.jsonl")
     summary["sources"] = dict(summary["sources"])
     summary["seconds"] = round(time.monotonic() - started, 1)
     return summary

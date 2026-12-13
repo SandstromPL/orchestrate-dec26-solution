@@ -1,0 +1,111 @@
+"""Evaluator: per-case verdicts, media accuracy and the usage report."""
+
+import json
+
+import pytest
+
+import config
+from data import Dataset
+from evaluation.checks import evaluate_case
+from evaluation.media_accuracy import media_accuracy
+from evaluation.usage import call_cost, usage_summary
+from main import _baseline_record
+
+
+@pytest.fixture(scope="module")
+def ds():
+    return Dataset.load(config.DATASET_DIR)
+
+
+def _trace(ds, case_id):
+    record = _baseline_record(ds, ds.request(case_id))
+    trace = record["trace"]
+    trace["final_plan"] = record["plan"].to_dict()
+    return trace
+
+
+def test_clean_baseline_case_passes(ds):
+    verdict = evaluate_case(ds, _trace(ds, "case_32"))
+    assert verdict.verdict in ("PASS", "WARN") and not verdict.failures
+
+
+def test_citing_a_record_published_after_the_cutoff_fails(ds):
+    trace = _trace(ds, "case_118")
+    trace["final_plan"]["evidence_refs"].append({"source_id": "outcome-report_1794", "detail": "19 orders"})
+    verdict = evaluate_case(ds, trace)
+    assert verdict.verdict == "FAIL" and any("after the cutoff" in f for f in verdict.failures)
+
+
+def test_tampered_metric_fails_recomputation(ds):
+    trace = _trace(ds, "case_32")
+    trace["final_plan"]["decision_metrics"][0]["primary"]["value"] = 0.5
+    verdict = evaluate_case(ds, trace)
+    assert verdict.verdict == "FAIL" and any("recomputed" in f for f in verdict.failures)
+
+
+def test_unsupported_number_in_rationale_is_flagged(ds):
+    trace = _trace(ds, "case_32")
+    trace["final_plan"]["rationale"] += " It also returned 77.7% more pickups."
+    verdict = evaluate_case(ds, trace)
+    assert any("77.7" in w for w in verdict.warnings)
+
+
+def test_fallback_is_reported(ds):
+    trace = _trace(ds, "case_01")
+    trace.update({"source": "fallback", "fallback_reason": "plan failed the checks 3 times"})
+    verdict = evaluate_case(ds, trace)
+    assert any("fallback" in w for w in verdict.warnings)
+
+
+def test_media_catalog_accuracy_against_gold():
+    result = media_accuracy()
+    assert result["checks"] == 17 and result["passed"] >= 15
+    assert any("20/12/2026" in miss for miss in result["misses"])
+
+
+def test_call_cost_uses_peak_hours():
+    usage = {"prompt_cache_hit_tokens": 1_000_000, "prompt_cache_miss_tokens": 1_000_000, "completion_tokens": 1_000_000}
+    off_peak = call_cost(usage, "2026-12-13T10:00:00+0530")  # Sunday: off-peak all day
+    peak = call_cost(usage, "2026-12-14T07:00:00+0530")      # Monday 01:30 UTC: peak
+    assert off_peak == pytest.approx(0.003 + 0.15 + 0.60)
+    assert peak == pytest.approx(0.006 + 0.30 + 1.20)
+
+
+def test_usage_summary_counts_live_and_cached_calls(tmp_path):
+    log = tmp_path / "usage.jsonl"
+    rows = [
+        {"ts": "2026-12-13T10:00:00+0530", "purpose": "agent", "model": "deepseek-flash", "cached": False,
+         "prompt_tokens": 1000, "completion_tokens": 200, "prompt_cache_hit_tokens": 600, "prompt_cache_miss_tokens": 400},
+        {"ts": "2026-12-13T10:00:01+0530", "purpose": "agent", "model": "deepseek-flash", "cached": True,
+         "prompt_tokens": 1000, "completion_tokens": 200, "prompt_cache_hit_tokens": 600, "prompt_cache_miss_tokens": 400},
+    ]
+    log.write_text("\n".join(json.dumps(r) for r in rows))
+    summary = usage_summary(log, requests=2)
+    model = summary["models"]["deepseek-flash"]
+    assert model["live_calls"] == 1 and model["cached_calls"] == 1
+    assert model["input_tokens"] == 1000 and model["output_tokens"] == 200
+    assert summary["avg_tokens_per_request"] == 600
+
+
+def test_derived_what_if_numbers_are_supported(ds):
+    trace = _trace(ds, "case_32")
+    # ad_102: 2 cancellations of 100 reviewed (2%); one more would be 3 of 100 (3%), 6 points under the 8% limit
+    trace["final_plan"]["rationale"] = "One more cancellation would be 3 of 100, or 3%, still 6 points under the 8% limit; 18 plus 12 is 30."
+    assert not any("rationale numbers" in w for w in evaluate_case(ds, trace).warnings)
+
+
+def test_reports_have_one_verdict_per_case_and_usage_totals(ds, tmp_path):
+    from evaluation.main import build_reports
+    traces = tmp_path / "traces"
+    traces.mkdir()
+    for case_id in ("case_01", "case_32"):
+        (traces / f"{case_id}.json").write_text(json.dumps(_trace(ds, case_id)))
+    (traces / "usage_log.jsonl").write_text(json.dumps({
+        "ts": "2026-12-13T10:00:00+0530", "purpose": "agent", "model": "deepseek-flash", "cached": False,
+        "prompt_tokens": 1000, "completion_tokens": 100, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 1000}))
+    out = tmp_path / "evaluation"
+    summary = build_reports(ds, traces, out)
+    report = (out / "evaluation.md").read_text()
+    assert report.count("\n### case_") == 2 and summary["verdicts"]["FAIL"] == 0
+    usage = (out / "usage_report.md").read_text()
+    assert "deepseek-flash" in usage and "1,100" in usage and "per request" in usage
