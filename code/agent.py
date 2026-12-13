@@ -9,6 +9,7 @@ falls back to the deterministic baseline and the trace records why.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -18,6 +19,7 @@ from allocator import Plan, baseline_plan
 from data import Dataset
 from evidence import merge_evidence, standard_evidence
 from gates import check_plan
+from llm import ModelUnavailable
 from metrics import to_decision_metric
 
 SYSTEM_PROMPT_PATH = config.PROMPTS_DIR / "agent_system_v2.md"
@@ -46,13 +48,35 @@ def _refuse_constant(name: str) -> float:
     raise ValueError(f"non-finite number {name} is not allowed")
 
 
-def _allocation_set(allocations: list[dict]) -> set[tuple]:
+_TOKEN = re.compile(r"[a-z0-9$%]+(?:[.'][a-z0-9]+)*")
+DEVIATION_QUOTE_WORDS = 4
+
+
+def _tokens(text: str) -> list[str]:
+    text = text.replace("’", "'").replace("“", '"').replace("”", '"').lower()
+    return _TOKEN.findall(text)
+
+
+def quotes_source(text: str, sources: list[str], n: int = DEVIATION_QUOTE_WORDS) -> bool:
+    """True when `text` repeats at least n consecutive words of one of the sources."""
+    words = _tokens(text)
+    haystacks = [" " + " ".join(_tokens(s)) + " " for s in sources]
+    return any(f" {' '.join(words[i:i + n])} " in h for i in range(len(words) - n + 1) for h in haystacks)
+
+
+def canonical_allocations(allocations: list[dict], ties: dict[tuple[str, str], list[str]]) -> set[tuple]:
+    """Allocation set in which exactly tied ads of a scope count as the same choice."""
     out = set()
     for a in allocations:
         try:
-            out.add((a["ad_variant_id"], a["scope"]["scope_id"], round(float(a["allocation_usd"]), 2)))
+            ad_id, scope_id, amount = a["ad_variant_id"], a["scope"]["scope_id"], round(float(a["allocation_usd"]), 2)
         except (KeyError, TypeError, ValueError):
             out.add(("invalid", repr(a)))
+            continue
+        if not isinstance(ad_id, str) or not isinstance(scope_id, str):
+            out.add(("invalid", repr(a)))
+            continue
+        out.add((min([ad_id] + ties.get((ad_id, scope_id), [])), scope_id, amount))
     return out
 
 
@@ -71,7 +95,8 @@ def build_plan(box: ToolBox, args: dict) -> Plan:
     for a in _as_list(args.get("allocations")):
         if not isinstance(a, dict):
             continue
-        scope_id = a.get("scope_id") or (a.get("scope") or {}).get("scope_id")
+        scope = a.get("scope_id") or a.get("scope")
+        scope_id = scope.get("scope_id") if isinstance(scope, dict) else scope
         try:
             amount = round(float(a.get("allocation_usd")), 2)
         except (TypeError, ValueError):
@@ -105,6 +130,28 @@ def _fallback(ds: Dataset, req: dict, trace: dict, reason: str) -> CaseResult:
     return CaseResult(req["case_id"], plan, trace)
 
 
+def review_submission(ds: Dataset, req: dict, box: ToolBox, args: Any) -> tuple[Plan | None, list[str], str | None]:
+    """Build and check a submitted plan. Never raises: unreadable input becomes an E_SHAPE error."""
+    args = args if isinstance(args, dict) else {}
+    deviation = str(args.get("baseline_deviation") or "").strip() or None
+    try:
+        plan = build_plan(box, args)
+        errors = check_plan(ds, req, plan, retrieved_ids=box.retrieved_ids, computed_primary=box.computed_primary)
+    except Exception as exc:  # malformed structure the gates did not anticipate
+        return None, [f"E_SHAPE: the plan could not be read ({type(exc).__name__}: {exc})."], deviation
+    if canonical_allocations(plan.allocations, box.ties) != canonical_allocations(box.baseline.allocations, box.ties):
+        sources = [req["question"]] + [l["reason"] for l in box._visible_limits()]
+        if not deviation:
+            errors.append("E_DEVIATION: your allocations differ from baseline_plan. Put the request instruction that "
+                          f"requires the difference in baseline_deviation, quoting at least {DEVIATION_QUOTE_WORDS} "
+                          "consecutive words, or use the baseline allocations. Funnel leaders, past spend and "
+                          "what-ifs are not reasons.")
+        elif not quotes_source(deviation, sources):
+            errors.append("E_DEVIATION: baseline_deviation must quote the request or a limit reason word for word "
+                          f"(at least {DEVIATION_QUOTE_WORDS} consecutive words).")
+    return plan, errors, deviation
+
+
 def run_agent(ds: Dataset, req: dict, catalog: dict, llm, vision_llm=None) -> CaseResult:
     box = ToolBox(ds, req, catalog, vision_llm)
     overview = box.overview()
@@ -118,6 +165,16 @@ def run_agent(ds: Dataset, req: dict, catalog: dict, llm, vision_llm=None) -> Ca
         "preloaded_ids": sorted(box.retrieved_ids), "model_calls": [], "tool_calls": box.calls,
         "gate_errors": [], "fallback_reason": None, "baseline_deviation": None,
     }
+    try:
+        return _loop(ds, req, box, messages, trace, llm)
+    except ModelUnavailable:
+        raise  # the run retries this case later instead of recording a fallback
+    except Exception as exc:  # keep the partial trace; the case still gets a valid plan
+        trace["retrieved_ids"] = sorted(box.retrieved_ids)
+        return _fallback(ds, req, trace, f"agent error: {type(exc).__name__}: {exc}")
+
+
+def _loop(ds: Dataset, req: dict, box: ToolBox, messages: list[dict], trace: dict, llm) -> CaseResult:
     submits = 0
     for turn in range(1, MAX_MODEL_CALLS + 1):
         result = llm.chat(messages, purpose="agent", tools=TOOL_SCHEMAS, thinking=config.AGENT_THINKING,
@@ -144,15 +201,7 @@ def run_agent(ds: Dataset, req: dict, catalog: dict, llm, vision_llm=None) -> Ca
             else:
                 if name == "submit_plan":
                     submits += 1
-                    args = args if isinstance(args, dict) else {}
-                    plan = build_plan(box, args)
-                    errors = check_plan(ds, req, plan, retrieved_ids=box.retrieved_ids,
-                                        computed_primary=box.computed_primary)
-                    deviation = str(args.get("baseline_deviation") or "").strip() or None
-                    if _allocation_set(plan.allocations) != _allocation_set(box.baseline.allocations) and not deviation:
-                        errors.append("E_DEVIATION: your allocations differ from baseline_plan. Put the exact request "
-                                      "instruction that requires the difference in baseline_deviation, or use the "
-                                      "baseline allocations. Funnel leaders, past spend and what-ifs are not reasons.")
+                    plan, errors, deviation = review_submission(ds, req, box, args)
                     trace["baseline_deviation"] = deviation
                     trace["gate_errors"].append(errors)
                     box.calls.append({"name": name, "args": args, "result": {"accepted": not errors, "errors": errors}})

@@ -50,7 +50,9 @@ Typical instructions:
 - A named funnel step or delivery: look it up and use it, but judge funding on the qualifying outcome.
 - What-if and sensitivity questions (one more failure, a reversed order, how many late orders a cohort could tolerate, the dollar impact of a change): work out the answer and report it, but they do not change which pairs qualify. Funding follows the confirmed evidence at the cutoff, unless the request explicitly makes the what-if a condition for booking.
 
-Signed terms and approvals in limit reasons apply only as stated (for example "this reservation only"). A later revision that says it is not approved for the current booking does not apply.
+Signed terms and approvals in limit reasons apply only as stated (for example "this reservation only"). A later revision that says it is not approved for the current booking does not apply. A limit announced for a later window (`upcoming_limits_not_in_force`) does not cap today's booking; the candidate's `live_limit` is the one in force.
+
+Candidates with `tied_with` have exactly the same primary value, so the numbers cannot choose between them. Decide by the request's creative or placement condition after checking `get_creative`; swapping between tied ads needs no `baseline_deviation`.
 
 ## What to submit
 

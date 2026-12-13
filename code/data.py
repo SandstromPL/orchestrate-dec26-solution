@@ -155,7 +155,19 @@ class Dataset:
         return sorted(out, key=lambda r: r["event"])
 
     def live_ad_limit(self, scope_id: str, ad_id: str, as_of: str) -> dict | None:
-        return _latest(self._limits.get((scope_id, ad_id), []), as_of)
+        """The limit in force at the cutoff: reported and effective by `as_of`, most recently reported.
+
+        A record reported before the cutoff but effective later (for example "Next allocation window
+        after the current booking closes") is not live; see upcoming_ad_limits.
+        """
+        in_force = [r for r in self._limits.get((scope_id, ad_id), []) if (r["effective_on"] or r["reported_on"]) <= as_of]
+        return _latest(in_force, as_of)
+
+    def upcoming_ad_limits(self, scope_id: str, ad_id: str, as_of: str) -> list[dict]:
+        """Limits already announced at the cutoff that take effect after it (context only)."""
+        rows = [r for r in self._limits.get((scope_id, ad_id), [])
+                if r["reported_on"] <= as_of and (r["effective_on"] or r["reported_on"]) > as_of]
+        return sorted(rows, key=lambda r: (r["effective_on"], r["limit_id"]))
 
     def ab_tests_for_case(self, case_id: str) -> dict[str, list[dict]]:
         """Comparisons with at least one arm delivered in this case's scopes."""

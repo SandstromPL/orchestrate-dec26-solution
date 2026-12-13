@@ -20,6 +20,15 @@ from openai import OpenAI
 
 import config
 
+class ModelUnavailable(RuntimeError):
+    """The provider cannot serve calls right now (auth, balance, outage, retries exhausted).
+
+    Cases that hit this are retried on the next run instead of being recorded as finished.
+    """
+
+
+_UNAVAILABLE_STATUS = {401, 402, 403}
+
 _RETRYABLE = (
     openai.APIConnectionError,
     openai.APITimeoutError,
@@ -125,6 +134,11 @@ class LLM:
                 last_error = exc
                 time.sleep(min(30.0, 2.0 * 2 ** (attempt - 1)))
                 continue
+            except openai.APIStatusError as exc:
+                if exc.status_code in _UNAVAILABLE_STATUS:
+                    self._log(purpose, None, key, {"error": f"status {exc.status_code}"})
+                    raise ModelUnavailable(f"provider refused the call (HTTP {exc.status_code})") from None
+                raise
             latency = time.monotonic() - started
             choice = response.choices[0]
             message = choice.message
@@ -154,8 +168,8 @@ class LLM:
             self._log(purpose, result, key, extra_log)
             return result
 
-        self._log(purpose, None, key, {"error": repr(last_error)})
-        raise RuntimeError(f"model call failed after {self.max_attempts} attempts: {last_error!r}")
+        self._log(purpose, None, key, {"error": type(last_error).__name__})
+        raise ModelUnavailable(f"model call failed after {self.max_attempts} attempts ({type(last_error).__name__})")
 
     def _log(
         self,

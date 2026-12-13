@@ -106,3 +106,33 @@ def test_rejects_non_finite_unallocated(ds, case_01):
     bad = copy.deepcopy(plan)
     bad.unallocated_budget_usd = float("nan")
     assert "E_BUDGET" in _errors(ds, req, bad)
+
+
+def test_rejects_creative_recommendation_for_a_peer_ad(ds, case_01):
+    req, plan = case_01
+    bad = copy.deepcopy(plan)
+    bad.creative_recommendations = [{"ad_variant_id": "ad_17", "element": "opening", "proposed_change": "x"}]
+    assert "E_CREATIVE" in _errors(ds, req, bad)
+
+
+def test_rejects_test_budget_fields_that_contradict_the_plan(ds, case_01):
+    req, plan = case_01  # baseline leaves $15 unallocated
+    proposed = {"status": "proposed", "comparison_id": None, "arms": ["a", "b"], "varied": ["opening"],
+                "held_fixed": ["audience"], "decision_rule": "Switch if cheaper and uninstalls stay at or below 10%."}
+    wrong_room = copy.deepcopy(plan)
+    wrong_room.comparisons = [dict(proposed, estimated_cost_usd=10, available_for_test_usd=60, fits_budget=True)]
+    assert "available_for_test_usd" in _errors(ds, req, wrong_room)
+    wrong_fit = copy.deepcopy(plan)
+    wrong_fit.comparisons = [dict(proposed, estimated_cost_usd=50, available_for_test_usd=15, fits_budget=True)]
+    assert "fits_budget" in _errors(ds, req, wrong_fit)
+
+
+def test_non_string_ids_are_shape_errors_not_crashes(ds, case_01):
+    req, plan = case_01
+    bad = copy.deepcopy(plan)
+    bad.allocations[0]["ad_variant_id"] = {"id": "ad_12"}
+    bad.comparisons = [{"status": "analyzed", "comparison_id": ["ab-test_01"], "arms": [{"arm": 1}],
+                        "varied": ["x"], "held_fixed": ["y"], "finding": "z 1"}]
+    bad.creative_recommendations = [{"ad_variant_id": ["ad_13"], "element": "e", "proposed_change": "p"}]
+    errors = _errors(ds, req, bad)
+    assert "E_SHAPE" in errors and "E_COMPARISON" in errors and "E_CREATIVE" in errors

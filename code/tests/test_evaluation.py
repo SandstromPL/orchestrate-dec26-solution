@@ -40,7 +40,7 @@ def test_tampered_metric_fails_recomputation(ds):
     trace = _trace(ds, "case_32")
     trace["final_plan"]["decision_metrics"][0]["primary"]["value"] = 0.5
     verdict = evaluate_case(ds, trace)
-    assert verdict.verdict == "FAIL" and any("recomputed" in f for f in verdict.failures)
+    assert verdict.verdict == "FAIL" and any("recomputation" in f for f in verdict.failures)
 
 
 def test_unsupported_number_in_rationale_is_flagged(ds):
@@ -109,3 +109,68 @@ def test_reports_have_one_verdict_per_case_and_usage_totals(ds, tmp_path):
     assert report.count("\n### case_") == 2 and summary["verdicts"]["FAIL"] == 0
     usage = (out / "usage_report.md").read_text()
     assert "deepseek-flash" in usage and "1,100" in usage and "per request" in usage
+
+
+def test_independent_sql_recomputation_matches_known_values(ds):
+    from evaluation.independent import sql_pair_metrics
+    got = sql_pair_metrics(config.DATASET_DIR, ds.request("case_32"), "ad_102", "scope_123")
+    assert (got["spend_usd"], got["qualifying_outcomes"], got["secondary_counts"]) == (36.0, 18, (2, 100))
+    pending = sql_pair_metrics(config.DATASET_DIR, ds.request("case_118"), "ad_37", "scope_376")
+    assert pending["primary_status"] == "pending" and pending["qualifying_outcomes"] is None
+
+
+def test_independent_check_catches_a_metric_the_shared_code_would_also_produce(ds, monkeypatch):
+    trace = _trace(ds, "case_32")
+    trace["final_plan"]["decision_metrics"][0]["spend_usd"] += 1
+    verdict = evaluate_case(ds, trace)
+    assert any("independent" in f for f in verdict.failures)
+
+
+def test_deviation_without_a_quote_is_flagged(ds):
+    trace = _trace(ds, "case_01")
+    trace["final_plan"]["allocations"] = [{"ad_variant_id": "ad_12", "scope": {"scope_id": "scope_110"}, "allocation_usd": 55}]
+    trace["final_plan"]["unallocated_budget_usd"] = 125
+    trace.update({"source": "agent", "baseline_deviation": "I prefer Boston."})
+    assert any("deviat" in w for w in evaluate_case(ds, trace).warnings)
+
+
+def test_computed_value_is_recomputed_from_the_traced_call(ds):
+    trace = _trace(ds, "case_59")
+    args = {"ad_id": "ad_101", "scope_id": "scope_340", "contribution_per_outcome_usd": 9.2,
+            "incentive_per_outcome_usd": 0.55, "reservation_usd": 135}
+    trace["tool_calls"] = [{"name": "compute_value", "args": args, "result": {"net_value_usd": 46.65}}]
+    trace["computed_primary"] = {"ad_101|scope_340": {"name": "net_value", "unit": "USD", "value": 99.0, "status": "projected"}}
+    assert any("compute_value" in f for f in evaluate_case(ds, trace).failures)
+    trace["computed_primary"]["ad_101|scope_340"]["value"] = 46.65
+    assert not any("compute_value" in f for f in evaluate_case(ds, trace).failures)
+
+
+def test_finding_numbers_are_checked(ds):
+    trace = _trace(ds, "case_01")
+    trace["final_plan"]["comparisons"] = [{"status": "analyzed", "comparison_id": "ab-test_01", "arms": ["arm_01", "arm_02"],
+                                           "varied": ["video"], "held_fixed": ["copy"], "finding": "Video cost $6 with 77.7% uninstalls."}]
+    assert any("finding" in w and "77.7" in w for w in evaluate_case(ds, trace).warnings)
+
+
+def test_tie_decided_without_looking_at_the_creatives_warns(ds):
+    trace = _trace(ds, "case_132")
+    trace.update({"source": "agent", "tool_calls": [{"name": "get_limits", "args": {}, "result": {}}]})
+    assert any("tie" in w for w in evaluate_case(ds, trace).warnings)
+
+
+def test_output_csv_is_cross_checked_against_traces(ds, tmp_path):
+    from evaluation.main import build_reports
+    from writer import plan_to_row, write_csv
+    from allocator import Plan
+    traces = tmp_path / "traces"
+    traces.mkdir()
+    rows = []
+    for case_id in ("case_01", "case_32"):
+        trace = _trace(ds, case_id)
+        (traces / f"{case_id}.json").write_text(json.dumps(trace))
+        rows.append(plan_to_row(case_id, Plan.from_dict(trace["final_plan"])))
+    rows[1]["unallocated_budget_usd"] = "999"
+    write_csv(tmp_path / "output.csv", rows)
+    summary = build_reports(ds, traces, tmp_path / "evaluation", output_csv=tmp_path / "output.csv")
+    assert summary["csv_mismatches"] == ["case_32"]
+    assert "does not match" in (tmp_path / "evaluation" / "evaluation.md").read_text()

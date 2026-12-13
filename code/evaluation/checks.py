@@ -11,8 +11,10 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from allocator import Plan, baseline_plan
+from agent import canonical_allocations, quotes_source
+from allocator import Plan, baseline_plan, tie_groups
 from data import Dataset
+from evaluation.independent import expected_primary_value, sql_pair_metrics
 from gates import check_plan
 from metrics import case_pairs
 
@@ -138,30 +140,41 @@ def evaluate_case(ds: Dataset, trace: dict) -> Verdict:
         if missing_scopes:
             v.warnings.append(f"evidence: eligible scopes not retrieved: {', '.join(missing_scopes)}.")
 
-    # Reasoning: every reported metric equals a fresh recomputation.
-    recomputed = {(p.ad_id, p.scope_id): p for p in case_pairs(ds, req)}
+    # Reasoning: every reported metric agrees with an independent SQL recomputation of the raw tables.
+    eligible_pairs = {(p.ad_id, p.scope_id) for p in case_pairs(ds, req)}
+    traced_values = _traced_compute_values(ds, req, trace, v)
     listed = set()
     for row in plan.decision_metrics:
         key = (row["ad_variant_id"], row["scope"]["scope_id"])
         listed.add(key)
-        pm = recomputed.get(key)
-        if pm is None:
+        if key not in eligible_pairs:
             v.failures.append(f"reasoning: {key[0]} in {key[1]} has no deliveries in an eligible scope of this case.")
             continue
-        expected_primary = computed.get(key, pm.primary)
-        checks = [("spend", row.get("spend_usd"), pm.spend_usd),
-                  ("qualifying outcomes", row.get("qualifying_outcomes"), pm.qualifying_outcomes),
-                  ("primary value", row["primary"].get("value"), expected_primary["value"]),
-                  ("primary status", row["primary"].get("status"), expected_primary["status"]),
-                  ("secondary value", row["secondary"].get("value"), pm.secondary["value"]),
-                  ("secondary status", row["secondary"].get("status"), pm.secondary["status"]),
-                  ("limit check", row["secondary"].get("meets_limit"), pm.secondary["meets_limit"])]
+        sql = sql_pair_metrics(ds.root, req, *key)
+        counts = sql["secondary_counts"]
+        sec_value = round(100 * counts[0] / counts[1], 2) if counts else None
+        limit = float(req["secondary_limit_pct"])
+        meets = None if sec_value is None else (sec_value <= limit if req["secondary_operator"] == "<=" else sec_value >= limit)
+        if key in computed:
+            want_value, want_status = traced_values.get(key, (None, None))
+        else:
+            want_value, want_status = expected_primary_value(req, sql), sql["primary_status"]
+            if want_status == "confirmed" and want_value is None:
+                want_status = "unavailable"
+        checks = [("spend", row.get("spend_usd"), sql["spend_usd"]),
+                  ("qualifying outcomes", row.get("qualifying_outcomes"), sql["qualifying_outcomes"]),
+                  ("primary value", row["primary"].get("value"), want_value),
+                  ("primary status", row["primary"].get("status"), want_status),
+                  ("secondary value", row["secondary"].get("value"), sec_value),
+                  ("secondary status", row["secondary"].get("status"), sql["secondary_status"]),
+                  ("limit check", row["secondary"].get("meets_limit"), meets)]
         for label, got, want in checks:
             same = (abs(got - want) < 0.011) if isinstance(got, (int, float)) and isinstance(want, (int, float)) \
                 and not isinstance(got, bool) else got == want
             if not same:
-                v.failures.append(f"reasoning: {label} for {key[0]} in {key[1]} is {got}, recomputed {want}.")
-    if listed != set(recomputed):
+                v.failures.append(f"reasoning: {label} for {key[0]} in {key[1]} is {got}; the independent "
+                                  f"recomputation gives {want}.")
+    if listed != eligible_pairs:
         v.warnings.append("reasoning: decision_metrics do not cover exactly the delivered pairs in eligible scopes.")
 
     # Reasoning: comparisons.
@@ -172,9 +185,16 @@ def evaluate_case(ds: Dataset, trace: dict) -> Verdict:
     proposed = [c for c in plan.comparisons if c.get("status") == "proposed"]
     if visible_tests and _TEST_WORDS.search(question) and not analyzed:
         v.warnings.append(f"reasoning: completed comparison(s) {', '.join(visible_tests)} exist but none is analyzed.")
+    allowed = _allowed_numbers(ds, req, plan_dict, trace)
     for c in analyzed:
         if not _numbers(c.get("finding") or ""):
             v.warnings.append(f"reasoning: the finding for {c.get('comparison_id')} quotes no results.")
+    for c in plan.comparisons:
+        text = f"{c.get('finding') or ''} {c.get('decision_rule') or ''}"
+        stray = sorted({n for n in _numbers(text) if not _supported(n, allowed)})
+        if stray:
+            v.warnings.append("reasoning: finding or decision rule numbers not found in the evidence: "
+                              + ", ".join(f"{n:g}" for n in stray))
     limit_text = f"{req['secondary_limit_pct']:g}"
     for c in proposed:
         if limit_text not in (c.get("decision_rule") or ""):
@@ -206,7 +226,6 @@ def evaluate_case(ds: Dataset, trace: dict) -> Verdict:
         v.notes.append("creative wording in the request but no creative recommendation (may be intended).")
 
     # Reasoning: numbers in the rationale come from the evidence.
-    allowed = _allowed_numbers(ds, req, plan_dict, trace)
     unsupported = sorted({n for n in _numbers(plan.rationale) if not _supported(n, allowed)})
     if unsupported:
         v.warnings.append("reasoning: rationale numbers not found in the evidence: " + ", ".join(f"{n:g}" for n in unsupported))
@@ -219,14 +238,54 @@ def evaluate_case(ds: Dataset, trace: dict) -> Verdict:
     if trace.get("source") == "fallback":
         v.warnings.append(f"decision: fallback to the baseline ({trace.get('fallback_reason')}).")
     baseline = baseline_plan(ds, req)
-    if _alloc_key(plan.allocations) != _alloc_key(baseline.allocations):
-        v.notes.append(f"decision: deviates from the baseline because: {trace.get('baseline_deviation') or 'no reason recorded'}.")
+    ties = tie_groups(ds, req, case_pairs(ds, req))
+    deviation = trace.get("baseline_deviation")
+    if canonical_allocations(plan.allocations, ties) != canonical_allocations(baseline.allocations, ties):
+        sources = [req["question"]] + [l["reason"] for s in ds.case_scopes(case_id) for k, rows in ds._limits.items()
+                                       if k[0] == s["scope_id"] for l in rows if l["reported_on"] <= req["as_of"]]
+        if trace.get("source") == "agent" and not (deviation and quotes_source(deviation, sources)):
+            v.warnings.append("decision: deviates from the baseline without quoting the request instruction that "
+                              f"requires it ({deviation or 'no reason recorded'}).")
+        else:
+            v.notes.append(f"decision: deviates from the baseline because: {deviation or 'no reason recorded'}.")
+    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in plan.allocations}
+    looked = {c.get("name") for c in trace.get("tool_calls", [])} & {"get_creative", "inspect_media"}
+    tied_funded = sorted(f"{a} ~ {', '.join(ties[(a, sc)])}" for a, sc in funded if (a, sc) in ties)
+    if tied_funded and trace.get("source") == "agent" and not looked:
+        v.warnings.append(f"decision: an exact tie ({'; '.join(tied_funded)}) was decided without looking at the creatives.")
     v.verdict = "FAIL" if v.failures else "WARN" if v.warnings else "PASS"
     return v
 
 
-def _alloc_key(allocations: list[dict]) -> set:
-    return {(a["ad_variant_id"], a["scope"]["scope_id"], round(float(a["allocation_usd"]), 2)) for a in allocations}
+def _traced_compute_values(ds: Dataset, req: dict, trace: dict, v: Verdict) -> dict[tuple[str, str], tuple]:
+    """Recompute every compute_value call in the trace; flag results or inputs the evidence does not support."""
+    from agent_tools import ToolBox, net_value
+
+    expected: dict[tuple[str, str], tuple] = {}
+    box = None
+    for call in trace.get("tool_calls", []):
+        args, result = call.get("args") or {}, call.get("result") or {}
+        if call.get("name") != "compute_value" or "error" in result:
+            continue
+        key = (args.get("ad_id"), args.get("scope_id"))
+        sql = sql_pair_metrics(ds.root, req, *key)
+        if sql["qualifying_outcomes"] is None or not sql["spend_usd"]:
+            v.failures.append(f"reasoning: compute_value ran for {key[0]} in {key[1]} without confirmed outcomes.")
+            continue
+        _, value, status = net_value(sql["qualifying_outcomes"], sql["spend_usd"], args["contribution_per_outcome_usd"],
+                                     args.get("incentive_per_outcome_usd") or 0.0, args.get("reservation_usd"))
+        expected[key] = (value, status)
+        box = box or ToolBox(ds, req, catalog={})
+        if not any(abs(args["contribution_per_outcome_usd"] - a) < 0.005 for a in box.stated_terms(key[0])["contribution"]):
+            v.failures.append(f"reasoning: compute_value for {key[0]} used a contribution the evidence does not state.")
+    for key_text, primary in (trace.get("computed_primary") or {}).items():
+        key = tuple(key_text.split("|"))
+        if key not in expected:
+            v.failures.append(f"reasoning: computed value for {key[0]} in {key[1]} has no compute_value call in the trace.")
+        elif primary.get("value") is None or abs(primary["value"] - expected[key][0]) > 0.011 or primary.get("status") != expected[key][1]:
+            v.failures.append(f"reasoning: compute_value result for {key[0]} in {key[1]} is {primary.get('value')}; "
+                              f"recomputing the traced call gives {expected[key][0]}.")
+    return expected
 
 
 def _to_ms(stamp: str) -> int:

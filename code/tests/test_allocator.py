@@ -69,3 +69,13 @@ def test_every_scored_baseline_passes_the_gates(ds):
 def test_plan_is_a_dataclass_with_source(ds):
     plan = baseline_plan(ds, ds.request("case_32"))
     assert isinstance(plan, Plan) and plan.rationale and plan.evidence_refs
+
+
+def test_current_zero_limit_blocks_the_pair_despite_a_later_release(ds):
+    cap, sources = pair_cap(ds, ds.request("case_62"), "ad_135", "scope_674")
+    assert cap == 0 and "ad-limit_138" in sources
+
+
+def test_baseline_rationale_states_an_exact_tie(ds):
+    plan = baseline_plan(ds, ds.request("case_132"))
+    assert "tie" in plan.rationale.lower() and "ad_11" in plan.rationale

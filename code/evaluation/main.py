@@ -11,6 +11,7 @@ column by column against dataset/sample_output.csv).
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 import time
@@ -20,11 +21,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import config  # noqa: E402
+from allocator import Plan  # noqa: E402
 from data import Dataset  # noqa: E402
 from evaluation.checks import evaluate_case  # noqa: E402
 from evaluation.media_accuracy import media_accuracy  # noqa: E402
 from evaluation.score_samples import score  # noqa: E402
 from evaluation.usage import PRICES, PRICING_SOURCE, media_index_usage, usage_summary  # noqa: E402
+from writer import HEADER, plan_to_row  # noqa: E402
 
 HOW_IT_WORKS = """\
 Every scored case is re-checked from its trace and the dataset, without trusting the agent:
@@ -41,7 +44,13 @@ Every scored case is re-checked from its trace and the dataset, without trusting
   their reasons.
 
 FAIL means a rule is broken or a number is wrong. WARN flags something a reviewer should read. PASS
-means every check held."""
+means every check held.
+
+What PASS does not mean: the checks prove the plan is legal, its numbers are right and its claims are
+traceable, not that it is the best plan. Whether the agent read an ambiguous request the way the client
+meant is judged only on the 37 worked samples (the development score below). Metric values are
+recomputed independently with SQL over the raw tables (`evaluation/independent.py`), not with the code
+that produced them, and `output.csv` is compared row by row with the traces."""
 
 
 def _fmt(n: float) -> str:
@@ -85,7 +94,29 @@ def render_usage(summary: dict, media: dict, run_note: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build_reports(ds: Dataset, traces_dir: Path, out_dir: Path, sample_csv: Path | None = None) -> dict:
+def check_output_csv(output_csv: Path, traces: list[dict], ds: Dataset) -> tuple[list[str], list[str]]:
+    """Problems with output.csv itself, and the case IDs whose row differs from the plan in their trace."""
+    problems, mismatches = [], []
+    with Path(output_csv).open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        rows = list(reader)
+    if reader.fieldnames != HEADER:
+        problems.append(f"header is {reader.fieldnames}, expected {HEADER}")
+    by_id = {r["case_id"]: r for r in rows}
+    if len(by_id) != len(rows):
+        problems.append("duplicate case_id rows")
+    traced = {t["case_id"]: t for t in traces}
+    expected_ids = set(ds.requests) if set(traced) <= set(ds.requests) and len(traced) == len(ds.requests) else set(traced)
+    if set(by_id) != expected_ids:
+        problems.append(f"{len(expected_ids - set(by_id))} case IDs missing, {len(set(by_id) - expected_ids)} unexpected")
+    for case_id, trace in traced.items():
+        if case_id in by_id and by_id[case_id] != plan_to_row(case_id, Plan.from_dict(trace["final_plan"])):
+            mismatches.append(case_id)
+    return problems, sorted(mismatches)
+
+
+def build_reports(ds: Dataset, traces_dir: Path, out_dir: Path, sample_csv: Path | None = None,
+                  output_csv: Path | None = None) -> dict:
     traces = _load_traces(traces_dir)
     verdicts = [evaluate_case(ds, t) for t in traces]
     counts = Counter(v.verdict for v in verdicts)
@@ -104,6 +135,13 @@ def build_reports(ds: Dataset, traces_dir: Path, out_dir: Path, sample_csv: Path
     lines += ["", "| Plan source | Cases |", "|---|---|"] + [f"| {k} | {v} |" for k, v in sources.most_common()]
     lines += ["", f"Deviations from the baseline allocation with a quoted reason: {deviations}.", "",
               "| Check | Findings |", "|---|---|"] + [f"| {k} | {v} |" for k, v in by_check.most_common()]
+    csv_problems, csv_mismatches = ([], [])
+    if output_csv is not None and Path(output_csv).exists():
+        csv_problems, csv_mismatches = check_output_csv(Path(output_csv), traces, ds)
+        lines += ["", "## Output file check", "",
+                  f"`{Path(output_csv).name}`: {len(csv_problems)} file problems, {len(csv_mismatches)} rows that do not "
+                  "match their trace."]
+        lines += [f"- {p}" for p in csv_problems] + [f"- {c}: row does not match its trace" for c in csv_mismatches]
     lines += ["", "## Vision catalog accuracy", "",
               f"{media['passed']} of {media['checks']} hand-checked labels match the catalog "
               f"(`evaluation/gold_media.json`, 10 files)."] + [f"- Miss: {m}" for m in media["misses"]]
@@ -127,7 +165,7 @@ def build_reports(ds: Dataset, traces_dir: Path, out_dir: Path, sample_csv: Path
     note = f"Run over {len(traces)} requests; usage from `traces/usage_log.jsonl` (one line per model call)."
     (out_dir / "usage_report.md").write_text(render_usage(usage, media_index_usage(catalog), note), encoding="utf-8")
     return {"verdicts": {k: counts.get(k, 0) for k in ("PASS", "WARN", "FAIL")}, "sources": dict(sources),
-            "usage": usage}
+            "usage": usage, "csv_problems": csv_problems, "csv_mismatches": csv_mismatches}
 
 
 def main() -> int:
@@ -135,9 +173,13 @@ def main() -> int:
     parser.add_argument("--traces", type=Path, default=config.CODE_DIR / "traces")
     parser.add_argument("--out-dir", type=Path, default=config.CODE_DIR / "evaluation")
     parser.add_argument("--sample-csv", type=Path, help="output.csv of a run over the 37 worked samples")
+    parser.add_argument("--output-csv", type=Path, default=config.REPO_DIR / "output.csv",
+                        help="the submitted output.csv, checked row by row against the traces")
     args = parser.parse_args()
-    summary = build_reports(Dataset.load(config.DATASET_DIR), args.traces, args.out_dir, args.sample_csv)
+    summary = build_reports(Dataset.load(config.DATASET_DIR), args.traces, args.out_dir, args.sample_csv, args.output_csv)
     print(json.dumps({k: v for k, v in summary.items() if k != "usage"}, indent=1))
+    if summary["csv_problems"] or summary["csv_mismatches"]:
+        print("output.csv does not match the traces; see evaluation.md")
     print(f"usage: {summary['usage']['total_tokens']:,} tokens, ${summary['usage']['total_cost_usd']:.4f}")
     return 0
 

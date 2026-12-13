@@ -94,3 +94,17 @@ def test_metric_sources_are_cited(ds):
     pm = pair_metrics(ds, ds.request("case_32"), "ad_102", "scope_123")
     assert "outcome-report_1034" in pm.source_ids
     assert "secondary-report_578" in pm.source_ids
+
+
+def test_live_limit_ignores_a_limit_not_yet_in_effect(ds):
+    # case_62: a $125 "Next release" limit is reported on the cutoff day but takes effect Oct 11
+    limit = ds.live_ad_limit("scope_674", "ad_135", "2026-10-07")
+    assert limit["limit_id"] == "ad-limit_138" and limit["max_spend_usd"] == 0.0
+    # case_82: the $72 signed clearance stays live; the $125 next window starts Oct 10
+    limit = ds.live_ad_limit("scope_1381", "ad_135", "2026-10-06")
+    assert limit["limit_id"] == "ad-limit_490" and limit["max_spend_usd"] == 72.0
+
+
+def test_upcoming_limits_are_listed_separately(ds):
+    upcoming = ds.upcoming_ad_limits("scope_1381", "ad_135", "2026-10-06")
+    assert [l["limit_id"] for l in upcoming] == ["ad-limit_492"]

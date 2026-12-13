@@ -74,6 +74,17 @@ def rank_key(primary: dict) -> float:
     return value if primary["name"] == "cost_per_outcome" else -value
 
 
+def tie_groups(ds: Dataset, req: dict, pairs: list[PairMetrics]) -> dict[tuple[str, str], list[str]]:
+    """For each fundable pair, the other fundable ads in the same scope with exactly the same primary value."""
+    ok = [p for p in pairs if fundable(ds, req, p)]
+    ties = {}
+    for p in ok:
+        same = sorted(q.ad_id for q in ok if q is not p and q.scope_id == p.scope_id and q.primary["value"] == p.primary["value"])
+        if same:
+            ties[(p.ad_id, p.scope_id)] = same
+    return ties
+
+
 def greedy_allocations(ds: Dataset, req: dict, ranked: list[PairMetrics]) -> tuple[list[dict], float]:
     """Fund pairs in order until caps or budget run out. Scope caps are shared by the scope's ads."""
     left = float(req["budget_usd"])
@@ -112,6 +123,13 @@ def baseline_plan(ds: Dataset, req: dict, pairs: list[PairMetrics] | None = None
         region = ds.scopes[pm.scope_id]["region"]
         lines.append(f"Fund {pm.ad_id} in {region} with {_money(a['allocation_usd'])}: {_primary_phrase(pm)}, "
                      f"{req['secondary_metric']} {pm.secondary['value']}% within the limit.")
+    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in allocations}
+    for (ad_id, scope_id), others in tie_groups(ds, req, pairs).items():
+        unfunded = [o for o in others if (o, scope_id) not in funded]
+        if (ad_id, scope_id) in funded and unfunded:
+            lines.append(f"{ad_id} and {', '.join(unfunded)} tie exactly on {req['objective']} in "
+                         f"{ds.scopes[scope_id]['region']}; the numbers cannot separate them, so {ad_id} is first only by "
+                         f"ID order and the request's creative or placement condition should decide.")
     if not allocations:
         lines.append("No eligible pair has a confirmed result within the secondary limit, so the budget stays unallocated.")
     elif unallocated > _EPS:
