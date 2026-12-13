@@ -188,25 +188,28 @@ accuracy and, with `--sample-csv`, the score on the 37 worked samples.
 ## Reproducibility, nondeterminism and cost
 
 - The model samples, and thinking mode ignores temperature, so two fresh runs can word text differently.
-  On the 37 samples, allocations matched the worked plans in 36 of 37 cases.
+  On the 37 samples, allocations matched the worked plans in 37 of 37 cases in the latest run and 36 of 37
+  in the run before it.
 - Every model call is cached on disk by a hash of the full request (`code/.cache/llm`). Re-running unchanged
   work replays the same answers at no cost. The submitted run used `--no-cache`, so its usage report shows
   real spend.
-- Cost on the samples: about $0.0047 per request (about 29k tokens, mostly DeepSeek cache hits on repeated
-  prompt prefixes), so roughly $2.35 for 500 requests at off-peak prices. `evaluation/usage_report.md` has
+- Cost on the samples: about $0.0034 per request (about 23k tokens, mostly DeepSeek cache hits on repeated
+  prompt prefixes), so roughly $1.69 for 500 requests at off-peak prices. About 86% of output tokens are
+  the model's thinking, so the agent runs at DeepSeek's low thinking level (`AGENT_REASONING_EFFORT`); with
+  the default high level and before the tool-result trims it was $0.0047 per request. `evaluation/usage_report.md` has
   the figures of the run that produced `output.csv`.
 
 ## Results on the 37 worked samples (development set)
 
 | Measure | Result |
 |---|---|
-| Allocations exactly as in the worked plan | 36 of 37 (the 5 hardest re-checked exact after the last prompt fix) |
+| Allocations exactly as in the worked plan | 37 of 37 (36 of 37 in the previous run) |
 | Unallocated amount | 37 of 37 |
 | Decision-metric pairs and values | 37 of 37, 100% of values |
 | Comparison statuses and IDs | 37 of 37 |
 | Creative recommendation present when expected | 37 of 37 |
 | Evidence IDs overlap (Jaccard) | 0.91 |
-| Evaluator verdicts | 36 PASS, 1 WARN, 0 FAIL |
+| Evaluator verdicts | 35 PASS, 2 WARN, 0 FAIL (both WARNs are prose numbers the evaluator does not derive) |
 
 ## Limitations
 
