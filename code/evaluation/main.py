@@ -78,6 +78,7 @@ def render_usage(summary: dict, media: dict, run_note: str) -> str:
               f"| Requests in the run | {req:,} |",
               f"| Input tokens | {summary['total_input_tokens']:,} |",
               f"| Output tokens | {summary['total_output_tokens']:,} |",
+              f"| Of which thinking (reasoning) tokens | {summary['total_reasoning_tokens']:,} |",
               f"| Total tokens | {summary['total_tokens']:,} |",
               f"| Average tokens per request | {summary['avg_tokens_per_request']:,} |",
               f"| Estimated total cost | ${summary['total_cost_usd']:.4f} |",
@@ -128,7 +129,8 @@ def build_reports(ds: Dataset, traces_dir: Path, out_dir: Path, sample_csv: Path
 
     lines = ["# Evaluation report", "",
              f"Run evaluated on {time.strftime('%Y-%m-%d %H:%M %Z')}: {len(traces)} cases, model "
-             f"{first.get('model')}, prompt {first.get('prompt_version')}, thinking {first.get('thinking')}.", "",
+             f"{first.get('model')}, prompt {first.get('prompt_version')}, thinking {first.get('thinking')}, "
+             f"reasoning effort {first.get('reasoning_effort')}.", "",
              "## How the evaluator works", "", HOW_IT_WORKS, "",
              "## Summary", "", "| Verdict | Cases |", "|---|---|"]
     lines += [f"| {k} | {counts.get(k, 0)} |" for k in ("PASS", "WARN", "FAIL")]

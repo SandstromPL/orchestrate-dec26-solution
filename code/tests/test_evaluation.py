@@ -174,3 +174,17 @@ def test_output_csv_is_cross_checked_against_traces(ds, tmp_path):
     summary = build_reports(ds, traces, tmp_path / "evaluation", output_csv=tmp_path / "output.csv")
     assert summary["csv_mismatches"] == ["case_32"]
     assert "does not match" in (tmp_path / "evaluation" / "evaluation.md").read_text()
+
+
+def test_usage_summary_reports_thinking_tokens(tmp_path):
+    log = tmp_path / "usage.jsonl"
+    rows = [{"ts": "2026-12-13T10:00:00+0530", "purpose": "agent", "model": "deepseek-flash", "cached": False,
+             "prompt_tokens": 1000, "completion_tokens": 200, "reasoning_tokens": 150,
+             "prompt_cache_hit_tokens": 600, "prompt_cache_miss_tokens": 400},
+            {"ts": "2026-12-13T10:00:01+0530", "purpose": "agent", "model": "deepseek-flash", "cached": False,
+             "prompt_tokens": 1000, "completion_tokens": 100, "reasoning_tokens": None,
+             "prompt_cache_hit_tokens": 600, "prompt_cache_miss_tokens": 400}]
+    log.write_text("\n".join(json.dumps(r) for r in rows))
+    summary = usage_summary(log, requests=2)
+    assert summary["models"]["deepseek-flash"]["reasoning_tokens"] == 150
+    assert summary["total_reasoning_tokens"] == 150

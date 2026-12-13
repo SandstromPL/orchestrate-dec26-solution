@@ -113,10 +113,11 @@ TOOL_SCHEMAS = [
             {"comparison_id": _STR}, ["comparison_id"]),
     _schema("get_creative", "What viewers saw for one ad: copy, CTA, the vision catalog of its image or video (on-screen "
             "text, objects, a timeline of frames) and, for videos, each reported segment's window, playbacks, retention "
-            "and CTA clicks with the frames inside it.", {"ad_id": _STR}, ["ad_id"]),
+            "and CTA clicks, with frames_at naming the timeline frames inside the window.", {"ad_id": _STR}, ["ad_id"]),
     _schema("get_delivery", "One delivery record (client or peer) with scope dimensions, spend, impressions, clicks, the "
-            "latest pre-cutoff snapshot of every reported event (funnel, decoy and qualifying), secondary metrics and "
-            "video segments.", {"delivery_id": _STR}, ["delivery_id"]),
+            "latest pre-cutoff snapshot of every reported event (funnel, decoy and qualifying) and secondary metrics. "
+            "The candidates already hold each pair's totals; video segment results are in get_creative.",
+            {"delivery_id": _STR}, ["delivery_id"]),
     _schema("get_peer_ads", "Peer (competitor) ads linked to this client's campaign, with their creative and delivery "
             "results. Use them as ideas or as a benchmark only when goal, audience and window are comparable.", {}),
     _schema("get_limits", "Every ad limit record for this case's scopes reported by the cutoff, with reasons. Reasons can "
@@ -329,13 +330,15 @@ class ToolBox:
                 if latest:
                     secondaries.append({k: latest[k] for k in ("report_id", "metric", "numerator", "denominator",
                                                                "window_days", "reported_on", "settles_on")})
-        segments = [{k: s[k] for k in ("segment_report_id", "segment_start_ms", "segment_end_ms", "playbacks_at_start",
-                                       "playbacks_at_end", "cta_clicks", "reported_on")}
-                    for s in self.ds.segments(delivery_id, self.as_of)]
-        return {"delivery": d, "ad_source": self.ds.ads[d["ad_id"]]["ad_source"],
-                "scope": {k: scope[k] for k in ("scope_id", "case_id", "eligible", "country", "region", "audience",
-                                                "platform", "channel", "device", "os", "language", "age_band")},
-                "events": events, "secondary_metrics": secondaries, "segments": segments}
+        record = {"delivery": d, "ad_source": self.ds.ads[d["ad_id"]]["ad_source"],
+                  "scope": {k: scope[k] for k in ("scope_id", "case_id", "eligible", "country", "region", "audience",
+                                                  "platform", "channel", "device", "os", "language", "age_band")},
+                  "events": events, "secondary_metrics": secondaries}
+        if scope["case_id"] != self.req["case_id"]:  # get_creative covers only this case's deliveries
+            record["segments"] = [{k: s[k] for k in ("segment_report_id", "segment_start_ms", "segment_end_ms",
+                                                     "playbacks_at_start", "playbacks_at_end", "cta_clicks", "reported_on")}
+                                  for s in self.ds.segments(delivery_id, self.as_of)]
+        return record
 
     def get_peer_ads(self) -> dict:
         peers = []

@@ -39,7 +39,8 @@ def call_cost(usage: dict, ts: str, model: str = "deepseek-flash") -> float:
 def usage_summary(log_path: Path, requests: int) -> dict:
     models: dict[str, dict] = defaultdict(lambda: {"live_calls": 0, "cached_calls": 0, "failed_calls": 0,
                                                    "input_tokens": 0, "cache_hit_tokens": 0, "cache_miss_tokens": 0,
-                                                   "output_tokens": 0, "cost_usd": 0.0, "by_purpose": defaultdict(int)})
+                                                   "output_tokens": 0, "reasoning_tokens": 0, "cost_usd": 0.0,
+                                                   "by_purpose": defaultdict(int)})
     path = Path(log_path)
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
     for row in rows:
@@ -56,6 +57,7 @@ def usage_summary(log_path: Path, requests: int) -> dict:
         m["cache_hit_tokens"] += row.get("prompt_cache_hit_tokens") or 0
         m["cache_miss_tokens"] += row.get("prompt_cache_miss_tokens") or 0
         m["output_tokens"] += row.get("completion_tokens") or 0
+        m["reasoning_tokens"] += row.get("reasoning_tokens") or 0  # thinking, already part of the output
         if row.get("model") in PRICES:
             m["cost_usd"] += call_cost(row, row["ts"], row["model"])
     total_in = sum(m["input_tokens"] for m in models.values())
@@ -66,6 +68,7 @@ def usage_summary(log_path: Path, requests: int) -> dict:
         "models": {k: {**v, "by_purpose": dict(v["by_purpose"])} for k, v in models.items()},
         "total_input_tokens": total_in,
         "total_output_tokens": total_out,
+        "total_reasoning_tokens": sum(m["reasoning_tokens"] for m in models.values()),
         "total_tokens": total_in + total_out,
         "avg_tokens_per_request": round((total_in + total_out) / requests) if requests else 0,
         "total_cost_usd": round(total_cost, 4),

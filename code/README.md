@@ -84,14 +84,14 @@ media/ (jpg, mp4) ──────┘                │                 │
    shared by its ads, and each pair is held to the live ad limit and the remaining budget. A fundable pair
    has a confirmed result and a secondary inside the limit. This reproduces 36 of 37 sample allocations.
    It is the agent's starting point and its fallback.
-4. **The agent (`agent.py`, `agent_tools.py`, `prompts/agent_system_v2.md`).** The first message holds the
+4. **The agent (`agent.py`, `agent_tools.py`, `prompts/agent_system_v3.md`).** The first message holds the
    request, brief, scopes, a candidate table and the baseline. The agent then calls tools for what the
    question needs:
 
    | Tool | Use |
    |---|---|
    | `get_ab_test` | Both arms of a completed comparison with pooled results |
-   | `get_creative` | Copy, the vision catalog, and video segments with the frames inside each window |
+   | `get_creative` | Copy, the vision catalog, and video segments, each naming the timeline frames inside its window |
    | `get_limits` | Limit records with reasons: signed terms, caps, conditions |
    | `get_delivery`, `get_peer_ads` | One delivery's full record; competitor ads |
    | `compute_value` | Net value from contribution terms, optionally projected for a reservation |
@@ -226,7 +226,7 @@ accuracy and, with `--sample-csv`, the score on the 37 worked samples.
 | `config.py`, `llm.py` | Settings and `.env`; model client with disk cache, retries and a per-call usage log |
 | `data.py`, `metrics.py`, `allocator.py`, `evidence.py`, `gates.py`, `writer.py` | Deterministic core |
 | `agent.py`, `agent_tools.py`, `creative.py` | The agent and its tools |
-| `prompts/` | Versioned prompts (`agent_system_v2.md` is live; v1 is kept for history; vision prompts) |
+| `prompts/` | Versioned prompts (`agent_system_v3.md` is live; v1 and v2 are kept for history; vision prompts) |
 | `tools/media_prep.py`, `media_index/` | One-time media catalog |
 | `evaluation/` | Evaluator, sample scorer, media accuracy, usage report, generated reports |
 | `traces/` | One JSON trace per scored request (tool calls, model turns, gate results, final plan) and `usage_log.jsonl` |

@@ -22,8 +22,8 @@ from gates import check_plan
 from llm import ModelUnavailable
 from metrics import to_decision_metric
 
-SYSTEM_PROMPT_PATH = config.PROMPTS_DIR / "agent_system_v2.md"
-PROMPT_VERSION = "agent_system_v2"
+SYSTEM_PROMPT_PATH = config.PROMPTS_DIR / "agent_system_v3.md"
+PROMPT_VERSION = "agent_system_v3"
 MAX_MODEL_CALLS = 12
 MAX_SUBMITS = 3
 
@@ -46,6 +46,10 @@ def _as_list(value: Any) -> list:
 
 def _refuse_constant(name: str) -> float:
     raise ValueError(f"non-finite number {name} is not allowed")
+
+
+def _reasoning_effort() -> str | None:
+    return config.AGENT_REASONING_EFFORT if config.AGENT_THINKING else None
 
 
 _TOKEN = re.compile(r"[a-z0-9$%]+(?:[.'][a-z0-9]+)*")
@@ -161,7 +165,7 @@ def run_agent(ds: Dataset, req: dict, catalog: dict, llm, vision_llm=None) -> Ca
     ]
     trace: dict[str, Any] = {
         "case_id": req["case_id"], "source": None, "model": getattr(llm, "model", None),
-        "prompt_version": PROMPT_VERSION, "thinking": config.AGENT_THINKING,
+        "prompt_version": PROMPT_VERSION, "thinking": config.AGENT_THINKING, "reasoning_effort": _reasoning_effort(),
         "preloaded_ids": sorted(box.retrieved_ids), "model_calls": [], "tool_calls": box.calls,
         "gate_errors": [], "fallback_reason": None, "baseline_deviation": None,
     }
@@ -175,10 +179,11 @@ def run_agent(ds: Dataset, req: dict, catalog: dict, llm, vision_llm=None) -> Ca
 
 
 def _loop(ds: Dataset, req: dict, box: ToolBox, messages: list[dict], trace: dict, llm) -> CaseResult:
-    submits = 0
+    submits, effort = 0, _reasoning_effort()
     for turn in range(1, MAX_MODEL_CALLS + 1):
         result = llm.chat(messages, purpose="agent", tools=TOOL_SCHEMAS, thinking=config.AGENT_THINKING,
-                          max_tokens=config.AGENT_MAX_TOKENS, extra_log={"case_id": req["case_id"], "turn": turn})
+                          reasoning_effort=effort, max_tokens=config.AGENT_MAX_TOKENS,
+                          extra_log={"case_id": req["case_id"], "turn": turn, "reasoning_effort": effort})
         calls = result.tool_calls or []
         trace["model_calls"].append({
             "turn": turn, "usage": result.usage, "latency_s": result.latency_s, "cached": result.cached,

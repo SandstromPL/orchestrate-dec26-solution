@@ -13,9 +13,11 @@ class ScriptedLLM:
     def __init__(self, steps):
         self.steps = list(steps)
         self.requests = []
+        self.kwargs = []
 
     def chat(self, messages, **kwargs):
         self.requests.append(list(messages))  # snapshot: the agent keeps appending to the same list
+        self.kwargs.append(kwargs)
         name, args = self.steps.pop(0) if self.steps else ("submit_plan", {})
         if name is None:
             return LLMResult(content=str(args), reasoning=None, tool_calls=None, finish_reason="stop",

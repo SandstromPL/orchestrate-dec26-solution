@@ -94,7 +94,9 @@ class LLM:
         tools: list[dict[str, Any]] | None = None,
         use_cache: bool = True,
         extra_log: dict[str, Any] | None = None,
+        reasoning_effort: str | None = None,
     ) -> LLMResult:
+        effort = reasoning_effort if thinking else None  # the level means nothing without thinking
         request = {
             "model": self.model,
             "messages": messages,
@@ -103,6 +105,8 @@ class LLM:
             "thinking": thinking,
             "tools": tools,
         }
+        if effort:  # only then, so cache keys of calls without a level stay as they were
+            request["reasoning_effort"] = effort
         key = hashlib.sha256(
             json.dumps(request, sort_keys=True, default=str).encode("utf-8")
         ).hexdigest()
@@ -114,11 +118,14 @@ class LLM:
             self._log(purpose, result, key, extra_log)
             return result
 
+        extra_body: dict[str, Any] = {"thinking": {"type": "enabled" if thinking else "disabled"}}
+        if effort:
+            extra_body["reasoning_effort"] = effort
         kwargs: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
             "max_tokens": max_tokens,
-            "extra_body": {"thinking": {"type": "enabled" if thinking else "disabled"}},
+            "extra_body": extra_body,
         }
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
@@ -192,6 +199,7 @@ class LLM:
                     "latency_s": result.latency_s,
                     "prompt_tokens": usage.get("prompt_tokens"),
                     "completion_tokens": usage.get("completion_tokens"),
+                    "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
                     "prompt_cache_hit_tokens": usage.get("prompt_cache_hit_tokens"),
                     "prompt_cache_miss_tokens": usage.get("prompt_cache_miss_tokens"),
                     "finish_reason": result.finish_reason,

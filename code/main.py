@@ -69,7 +69,8 @@ def code_fingerprint() -> str:
     for path in files:
         digest.update(path.relative_to(config.CODE_DIR).as_posix().encode())
         digest.update(path.read_bytes())
-    digest.update(f"{config.AGENT_MODEL}|{config.VISION_MODEL}|{config.AGENT_THINKING}|{config.AGENT_MAX_TOKENS}".encode())
+    digest.update(f"{config.AGENT_MODEL}|{config.VISION_MODEL}|{config.AGENT_THINKING}|{config.AGENT_REASONING_EFFORT}"
+                  f"|{config.AGENT_MAX_TOKENS}".encode())
     return digest.hexdigest()
 
 

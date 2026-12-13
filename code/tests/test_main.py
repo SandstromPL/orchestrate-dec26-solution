@@ -123,3 +123,12 @@ def test_default_run_id_is_stable_and_names_cases_and_mode():
     first = default_run_id("all", "agent")
     assert first == default_run_id("all", "agent") and first.startswith("all-agent-")
     assert default_run_id("all", "baseline") != first
+
+
+def test_fingerprint_changes_with_reasoning_effort(monkeypatch):
+    import config
+    from main import code_fingerprint
+    monkeypatch.setattr(config, "AGENT_REASONING_EFFORT", "low")
+    low = code_fingerprint()
+    monkeypatch.setattr(config, "AGENT_REASONING_EFFORT", "high")
+    assert code_fingerprint() != low

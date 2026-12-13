@@ -38,13 +38,11 @@ def describe_media(catalog: dict, path: str) -> dict:
     }
 
 
-def _frames_between(media: list[dict], start_s: float, end_s: float) -> list[dict]:
-    frames = []
-    for m in media:
-        for f in m.get("timeline", []):
-            if f["t"] is not None and start_s <= f["t"] <= end_s:
-                frames.append({"t": f["t"], "shows": f["shows"], "on_screen_text": f["on_screen_text"]})
-    return frames
+def _frames_at(media: list[dict], start_s: float, end_s: float) -> list[str]:
+    """Timeline labels inside a segment window. The frames themselves are listed once, in the media
+    timeline, instead of again for every segment of every delivery."""
+    return [f["at"] for m in media for f in m.get("timeline", [])
+            if f["t"] is not None and start_s <= f["t"] <= end_s]
 
 
 def get_creative(ds: Dataset, catalog: dict, req: dict, ad_id: str) -> dict:
@@ -69,7 +67,7 @@ def get_creative(ds: Dataset, catalog: dict, req: dict, ad_id: str) -> dict:
                     "cta_clicks": s["cta_clicks"],
                     "cta_clicks_per_100_playbacks": round(100 * s["cta_clicks"] / starts, 2) if starts else None,
                     "reported_on": s["reported_on"],
-                    "frames": _frames_between(media, start, end),
+                    "frames_at": _frames_at(media, start, end),
                 })
             deliveries.append({"delivery_id": d["delivery_id"], "scope_id": scope_id, "region": scope["region"],
                                "eligible": bool(scope["eligible"]), "delivery_date": d["delivery_date"],

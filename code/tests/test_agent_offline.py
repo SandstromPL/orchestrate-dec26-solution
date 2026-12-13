@@ -70,13 +70,43 @@ def test_tools_record_what_the_agent_retrieved(ds, catalog):
     assert "secondary-report_01" in box.retrieved_ids
 
 
-def test_get_creative_joins_segments_with_frames(ds, catalog):
+def test_get_creative_lists_frames_once_and_points_segments_at_them(ds, catalog):
     box = ToolBox(ds, ds.request("case_01"), catalog)
     creative = box.dispatch("get_creative", {"ad_id": "ad_13"})
     segments = [s for d in creative["deliveries"] for s in d["segments"]]
     seg = next(s for s in segments if s["segment_report_id"] == "video-segment_02")
     assert (seg["start_s"], seg["end_s"], seg["cta_clicks"]) == (3.0, 4.0, 36)
-    assert any("Order ahead in the app" in text for f in seg["frames"] for text in f["on_screen_text"])
+    assert "frames" not in seg and seg["frames_at"]
+    timeline = {f["at"]: f for m in creative["media"] for f in m.get("timeline", [])}
+    assert set(seg["frames_at"]) <= set(timeline)
+    assert any("Order ahead in the app" in text for at in seg["frames_at"] for text in timeline[at]["on_screen_text"])
+
+
+def test_get_delivery_leaves_segment_results_to_get_creative(ds, catalog):
+    box = ToolBox(ds, ds.request("case_01"), catalog)
+    creative = box.dispatch("get_creative", {"ad_id": "ad_13"})
+    record = box.dispatch("get_delivery", {"delivery_id": creative["deliveries"][0]["delivery_id"]})
+    assert "error" not in record and "events" in record
+    assert "segments" not in record
+
+
+def test_peer_deliveries_keep_segment_results(ds, catalog, monkeypatch):
+    # get_creative only covers this case's scopes, so a peer's segments stay in its delivery record.
+    fake = {"segment_report_id": "video-segment_x", "segment_start_ms": 0, "segment_end_ms": 1000,
+            "playbacks_at_start": 10, "playbacks_at_end": 8, "cta_clicks": 1, "reported_on": "2026-01-01"}
+    monkeypatch.setattr(ds, "segments", lambda delivery_id, as_of: [fake] if delivery_id == "delivery_724" else [])
+    box = ToolBox(ds, ds.request("case_01"), catalog)
+    record = box.dispatch("get_delivery", {"delivery_id": "delivery_724"})
+    assert record["segments"][0]["segment_report_id"] == "video-segment_x"
+
+
+def test_agent_asks_for_the_configured_reasoning_effort(ds, catalog, monkeypatch):
+    monkeypatch.setattr(config, "AGENT_THINKING", True)
+    monkeypatch.setattr(config, "AGENT_REASONING_EFFORT", "low")
+    llm = ScriptedLLM([("submit_plan", GOOD_CASE_01)])
+    result = run_agent(ds, ds.request("case_01"), catalog, llm)
+    assert llm.kwargs[0]["reasoning_effort"] == "low"
+    assert result.trace["reasoning_effort"] == "low"
 
 
 def test_compute_value_projects_a_reservation(ds, catalog):

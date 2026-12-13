@@ -27,6 +27,15 @@ def _load_dotenv() -> None:
 
 _load_dotenv()
 
+
+def reasoning_effort_setting(raw: str) -> str:
+    """DeepSeek's thinking level: low, high (the provider's default) or max."""
+    value = raw.strip().lower()
+    if value not in ("low", "high", "max"):
+        raise ValueError(f"AGENT_REASONING_EFFORT must be low, high or max (got {raw!r})")
+    return value
+
+
 DATASET_DIR = Path(os.environ.get("DATASET_DIR", REPO_DIR / "dataset")).resolve()
 CACHE_DIR = Path(os.environ.get("CACHE_DIR", CODE_DIR / ".cache")).resolve()
 PROMPTS_DIR = CODE_DIR / "prompts"
@@ -37,6 +46,8 @@ DEEPSEEK_BASE_URL = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.co
 VISION_MODEL = os.environ.get("VISION_MODEL", "deepseek-flash")
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "deepseek-flash")
 AGENT_THINKING = os.environ.get("AGENT_THINKING", "enabled").lower() != "disabled"
+# Low keeps thinking short: code already computes and checks every number (see README, cost section).
+AGENT_REASONING_EFFORT = reasoning_effort_setting(os.environ.get("AGENT_REASONING_EFFORT", "low"))
 AGENT_MAX_TOKENS = int(os.environ.get("AGENT_MAX_TOKENS", "12000"))
 
 
