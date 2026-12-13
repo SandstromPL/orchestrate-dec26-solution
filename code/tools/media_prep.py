@@ -278,36 +278,43 @@ def index_one(llm: LLM, rel: str, ads: list[str], segs: set[tuple[int, int]],
     return entry
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--frames-only", action="store_true", help="extract video frames only; no API calls")
-    parser.add_argument("--only", help="index only paths containing this text")
-    parser.add_argument("--limit", type=int, help="index at most this many files")
-    parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--force", action="store_true", help="re-index even if already current")
-    args = parser.parse_args()
+def catalog_is_complete() -> bool:
+    """True when every media file on disk is indexed with the current prompt and model."""
+    catalog = load_catalog()
+    for rel in referenced_media(config.DATASET_DIR):
+        entry = catalog["files"].get(rel)
+        kind = "video" if rel.lower().endswith(".mp4") else "image"
+        if not entry or entry.get("status") != "ok" or entry.get("prompt_version") != PROMPT_VERSION[kind] \
+                or entry.get("model") != config.VISION_MODEL:
+            return False
+    return True
 
+
+def build_catalog(only: str | None = None, limit: int | None = None, workers: int = 8,
+                  force: bool = False, frames_only: bool = False, verbose: bool = True) -> dict[str, int]:
+    """Index media files not yet indexed (or all with force). Returns counts by status."""
     dataset = config.DATASET_DIR
     media = referenced_media(dataset)
     segs = segment_bounds(dataset)
     todo = sorted(media)
-    if args.only:
-        todo = [p for p in todo if args.only in p]
-    if args.limit:
-        todo = todo[: args.limit]
+    if only:
+        todo = [p for p in todo if only in p]
+    if limit:
+        todo = todo[:limit]
 
     catalog = load_catalog()
     lock = threading.Lock()
     llm = LLM(config.VISION_MODEL, usage_log=config.CACHE_DIR / "usage" / "media_index.jsonl")
     started = time.monotonic()
     counts = {"ok": 0, "error": 0}
-    print(f"{len(todo)} media files ({sum(p.endswith('.mp4') for p in todo)} videos); "
-          f"{'frames only' if args.frames_only else 'model ' + config.VISION_MODEL}")
+    if verbose:
+        print(f"{len(todo)} media files ({sum(p.endswith('.mp4') for p in todo)} videos); "
+              f"{'frames only' if frames_only else 'model ' + config.VISION_MODEL}")
 
-    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futures = {
-            pool.submit(index_one, llm, rel, media[rel], segs.get(rel, set()), args.force,
-                        args.frames_only, catalog["files"].get(rel)): rel
+            pool.submit(index_one, llm, rel, media[rel], segs.get(rel, set()), force,
+                        frames_only, catalog["files"].get(rel)): rel
             for rel in todo
         }
         for fut in as_completed(futures):
@@ -321,10 +328,24 @@ def main() -> int:
             with lock:
                 catalog["files"][rel] = entry
                 save_catalog(catalog)
-            extra = f"{len(entry.get('frame_times_s', []))} frames" if entry.get("kind") == "video" else ""
-            print(f"  [{status}] {rel} {extra} {'; '.join(entry.get('problems') or [])}")
+            if verbose:
+                extra = f"{len(entry.get('frame_times_s', []))} frames" if entry.get("kind") == "video" else ""
+                print(f"  [{status}] {rel} {extra} {'; '.join(entry.get('problems') or [])}")
 
-    print(f"done in {time.monotonic() - started:.1f} s: {counts}. Catalog: {config.MEDIA_INDEX_PATH}")
+    if verbose:
+        print(f"done in {time.monotonic() - started:.1f} s: {counts}. Catalog: {config.MEDIA_INDEX_PATH}")
+    return counts
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--frames-only", action="store_true", help="extract video frames only; no API calls")
+    parser.add_argument("--only", help="index only paths containing this text")
+    parser.add_argument("--limit", type=int, help="index at most this many files")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--force", action="store_true", help="re-index even if already current")
+    args = parser.parse_args()
+    counts = build_catalog(args.only, args.limit, args.workers, args.force, args.frames_only)
     return 0 if counts.get("error", 0) == 0 else 1
 
 

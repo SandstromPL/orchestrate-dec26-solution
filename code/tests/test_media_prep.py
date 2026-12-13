@@ -1,7 +1,11 @@
 """Characterization tests for tools/media_prep.py (written before the plan; see ledger ruling)."""
 
 import config
-from tools.media_prep import check_description, frame_times, referenced_media
+from tools.media_prep import catalog_is_complete, check_description, frame_times, referenced_media
+
+
+def test_committed_catalog_is_complete():
+    assert catalog_is_complete()
 
 
 def test_referenced_media_splits_multi_file_paths():
