@@ -196,3 +196,21 @@ def test_total_of_the_allocations_in_the_rationale_is_supported(ds):
     assert len(amounts) >= 2  # the baseline books two $78 scopes
     trace["final_plan"]["rationale"] = f"Both caps together take ${sum(amounts):g} of the budget."
     assert not any("rationale numbers" in w for w in evaluate_case(ds, trace).warnings)
+
+
+def _creative_warnings(ds, case_id, ad_id, reference):
+    trace = _trace(ds, case_id)
+    trace["final_plan"]["creative_recommendations"] = [{
+        "ad_variant_id": ad_id, "element": "video opening", "proposed_change": "Open on that moment.",
+        "reference": reference, "reason": "It drew the most CTA clicks.", "source_id": ad_id}]
+    return [w for w in evaluate_case(ds, trace).warnings if "reference window" in w]
+
+
+def test_reference_window_rounded_for_display_matches_its_segment(ds):
+    # video-segment_562 of ad_201 is shown to the agent as 00:33–00:34.6, rounded to 0.1 s
+    assert _creative_warnings(ds, "case_192", "ad_201", "00:33–00:34.6") == []
+
+
+def test_reference_window_outside_the_served_segments_still_warns(ds):
+    # ad_199 ran only 00:00–00:05.2 in this case; 00:09.0–00:11.5 is not a reported segment
+    assert _creative_warnings(ds, "case_126", "ad_199", "00:09.0–00:11.5")

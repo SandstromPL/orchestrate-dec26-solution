@@ -219,8 +219,9 @@ def evaluate_case(ds: Dataset, trace: dict) -> Verdict:
                 for d in ds.deliveries(scope["scope_id"], ad["ad_id"]):
                     for s in ds.segments(d["delivery_id"], req["as_of"]):
                         windows.add((s["segment_start_ms"], s["segment_end_ms"]))
-            wanted = tuple(_to_ms(t) for t in window.groups())
-            if windows and wanted not in windows:
+            start, end = (_to_ms(t) for t in window.groups())
+            # get_creative shows windows rounded to 0.1 s, so a match may be off by half a step
+            if windows and not any(abs(s - start) <= 50 and abs(e - end) <= 50 for s, e in windows):
                 v.warnings.append(f"creative: reference window {window.group(0)} is not a reported segment of {ad['ad_id']}.")
         element = str(r.get("element") or "").lower()
         if ad is not None and any(w in element for w in ("copy", "sentence", "headline", "line", "caption")) and reference:
