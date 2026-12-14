@@ -1,3 +1,33 @@
+# Solution: HackerRank Orchestrate, December 2026
+
+This repository is a solution to HackerRank Orchestrate, December 2026: "Are the Campaigns Working?".
+For each of 500 marketing requests, it decides which ads to fund, where they run and how much each gets.
+
+**Start with the solution write-up: [`code/README.md`](./code/README.md).** It covers setup, the one run
+command, how the agent and its checks work, the evaluator, cost and results.
+
+**Design in one line: the model decides, code checks.** A tool-calling agent (DeepSeek `deepseek-flash`)
+reads each request and gathers evidence through tools. Code computes every number, enforces every client
+limit and rejects any plan that breaks one.
+
+| Submitted run | Result |
+|---|---|
+| Plans written by the agent | 500 of 500, none fell back to the baseline |
+| Evaluator verdicts | 465 PASS, 35 WARN, 0 FAIL |
+| Cost of the full run | $1.35 on the DeepSeek API |
+| Worked samples | 37 of 37 allocations match the worked plans |
+
+| Path | What it is |
+|---|---|
+| [`code/`](./code/) | The agent, its tools, prompts, tests and the evaluator |
+| [`code/evaluation/`](./code/evaluation/) | `evaluation.md` and `usage_report.md` for the submitted run |
+| [`code/traces/`](./code/traces/) | One trace per scored request, plus the usage log |
+| [`dataset/`](./dataset/), [`problem_statement.md`](./problem_statement.md) | HackerRank's challenge files |
+
+Everything below the line is HackerRank's original challenge README, kept as it was.
+
+---
+
 # HackerRank Orchestrate - December 2026
 
 ## Are the Campaigns Working?
