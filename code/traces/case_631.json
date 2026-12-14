@@ -1,0 +1,673 @@
+{
+ "case_id": "case_631",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_622",
+  "ad-limit_623",
+  "ad-limit_624",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_631",
+  "delivery_2465",
+  "delivery_2466",
+  "delivery_2467",
+  "outcome-report_5166",
+  "outcome-report_5168",
+  "outcome-report_5170",
+  "scope_1451",
+  "scope_1452",
+  "secondary-report_2476",
+  "secondary-report_2477",
+  "secondary-report_2478"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1480,
+    "prompt_tokens": 6407,
+    "total_tokens": 7887,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1361,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2055
+   },
+   "latency_s": 8.057,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nRequest: split $130 across two approved markets for fulfilled first app orders. Also say whether the proposed creative comparison should affect today's spend. Draft creative question: \"does moving the first-order cue earlier reduce low-intent installs?\" Test awaiting approval. Give current rollout allocation and recommend a comparison if it addresses the question.\n\nCandidates:\n- ad_97 sc 1451 Colorado: $5.36/outcome, secondary 7.69% meets, pair_cap $80, fundable.\n- ad_99 sc 1451 Colorado: $3.83/outcome but secondary 15% fails -> not fundable.\n- ad_98 sc 1452 Texas: $8.24/outcome, secondary 6.76% meets, pair_cap $75, fundable.\n\nBudget $130. Only two fundable pairs. Ranking by cost_per_outcome: ad_97 ($5.36) best, ad_98 ($8.24).\n\nCaps: ad_97 cap $80, ad_98 cap $75. Scope 1451 has no max_spend_usd (null). Scope 1452 cap $110.\n\nbaseline: ad_97 $80 + ad_98 $50 = $130. That's fine.\n\nLet me check: baseline allocation gave ad_97 $80 (pair cap), ad_98 $50 (remaining). Total $130. Good.\n\nNow request says \"split $130 across the two approved markets.\" Two approved markets = Colorado and Texas. Within Colorado, only ad_97 is fundable. So allocate $80 to ad_97 and $50 to ad_98 to make $130. That matches baseline. But wait, can we allocate more to ad_98? ad_98 pair cap $75, but budget remaining is $50. So $50. Good.\n\nActually, could we prioritize ad_97 more? ad_97 cap is $80 already maxed. So baseline is correct.\n\nNow the creative comparison: \"does moving the first-order cue earlier reduce low-intent installs?\" The secondary metric is uninstalls. But the qualifying outcome is fulfilled first app order. The question's creative question addresses low-intent installs, not the qualifying outcome? Let me think.\n\nThe request asks: \"Say whether the proposed creative comparison should affect today's spend.\" The test is awaiting approval. So it's not a completed comparison; it's proposed. Today's spend should not change based on an unapproved/pending test. Fundin"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2845,
+    "prompt_tokens": 10093,
+    "total_tokens": 12938,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2133,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7808,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7808,
+    "prompt_cache_miss_tokens": 2285
+   },
+   "latency_s": 13.788,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "Now I have what I need. Let me submit the plan.",
+   "reasoning": "Now let me plan.\n\nAllocations: baseline is fine. ad_97 $80 (cap $80), ad_98 $50 (budget remaining), total $130.\n\nWait, ad_98 cap $75 but budget only leaves $50. So $50. Good. No change from baseline, so no baseline_deviation needed.\n\nThe proposed creative comparison: should not affect today's spend since it's awaiting approval and unproven. Report that.\n\nNow recommend a comparison. The draft question: \"does moving the first-order cue earlier reduce low-intent installs?\" Need to decide if it addresses the request. The request is about fulfilled first app orders with uninstall rate secondary. Moving first-order cue earlier could reduce low-intent installs (uninstalls). It addresses the secondary metric, relevant. So propose the test.\n\nBase it on ad_97 (funded, winner, $5.36 CPA). The varied element: position of first-order cue in copy. Held fixed: audience, placement, offer, media, spend per arm.\n\nProposed arms: \"Current copy\" vs \"Cue moved earlier\". Actually short names: \"Cue at end\" and \"Cue first\". Varied: [\"first-order cue position\"]. Held fixed: [\"audience\", \"placement\", \"media\", \"offer\", \"spend per arm\"].\n\nDecision rule: \"Switch if moving the first-order cue earlier lowers cost per fulfilled first app order and seven_day_uninstall_rate stays at or below 10% after both arms settle.\"\n\nNow the test cost. The request doesn't give test prices explicitly. plan_test needs per_arm_cost_usd. The budget is $130 all allocated; available for test = budget remaining after rollout = $130 - $130 = $0. Hmm. But budget is total budget $130? The request says split $130 across two markets. The campaign total budget is $740, testing allowance up to $370. But the case budget_usd is 130. That's the allocation budget.\n\nplan_test available_for_test = budget - rollout allocated. If rollout allocated = $130 and budget = $130, then available $0. But testing allowance is up to $370 of total budget. Hmm, but the request's budget is $130 for rollout. The question says \"Give the current rollo"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": {
+    "ad_id": "ad_97",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-early-access-1829335934289583.jpg",
+      "kind": "image",
+      "summary": "Two people wearing red and blue patterned athletic tracksuits pose in a warm-toned room with a wooden bench, a boombox and a shelf unit. A white Puma cat logo floats in the upper-left corner.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "red and blue patterned tracksuit jacket and pants worn by the seated man",
+        "count": 1
+       },
+       {
+        "name": "red sneakers with white soles worn by the seated man (pair)",
+        "count": 2
+       },
+       {
+        "name": "red plaid patterned long skirt",
+        "count": 1
+       },
+       {
+        "name": "blue and red cropped long-sleeve top worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "red and blue patterned pants worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "boombox on a wooden bench",
+        "count": 1
+       },
+       {
+        "name": "desk fan on a three-tier metal cart",
+        "count": 1
+       },
+       {
+        "name": "large red speaker cabinet the seated man is sitting on",
+        "count": 1
+       }
+      ],
+      "people": "two people: one standing against the wall looking forward, one seated on a red speaker cabinet looking at the camera",
+      "setting": "an indoor room with tan/yellow walls and concrete floor, styled with retro props",
+      "brand_elements": [
+       "white Puma leaping cat logo in the upper-left corner",
+       "green painted shapes on the left wall edge",
+       "red, blue and white colors throughout the clothing"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide, full-body shot; the two people fill the center and right, the bench with boombox sits left-of-center, the shelf cart is at the far right; the logo is top-left; framed pictures hang on the back wall above the figures",
+      "notable_details": [
+       "no on-screen text anywhere in the image",
+       "the standing person's top is cropped showing a bare midriff",
+       "framed wall art includes one poster with several faces and one with a face illustration",
+       "the seated person rests one arm on a knee and holds an object loosely in the other hand",
+       "the shelf cart has a yellow object on its top tier beside the fan",
+       "green abstract shapes are painted on the left wall edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2465",
+      "scope_id": "scope_1451",
+      "region": "Colorado",
+      "eligible": true,
+      "delivery_date": "2026-10-03",
+      "spend_usd": 642.6,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": {
+    "ad_id": "ad_98",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-exclusive-drops-1080446293931056.jpg",
+      "kind": "image",
+      "summary": "A woman in a black and white Puma tracksuit top leans on a white surface and looks at a smartphone held in her hand, against a purple-lit studio backdrop with a large Puma logo.",
+      "on_screen_text": [
+       "PUMA"
+      ],
+      "products": [
+       {
+        "name": "smartphone held in hand (screen not visible)",
+        "count": 1
+       },
+       {
+        "name": "black and white tracksuit jacket with small Puma cat logo on chest",
+        "count": 1
+       }
+      ],
+      "people": "one woman, leaning on a white ledge, looking down at a phone in her hand",
+      "setting": "bright studio set with purple and pink lighting",
+      "brand_elements": [
+       "Puma leaping cat logo in white at upper right",
+       "Puma cat logo on the jacket chest",
+       "black and white Puma apparel",
+       "purple brand backdrop colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, waist up; woman in the foreground left leaning on a white surface, dark frame with the white Puma cat logo upper right, large purple-lit panel behind her",
+      "notable_details": [
+       "phone screen faces away from the camera and is not visible",
+       "one large Puma logo floating in the top right",
+       "white ledge in the lower left foreground",
+       "purple floor and backdrop lighting"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2466",
+      "scope_id": "scope_1452",
+      "region": "Texas",
+      "eligible": true,
+      "delivery_date": "2026-10-03",
+      "spend_usd": 642.6,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result": {
+    "ad_id": "ad_174",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Check the PUMA app for products you can order during the drop.\nLooking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-early-access-1829335934289583.jpg",
+      "kind": "image",
+      "summary": "Two people wearing red and blue patterned athletic tracksuits pose in a warm-toned room with a wooden bench, a boombox and a shelf unit. A white Puma cat logo floats in the upper-left corner.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "red and blue patterned tracksuit jacket and pants worn by the seated man",
+        "count": 1
+       },
+       {
+        "name": "red sneakers with white soles worn by the seated man (pair)",
+        "count": 2
+       },
+       {
+        "name": "red plaid patterned long skirt",
+        "count": 1
+       },
+       {
+        "name": "blue and red cropped long-sleeve top worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "red and blue patterned pants worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "boombox on a wooden bench",
+        "count": 1
+       },
+       {
+        "name": "desk fan on a three-tier metal cart",
+        "count": 1
+       },
+       {
+        "name": "large red speaker cabinet the seated man is sitting on",
+        "count": 1
+       }
+      ],
+      "people": "two people: one standing against the wall looking forward, one seated on a red speaker cabinet looking at the camera",
+      "setting": "an indoor room with tan/yellow walls and concrete floor, styled with retro props",
+      "brand_elements": [
+       "white Puma leaping cat logo in the upper-left corner",
+       "green painted shapes on the left wall edge",
+       "red, blue and white colors throughout the clothing"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide, full-body shot; the two people fill the center and right, the bench with boombox sits left-of-center, the shelf cart is at the far right; the logo is top-left; framed pictures hang on the back wall above the figures",
+      "notable_details": [
+       "no on-screen text anywhere in the image",
+       "the standing person's top is cropped showing a bare midriff",
+       "framed wall art includes one poster with several faces and one with a face illustration",
+       "the seated person rests one arm on a knee and holds an object loosely in the other hand",
+       "the shelf cart has a yellow object on its top tier beside the fan",
+       "green abstract shapes are painted on the left wall edge"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-14",
+    "limits": [
+     {
+      "limit_id": "ad-limit_621",
+      "scope_id": "scope_1451",
+      "ad_id": "ad_97",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-07",
+      "reported_on": "2026-10-07",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_622",
+      "scope_id": "scope_1451",
+      "ad_id": "ad_97",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-13",
+      "reported_on": "2026-10-13",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_624",
+      "scope_id": "scope_1451",
+      "ad_id": "ad_97",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-19",
+      "reported_on": "2026-10-14",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_623",
+      "scope_id": "scope_1452",
+      "ad_id": "ad_98",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-13",
+      "reported_on": "2026-10-13",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1451",
+      "allocation_usd": 80.0
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_1452",
+      "allocation_usd": 50.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Cue at end",
+       "Cue moved first"
+      ],
+      "varied": [
+       "first-order cue position"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if moving the first-order cue earlier lowers cost per fulfilled first app order and the seven_day_uninstall_rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "element": "first-order cue",
+      "proposed_change": "Open the copy with the first-order cue: lead with 'Place your first app order,' then the early-access line, instead of leaving the cue at the end.",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "reason": "ad_97 is the cheapest fundable ad at $5.36 per order with a 7.69% seven-day uninstall rate (18 of 234); pulling the cue forward tests whether clearer intent trims low-intent installs.",
+      "source_id": "ad_97"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_622",
+      "detail": "Signed spend clearance caps ad_97 at $80 in scope_1451."
+     },
+     {
+      "source_id": "ad-limit_623",
+      "detail": "Signed spend clearance caps ad_98 at $75 in scope_1452."
+     },
+     {
+      "source_id": "ad-limit_624",
+      "detail": "$130 window for ad_97 is effective 2026-10-19, not in force at the Oct 14 cutoff."
+     },
+     {
+      "source_id": "ad_97",
+      "detail": "Copy ends with the first-order cue 'before placing your first order'; uninstall rate 7.69% (18 of 234)."
+     },
+     {
+      "source_id": "secondary-report_2478",
+      "detail": "ad_99 fails the limit at 15.0% seven-day uninstall rate (60 of 400)."
+     }
+    ],
+    "rationale": "Fund ad_97 $80 in Colorado and ad_98 $50 in Texas. ad_97 is cheapest at $5.36 per fulfilled order with 7.69% uninstalls; ad_98 is $8.24 with 6.76%, both inside the 10% limit. ad_99 fails at 15% uninstalls. The unapproved creative test stays out of today's spend."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_621",
+  "ad-limit_622",
+  "ad-limit_623",
+  "ad-limit_624",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_631",
+  "delivery_2465",
+  "delivery_2466",
+  "delivery_2467",
+  "outcome-report_5166",
+  "outcome-report_5168",
+  "outcome-report_5170",
+  "scope_1451",
+  "scope_1452",
+  "secondary-report_2476",
+  "secondary-report_2477",
+  "secondary-report_2478"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "allocation_usd": 50.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 15.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "first-order cue",
+    "proposed_change": "Open the copy with the first-order cue: lead with 'Place your first app order,' then the early-access line, instead of leaving the cue at the end.",
+    "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "reason": "ad_97 is the cheapest fundable ad at $5.36 per order with a 7.69% seven-day uninstall rate (18 of 234); pulling the cue forward tests whether clearer intent trims low-intent installs.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Cue at end",
+     "Cue moved first"
+    ],
+    "varied": [
+     "first-order cue position"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if moving the first-order cue earlier lowers cost per fulfilled first app order and the seven_day_uninstall_rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_622",
+    "detail": "Signed spend clearance caps ad_97 at $80 in scope_1451."
+   },
+   {
+    "source_id": "ad-limit_623",
+    "detail": "Signed spend clearance caps ad_98 at $75 in scope_1452."
+   },
+   {
+    "source_id": "ad-limit_624",
+    "detail": "$130 window for ad_97 is effective 2026-10-19, not in force at the Oct 14 cutoff."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Copy ends with the first-order cue 'before placing your first order'; uninstall rate 7.69% (18 of 234)."
+   },
+   {
+    "source_id": "secondary-report_2478",
+    "detail": "ad_99 fails the limit at 15.0% seven-day uninstall rate (60 of 400)."
+   },
+   {
+    "source_id": "case_631",
+    "detail": "$130 budget with evidence cut off on Oct 14; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1451",
+    "detail": "Eligible Colorado placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_2465",
+    "detail": "ad_97 delivery in Colorado on Oct 3: $642.60 spend, 45585 impressions."
+   },
+   {
+    "source_id": "outcome-report_5166",
+    "detail": "ad_97 in Colorado: 120 fulfilled_first_app_order_from_new_install from $642.60 spend (reported Oct 7)."
+   },
+   {
+    "source_id": "secondary-report_2476",
+    "detail": "ad_97 in Colorado: seven_day_uninstall_rate 18 of 234 (7.69%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1452",
+    "detail": "Eligible Texas placement (Instagram, instagram_feed); scope cap $110."
+   },
+   {
+    "source_id": "delivery_2466",
+    "detail": "ad_98 delivery in Texas on Oct 3: $642.60 spend, 37600 impressions."
+   },
+   {
+    "source_id": "outcome-report_5168",
+    "detail": "ad_98 in Texas: 78 fulfilled_first_app_order_from_new_install from $642.60 spend (reported Oct 7)."
+   },
+   {
+    "source_id": "secondary-report_2477",
+    "detail": "ad_98 in Texas: seven_day_uninstall_rate 30 of 444 (6.76%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5170",
+    "detail": "ad_99 in Colorado: 168 fulfilled_first_app_order_from_new_install from $642.60 spend (reported Oct 7)."
+   }
+  ],
+  "rationale": "Fund ad_97 $80 in Colorado and ad_98 $50 in Texas. ad_97 is cheapest at $5.36 per fulfilled order with 7.69% uninstalls; ad_98 is $8.24 with 6.76%, both inside the 10% limit. ad_99 fails at 15% uninstalls. The unapproved creative test stays out of today's spend.",
+  "source": "agent"
+ }
+}

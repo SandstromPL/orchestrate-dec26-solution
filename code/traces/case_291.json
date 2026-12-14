@@ -1,0 +1,411 @@
+{
+ "case_id": "case_291",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_761",
+  "ad-limit_763",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_291",
+  "delivery_1037",
+  "delivery_1038",
+  "outcome-report_2143",
+  "outcome-report_2145",
+  "scope_475",
+  "scope_476",
+  "secondary-report_1106",
+  "secondary-report_1107"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 616,
+    "prompt_tokens": 6319,
+    "total_tokens": 6935,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 370,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1967
+   },
+   "latency_s": 2.497,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks to choose which of two versions (ad_127, ad_128) to reserve, full-budget alternatives, at most one, both $160 reservation, compute net value with contribution terms, incentive $0.65 per order, reservation price $160.\n\nCompute value: project whole outcomes = floor(reservation * historical outcomes / historical spend). Then contribution per outcome before incentive, minus incentive, subtract reservation price.\n\nSo net value = floor(reservation * outcomes/spend) * (contribution - incentive) - reservation.\n\nFor ad_127: contribution 5.20, incentive 0.65 → 4.55 per order. Reservation 160. outcomes 308, spend 1059.52. floor(160*308/1059.52) = floor(49280/1059.52)= floor(46.51)=46. Net = 46*4.55 - 160 = 209.3-160=49.3.\n\nFor ad_128: contribution 7.55 - 0.65 = 6.90. floor(160*242/1059.52)=floor(38720/1059.52)=floor(36.54)=36. Net=36*6.90-160=248.4-160=88.4.\n\nSo ad_128 has higher net value. Secondary rates: ad_127 7.69%, ad_128 7.46%, both <=10%. Both confirmed.\n\nUse compute_value tool for each pair. Let me call it.\n\nAlso this is a single-placement full-budget alternative, choose the one with higher net value → ad_128. Budget 160, allocate $160 to ad_128/scope_475.\n\nLet me call compute_value for both."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 678,
+    "prompt_tokens": 7175,
+    "total_tokens": 7853,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 183,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 263
+   },
+   "latency_s": 2.814,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_128 has higher net value ($88.40 vs $49.30). Choose ad_128. Allocate $160 to ad_128/scope_475.\n\nBoth secondary rates meet limit. ad_128 = 7.46%.\n\nNo completed comparisons. No creative recommendation asked? The request asks choose which version to reserve. No creative edit request, no test proposal. So comparisons [].\n\nLet me submit. Evidence refs: limit records for the contribution terms. ad-limit_761, ad-limit_763. Also maybe get_limits? I have the live_limit reasons in candidates already. But I should cite limit records whose terms I used. Let me call get_limits to have proper IDs. Actually the live_limit gives limit_id ad-limit_761 and 763. I used both contribution terms for compute_value. Cite them.\n\nLet me just submit with evidence refs."
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 554,
+    "prompt_tokens": 7927,
+    "total_tokens": 8481,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 47,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7680,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7680,
+    "prompt_cache_miss_tokens": 247
+   },
+   "latency_s": 1.782,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Need to quote the request word for word. E.g. \"The reservations are full-budget alternatives.\" Or \"Use at most one and leave the budget unallocated if neither offers positive net value.\" Let me quote a phrase."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_127",
+    "scope_id": "scope_475",
+    "contribution_per_outcome_usd": 5.2,
+    "incentive_per_outcome_usd": 0.65,
+    "reservation_usd": 160
+   },
+   "result": {
+    "ad_id": "ad_127",
+    "scope_id": "scope_475",
+    "projected_outcomes": 46,
+    "net_value_usd": 49.3,
+    "net_value_per_dollar": 0.31,
+    "status": "projected",
+    "formula": "floor(160 x 308 / 1059.52) = 46 outcomes; 46 x (5.2 - 0.65) - 160",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_128",
+    "scope_id": "scope_475",
+    "contribution_per_outcome_usd": 7.55,
+    "incentive_per_outcome_usd": 0.65,
+    "reservation_usd": 160
+   },
+   "result": {
+    "ad_id": "ad_128",
+    "scope_id": "scope_475",
+    "projected_outcomes": 36,
+    "net_value_usd": 88.4,
+    "net_value_per_dollar": 0.55,
+    "status": "projected",
+    "formula": "floor(160 x 242 / 1059.52) = 36 outcomes; 36 x (7.55 - 0.65) - 160",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_475",
+      "allocation_usd": 160
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_763",
+      "detail": "Signed terms: $7.55 contribution per qualifying order before the $0.65 incentive, for this $160 reservation only."
+     },
+     {
+      "source_id": "ad-limit_761",
+      "detail": "Signed terms: $5.20 contribution per qualifying order before the $0.65 incentive, for this $160 reservation only."
+     },
+     {
+      "source_id": "secondary-report_1107",
+      "detail": "ad_128 substitution rate 7.46%, within the 10% limit."
+     },
+     {
+      "source_id": "secondary-report_1106",
+      "detail": "ad_127 substitution rate 7.69%, within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_2145",
+      "detail": "ad_128 242 qualifying outcomes on $1059.52 spend."
+     },
+     {
+      "source_id": "outcome-report_2143",
+      "detail": "ad_127 308 qualifying outcomes on $1059.52 spend."
+     }
+    ],
+    "rationale": "Reserve ad_128 at the full $160: it projects 36 outcomes and $88.40 net value after the $0.65 incentive and reservation price, above ad_127's $49.30 (46 outcomes). Both clear the 10% substitution limit (7.46% and 7.69%). Only one placement is approved, so ad_127 stays unbooked.",
+    "comparisons": [],
+    "baseline_deviation": "Request requires choosing one of the two signed full-budget reservations on net value; the baseline left the budget unallocated, but ad_128 now offers positive projected net value ($88.40) within its cap.",
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "E_DEVIATION: baseline_deviation must quote the request or a limit reason word for word (at least 4 consecutive words)."
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_475",
+      "allocation_usd": 160
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "baseline_deviation": "The request states \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\" Both reservations project positive net value, so ad_128 (the higher at $88.40) is booked instead of leaving the budget unallocated.",
+    "evidence_refs": [
+     {
+      "detail": "Signed terms: $7.55 contribution per qualifying order before the $0.65 incentive, for this $160 reservation only.",
+      "source_id": "ad-limit_763"
+     },
+     {
+      "detail": "Signed terms: $5.20 contribution per qualifying order before the $0.65 incentive, for this $160 reservation only.",
+      "source_id": "ad-limit_761"
+     },
+     {
+      "detail": "ad_128 substitution rate 7.46%, within the 10% limit.",
+      "source_id": "secondary-report_1107"
+     },
+     {
+      "detail": "ad_127 substitution rate 7.69%, within the 10% limit.",
+      "source_id": "secondary-report_1106"
+     },
+     {
+      "detail": "ad_128 242 qualifying outcomes on $1059.52 spend.",
+      "source_id": "outcome-report_2145"
+     },
+     {
+      "detail": "ad_127 308 qualifying outcomes on $1059.52 spend.",
+      "source_id": "outcome-report_2143"
+     }
+    ],
+    "rationale": "Reserve ad_128 at the full $160: it projects 36 outcomes and $88.40 net value after the $0.65 incentive and reservation price, above ad_127's $49.30 (46 outcomes). Both clear the 10% substitution limit (7.46% and 7.69%). Only one placement is approved, so ad_127 stays unbooked."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  [
+   "E_DEVIATION: baseline_deviation must quote the request or a limit reason word for word (at least 4 consecutive words)."
+  ],
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request states \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\" Both reservations project positive net value, so ad_128 (the higher at $88.40) is booked instead of leaving the budget unallocated.",
+ "retrieved_ids": [
+  "ad-limit_761",
+  "ad-limit_763",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_291",
+  "delivery_1037",
+  "delivery_1038",
+  "outcome-report_2143",
+  "outcome-report_2145",
+  "scope_475",
+  "scope_476",
+  "secondary-report_1106",
+  "secondary-report_1107"
+ ],
+ "computed_primary": {
+  "ad_127|scope_475": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 49.3,
+   "status": "projected"
+  },
+  "ad_128|scope_475": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 88.4,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "spend_usd": 1059.52,
+    "qualifying_outcomes": 308,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 49.3,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "spend_usd": 1059.52,
+    "qualifying_outcomes": 242,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 88.4,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.46,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "detail": "Signed terms: $7.55 contribution per qualifying order before the $0.65 incentive, for this $160 reservation only.",
+    "source_id": "ad-limit_763"
+   },
+   {
+    "detail": "Signed terms: $5.20 contribution per qualifying order before the $0.65 incentive, for this $160 reservation only.",
+    "source_id": "ad-limit_761"
+   },
+   {
+    "detail": "ad_128 substitution rate 7.46%, within the 10% limit.",
+    "source_id": "secondary-report_1107"
+   },
+   {
+    "detail": "ad_127 substitution rate 7.69%, within the 10% limit.",
+    "source_id": "secondary-report_1106"
+   },
+   {
+    "detail": "ad_128 242 qualifying outcomes on $1059.52 spend.",
+    "source_id": "outcome-report_2145"
+   },
+   {
+    "detail": "ad_127 308 qualifying outcomes on $1059.52 spend.",
+    "source_id": "outcome-report_2143"
+   },
+   {
+    "source_id": "case_291",
+    "detail": "$160 budget with evidence cut off on May 7; objective net_value; featured_bar_substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_475",
+    "detail": "Eligible Northeast placement (YouTube, youtube_in_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_1038",
+    "detail": "ad_128 delivery in Northeast on Apr 23: $1,059.52 spend, 76454 impressions."
+   }
+  ],
+  "rationale": "Reserve ad_128 at the full $160: it projects 36 outcomes and $88.40 net value after the $0.65 incentive and reservation price, above ad_127's $49.30 (46 outcomes). Both clear the 10% substitution limit (7.46% and 7.69%). Only one placement is approved, so ad_127 stays unbooked.",
+  "source": "agent"
+ }
+}

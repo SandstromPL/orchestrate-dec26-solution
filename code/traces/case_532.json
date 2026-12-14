@@ -1,0 +1,302 @@
+{
+ "case_id": "case_532",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_532",
+  "delivery_2449",
+  "delivery_2450",
+  "outcome-report_5134",
+  "outcome-report_5136",
+  "scope_1441",
+  "secondary-report_2460",
+  "secondary-report_2461"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1270,
+    "prompt_tokens": 5937,
+    "total_tokens": 7207,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1114,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1585
+   },
+   "latency_s": 5.956,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me understand. The candidates both have primary net_value \"unavailable\" status. The request says calculate value using signed contribution per qualifying unit: $18 for ad_09, $25 for ad_11. These amounts already reflect returns and offer credits. So I should use compute_value for each pair.\n\ncompute_value with contribution_per_outcome_usd. For ad_09: 240 outcomes, $18 each. For ad_11: 192 outcomes, $25 each. But compute_value projects? Let me check: \"Net value for one funded pair from per-outcome contribution terms. With reservation_usd it projects whole outcomes as floor(reservation x historical outcomes / historical spend).\" Without reservation it computes net value from total outcomes x contribution.\n\nLet me call compute_value for both. This becomes the primary metric.\n\nad_09: 240 * 18 = $4320. ad_11: 192 * 25 = $4800. So ad_11 gives higher net value. But we want to maximize contribution. The $125 block: reservation? Actually the request: \"run one more $125 block for Target... maximize the contribution from retained eligible units.\" We allocate $125. But net value is total value... which pair should lead? Objective net_value, higher better. ad_11 has higher total net value ($4800 vs $4320). \n\nBut wait — should we project for a reservation of $125? The compute_value result becomes the primary metric. If we pass reservation_usd=125, it projects floor(125 x outcomes / spend). Hmm. But the request doesn't mention reservation. It says run one more $125 block. Budget is 125, that's the block. Let me just compute net value without reservation (total net value from outcomes). Actually the primary metric net_value for each pair — total value. Then fund the higher.\n\nBut there's a subtlety: both can be funded? Budget is 125, each pair cap is 125, scope cap 125. So only one pair can get the $125 (scope cap shared = 125). So fund one.\n\nObjective net_value higher better → ad_11 ($4800) over ad_09 ($4320). But per dollar? Both spent same $1261.56. So ad_11 higher value and "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1009,
+    "prompt_tokens": 7405,
+    "total_tokens": 8414,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 580,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 237
+   },
+   "latency_s": 4.176,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Interesting — compute_value subtracts the historical spend! net_value = outcomes × contribution - spend. So ad_09: 240×18 - 1261.56 = 4320 - 1261.56 = 3058.44. ad_11: 192×25 - 1261.56 = 4800 - 1261.56 = 3538.44. ad_11 higher, per dollar 2.80 vs 2.42.\n\nSo ad_11 wins. Now both become confirmed primary (compute_value gives status confirmed). So both are fundable now? The candidate said fundable_on_evidence false because primary unavailable; but compute_value now provides primary. So both fundable.\n\nWe allocate $125 to ad_11 (higher net value per dollar and total). Scope cap 125, pair cap 125. So allocate 125 to ad_11.\n\nbaseline_plan was empty allocations. We deviate. baseline_deviation: quote the instruction requiring difference — the request asks to maximize contribution using signed contribution per unit, which makes the pairs fundable and ranks by net value. Quote request.\n\nNow evidence_refs: I should include compute_value results? The evidence_refs source_id should be records. I can cite outcome-report ids. Let me include:\n- outcome-report_5134 for ad_09 240 outcomes\n- outcome-report_5136 for ad_11 192 outcomes\n- secondary-report_2460 for ad_09 3.61%\n- secondary-report_2461 for ad_11 3.85%\n\nCode automatically adds request, outcome and secondary reports of compared pairs, funded pairs' scopes/deliveries/limits. But there are no \"compared pairs\" via comparisons. I'll add refs anyway for safety. Actually the funded pair ad_11's scope, delivery, reports auto-added. Let me add the outcome reports detail.\n\nLet me write rationale: Fund ad_11 at $125: 192 net fulfilled units × $25 = $4,800 gross, $3,538 net value ($2.80 per dollar) after $1,261.56 spend, with 3.85% late fulfillment inside 6% limit. ad_09 yields lower $3,058 net ($2.42/dollar). All $125 in scope cap committed.\n\nWait — net_value per dollar computed as net_value/spend. The \"maximize contribution\" — ad_11 leads. Good.\n\nNow allocation: ad_11, scope_1441, $125.\n\nLet me double check budget: 125. allocation 125. G"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1441",
+    "contribution_per_outcome_usd": 18
+   },
+   "result": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1441",
+    "outcomes": 240,
+    "net_value_usd": 3058.44,
+    "net_value_per_dollar": 2.42,
+    "status": "confirmed",
+    "formula": "240 x (18 - 0) - 1261.56",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1441",
+    "contribution_per_outcome_usd": 25
+   },
+   "result": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1441",
+    "outcomes": 192,
+    "net_value_usd": 3538.44,
+    "net_value_per_dollar": 2.8,
+    "status": "confirmed",
+    "formula": "192 x (25 - 0) - 1261.56",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_1441",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5136",
+      "detail": "ad_11 has 192 net fulfilled featured Apple units."
+     },
+     {
+      "source_id": "outcome-report_5134",
+      "detail": "ad_09 has 240 net fulfilled featured Apple units."
+     },
+     {
+      "source_id": "secondary-report_2461",
+      "detail": "ad_11 late gift fulfillment rate is 3.85%, under the 6% limit."
+     },
+     {
+      "source_id": "secondary-report_2460",
+      "detail": "ad_09 late gift fulfillment rate is 3.61%, under the 6% limit."
+     }
+    ],
+    "rationale": "Fund ad_11 at $125: 192 units x $25 = $4,800 gross, $3,538 net value ($2.80 per dollar) after $1,261.56 spend, with 3.85% late fulfillment inside the 6% limit. ad_09 yields lower $3,058 net ($2.42 per dollar). The shared $125 scope cap leaves nothing to split.",
+    "baseline_deviation": "The request directs value be calculated from the signed contribution per qualifying unit ($18 for ad_09, $25 for ad_11), which confirms both primaries; ranking by net value then funds ad_11's $125 block instead of leaving it unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request directs value be calculated from the signed contribution per qualifying unit ($18 for ad_09, $25 for ad_11), which confirms both primaries; ranking by net value then funds ad_11's $125 block instead of leaving it unallocated.",
+ "retrieved_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_532",
+  "delivery_2449",
+  "delivery_2450",
+  "outcome-report_5134",
+  "outcome-report_5136",
+  "scope_1441",
+  "secondary-report_2460",
+  "secondary-report_2461"
+ ],
+ "computed_primary": {
+  "ad_09|scope_1441": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3058.44,
+   "status": "confirmed"
+  },
+  "ad_11|scope_1441": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3538.44,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 240,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3058.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.61,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3538.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.85,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_5136",
+    "detail": "ad_11 has 192 net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "outcome-report_5134",
+    "detail": "ad_09 has 240 net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "secondary-report_2461",
+    "detail": "ad_11 late gift fulfillment rate is 3.85%, under the 6% limit."
+   },
+   {
+    "source_id": "secondary-report_2460",
+    "detail": "ad_09 late gift fulfillment rate is 3.61%, under the 6% limit."
+   },
+   {
+    "source_id": "case_532",
+    "detail": "$125 budget with evidence cut off on Dec 16; objective net_value; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_1441",
+    "detail": "Eligible Twin Cities placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2450",
+    "detail": "ad_11 delivery in Twin Cities on Dec 1: $1,261.56 spend, 65364 impressions."
+   }
+  ],
+  "rationale": "Fund ad_11 at $125: 192 units x $25 = $4,800 gross, $3,538 net value ($2.80 per dollar) after $1,261.56 spend, with 3.85% late fulfillment inside the 6% limit. ad_09 yields lower $3,058 net ($2.42 per dollar). The shared $125 scope cap leaves nothing to split.",
+  "source": "agent"
+ }
+}

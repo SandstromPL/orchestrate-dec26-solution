@@ -1,0 +1,264 @@
+{
+ "case_id": "case_114",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_80",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_114",
+  "delivery_880",
+  "delivery_881",
+  "outcome-report_1781",
+  "outcome-report_1783",
+  "scope_372",
+  "secondary-report_949",
+  "secondary-report_950"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 338,
+    "prompt_tokens": 5984,
+    "total_tokens": 6322,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 315,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1632
+   },
+   "latency_s": 1.722,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $160, scope cap $160, ad_81 pair cap $160, ad_82 pair cap $80. Baseline funds ad_81 at $160. Question: \"Can we commit the last $160 today?\" Need at least 10 confirmed outcomes before funding an unproven option. ad_81 has 21 confirmed, cost $5.43. ad_82 has 12 confirmed, $9.51. Both confirmed.\n\nObjective cost_per_outcome lower better. So fund ad_81 first at $160? But scope cap $160 shared by both ads. ad_81 pair cap $160 (scope cap). So allocate $160 to ad_81. That matches baseline.\n\nWait, but need to consider \"Require at least 10 confirmed outcomes before funding an unproven option.\" Both proven. ad_81 cheaper. Fund $160 to ad_81 = baseline.\n\nBut let me check limits and creative. There's limit record. Let me get limits. Also no completed comparisons. No peer ads.\n\nLet me check the limit reason. ad_82 has live_limit ad-limit_80 max $80. ad_81 no limit.\n\nBudget $160, scope cap $160. Fund ad_81 fully at $160. Simple.\n\nBut should I check creative? The request doesn't ask for creative edit or test. It just asks to commit last $160. So no creative recommendation, no comparisons.\n\nActually let me check get_limits to see if there are terms. Let me call."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 493,
+    "prompt_tokens": 6454,
+    "total_tokens": 6947,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 206,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 182
+   },
+   "latency_s": 2.414,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No special contribution terms. So fund ad_81 at $160. Matches baseline. No deviation needed.\n\nBoth candidates: ad_81 $5.43, ad_82 $9.51. ad_81 cheaper and cap $160. Allocate $160 to ad_81.\n\nNo completed comparisons, no request for test/creative. So comparisons [], creative [].\n\nevidence_refs: need to add limit record? I didn't really rely on it since ad_81 has no limit. Actually the funded pair ad_81's live limits are auto-added. I can add limit record detail maybe. Not needed. Let me add the candidates outcomes? Code auto-adds outcome/secondary reports of compared pairs and funded pairs' scopes/deliveries/live limits.\n\nI'll add little. Let me add evidence ref for ad-limit? Not necessary. I'll keep minimal but include something. Actually the rationale cites numbers from candidates which are auto-added (outcome reports). Fine.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-01",
+    "limits": [
+     {
+      "limit_id": "ad-limit_80",
+      "scope_id": "scope_372",
+      "ad_id": "ad_82",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-30",
+      "reported_on": "2026-06-30",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_372",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_80",
+      "detail": "ad_82 carries a current approved ceiling of $80, but it also costs $9.51 per outcome versus $5.43 for ad_81."
+     }
+    ],
+    "rationale": "Fund ad_81 in Atlanta with the full $160: $5.43 per fulfilled first grocery order from 21 confirmed outcomes (from $114.08), substitution_rate 7.89% inside the 10% limit, and it is proven well past the 10-outcome bar. ad_82 is confirmed but costs $9.51 per outcome and is capped at $80, so it loses on the objective. Nothing is held back; all budget is supportable."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_80",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_114",
+  "delivery_880",
+  "delivery_881",
+  "outcome-report_1781",
+  "outcome-report_1783",
+  "scope_372",
+  "secondary-report_949",
+  "secondary-report_950"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "spend_usd": 114.08,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "spend_usd": 114.08,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.53,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_80",
+    "detail": "ad_82 carries a current approved ceiling of $80, but it also costs $9.51 per outcome versus $5.43 for ad_81."
+   },
+   {
+    "source_id": "case_114",
+    "detail": "$160 budget with evidence cut off on Jul 1; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_372",
+    "detail": "Eligible Atlanta placement (Instagram, instagram_reels); scope cap $160."
+   },
+   {
+    "source_id": "delivery_880",
+    "detail": "ad_81 delivery in Atlanta on Jun 20: $114.08 spend, 8027 impressions."
+   },
+   {
+    "source_id": "outcome-report_1783",
+    "detail": "ad_81 in Atlanta: 21 fulfilled_eligible_first_grocery_order from $114.08 spend (reported Jul 1)."
+   },
+   {
+    "source_id": "secondary-report_949",
+    "detail": "ad_81 in Atlanta: substitution_rate 6 of 76 (7.89%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1781",
+    "detail": "ad_82 in Atlanta: 12 fulfilled_eligible_first_grocery_order from $114.08 spend (reported Jun 24)."
+   },
+   {
+    "source_id": "secondary-report_950",
+    "detail": "ad_82 in Atlanta: substitution_rate 7 of 93 (7.53%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta with the full $160: $5.43 per fulfilled first grocery order from 21 confirmed outcomes (from $114.08), substitution_rate 7.89% inside the 10% limit, and it is proven well past the 10-outcome bar. ad_82 is confirmed but costs $9.51 per outcome and is capped at $80, so it loses on the objective. Nothing is held back; all budget is supportable.",
+  "source": "agent"
+ }
+}

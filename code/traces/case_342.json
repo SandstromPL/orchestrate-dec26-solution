@@ -1,0 +1,297 @@
+{
+ "case_id": "case_342",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_342",
+  "delivery_1630",
+  "delivery_1631",
+  "delivery_1632",
+  "delivery_1633",
+  "outcome-report_3429",
+  "outcome-report_3431",
+  "outcome-report_3433",
+  "outcome-report_3435",
+  "scope_859",
+  "scope_860",
+  "scope_861",
+  "secondary-report_1699",
+  "secondary-report_1700",
+  "secondary-report_1701",
+  "secondary-report_1702"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1392,
+    "prompt_tokens": 6602,
+    "total_tokens": 7994,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1010,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2250
+   },
+   "latency_s": 6.782,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks where next spend is backed by most efficient qualified delivery for fulfilled paid featured-drink orders. Objective cost_per_outcome. Budget $135. Only scope_860 eligible with cap $135. scope_859 has cap 0, scope_861 ineligible.\n\nCandidates: ad_101/scope_860 has best $6.62 per outcome, cap 135. ad_102/scope_860 $20.97. So fund ad_101 scope_860 $135. That matches baseline.\n\nBut question asks \"Explain which breakdown matters.\" Hmm. It says count a paid order once fulfilled, dedup by order ID. The request mentions breakdown — maybe an A/B test? No completed comparisons. Peer ad ad_105.\n\nSeems simple: fund ad_101 scope_860 $135. Baseline already. No creative change requested. No test requested. So comparisons [].\n\nBut \"which breakdown matters\" — perhaps I should explain it in rationale. The breakdown is by scope (placement/device), not by market? Actually candidates are same ads across scopes. The difference between ad_101 in scope_859 vs scope_860: $17.97 vs $6.62. Same ad. So breakdown by placement/device matters. Actually \"breakdown\" could mean the placement breakdown. The most efficient is desktop web scope_860.\n\nWait, also same ad ad_101 has different results across scopes. The dedup by order ID matters. Hmm.\n\nLet me check whether there's anything else — limits? limit_records_by_cutoff 0. No test. No creative recommendation requested? The request asks \"Explain which breakdown matters.\" It doesn't explicitly ask for creative edit or test. So comparisons [], creative_recommendations [].\n\nBut should I call tools? The candidates have all numbers. Maybe get_creative to understand the ads? But no creative claim needed. The question asks about breakdown. We have data. I think no tool calls strictly needed, but let me verify nothing hidden. Actually the instruction says call tools for what you need. There are no limits, no comparisons. Peer only if request mentions peer — it doesn't.\n\nI'll just submit. But wait — evidence_refs need records "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_860",
+      "allocation_usd": 135.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3435",
+      "detail": "ad_101 in scope_860 delivered 152 fulfilled orders from $1,006.48, $6.62 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1702",
+      "detail": "ad_101 in scope_860 paid_pickup_cancellation_rate 5.58%, inside the 8% limit."
+     },
+     {
+      "source_id": "scope_860",
+      "detail": "Los Angeles desktop web scope is eligible with a $135 cap, matching the full budget."
+     },
+     {
+      "source_id": "outcome-report_3431",
+      "detail": "Same ad_101 on mobile scope_859 costs $17.97, showing the placement breakdown matters."
+     }
+    ],
+    "rationale": "Fund ad_101 in scope_860 at $135: $6.62 per fulfilled order (152 outcomes) and 5.58% cancellation, inside the 8% limit. The ad-by-placement breakdown matters, not the market: the same ad costs $17.97 on mobile. Mobile scope_859 has a $0 cap and Orange County is ineligible, so nothing else is supportable."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_342",
+  "delivery_1630",
+  "delivery_1631",
+  "delivery_1632",
+  "delivery_1633",
+  "outcome-report_3429",
+  "outcome-report_3431",
+  "outcome-report_3433",
+  "outcome-report_3435",
+  "scope_859",
+  "scope_860",
+  "scope_861",
+  "secondary-report_1699",
+  "secondary-report_1700",
+  "secondary-report_1701",
+  "secondary-report_1702"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 17.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.5,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.39,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.58,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 20.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.17,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3435",
+    "detail": "ad_101 in scope_860 delivered 152 fulfilled orders from $1,006.48, $6.62 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1702",
+    "detail": "ad_101 in scope_860 paid_pickup_cancellation_rate 5.58%, inside the 8% limit."
+   },
+   {
+    "source_id": "scope_860",
+    "detail": "Los Angeles desktop web scope is eligible with a $135 cap, matching the full budget."
+   },
+   {
+    "source_id": "outcome-report_3431",
+    "detail": "Same ad_101 on mobile scope_859 costs $17.97, showing the placement breakdown matters."
+   },
+   {
+    "source_id": "case_342",
+    "detail": "$135 budget with evidence cut off on Jul 25; objective cost_per_outcome; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "delivery_1633",
+    "detail": "ad_101 delivery in Los Angeles on Jul 8: $1,006.48 spend, 93375 impressions."
+   },
+   {
+    "source_id": "secondary-report_1700",
+    "detail": "ad_101 in Los Angeles: paid_pickup_cancellation_rate 66 of 1200 (5.5%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3429",
+    "detail": "ad_102 in Los Angeles: 120 fulfilled_paid_featured_tiramisu_drink_order from $1,006.48 spend (reported Jul 11)."
+   },
+   {
+    "source_id": "secondary-report_1699",
+    "detail": "ad_102 in Los Angeles: paid_pickup_cancellation_rate 24 of 472 (5.08%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3433",
+    "detail": "ad_102 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order from $1,006.48 spend (reported Jul 11)."
+   },
+   {
+    "source_id": "secondary-report_1701",
+    "detail": "ad_102 in Los Angeles: paid_pickup_cancellation_rate 24 of 464 (5.17%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_101 in scope_860 at $135: $6.62 per fulfilled order (152 outcomes) and 5.58% cancellation, inside the 8% limit. The ad-by-placement breakdown matters, not the market: the same ad costs $17.97 on mobile. Mobile scope_859 has a $0 cap and Orange County is ineligible, so nothing else is supportable.",
+  "source": "agent"
+ }
+}

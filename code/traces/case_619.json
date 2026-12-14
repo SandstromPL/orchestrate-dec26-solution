@@ -1,0 +1,277 @@
+{
+ "case_id": "case_619",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_127",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_619",
+  "delivery_1300",
+  "delivery_1301",
+  "outcome-report_2736",
+  "outcome-report_2737",
+  "scope_647",
+  "secondary-report_1369",
+  "secondary-report_1370"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 299,
+    "prompt_tokens": 6025,
+    "total_tokens": 6324,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 276,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1673
+   },
+   "latency_s": 2.456,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $160, scope cap $160, ad_82 pair cap $80, confirmed, $8.91 per outcome, 12 outcomes, substitution 7.53% within limit. ad_81 pending until 2026-07-06 (after deadline). So only ad_82 fundable. Request says \"Require at least 10 confirmed outcomes before funding an unproven option.\" ad_81 unproven and pending, so can't fund. ad_82 has 12 outcomes confirmed.\n\nBaseline: $80 to ad_82, $80 unallocated. That's likely the answer. But question asks \"Can we commit the last $160 today?\" We can commit up to ad_82's cap of $80. The rest can't be supported.\n\nWait, the request says \"require at least 10 confirmed outcomes before funding an unproven option.\" ad_82 has 12, meets. ad_81 pending, no.\n\nLet me check limits and maybe creative. No completed comparisons. No test needed. The question doesn't ask for a creative edit. So creative_recommendations empty.\n\nLet me call get_limits to confirm the ad-limit_127 terms. Also maybe check nothing else. Let me get limits.\n\nActually the baseline is already aligned. Let me just verify limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 488,
+    "prompt_tokens": 6456,
+    "total_tokens": 6944,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 58,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 184
+   },
+   "latency_s": 3.369,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirm only ad_82 fundable. Cap $80. ad_81 pending to 2026-07-06. So allocate $80 to ad_82, $80 unallocated.\n\nNo completed comparisons. No test requested. Submit.\n\nRationale 30-45 words."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-01",
+    "limits": [
+     {
+      "limit_id": "ad-limit_127",
+      "scope_id": "scope_647",
+      "ad_id": "ad_82",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-30",
+      "reported_on": "2026-06-30",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_647",
+      "allocation_usd": 80.0
+     }
+    ],
+    "baseline_deviation": "No deviation: the request's 10-confirmed-outcome rule and confirmed evidence leave ad_82 as the only fundable pair, matching the baseline.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2736",
+      "detail": "ad_82 has 12 confirmed fulfilled first grocery orders at $8.91 per outcome from $106.89."
+     },
+     {
+      "source_id": "secondary-report_1370",
+      "detail": "ad_82 substitution_rate is 7.53% (7 of 93), within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_127",
+      "detail": "ad_82's live ceiling is $80, so no more than $80 can be booked."
+     },
+     {
+      "source_id": "outcome-report_2737",
+      "detail": "ad_81's primary result is pending until 2026-07-06, after the deadline, so it cannot be funded under the 10-outcome rule."
+     }
+    ],
+    "rationale": "We cannot commit the full $160. Fund ad_82 at its $80 cap: $8.91 per fulfilled first grocery order on 12 confirmed outcomes, substitution 7.53% within the 10% limit. ad_81 stays held because its result settles Jul 6, after the Jul 5 deadline and the 10-outcome bar."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "No deviation: the request's 10-confirmed-outcome rule and confirmed evidence leave ad_82 as the only fundable pair, matching the baseline.",
+ "retrieved_ids": [
+  "ad-limit_127",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_619",
+  "delivery_1300",
+  "delivery_1301",
+  "outcome-report_2736",
+  "outcome-report_2737",
+  "scope_647",
+  "secondary-report_1369",
+  "secondary-report_1370"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "allocation_usd": 80.0
+   }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "spend_usd": 106.89,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "spend_usd": 106.89,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.53,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2736",
+    "detail": "ad_82 has 12 confirmed fulfilled first grocery orders at $8.91 per outcome from $106.89."
+   },
+   {
+    "source_id": "secondary-report_1370",
+    "detail": "ad_82 substitution_rate is 7.53% (7 of 93), within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_127",
+    "detail": "ad_82's live ceiling is $80, so no more than $80 can be booked."
+   },
+   {
+    "source_id": "outcome-report_2737",
+    "detail": "ad_81's primary result is pending until 2026-07-06, after the deadline, so it cannot be funded under the 10-outcome rule."
+   },
+   {
+    "source_id": "case_619",
+    "detail": "$160 budget with evidence cut off on Jul 1; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_647",
+    "detail": "Eligible Atlanta placement (Instagram, instagram_reels); scope cap $160."
+   },
+   {
+    "source_id": "delivery_1301",
+    "detail": "ad_82 delivery in Atlanta on Jun 20: $106.89 spend, 10056 impressions."
+   },
+   {
+    "source_id": "secondary-report_1369",
+    "detail": "ad_81 in Atlanta: substitution_rate 9 of 114 (7.89%), within the 10% limit."
+   }
+  ],
+  "rationale": "We cannot commit the full $160. Fund ad_82 at its $80 cap: $8.91 per fulfilled first grocery order on 12 confirmed outcomes, substitution 7.53% within the 10% limit. ad_81 stays held because its result settles Jul 6, after the Jul 5 deadline and the 10-outcome bar.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,498 @@
+{
+ "case_id": "case_75",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_638",
+  "ad-limit_641",
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_75",
+  "delivery_1989",
+  "delivery_1990",
+  "outcome-report_4180",
+  "outcome-report_4182",
+  "scope_1102",
+  "scope_1103",
+  "secondary-report_2053",
+  "secondary-report_2054"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 477,
+    "prompt_tokens": 6309,
+    "total_tokens": 6786,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 390,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1957
+   },
+   "latency_s": 2.499,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. The request: \"Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh.\"\n\nSo we have ad_54 and ad_55 tied on cost_per_outcome. Need to determine which one satisfies the limit reason: artwork must show a team, project, or key-level ownership breakdown, keep \"Learn More\" low-commitment CTA. ad_54 has CTA \"Learn More\", ad_55 has CTA \"Request a demo\". So ad_55 violates the \"Keep the low-commitment Learn More action\" condition. ad_54 has Learn More. So ad_54 is the correct choice.\n\nBut the request says \"reconcile the signed placement note with the actual art and button\" — need to check the actual creative (get_creative) to see if art shows team/project/key-level ownership breakdown. Also \"Say what visual cue must survive a refresh\" — need creative recommendation.\n\nLet me get limits and creative for ad_54 and ad_55. Also check the completed comparisons (none). Let me fetch.\n\nLet me call get_limits, get_creative for ad_54, ad_55, and maybe ad_56/ad_57 (campaign ads). Actually the reserved placement is scope_1102 with delivered ads ad_54, ad_55. The request says \"reconcile the signed placement note with the actual art and button\" — the limit reason mentions artwork must show team/project/key-level ownership breakdown and keep Learn More. So we need to verify which ad's actual art shows that and which button (CTA) is Learn More.\n\nad_54 CTA Learn More, ad_55 CTA Request a demo. So on button, ad_54 wins. But art must be checked via get_creative.\n\nLet me fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1444,
+    "prompt_tokens": 8495,
+    "total_tokens": 9939,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 927,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 1711
+   },
+   "latency_s": 5.746,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now let's reconcile.\n\nThe live limit for both requires: artwork must show a team, project or key-level ownership breakdown, and keep the low-commitment Learn More action.\n\nad_54 art: on-screen text \"See spend by team, project or key where available.\" Headline \"AI costs. Clearer ownership.\" Dashboard shows spend by team/project/key. CTA: Learn More. ✓ Both conditions met.\n\nad_55 art: \"Trace changes by provider and model.\" Headline \"AI spend changed. Know why.\" Dashboard shows spend by provider and model, people tab. CTA: Request a demo. ✗ Does not show team/project/key ownership breakdown, and CTA is \"Request a demo\" not Learn More.\n\nSo ad_54 is the correct choice for the reserved placement. Both tie on primary $12.58, both fundable. The placement condition decides ad_54.\n\nRequest: \"Say what visual cue must survive a refresh.\" So the visual cue = the team/project/key ownership breakdown — specifically \"See spend by team, project or key where available\" dashboard card with spend-by-team/project/key. This must survive any creative refresh.\n\nNow this is a creative edit request? The request asks \"Say what visual cue must survive a refresh.\" It's asking for a creative recommendation — what visual cue must survive. We should add a creative recommendation. element: e.g., \"ownership breakdown in artwork\" / \"dashboard art\". reference: the detail. For image, state the detail. source_id = ad_54.\n\nLet me craft creative recommendation: ad_54, element \"dashboard ownership breakdown\", proposed_change \"In any refresh, keep the dashboard that breaks AI spend out by team, project or key.\" reference \"See spend by team, project or key where available.\" reason: the signed placement note requires artwork show team/project/key-level ownership breakdown and only ad_54 does.\n\nNow allocation: baseline is ad_54 $130 in scope_1102. The recommendation matches baseline. So no baseline deviation needed. Budget $130. Actually budget_usd is 130, scope cap 130, pair cap 130. Fund ad_54 $130. Good.\n\nW"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-15",
+    "limits": [
+     {
+      "limit_id": "ad-limit_637",
+      "scope_id": "scope_1102",
+      "ad_id": "ad_54",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-11",
+      "reported_on": "2026-01-11",
+      "reason": "The first quote was for the connected-provider demo slot with a direct demo action.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_638",
+      "scope_id": "scope_1102",
+      "ad_id": "ad_54",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-14",
+      "reported_on": "2026-01-14",
+      "reason": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_640",
+      "scope_id": "scope_1102",
+      "ad_id": "ad_55",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-11",
+      "reported_on": "2026-01-11",
+      "reason": "The first quote was for the connected-provider demo slot with a direct demo action.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_641",
+      "scope_id": "scope_1102",
+      "ad_id": "ad_55",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-14",
+      "reported_on": "2026-01-14",
+      "reason": "Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": {
+    "ad_id": "ad_54",
+    "brand": "Ramp",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_12",
+    "ad_copy": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+      "kind": "image",
+      "summary": "An ad for Ramp showing a dashboard card with AI spend figures, set against a blurred olive-green background. Headline text sits above the card.",
+      "on_screen_text": [
+       "ramp",
+       "AI costs.",
+       "Clearer ownership.",
+       "See spend by team, project or key where available.",
+       "$884K spent this week",
+       "Claude Opus 4.6",
+       "$598,400",
+       "Opus 4.6",
+       "Highest spend",
+       "984M",
+       "Total tokens consumed"
+      ],
+      "products": [
+       {
+        "name": "advertising graphic for a spend-management dashboard",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "no physical scene; a plain blurred olive-green gradient background behind the product card",
+      "brand_elements": [
+       "ramp wordmark with a curved flag-like mark",
+       "white text on olive-green",
+       "small purple/blue A icon in the Opus tile"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Brand logo top left, large white headline below it, smaller subtitle under the headline. A white dashboard card sits in the lower half, with a small tilted 'Opus 4.6' tile overlapping its top right and a '984M' tile overlapping its bottom left.",
+      "notable_details": [
+       "Headline reads 'AI costs. Clearer ownership.'",
+       "Dashboard card shows '$884K spent this week'",
+       "Bar labeled 'Claude Opus 4.6' with '$598,400'",
+       "Floating tile reads 'Opus 4.6' with 'Highest spend'",
+       "Floating tile reads '984M' with 'Total tokens consumed'",
+       "Background is a soft olive-green gradient with no photos or people"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1989",
+      "scope_id": "scope_1102",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2025-07-17",
+      "spend_usd": 503.2,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": {
+    "ad_id": "ad_55",
+    "brand": "Ramp",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_12",
+    "ad_copy": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+    "cta": "Request a demo",
+    "media": [
+     {
+      "path": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+      "kind": "image",
+      "summary": "A promotional graphic on an olive-green gradient background showing the Ramp logo and headline about AI spend, with a product UI panel tracking AI token spend by provider and model.",
+      "on_screen_text": [
+       "ramp",
+       "AI spend changed.",
+       "Know why.",
+       "Trace changes by provider and model.",
+       "Insights",
+       "AI token spend",
+       "Overview",
+       "Briefing",
+       "API keys",
+       "People",
+       "Total spend",
+       "$106K",
+       "↑ 2.5%",
+       "Price per million tokens",
+       "$9.51",
+       "↓ 2.5%",
+       "Cursor",
+       "$1,090",
+       "2.46B",
+       "Output tokens"
+      ],
+      "products": [
+       {
+        "name": "software dashboard showing AI token spend analytics",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "abstract gradient background behind a floating software interface panel",
+      "brand_elements": [
+       "ramp logo and wordmark in white",
+       "Cursor logo icon next to 'Cursor'",
+       "dark olive/green gradient brand colors"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up vertical layout: logo top-left, two-line headline and subheadline centered upper half, white dashboard card centered lower half with a smaller 'Cursor $1,090' bar card overlapping its top-right and a '2.46B Output tokens' card overlapping the right side",
+      "notable_details": [
+       "headline is split into 'AI spend changed.' and 'Know why.' on two lines",
+       "dashboard shows 'Total spend $106K' with a 2.5% badge",
+       "dashboard shows 'Price per million tokens $9.51' with a 2.5% badge",
+       "overlapping card shows 'Cursor $1,090' with a blue progress bar",
+       "floating card shows '2.46B Output tokens'",
+       "tabs listed: Overview, Briefing, API keys, People",
+       "background is a soft green gradient with no photographic elements"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1990",
+      "scope_id": "scope_1102",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2025-07-17",
+      "spend_usd": 503.2,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_1102",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "element": "artwork ownership breakdown",
+      "proposed_change": "Keep the dashboard card that breaks AI spend out by team, project or key, paired with the low-commitment Learn More action, in any refresh.",
+      "reference": "On-screen dashboard subhead reads 'See spend by team, project or key where available.'",
+      "reason": "The signed placement note (ad-limit_638) requires artwork showing team, project or key-level ownership and a Learn More action; this cue is what satisfies it.",
+      "source_id": "ad_54"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_638",
+      "detail": "Live placement note requires artwork with a team, project or key-level ownership breakdown and the low-commitment Learn More action."
+     },
+     {
+      "source_id": "ad-limit_641",
+      "detail": "Same placement sign-off applies to ad_55; both units tie at $12.58 per outcome."
+     },
+     {
+      "source_id": "ad_54",
+      "detail": "ad_54 artwork shows 'See spend by team, project or key where available' and uses the Learn More CTA, meeting the note."
+     },
+     {
+      "source_id": "ad_55",
+      "detail": "ad_55 artwork traces spend by provider and model and uses a 'Request a demo' button, failing the note."
+     }
+    ],
+    "rationale": "Fund ad_54 in Northeast at $130. It and ad_55 tie at $12.58 per attended demo with no-show rates of 17.74% and 16.98%, but only ad_54 shows the team/project/key ownership breakdown and keeps the Learn More button the signed note requires. ad_55's provider/model art and Request-a-demo button break the placement note, so it is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_637",
+  "ad-limit_638",
+  "ad-limit_640",
+  "ad-limit_641",
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_75",
+  "delivery_1989",
+  "delivery_1990",
+  "outcome-report_4180",
+  "outcome-report_4182",
+  "scope_1102",
+  "scope_1103",
+  "secondary-report_2053",
+  "secondary-report_2054"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.74,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 16.98,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "artwork ownership breakdown",
+    "proposed_change": "Keep the dashboard card that breaks AI spend out by team, project or key, paired with the low-commitment Learn More action, in any refresh.",
+    "reference": "On-screen dashboard subhead reads 'See spend by team, project or key where available.'",
+    "reason": "The signed placement note (ad-limit_638) requires artwork showing team, project or key-level ownership and a Learn More action; this cue is what satisfies it.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_638",
+    "detail": "Live placement note requires artwork with a team, project or key-level ownership breakdown and the low-commitment Learn More action."
+   },
+   {
+    "source_id": "ad-limit_641",
+    "detail": "Same placement sign-off applies to ad_55; both units tie at $12.58 per outcome."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "ad_54 artwork shows 'See spend by team, project or key where available' and uses the Learn More CTA, meeting the note."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "ad_55 artwork traces spend by provider and model and uses a 'Request a demo' button, failing the note."
+   },
+   {
+    "source_id": "case_75",
+    "detail": "$130 budget with evidence cut off on Jan 15; objective cost_per_outcome; qualified_demo_no_show_rate must be <= 20%."
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_1989",
+    "detail": "ad_54 delivery in Northeast on Jul 17: $503.20 spend, 32179 impressions."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "ad_54 in Northeast: 40 attended_qualified_token_spend_demo from $503.20 spend (reported Jul 22)."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "ad_54 in Northeast: qualified_demo_no_show_rate 22 of 124 (17.74%), within the 20% limit."
+   },
+   {
+    "source_id": "outcome-report_4182",
+    "detail": "ad_55 in Northeast: 40 attended_qualified_token_spend_demo from $503.20 spend (reported Jul 22)."
+   },
+   {
+    "source_id": "secondary-report_2054",
+    "detail": "ad_55 in Northeast: qualified_demo_no_show_rate 27 of 159 (16.98%), within the 20% limit."
+   }
+  ],
+  "rationale": "Fund ad_54 in Northeast at $130. It and ad_55 tie at $12.58 per attended demo with no-show rates of 17.74% and 16.98%, but only ad_54 shows the team/project/key ownership breakdown and keeps the Learn More button the signed note requires. ad_55's provider/model art and Request-a-demo button break the placement note, so it is held back.",
+  "source": "agent"
+ }
+}

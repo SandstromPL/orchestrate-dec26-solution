@@ -1,0 +1,523 @@
+{
+ "case_id": "case_207",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_514",
+  "ad-limit_515",
+  "ad-limit_516",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_207",
+  "delivery_2393",
+  "delivery_2394",
+  "outcome-report_5022",
+  "outcome-report_5024",
+  "scope_1394",
+  "scope_1395",
+  "secondary-report_2404",
+  "secondary-report_2405"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 889,
+    "prompt_tokens": 6285,
+    "total_tokens": 7174,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 802,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1933
+   },
+   "latency_s": 3.73,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. Client has $120 left. Question asks: how many dollars can go into next week's budget to support verified first sandbox campaigns published, and how to test the second variant later. Shared cap covers ad_131 and ad_132 together. The shared cap published effective 2026-08-18 was $128. The shared cap published effective 2026-08-24 is $105. Draft creative question: should the draft-to-publish step appear before the high-level benefit? The test is awaiting approval. Give current rollout allocation and recommend a comparison if it addresses the question.\n\nSo there's a shared cap $105 effective 2026-08-24 (in force). Candidates have pair caps: ad_131 pair_cap $70 (scope_1394 cap $105, ad-limit_514 $70), ad_132 pair_cap $50 (scope_1395 $85, ad-limit_515 $50).\n\nWait the shared cap covers ad_131 and ad_132 together = $105. So combined allocation cannot exceed $105? Let me think. The candidates' pair caps: ad_131 $70, ad_132 $50, sum $120. But shared cap is $105. So total across both is capped at $105. Budget is $120, so we can allocate up to $105 total due to shared cap.\n\nAlso need to check limits via get_limits. Let me fetch limits and creative.\n\nObjective: cost_per_outcome lower better. ad_131 $5.82 < ad_132 $8.15. So fund ad_131 first up to $70. Then remaining within shared cap $105: $35 more can go to ad_132 (its pair cap $50, but shared cap remaining $35). So allocations: ad_131 $70, ad_132 $35 = $105 total. Budget $120, unallocated $15.\n\nWait but is the shared cap the binding constraint? Let me verify with get_limits. The shared cap $105 effective 2026-08-24 in force. So combined max $105.\n\nActually, let me reconsider whether we should allocate $120 or $105. Shared cap covers both ads together = $105. So max total is $105.\n\nNow testing the second variant later: draft creative question about whether draft-to-publish step should appear before high-level benefit. This is a proposed test. There's a mention \"The test is awaiting approval\" - mea"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3243,
+    "prompt_tokens": 8486,
+    "total_tokens": 11729,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2555,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 1318
+   },
+   "latency_s": 12.928,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the shared cap. The limit records show individual ad limits: ad_131 $70 (live), ad_132 $50 (live). But the request states a shared cap $105 effective 2026-08-24 covering both together. Hmm, limits don't list a shared cap record explicitly. The pair caps in candidates: ad_131 $70, ad_132 $50. Sum = $120. But shared cap $105 means combined <= $105.\n\nThe request explicitly states: \"The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $105.\"\n\nSo at cutoff 2026-08-25, the $105 shared cap is in force. The $128 was earlier, superseded. So total allocation across both ads <= $105.\n\nBudget is $120. So the shared cap $105 binds. Fund ad_131 $70 (best cost per outcome), then ad_132 gets remaining shared room = $35.\n\nBut wait: could we allocate $105 to just ad_131? No, pair cap ad_131 is $70. So ad_131 max $70. Then ad_132 up to min($50, $105-$70=$35) = $35.\n\nTotal $105, unallocated $15.\n\nNow the question about \"next week's budget\" - the client has $120 left and asks how many dollars can go into next week's budget. Hmm. \"next week's budget\" maybe the $105 shared cap that's effective for the booking. Actually the shared cap effective 2026-08-24 is $105 which is current booking. ad-limit_516 effective 2026-08-29 is next allocation window $120. The question: \"How many dollars can go into next week's budget to support verified first sandbox campaigns published\". Hmm.\n\nWait, \"next week's budget\" - the $120 budget left. The shared cap $105 in force now. The upcoming limit ad-limit_516 $120 effective 2026-08-29 is \"Next allocation window after current booking closes\" - not in force today. So today's booking capped at $105 total.\n\nSo allocation $70 to ad_131 and $35 to ad_132 = $105, unallocated $15.\n\nNow the proposed test: draft-to-publish step before high-level benefit. Compare ad_131 (current, benefit-first? Actually ad_131 copy leads with \"New to LinkedIn Campaign"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-25",
+    "limits": [
+     {
+      "limit_id": "ad-limit_513",
+      "scope_id": "scope_1394",
+      "ad_id": "ad_131",
+      "max_spend_usd": 82.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-18",
+      "reported_on": "2026-08-18",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_514",
+      "scope_id": "scope_1394",
+      "ad_id": "ad_131",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-24",
+      "reported_on": "2026-08-24",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_516",
+      "scope_id": "scope_1394",
+      "ad_id": "ad_131",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-29",
+      "reported_on": "2026-08-25",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_515",
+      "scope_id": "scope_1395",
+      "ad_id": "ad_132",
+      "max_spend_usd": 50.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-24",
+      "reported_on": "2026-08-24",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": {
+    "ad_id": "ad_131",
+    "brand": "LinkedIn",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_28",
+    "ad_copy": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+      "kind": "image",
+      "summary": "A man reclines in a large curved lounge chair holding a laptop, with large white text overlaid on the left side of the image.",
+      "on_screen_text": [
+       "Cut the bull$pend.",
+       "Linkedin"
+      ],
+      "products": [
+       {
+        "name": "laptop",
+        "count": 1
+       },
+       {
+        "name": "curved upholstered lounge chair",
+        "count": 1
+       }
+      ],
+      "people": "one man reclining in the chair, holding a laptop, looking upward",
+      "setting": "an indoor space with light walls, a window and light wood flooring",
+      "brand_elements": [
+       "Linkedin logo and wordmark in white"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical close-up of a person reclining in a large curved chair; the chair fills the lower left foreground, the man and laptop are at right, the white headline sits mid-left over the chair with the logo below it; a window and wall are behind",
+      "notable_details": [
+       "one man",
+       "one laptop",
+       "one oversized curved lounger",
+       "the word 'bull$pend' uses a dollar sign as the letter 's'",
+       "man wears a red sweater, dark trousers, dark shoes and a wristwatch",
+       "white headline text overlaid on the chair"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2393",
+      "scope_id": "scope_1394",
+      "region": "Texas",
+      "eligible": true,
+      "delivery_date": "2026-01-22",
+      "spend_usd": 733.8,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result": {
+    "ad_id": "ad_184",
+    "brand": "LinkedIn",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_28",
+    "ad_copy": "Create a draft in the sandbox, then publish your first test campaign.\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+      "kind": "image",
+      "summary": "A man reclines in a large curved lounge chair holding a laptop, with large white text overlaid on the left side of the image.",
+      "on_screen_text": [
+       "Cut the bull$pend.",
+       "Linkedin"
+      ],
+      "products": [
+       {
+        "name": "laptop",
+        "count": 1
+       },
+       {
+        "name": "curved upholstered lounge chair",
+        "count": 1
+       }
+      ],
+      "people": "one man reclining in the chair, holding a laptop, looking upward",
+      "setting": "an indoor space with light walls, a window and light wood flooring",
+      "brand_elements": [
+       "Linkedin logo and wordmark in white"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical close-up of a person reclining in a large curved chair; the chair fills the lower left foreground, the man and laptop are at right, the white headline sits mid-left over the chair with the logo below it; a window and wall are behind",
+      "notable_details": [
+       "one man",
+       "one laptop",
+       "one oversized curved lounger",
+       "the word 'bull$pend' uses a dollar sign as the letter 's'",
+       "man wears a red sweater, dark trousers, dark shoes and a wristwatch",
+       "white headline text overlaid on the chair"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1394",
+      "allocation_usd": 70.0
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1395",
+      "allocation_usd": 35.0
+     }
+    ],
+    "baseline_deviation": "The request states the shared cap covering ad_131 and ad_132 together is $105 effective 2026-08-24, so combined allocation is held to $105 instead of the baseline's $120.",
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Benefit-first copy (ad_131)",
+       "Step-first copy (ad_184)"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "image",
+       "cta"
+      ],
+      "decision_rule": "Switch to the step-first copy if it lowers cost per verified first sandbox campaign published and the first-sandbox-publish failure rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "element": "first line of the ad copy",
+      "proposed_change": "Lead with the draft-to-publish step (\"Create a draft in the sandbox, then publish your first test campaign.\") before the high-level benefit line.",
+      "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "reason": "The funded winner runs at $5.82 per verified campaign with an 8.33% failure rate; test whether putting the step first lowers that cost.",
+      "source_id": "ad_131"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_514",
+      "detail": "Live signed spend clearance caps ad_131 at $70 from Aug 24."
+     },
+     {
+      "source_id": "ad-limit_515",
+      "detail": "Live signed spend clearance caps ad_132 at $50 from Aug 24."
+     },
+     {
+      "source_id": "ad_131",
+      "detail": "ad_131 leads with the high-level benefit and runs at $5.82 per verified first campaign."
+     },
+     {
+      "source_id": "ad_184",
+      "detail": "ad_184 puts the draft-to-publish step first, with the same image and Learn More CTA as ad_131."
+     }
+    ],
+    "rationale": "Fund ad_131 $70 ($5.82 per outcome) and ad_132 $35 ($8.15), both failure rates inside 10%. The $105 shared cap effective Aug 24 binds before the $120 budget, so $15 stays unallocated. Test ad_184's step-first copy against ad_131."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request states the shared cap covering ad_131 and ad_132 together is $105 effective 2026-08-24, so combined allocation is held to $105 instead of the baseline's $120.",
+ "retrieved_ids": [
+  "ad-limit_513",
+  "ad-limit_514",
+  "ad-limit_515",
+  "ad-limit_516",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_207",
+  "delivery_2393",
+  "delivery_2394",
+  "outcome-report_5022",
+  "outcome-report_5024",
+  "scope_1394",
+  "scope_1395",
+  "secondary-report_2404",
+  "secondary-report_2405"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "spend_usd": 733.8,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "spend_usd": 733.8,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 6.94,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "first line of the ad copy",
+    "proposed_change": "Lead with the draft-to-publish step (\"Create a draft in the sandbox, then publish your first test campaign.\") before the high-level benefit line.",
+    "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "reason": "The funded winner runs at $5.82 per verified campaign with an 8.33% failure rate; test whether putting the step first lowers that cost.",
+    "source_id": "ad_131"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Benefit-first copy (ad_131)",
+     "Step-first copy (ad_184)"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "image",
+     "cta"
+    ],
+    "decision_rule": "Switch to the step-first copy if it lowers cost per verified first sandbox campaign published and the first-sandbox-publish failure rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_514",
+    "detail": "Live signed spend clearance caps ad_131 at $70 from Aug 24."
+   },
+   {
+    "source_id": "ad-limit_515",
+    "detail": "Live signed spend clearance caps ad_132 at $50 from Aug 24."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "ad_131 leads with the high-level benefit and runs at $5.82 per verified first campaign."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "ad_184 puts the draft-to-publish step first, with the same image and Learn More CTA as ad_131."
+   },
+   {
+    "source_id": "case_207",
+    "detail": "$120 budget with evidence cut off on Aug 25; objective cost_per_outcome; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1394",
+    "detail": "Eligible Texas placement (LinkedIn, linkedin_feed); scope cap $105."
+   },
+   {
+    "source_id": "delivery_2393",
+    "detail": "ad_131 delivery in Texas on Jan 22: $733.80 spend, 38708 impressions."
+   },
+   {
+    "source_id": "outcome-report_5022",
+    "detail": "ad_131 in Texas: 126 verified_first_sandbox_campaign_published from $733.80 spend (reported Jan 26)."
+   },
+   {
+    "source_id": "secondary-report_2404",
+    "detail": "ad_131 in Texas: first_sandbox_publish_failure_rate 30 of 360 (8.33%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1395",
+    "detail": "Eligible New York placement (LinkedIn, linkedin_feed); scope cap $85."
+   },
+   {
+    "source_id": "delivery_2394",
+    "detail": "ad_132 delivery in New York on Jan 22: $733.80 spend, 59586 impressions."
+   },
+   {
+    "source_id": "outcome-report_5024",
+    "detail": "ad_132 in New York: 90 verified_first_sandbox_campaign_published from $733.80 spend (reported Jan 26)."
+   },
+   {
+    "source_id": "secondary-report_2405",
+    "detail": "ad_132 in New York: first_sandbox_publish_failure_rate 30 of 432 (6.94%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_131 $70 ($5.82 per outcome) and ad_132 $35 ($8.15), both failure rates inside 10%. The $105 shared cap effective Aug 24 binds before the $120 budget, so $15 stays unallocated. Test ad_184's step-first copy against ad_131.",
+  "source": "agent"
+ }
+}

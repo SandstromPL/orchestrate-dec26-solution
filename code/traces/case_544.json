@@ -1,0 +1,327 @@
+{
+ "case_id": "case_544",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_419",
+  "ad-limit_420",
+  "ad-limit_421",
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_544",
+  "delivery_1847",
+  "delivery_1848",
+  "outcome-report_3882",
+  "outcome-report_3884",
+  "scope_1006",
+  "scope_1007",
+  "secondary-report_1916",
+  "secondary-report_1917"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 737,
+    "prompt_tokens": 6240,
+    "total_tokens": 6977,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 714,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1888
+   },
+   "latency_s": 4.275,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. Budget $150. Candidates: ad_117 ($4.69, cap $150, CA), ad_118 ($6.57, cap $75, FL). Both fundable. Objective cost_per_outcome lower better → ad_117 first.\n\nBudget is $150. Baseline funds ad_117 full $150. Question: \"Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff?\" \n\nThe request asks which additional spend we can use. Baseline already funds ad_117 at $150. ad_118 has lower cap $75 but higher cost per outcome and budget consumed. With $150 budget, funding ad_117 uses all.\n\nBut scope caps? scope_1006 max_spend_usd null, scope_1007 null. Pair caps: ad_117 $150, ad_118 $75.\n\nShould we also fund ad_118? Budget $150 total. ad_117 cap $150 uses all budget. Alternative: fund ad_117 $75 and ad_118 $75 = $150, but that's worse cost per outcome. Ranking by objective: ad_117 first. Keep baseline.\n\nWait — but the question asks \"Which additional spend can we actually use\" — likely meaning up to caps and budget. Actually \"before the next operating cutoff\" refers to upcoming limit ad-limit_420 effective 2026-07-19 (after cutoff). The decision deadline is 2026-07-18. So next operating cutoff is after. Good.\n\nBudget is $150. Baseline is optimal: fund ad_117 $150.\n\nLet me check: is there a constraint about a \"single booking\"? No. The question just asks additional spend usable.\n\nConsider whether we could split to fund both — but objective cost_per_outcome lower better, so ad_117 only. Keep baseline.\n\nHowever, \"Which additional spend can we actually use\" could hint at using full budget. ad_117 cap exactly $150 = full budget. So $150 to ad_117.\n\nLet me check limits and deliverables. There are 4 limit records by cutoff but candidates show live_limit. Let me call get_limits() to verify terms/contribution. There's no contribution terms in request (outcome_value null, incentive null). So compute_value not needed. But let me check limits for any signed conditions.\n\nAlso no completed comparisons, req"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 655,
+    "prompt_tokens": 7454,
+    "total_tokens": 8109,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 289,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 542
+   },
+   "latency_s": 3.034,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms. Limits confirm caps. ad-limit_419 in force $150 for scope_1006/ad_117. ad-limit_420 not in force (effective 2026-07-19, after deadline). ad-limit_421 $75 for ad_118.\n\nBaseline is optimal. Budget $150, fund ad_117 $150. Answer: no additional spend beyond $150 — full $150 usable, remaining $0 unallocated.\n\nWait, question: \"Which additional spend can we actually use\" — the client asks how much additional spend. Baseline funds $150. That's the answer. Keep baseline, no deviation.\n\nActually should I consider funding ad_118 too? Budget is $150 total; ad_117 alone consumes it. So no.\n\nBut wait: is the budget here $150 (case budget_usd 150) while brief says total budget 570? The case request budget_usd = 150. Use 150.\n\nSo allocation: ad_117 scope_1006 $150, unallocated 0.\n\nSubmit. rationale short. No comparisons, no creative recs.\n\nEvidence refs: limit records used: ad-limit_419 (live cap $150), ad-limit_420 (next release after deadline). Maybe ad-limit_421 for why ad_118 held. And the upcoming limit note.\n\nLet me write evidence_refs with details."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-15",
+    "limits": [
+     {
+      "limit_id": "ad-limit_418",
+      "scope_id": "scope_1006",
+      "ad_id": "ad_117",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-09",
+      "reported_on": "2026-07-09",
+      "reason": "Provisional allocation before review of Soundgear Clips stock in the eligible delivery zone.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_419",
+      "scope_id": "scope_1006",
+      "ad_id": "ad_117",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-14",
+      "reported_on": "2026-07-14",
+      "reason": "Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_420",
+      "scope_id": "scope_1006",
+      "ad_id": "ad_117",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-19",
+      "reported_on": "2026-07-15",
+      "reason": "Next release for Soundgear Clips stock in the eligible delivery zone.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_421",
+      "scope_id": "scope_1007",
+      "ad_id": "ad_118",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-14",
+      "reported_on": "2026-07-14",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1006",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_419",
+      "detail": "Live cap gives ad_117 in scope_1006 $150 for Soundgear Clips stock, available locally only."
+     },
+     {
+      "source_id": "ad-limit_420",
+      "detail": "Next $150 stock release takes effect 2026-07-19, after the 2026-07-18 decision deadline, so it cannot add spend today."
+     },
+     {
+      "source_id": "ad-limit_421",
+      "detail": "ad_118 in scope_1007 is capped at $75 with a higher $6.57 cost per outcome."
+     }
+    ],
+    "rationale": "Fund ad_117 in California at the full $150 cap: $4.69 per retained order from 147 outcomes and a 7.41% return rate inside the 10% limit, the best cost per outcome available. ad_118 costs $6.57 per outcome and the $150 budget is already fully used. The next stock release (ad-limit_420) lands Jul 19, after the deadline, so nothing more is usable now."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_418",
+  "ad-limit_419",
+  "ad-limit_420",
+  "ad-limit_421",
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_544",
+  "delivery_1847",
+  "delivery_1848",
+  "outcome-report_3882",
+  "outcome-report_3884",
+  "scope_1006",
+  "scope_1007",
+  "secondary-report_1916",
+  "secondary-report_1917"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "spend_usd": 689.5,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1007"
+    },
+    "spend_usd": 689.5,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_419",
+    "detail": "Live cap gives ad_117 in scope_1006 $150 for Soundgear Clips stock, available locally only."
+   },
+   {
+    "source_id": "ad-limit_420",
+    "detail": "Next $150 stock release takes effect 2026-07-19, after the 2026-07-18 decision deadline, so it cannot add spend today."
+   },
+   {
+    "source_id": "ad-limit_421",
+    "detail": "ad_118 in scope_1007 is capped at $75 with a higher $6.57 cost per outcome."
+   },
+   {
+    "source_id": "case_544",
+    "detail": "$150 budget with evidence cut off on Jul 15; objective cost_per_outcome; eligible_soundgear_clips_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1006",
+    "detail": "Eligible California placement (Instagram, instagram_reels); scope cap none."
+   },
+   {
+    "source_id": "delivery_1847",
+    "detail": "ad_117 delivery in California on Jun 27: $689.50 spend, 65457 impressions."
+   },
+   {
+    "source_id": "outcome-report_3882",
+    "detail": "ad_117 in California: 147 retained_eligible_soundgear_clips_order from $689.50 spend (reported Jul 4)."
+   },
+   {
+    "source_id": "secondary-report_1916",
+    "detail": "ad_117 in California: eligible_soundgear_clips_return_rate 36 of 486 (7.41%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3884",
+    "detail": "ad_118 in Florida: 105 retained_eligible_soundgear_clips_order from $689.50 spend (reported Jul 4)."
+   },
+   {
+    "source_id": "secondary-report_1917",
+    "detail": "ad_118 in Florida: eligible_soundgear_clips_return_rate 14 of 294 (4.76%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_117 in California at the full $150 cap: $4.69 per retained order from 147 outcomes and a 7.41% return rate inside the 10% limit, the best cost per outcome available. ad_118 costs $6.57 per outcome and the $150 budget is already fully used. The next stock release (ad-limit_420) lands Jul 19, after the deadline, so nothing more is usable now.",
+  "source": "agent"
+ }
+}

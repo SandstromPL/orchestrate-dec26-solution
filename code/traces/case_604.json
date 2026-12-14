@@ -1,0 +1,400 @@
+{
+ "case_id": "case_604",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_604",
+  "delivery_1295",
+  "delivery_1296",
+  "outcome-report_2725",
+  "outcome-report_2726",
+  "scope_643",
+  "scope_644",
+  "scope_645",
+  "secondary-report_1364",
+  "secondary-report_1365"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 517,
+    "prompt_tokens": 6121,
+    "total_tokens": 6638,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 435,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1769
+   },
+   "latency_s": 2.727,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nThe question: \"The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n\nSo we need to explain why \"parlour directions taps\" (a funnel step, likely direction taps) disagree with the final result (verified purchases). This suggests looking at a delivery's funnel events.\n\nBudget: $150. Objective: cost_per_outcome, lower is better. Two candidates: ad_72 (Parbhani, scope_643, cap 150, $5.51/outcome, 30 outcomes from $165.21, secondary 8% ok), ad_71 (Nashik, scope_644, no cap, $3.93/outcome, 42 outcomes, secondary 6.67% ok).\n\nBaseline funds ad_71 with $150. That's the best objective. So where should next $150 go — ad_71 Nashik at $3.93 per outcome. Scope_644 has no cap. Budget 150. So allocate 150 to ad_71 scope_644.\n\nBut we need to explain the disagreement between directions taps and final result. This likely requires get_delivery on delivery_1295 or 1296 to see funnel. \"parlour directions taps\" — a funnel event that overcounts vs verified purchases. The qualifying outcome counts one eligible paid purchase per campaign code verified by store receipt. Directions taps might be a decoy event (multiple taps per person). Let me look at the delivery.\n\nLet me call get_delivery for both deliveries to see funnel, and get_creative maybe. The question asks \"why parlour directions taps and the final result disagree.\" So need funnel data.\n\nLet me fetch get_delivery(delivery_1295) and get_delivery(delivery_1296).\n\nAlso check limits? limit_records_by_cutoff 0, so no limits. get_limits would return nothing. Not needed but maybe.\n\nLet me fetch deliveries."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1029,
+    "prompt_tokens": 7485,
+    "total_tokens": 8514,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 546,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 957
+   },
+   "latency_s": 7.832,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The funnel explains the gap: directions taps and verified purchases are different events.",
+   "reasoning": "Now I understand the funnel. Parlour directions taps count 200 (Parbhani) / 225 (Nashik) — these are funnel events, taps on directions. But the qualifying outcome is verified in-store purchases: 30 / 42. The disagreement: directions taps are a funnel/decoy event, not the qualifying outcome. Many taps don't convert; the signed review excludes repeat campaign code, wrong parlour, missing receipt, etc.\n\nThe question asks \"where should the next $150 go?\" So $150 budget. Best cost per outcome: ad_71 at $3.93 vs ad_72 at $5.51. Fund ad_71 scope_644 at $150.\n\nWait — but the question \"why parlour directions taps and the final result disagree\" is a what-if/analysis question, reported but doesn't change funding. The funding follows confirmed evidence: ad_71 is best.\n\nad_71 scope_644 has no cap (pair_cap null, scope max_spend null). So $150 fits.\n\nDo we fund ad_72? Budget is only $150 total. So one allocation of 150 to ad_71. That's the baseline. No deviation needed.\n\nWait, actually should we split? Budget 150 total. Best objective first: ad_71 at $3.93 gets the whole $150. Yes baseline.\n\nLet me consider whether secondary metric for ad_72 vs ad_71 both fine. Both confirmed. So fund ad_71.\n\nNow the reasoning about directions taps: The directions tap (200 / 225) is a funnel step that counts taps, while the qualifying outcome (30 / 42) counts one eligible paid purchase per campaign code verified by store receipt, excluding repeat codes, wrong parlour, missing receipt. So taps overstate interest; the signed review reconciles to actual verified purchases. Cost per outcome uses verified purchases, not taps. That's why they disagree.\n\nNow for evidence_refs, I should add the deliveries and directions tap reports.\n\nNo completed comparisons, no proposed test needed (request doesn't ask for a test). No creative recommendations (request doesn't ask for a creative edit). Actually question mentions \"parlour directions taps\" — not a creative edit. So creative_recommendations [].\n\nLet me writ"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1295"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1295",
+     "scope_id": "scope_643",
+     "delivery_date": "2026-01-14",
+     "impressions": 32633,
+     "clicks": 625,
+     "interactions": 905,
+     "video_starts": null,
+     "spend_usd": 165.21,
+     "ad_id": "ad_72"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_643",
+     "case_id": "case_604",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Parbhani",
+     "audience": "People searching for directions to a participating parlour",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "tablet",
+     "os": "iPadOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2722",
+      "event": "parlour_directions_tap",
+      "stage": "funnel",
+      "count": 200,
+      "reported_on": "2026-01-16",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2726",
+      "event": "verified_eligible_in_store_purchase",
+      "stage": "outcome",
+      "count": 30,
+      "reported_on": "2026-01-24",
+      "settles_on": null,
+      "measurement_definition": "Signed review replacing the cumulative snapshot. Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt."
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1364",
+      "metric": "invalid_campaign_code_rate",
+      "numerator": 16,
+      "denominator": 200,
+      "window_days": 3,
+      "reported_on": "2026-01-18",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1296"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1296",
+     "scope_id": "scope_644",
+     "delivery_date": "2026-01-14",
+     "impressions": 28737,
+     "clicks": 976,
+     "interactions": 1361,
+     "video_starts": null,
+     "spend_usd": 165.21,
+     "ad_id": "ad_71"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_644",
+     "case_id": "case_604",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Nashik",
+     "audience": "People searching for directions to a participating parlour",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "mobile",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2724",
+      "event": "parlour_directions_tap",
+      "stage": "funnel",
+      "count": 225,
+      "reported_on": "2026-01-15",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2725",
+      "event": "verified_eligible_in_store_purchase",
+      "stage": "outcome",
+      "count": 42,
+      "reported_on": "2026-01-17",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1365",
+      "metric": "invalid_campaign_code_rate",
+      "numerator": 15,
+      "denominator": 225,
+      "window_days": 3,
+      "reported_on": "2026-01-19",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_644",
+      "allocation_usd": 150.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2724",
+      "detail": "Nashik logged 225 parlour_directions_tap funnel events, which is not the qualifying outcome."
+     },
+     {
+      "source_id": "outcome-report_2725",
+      "detail": "Nashik settled 42 verified in-store purchases at $3.93 each from $165.21 spend."
+     },
+     {
+      "source_id": "outcome-report_2722",
+      "detail": "Parbhani logged 200 parlour_directions_tap funnel events, not the qualifying outcome."
+     },
+     {
+      "source_id": "outcome-report_2726",
+      "detail": "Parbhani settled only 30 verified purchases at $5.51 each, and its signed review excludes repeat codes, wrong parlour and missing receipts."
+     },
+     {
+      "source_id": "secondary-report_1365",
+      "detail": "Nashik invalid_campaign_code_rate 6.67% (15 of 225) is within the 10% limit."
+     },
+     {
+      "source_id": "secondary-report_1364",
+      "detail": "Parbhani invalid_campaign_code_rate 8% (16 of 200) is within the 10% limit."
+     }
+    ],
+    "rationale": "Directions taps are a funnel count, not the qualification; the signed receipt review trims them to 30 and 42 verified purchases, which is why they disagree. Fund the next $150 on Nashik's ad_71 at $3.93 per verified purchase and 6.67% invalid-code rate. Parbhani's $5.51 is not competitive.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_604",
+  "delivery_1295",
+  "delivery_1296",
+  "outcome-report_2722",
+  "outcome-report_2724",
+  "outcome-report_2725",
+  "outcome-report_2726",
+  "scope_643",
+  "scope_644",
+  "scope_645",
+  "secondary-report_1364",
+  "secondary-report_1365"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_643"
+    },
+    "spend_usd": 165.21,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "spend_usd": 165.21,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.93,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2724",
+    "detail": "Nashik logged 225 parlour_directions_tap funnel events, which is not the qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_2725",
+    "detail": "Nashik settled 42 verified in-store purchases at $3.93 each from $165.21 spend."
+   },
+   {
+    "source_id": "outcome-report_2722",
+    "detail": "Parbhani logged 200 parlour_directions_tap funnel events, not the qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_2726",
+    "detail": "Parbhani settled only 30 verified purchases at $5.51 each, and its signed review excludes repeat codes, wrong parlour and missing receipts."
+   },
+   {
+    "source_id": "secondary-report_1365",
+    "detail": "Nashik invalid_campaign_code_rate 6.67% (15 of 225) is within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1364",
+    "detail": "Parbhani invalid_campaign_code_rate 8% (16 of 200) is within the 10% limit."
+   },
+   {
+    "source_id": "case_604",
+    "detail": "$150 budget with evidence cut off on May 21; objective cost_per_outcome; invalid_campaign_code_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_644",
+    "detail": "Eligible Nashik placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1296",
+    "detail": "ad_71 delivery in Nashik on Jan 14: $165.21 spend, 28737 impressions."
+   }
+  ],
+  "rationale": "Directions taps are a funnel count, not the qualification; the signed receipt review trims them to 30 and 42 verified purchases, which is why they disagree. Fund the next $150 on Nashik's ad_71 at $3.93 per verified purchase and 6.67% invalid-code rate. Parbhani's $5.51 is not competitive.",
+  "source": "agent"
+ }
+}

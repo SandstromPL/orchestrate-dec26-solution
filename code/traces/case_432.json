@@ -1,0 +1,685 @@
+{
+ "case_id": "case_432",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_112",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_432",
+  "delivery_1154",
+  "delivery_1155",
+  "outcome-report_2410",
+  "outcome-report_2411",
+  "scope_552",
+  "scope_553",
+  "secondary-report_1223",
+  "secondary-report_1224"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 936,
+    "prompt_tokens": 6267,
+    "total_tokens": 7203,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 813,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1915
+   },
+   "latency_s": 3.761,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nThe request asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\n\nLet me look at the data:\n- ad_21 scope_552: spend $342.35, qualifying_outcomes null, primary pending (pending_until 2026-12-12), secondary 5.97% within limit.\n- ad_23 scope_552: spend $406.60, 50 outcomes, cost $8.13, secondary 6.06% within limit, pair_cap $67.\n\nBaseline funds ad_23 with $67.\n\nThe account note: \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\" ad_21 qualifying outcomes is null and pending until 2026-12-12. That's after as_of 2026-12-09 and after decision_deadline 2026-12-11. So the current cohort does NOT have a settled count of zero — it's pending, not settled at zero. So we should NOT recommend a follow-up creative test for ad_21? Wait, \"only if the current cohort has a settled count of zero.\" Since ad_21's count is pending (not settled zero), the condition isn't met, so do not recommend the test.\n\nHmm, but wait — need to check delivery get_delivery to see if the cohort has a settled count of zero. The candidate says qualifying_outcomes null, primary pending. Let me check the delivery.\n\nActually the account note says recommend a follow-up test for ad_21 only if the cohort has a settled count of zero. The candidate ad_21 has pending primary. So it's not settled zero. Therefore do not recommend the test.\n\nBut let me think — what's the \"disappointing launch\"? ad_21 has spend $342.35 and no confirmed claims (pending). Let me check get_delivery for delivery_1154 to understand.\n\nAlso need to consider creative recommendation. The request asks about revising the next creative. Let me get creative for ad_21 and ad_23, and delivery for ad_21.\n\nLet me think about what to fund. Objective is cos"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3364,
+    "prompt_tokens": 11244,
+    "total_tokens": 14608,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2902,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 4076
+   },
+   "latency_s": 13.9,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "## Analysis\n\nThe account note gates a follow-up ad_21 test on the current cohort having a *settled* count of zero. ad_21's cohort does not: its signed qualifying outcome report (`outcome-report_2411`) is still pending and settles **2026-12-12**, after the Dec 11 deadline. The `0` in `outcome-report_2415` is explicitly a dashboard placeholder, not the signed report. So there is no settled zero — the follow-up test and any creative revision should not be booked now; wait for the Dec 12 sign-off.\n\nWhat can be committed today is only the confirmed winner: ad_23, $8.13 per confirmed claim, 6.06% re",
+   "reasoning": "Now let me analyze the situation.\n\nad_21: spend $342.35, qualifying outcomes null, pending until 2026-12-12. The dashboard display count is 0 (a funnel placeholder, not the signed outcome report). The signed qualifying outcome report is outcome-report_2411 — pending, settles 2026-12-12. So the current cohort does NOT have a settled count of zero. It's pending. The account note says recommend a follow-up test for ad_21 ONLY if the cohort has a settled count of zero. Since it's not settled (it's pending, settles Dec 12), we should NOT recommend the follow-up test.\n\nSo \"what should happen to the test?\" — The answer: don't launch the ad_21 follow-up test yet; the qualifying outcome is pending until Dec 12, after the decision deadline Dec 11. Wait until the outcome settles. The dashboard shows 0 but that's a placeholder; not the signed outcome.\n\nActually, let me reconsider. The account note says recommend a follow-up test for ad_21 only if the current cohort has a settled count of zero. The dashboard_display_count is 0 but measurement_definition says \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\" So it's NOT a settled zero. Therefore no follow-up test.\n\nSo comparisons: The request asks \"what should happen to the test?\" There's no completed comparison. Do we propose a test? The account note conditions the recommendation on settled count zero. Since not settled zero, we do NOT recommend/propose the test. So comparisons = [].\n\nBut wait — \"what should happen to the test?\" The question is asking about the test. The answer might be to report that the test should wait until the outcome settles. But the instruction \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\" Since it's not zero-settled, we don't propose. So comparisons = [].\n\nHowever, the request also asks about creative revision: \"whether to revise the next creative after a disappointing launch.\" Hmm. Should we recommend a creative"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1154"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1154",
+     "scope_id": "scope_552",
+     "delivery_date": "2026-11-26",
+     "impressions": 28731,
+     "clicks": 1340,
+     "interactions": 1544,
+     "video_starts": 8210,
+     "spend_usd": 342.35,
+     "ad_id": "ad_21"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_552",
+     "case_id": "case_432",
+     "eligible": 1,
+     "country": "GB",
+     "region": "Greater London",
+     "audience": "Gift shoppers who opened the Secret Santa poster map",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2411",
+      "event": "confirmed_eligible_gift_claim",
+      "stage": "outcome",
+      "count": null,
+      "reported_on": "2026-12-06",
+      "settles_on": "2026-12-12",
+      "measurement_definition": "Qualification review still open for this cohort."
+     },
+     {
+      "report_id": "outcome-report_2415",
+      "event": "dashboard_display_count",
+      "stage": "funnel",
+      "count": 0,
+      "reported_on": "2026-12-09",
+      "settles_on": null,
+      "measurement_definition": "Dashboard placeholder. The signed qualifying outcome report controls the decision."
+     },
+     {
+      "report_id": "outcome-report_2408",
+      "event": "gift_claim_started",
+      "stage": "funnel",
+      "count": 670,
+      "reported_on": "2026-11-29",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1223",
+      "metric": "rejected_eligible_area_claim_rate",
+      "numerator": 40,
+      "denominator": 670,
+      "window_days": 3,
+      "reported_on": "2026-12-01",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": {
+    "ad_id": "ad_21",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1154",
+      "scope_id": "scope_552",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-26",
+      "spend_usd": 342.35,
+      "video_starts": 8210,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1156",
+      "scope_id": "scope_553",
+      "region": "West Midlands",
+      "eligible": false,
+      "delivery_date": "2026-11-17",
+      "spend_usd": 171.2,
+      "video_starts": 6575,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": {
+    "ad_id": "ad_23",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "The video is a static purple card with falling white dot snow, a headline asking viewers to send a free gift secretly, and the Cadbury Secret Santa logo. A Santa face gradually slides in from the right between 0.6 s and 2.6 s and ends centered, holding a finger to his lips in a shushing gesture, with an instruction to search 'Cadbury Secret Santa'.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "No chocolate product is shown anywhere; only the Cadbury Secret Santa logo.",
+       "Santa illustration begins entering from the right at 2.6 s.",
+       "Santa reaches center and shushing pose by 6.25 s.",
+       "Legal disclaimer text at the bottom is very small but readable at t=0.58 s.",
+       "Call to action is 'Search Cadbury Secret Santa'.",
+       "Frames at t=0.58 and t=0.60 are nearly identical, differing only in dot positions."
+      ],
+      "timeline": [
+       {
+        "t": 0.58,
+        "at": "00:00.6",
+        "shows": "Purple background with white dots, dashed border, headline at top, Cadbury Secret Santa logo at bottom with search prompt and small legal text.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 0.6,
+        "at": "00:00.6",
+        "shows": "Same purple card with headline and logo; only the white dots shift slightly. No Santa yet.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.6,
+        "at": "00:02.6",
+        "shows": "Santa face with red hat and white beard entering from the right edge, partly cropped.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "Santa face further in from the right, still partly cropped, smile visible.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Santa face more visible on the right side, still partially off-frame.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Santa face centered above the logo, eyes closed, smiling, a red-gloved finger held up near his mouth (shushing).",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 7.0,
+        "at": "00:07",
+        "shows": "Same centered Santa with finger up, smiling, above the Cadbury Secret Santa logo.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Centered Santa face with red glove at mouth, purple background with white dots.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: same centered Santa with finger up, headline, logo, and legal text on purple card.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1155",
+      "scope_id": "scope_552",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-26",
+      "spend_usd": 406.6,
+      "video_starts": 7865,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-09",
+    "limits": [
+     {
+      "limit_id": "ad-limit_112",
+      "scope_id": "scope_552",
+      "ad_id": "ad_23",
+      "max_spend_usd": 67.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-08",
+      "reported_on": "2026-12-08",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_552",
+      "allocation_usd": 67.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2411",
+      "detail": "ad_21 confirmed_eligible_gift_claim count is null and pending, settling 2026-12-12, so no settled zero."
+     },
+     {
+      "source_id": "outcome-report_2415",
+      "detail": "ad_21 dashboard count of 0 is a placeholder; the signed qualifying outcome report controls the decision."
+     }
+    ],
+    "rationale": "Fund ad_23 at $67: $8.13 per confirmed claim (50 claims), 6.06% rejected-area rate inside the 8% limit. Hold $68. ad_21's outcome is pending to Dec 12; its dashboard zero is a placeholder, so no settled zero means no follow-up test or creative edit now."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_112",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_432",
+  "delivery_1154",
+  "delivery_1155",
+  "delivery_1156",
+  "outcome-report_2408",
+  "outcome-report_2410",
+  "outcome-report_2411",
+  "outcome-report_2415",
+  "scope_552",
+  "scope_553",
+  "secondary-report_1223",
+  "secondary-report_1224"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67.0
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 342.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.97,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 406.6,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "ad_21 confirmed_eligible_gift_claim count is null and pending, settling 2026-12-12, so no settled zero."
+   },
+   {
+    "source_id": "outcome-report_2415",
+    "detail": "ad_21 dashboard count of 0 is a placeholder; the signed qualifying outcome report controls the decision."
+   },
+   {
+    "source_id": "case_432",
+    "detail": "$135 budget with evidence cut off on Dec 9; objective cost_per_outcome; rejected_eligible_area_claim_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_552",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "Live limit for ad_23 in Greater London: $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1155",
+    "detail": "ad_23 delivery in Greater London on Nov 26: $406.60 spend, 29012 impressions."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "ad_23 in Greater London: 50 confirmed_eligible_gift_claim from $406.60 spend (reported Dec 1)."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "ad_23 in Greater London: rejected_eligible_area_claim_rate 30 of 495 (6.06%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1223",
+    "detail": "ad_21 in Greater London: rejected_eligible_area_claim_rate 40 of 670 (5.97%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_23 at $67: $8.13 per confirmed claim (50 claims), 6.06% rejected-area rate inside the 8% limit. Hold $68. ad_21's outcome is pending to Dec 12; its dashboard zero is a placeholder, so no settled zero means no follow-up test or creative edit now.",
+  "source": "agent"
+ }
+}

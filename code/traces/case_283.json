@@ -1,0 +1,1036 @@
+{
+ "case_id": "case_283",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_283",
+  "delivery_2140",
+  "delivery_2141",
+  "delivery_2143",
+  "outcome-report_4494",
+  "outcome-report_4496",
+  "scope_1210",
+  "scope_1211",
+  "secondary-report_2185",
+  "secondary-report_2186"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 769,
+    "prompt_tokens": 6065,
+    "total_tokens": 6834,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 631,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1713
+   },
+   "latency_s": 3.061,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_peer_ads",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request.\n\nThe request: \"Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.\"\n\nSo multiple parts:\n1. Can we use Google Pixel to set an engagement target for the next creative test? — This mentions Google Pixel - likely a peer ad? Peer ad_44. Need to check get_peer_ads, and whether goal/audience/window comparable.\n2. Which client spend still makes sense for retained Fold8 switcher orders? — fund pairs.\n3. Use delivery_2143 as the reference extract — need get_delivery(\"delivery_2143\"). Wait, candidates have delivery_2140, delivery_2141. delivery_2143 is not in candidates. Let me fetch it.\n4. Suggest one idea from the peer creative and cite the detail that inspired it — get_peer_ads and get_creative.\n5. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window — qualifying outcome definition.\n\nBudget is $160. Scope_1210 cap $160. ad_41 and ad_42 both in scope_1210 with pair caps $160 each, but scope cap $160 shared. So total allocation can't exceed $160 in scope_1210.\n\nBaseline funds ad_41 at $160 (best cost per outcome $6.92 vs $9.44).\n\nQuestion \"Which client spend still makes sense for retained Fold8 switcher orders?\" suggests funding ad_41 at $160 (baseline). Keep baseline.\n\nBut we need delivery_2143 as reference extract. Let me fetch it.\n\nAlso there's no completed comparison. But request asks \"Can we use Google Pixel to set an engagement target for the next creative test?\" and \"Suggest one idea from the peer creative\". We might need to propose a test? The request asks \"set an engagement target for the next creative test\" — may not"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 7593,
+    "prompt_tokens": 12567,
+    "total_tokens": 20160,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6993,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 5783
+   },
+   "latency_s": 32.841,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now let me analyze.\n\nThe request has several parts:\n1. \"Can we use Google Pixel to set an engagement target for the next creative test?\" — This is an A/B / benchmarking question. Pixel peer ad_44 is a different brand, different goal (completed_messaging_feature_demo vs retained Fold8 order), different audience (some \"eligible Android feature explorers\", though delivery_2143's scope_1209 is same audience \"Fold8 shoppers checking how to move photos and files\", California, iOS, Facebook feed). The goal is different: Pixel measures completed_messaging_feature_demo (engagement), not retained orders. So we can use it as an idea/benchmark for engagement but not as a target for cost per order. Actually the question asks whether we can use Google Pixel to set an engagement target for the next creative test. We should answer: Pixel's comparable delivery_2143 has 80 completions from $1,080 = $13.50 per completion, but its outcome is a messaging feature demo, not a retained Fold8 order, so it can't set a target for the order campaign. It can inform an engagement proxy. Hmm.\n\nWait, but this case doesn't require an allocation change — baseline funds ad_41 at $160.\n\nNow delivery_2143 is the \"reference extract\" — peer delivery with 80 completions, $1080 spend, 4140 clicks, 5300 interactions. Its cost per outcome = 1080/80 = $13.50 per completed messaging feature demo.\n\nThe question: \"Which client spend still makes sense for retained Fold8 switcher orders?\" — fund ad_41 $160.\n\n\"Suggest one idea from the peer creative and cite the detail that inspired it.\" — Peer ad_44 image: a smartwatch showing \"You're glowing\" message bubble with \"10:01 AM\" timestamp and double checkmarks. Idea: show a messaging bubble overlay on the product as a creative concept. But wait, our product is Fold8 video, not a watch. The inspired detail: the peer creative puts a chat bubble (\"You're glowing\", double checkmarks) over the product as a visual, making messaging tangible. So suggest for ad_41 to overlay a"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2143"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2143",
+     "scope_id": "scope_1209",
+     "delivery_date": "2026-03-17",
+     "impressions": 101050,
+     "clicks": 4140,
+     "interactions": 5300,
+     "video_starts": null,
+     "spend_usd": 1080.0,
+     "ad_id": "ad_44"
+    },
+    "ad_source": "peer",
+    "scope": {
+     "scope_id": "scope_1209",
+     "case_id": null,
+     "eligible": null,
+     "country": "US",
+     "region": "California",
+     "audience": "Fold8 shoppers checking how to move photos and files",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4501",
+      "event": "completed_messaging_feature_demo",
+      "stage": "outcome",
+      "count": 80,
+      "reported_on": "2026-03-20",
+      "settles_on": null,
+      "measurement_definition": "Google Pixel campaign outcome. A verified completion of the messaging feature demo."
+     },
+     {
+      "report_id": "outcome-report_4500",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 4140,
+      "reported_on": "2026-03-18",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-03-11 through 2026-03-17."
+     }
+    ],
+    "secondary_metrics": [],
+    "segments": []
+   }
+  },
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_44",
+      "brand": "Google Pixel",
+      "ad_copy": "Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦",
+      "cta": "Learn more",
+      "media": [
+       {
+        "path": "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+        "kind": "image",
+        "summary": "A close-up of a black, rounded-rectangle smartwatch with a rose-gold case against a two-tone pink background. A green message bubble reading 'You're glowing' with a 10:01 AM timestamp and double checkmarks overlays the bottom of the watch face.",
+        "on_screen_text": [
+         "You're glowing",
+         "10:01 AM"
+        ],
+        "products": [
+         {
+          "name": "black rounded-rectangle smartwatch with rose-gold case",
+          "count": 1
+         }
+        ],
+        "people": "none",
+        "setting": "studio backdrop with a vertical split of muted pink and darker rose tones",
+        "brand_elements": [
+         "no logos or brand names visible",
+         "rose-gold watch case",
+         "green message bubble colour"
+        ],
+        "call_to_action": null,
+        "offer_or_price": null,
+        "composition": "Extreme close-up of the watch angled slightly, filling most of the frame; the message bubble sits across the lower third, overlapping the watch edge, with the split-colour background behind.",
+        "notable_details": [
+         "watch face is dark with a single bright cyan/turquoise vertical oval shape on the right",
+         "message bubble shows 'You're glowing' in white text",
+         "timestamp '10:01 AM' appears in smaller text in the bubble",
+         "two overlapping checkmarks in a light blue/cyan colour",
+         "background is divided vertically into light pink and darker rose",
+         "watch case has a metallic rose-gold rim"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_728",
+         "scope_id": "scope_265",
+         "delivery_date": "2026-03-19",
+         "impressions": 90176,
+         "clicks": 2148,
+         "interactions": 2796,
+         "video_starts": null,
+         "spend_usd": 1493.52,
+         "ad_id": "ad_44"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_265",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "eligible Android feature explorers",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1058",
+          "event": "completed_messaging_feature_demo",
+          "stage": "outcome",
+          "count": 156,
+          "reported_on": "2026-03-22",
+          "settles_on": null,
+          "measurement_definition": "A verified completion of the messaging feature demo."
+         },
+         {
+          "report_id": "outcome-report_1057",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 492,
+          "reported_on": "2026-03-22",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_590",
+          "metric": "demo_error_rate",
+          "numerator": 0,
+          "denominator": 252,
+          "window_days": 3,
+          "reported_on": "2026-03-23",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_729",
+         "scope_id": "scope_266",
+         "delivery_date": "2026-03-18",
+         "impressions": 94592,
+         "clicks": 1989,
+         "interactions": 2509,
+         "video_starts": null,
+         "spend_usd": 1250.08,
+         "ad_id": "ad_44"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_266",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Texas",
+         "audience": "eligible Android feature explorers",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1060",
+          "event": "completed_messaging_feature_demo",
+          "stage": "outcome",
+          "count": 104,
+          "reported_on": "2026-03-21",
+          "settles_on": null,
+          "measurement_definition": "A verified completion of the messaging feature demo."
+         },
+         {
+          "report_id": "outcome-report_1059",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 572,
+          "reported_on": "2026-03-21",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_591",
+          "metric": "demo_error_rate",
+          "numerator": 0,
+          "denominator": 273,
+          "window_days": 3,
+          "reported_on": "2026-03-22",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2064",
+         "scope_id": "scope_1153",
+         "delivery_date": "2026-03-17",
+         "impressions": 141135,
+         "clicks": 3045,
+         "interactions": 6210,
+         "video_starts": null,
+         "spend_usd": 1531.2,
+         "ad_id": "ad_44"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1153",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "Fold8 shoppers checking how to move photos and files",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4338",
+          "event": "completed_messaging_feature_demo",
+          "stage": "outcome",
+          "count": 120,
+          "reported_on": "2026-03-20",
+          "settles_on": null,
+          "measurement_definition": "Google Pixel campaign outcome. A verified completion of the messaging feature demo."
+         },
+         {
+          "report_id": "outcome-report_4337",
+          "event": "engagement_interaction",
+          "stage": "funnel",
+          "count": 6210,
+          "reported_on": "2026-03-18",
+          "settles_on": null,
+          "measurement_definition": "All counted interactions, including clicks and reactions. Reporting window 2026-03-04 through 2026-03-17."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2143",
+         "scope_id": "scope_1209",
+         "delivery_date": "2026-03-17",
+         "impressions": 101050,
+         "clicks": 4140,
+         "interactions": 5300,
+         "video_starts": null,
+         "spend_usd": 1080.0,
+         "ad_id": "ad_44"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1209",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "Fold8 shoppers checking how to move photos and files",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4501",
+          "event": "completed_messaging_feature_demo",
+          "stage": "outcome",
+          "count": 80,
+          "reported_on": "2026-03-20",
+          "settles_on": null,
+          "measurement_definition": "Google Pixel campaign outcome. A verified completion of the messaging feature demo."
+         },
+         {
+          "report_id": "outcome-report_4500",
+          "event": "outbound_click",
+          "stage": "funnel",
+          "count": 4140,
+          "reported_on": "2026-03-18",
+          "settles_on": null,
+          "measurement_definition": "Paid outbound clicks. Reporting window 2026-03-11 through 2026-03-17."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-28",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": {
+    "ad_id": "ad_41",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A Samsung ad opens with a title card over a woman in a living room, then shows two men on a blue sofa, one holding a phone and gesturing. It cuts to close-ups of a man explaining and giving a thumbs up while holding the device, then reveals two folded Galaxy Z Fold8 phones on a table, and ends on a black screen with the white Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The opening overlay reads \"SAMSUNG presents\" over the woman at 0.25 s.",
+       "The folded phone first appears held by the man in the green jacket at 1.73 s.",
+       "The product name appears on screen only at 12.25 s: \"The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging\".",
+       "The small disclaimer text block appears at the bottom of frame at 8.25 s and remains at 10.25 s.",
+       "The folded phone screen shows \"12:45\" in the close-ups.",
+       "The video ends on a black screen with the white SAMSUNG logo at 14.25 s and 14.87 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman with long brown hair sitting in a white armchair, hands gesturing, with a bookshelf behind her; a white title overlay sits over her chest.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.73,
+        "at": "00:01.7",
+        "shows": "Two men sitting on a blue sofa; the man on the right in a green zip-up jacket touches the shoulder of the man on the left in a grey shirt and holds a phone in his other hand. White stylized text is partly visible over the center.",
+        "on_screen_text": [
+         "Wil"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same two men on the blue sofa; the right man in the green jacket talks with his hand on the other man's shoulder and holds a phone in his lap. White text is partly visible across the center.",
+        "on_screen_text": [
+         "wi chen"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.21,
+        "at": "00:04.2",
+        "shows": "Close-up of the woman in the white armchair looking toward the foreground, with blurred blue and grey shapes in the front of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man in the green zip-up jacket holding a folded phone in his right hand and gesturing with his left, framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the same man giving a thumbs up with his left hand and holding the folded phone with its clock screen in his right; a block of small disclaimer text runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The man in the green jacket looks to his left and holds the folded phone with its screen showing the time; the same disclaimer text block runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of two folded Galaxy Z Fold8 phones standing on a wooden table, one dark grey and one cream, with a dark rectangular device lying flat on the right; a blurred bookshelf is behind.",
+        "on_screen_text": [
+         "The all-new",
+         "Galaxy Z Fold8 Ultra | Fold8",
+         "with RCS Messaging"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "A black screen with the white Samsung wordmark centered, unchanged from the previous frame.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2140",
+      "scope_id": "scope_1210",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-17",
+      "spend_usd": 1349.4,
+      "video_starts": 24206,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": {
+    "ad_id": "ad_42",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens with a Samsung 'presents' title over a woman sitting on a blue couch holding a phone, then cuts to a man in a green shirt talking to her. After a brief close-up of a third person, it shows the folding phone being held and a Quick Share transfer screen, then returns to the man now shirtless, and ends on a black frame with the Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Samsung 'presents' title overlay appears from 0.25 s to 0.92 s",
+       "Product (phone) first clearly appears on the couch at 0.25 s",
+       "Foldable phone shown open with 12:45 on the lock/home screen at 8.47 s",
+       "Quick Share tap shown on the phone at 9.97 s",
+       "Legal disclaimer about Quick Share and AirDrop appears at the bottom from 8.47 s to 9.97 s",
+       "The man appears shirtless at 11.39 s and 12.25 s",
+       "Closing Samsung logo on black appears at 14.25 s and 14.87 s"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Woman with long curly hair in a yellow top and jeans sitting on a blue couch holding a light-colored phone; another person's arm holding a phone is in the foreground; Samsung title across the middle.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same couch scene, woman looking down at her phone, foregound hand holding a phone; Samsung presents title still visible.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.92,
+        "at": "00:00.9",
+        "shows": "Nearly identical couch scene with the woman and the foreground phone; title overlay still on screen.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of a man with dark hair in a green button-up shirt over a white tee, mouth open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The same man smiling and looking to the side, hand raised near his chest.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Wider shot of the woman on the blue couch next to the man in the green shirt, who is speaking; she holds a small white phone.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.82,
+        "at": "00:04.8",
+        "shows": "Similar two-person couch shot; woman looks toward the man, who gestures while talking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of a woman with brown hair looking intently forward, with a blurred arm/hand in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.47,
+        "at": "00:08.5",
+        "shows": "Hands holding an open foldable phone showing a lavender home screen with the time 12:45; a woman's face is blurred behind it; small legal text at the bottom.",
+        "on_screen_text": [
+         "12:45",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.97,
+        "at": "00:09.0",
+        "shows": "Overhead view of a finger tapping a Quick Share pop-up on the phone screen; 'Quick Share' title text at top and legal text at the bottom.",
+        "on_screen_text": [
+         "Quick Share",
+         "Good afternoon",
+         "22°",
+         "Search",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.39,
+        "at": "00:11.4",
+        "shows": "The man from earlier, now shirtless with a thin chain necklace, sitting on the blue couch and looking off to the side.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same shirtless man on the couch, mouth open as if talking or reacting.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2141",
+      "scope_id": "scope_1210",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-17",
+      "spend_usd": 1349.4,
+      "video_starts": 24492,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2142",
+      "scope_id": "scope_1211",
+      "region": "Texas",
+      "eligible": false,
+      "delivery_date": "2026-02-17",
+      "spend_usd": 1589.25,
+      "video_starts": 27404,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1210",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Bubble opening",
+       "Current opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the bubble opening lowers cost per retained Fold8 switcher order and eligible_fold8_return_rate stays at or below 10% once both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "element": "video opening",
+      "proposed_change": "Open on the Fold8 screen with an overlaid green chat bubble and double checkmarks, so the group-chat handoff is shown in the first seconds instead of the 'SAMSUNG presents' woman title card.",
+      "reference": "Green message bubble reading 'You're glowing' with a 10:01 AM timestamp and double checkmarks overlays the watch face.",
+      "reason": "Peer ad_44 puts the messaging moment on the product itself, and its delivery_2143 drew 5,300 interactions from 101,050 impressions; ad_41's payoff is spoken, not shown.",
+      "source_id": "ad_44"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_44",
+      "detail": "Peer image overlays a green 'You're glowing' message bubble with a 10:01 AM timestamp and double checkmarks on the product."
+     },
+     {
+      "source_id": "delivery_2143",
+      "detail": "Reference extract: 80 completed messaging demos from $1,080, $13.50 each, with 5,300 interactions from 101,050 impressions."
+     },
+     {
+      "source_id": "ad_41",
+      "detail": "Funded ad's opening is a woman title card with the group-chat payoff spoken rather than shown on the phone."
+     }
+    ],
+    "rationale": "Fund ad_41 in California at $160: $6.92 per retained Fold8 switcher order, 7.69% return rate inside the 10% limit. ad_42's $9.44 and the ineligible Texas scope stay out. Pixel's delivery_2143 measures demos, not orders, so it only inspires the opening."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_283",
+  "delivery_2064",
+  "delivery_2140",
+  "delivery_2141",
+  "delivery_2142",
+  "delivery_2143",
+  "delivery_728",
+  "delivery_729",
+  "outcome-report_1057",
+  "outcome-report_1058",
+  "outcome-report_1059",
+  "outcome-report_1060",
+  "outcome-report_4337",
+  "outcome-report_4338",
+  "outcome-report_4494",
+  "outcome-report_4496",
+  "outcome-report_4500",
+  "outcome-report_4501",
+  "scope_1153",
+  "scope_1209",
+  "scope_1210",
+  "scope_1211",
+  "scope_265",
+  "scope_266",
+  "secondary-report_2185",
+  "secondary-report_2186",
+  "secondary-report_590",
+  "secondary-report_591"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "spend_usd": 1349.4,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "spend_usd": 1349.4,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.94,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "video opening",
+    "proposed_change": "Open on the Fold8 screen with an overlaid green chat bubble and double checkmarks, so the group-chat handoff is shown in the first seconds instead of the 'SAMSUNG presents' woman title card.",
+    "reference": "Green message bubble reading 'You're glowing' with a 10:01 AM timestamp and double checkmarks overlays the watch face.",
+    "reason": "Peer ad_44 puts the messaging moment on the product itself, and its delivery_2143 drew 5,300 interactions from 101,050 impressions; ad_41's payoff is spoken, not shown.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Bubble opening",
+     "Current opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the bubble opening lowers cost per retained Fold8 switcher order and eligible_fold8_return_rate stays at or below 10% once both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_44",
+    "detail": "Peer image overlays a green 'You're glowing' message bubble with a 10:01 AM timestamp and double checkmarks on the product."
+   },
+   {
+    "source_id": "delivery_2143",
+    "detail": "Reference extract: 80 completed messaging demos from $1,080, $13.50 each, with 5,300 interactions from 101,050 impressions."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Funded ad's opening is a woman title card with the group-chat payoff spoken rather than shown on the phone."
+   },
+   {
+    "source_id": "case_283",
+    "detail": "$160 budget with evidence cut off on Mar 28; objective cost_per_outcome; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1210",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_2140",
+    "detail": "ad_41 delivery in California on Mar 17: $1,349.40 spend, 111917 impressions."
+   },
+   {
+    "source_id": "outcome-report_4494",
+    "detail": "ad_41 in California: 195 retained_eligible_fold8_switcher_order from $1,349.40 spend (reported Mar 25)."
+   },
+   {
+    "source_id": "secondary-report_2185",
+    "detail": "ad_41 in California: eligible_fold8_return_rate 39 of 507 (7.69%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4496",
+    "detail": "ad_42 in California: 143 retained_eligible_fold8_switcher_order from $1,349.40 spend (reported Mar 25)."
+   },
+   {
+    "source_id": "secondary-report_2186",
+    "detail": "ad_42 in California: eligible_fold8_return_rate 45 of 567 (7.94%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_41 in California at $160: $6.92 per retained Fold8 switcher order, 7.69% return rate inside the 10% limit. ad_42's $9.44 and the ineligible Texas scope stay out. Pixel's delivery_2143 measures demos, not orders, so it only inspires the opening.",
+  "source": "agent"
+ }
+}

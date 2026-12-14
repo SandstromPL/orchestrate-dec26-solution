@@ -1,0 +1,1337 @@
+{
+ "case_id": "case_352",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_28",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_352",
+  "delivery_768",
+  "delivery_769",
+  "delivery_770",
+  "outcome-report_1535",
+  "outcome-report_1537",
+  "outcome-report_1539",
+  "scope_299",
+  "scope_300",
+  "secondary-report_837",
+  "secondary-report_838",
+  "secondary-report_839"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 673,
+    "prompt_tokens": 6575,
+    "total_tokens": 7248,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 458,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2223
+   },
+   "latency_s": 2.819,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze the request.\n\nWe need to fund approved rollout placements in Dallas–Fort Worth and Houston up to applicable caps. Baseline funds ad_28 in scope_299 at $69, ad_29 in scope_300 at $75. Total $144. Budget $215. Unallocated $71.\n\nThen assess a separate test slot in Dallas–Fort Worth using the balance after rollout allocations. Test needs at least $32 media per arm. Rollout allocated = $144, balance = $215 - $144 = $71. Test cost: two arms at $32 each = $64 plus fees. Need to check with plan_test.\n\nRequest asks about a test that could qualify households earlier (fewer than four eligible phones). Need to look at the creative. There's no completed comparison. Let me get creative on the relevant ads and limits.\n\nThe \"balance after those rollout allocations\" = $71. Test with 2 arms x $32 = $64, need to check fits budget (money left = $71). Fees maybe.\n\nLet me call get_limits, get_creative for ad_28 (funded DFW), ad_29, and campaign ads ad_30, ad_151, ad_152, ad_196, ad_197. The question says households with fewer than four eligible phones - recommend a test that could qualify them earlier. \"Check all four devices before you start switching your household\" ad_151/ad_152 seems relevant.\n\nLet me get creative for the funded ad and possible test creatives. Let me also check limits.\n\nLet me call in parallel: get_limits, get_creative(ad_28), get_creative(ad_29), get_creative(ad_151), get_creative(ad_152), get_creative(ad_196), get_creative(ad_197).\n\nActually the request: \"Recommend a test that could qualify them earlier.\" Households may have fewer than four eligible phones. So test something like showing eligibility check earlier. The creative ad_151/ad_152 say \"Check all four devices before you start switching your household.\" These are variants. Perhaps test a creative edit - move the device check to the opening.\n\nLet me fetch creatives and limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2182,
+    "prompt_tokens": 14110,
+    "total_tokens": 16292,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2080,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 6942
+   },
+   "latency_s": 11.16,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "Now let me think about the plan.\n\nFunding: ad_28 in scope_299 at $69 (cap from ad-limit_28 signed clearance), ad_29 in scope_300 at $75. Total $144. Baseline. These are the approved rollout placements. Good.\n\nTest slot in Dallas–Fort Worth using balance $215 - $144 = $71. Test needs at least $32 media per arm. Two arms x $32 = $64. Need fees. Let me call plan_test with per_arm_cost 32, arms 2, rollout_allocated 144, maybe one_time_fees. Request doesn't state fees explicitly. \"A useful comparison requires at least $32 of media per arm.\" No fees given. Let me call plan_test with per_arm_cost_usd=32, arms=2, rollout_allocated_usd=144. It will compute available = budget - rollout = 71. estimated cost = 64 + 0 fees = 64. fits_budget true (64 <= 71).\n\nAlso \"whether the budget and any stated review date support it.\" Decision deadline 2026-03-15, as_of 2026-03-11. \"Within four days.\" No explicit result_needed_by beyond decision deadline? The request says \"whether the budget and any stated review date support it.\" There's a decision deadline 2026-03-15. Hmm, \"any stated review date\" - the placement review referenced in ad-limit_27 (provisional clearance before the placement review) but that's not a review date. No date given for test result. I could add fits_deadline only when request gives a date for the result. Decision deadline is 2026-03-15 though. Maybe not a \"result needed by\" date. Let me just include plan_test without result_needed_by, or with it? The request doesn't give test duration/start. I'll keep it simple: no fits_deadline.\n\nNow the test: households may have fewer than four eligible phones, want to qualify them earlier. The current funded ad ad_28 is an image. The videos (ad_29, ad_196, ad_197) show \"Same phones. New plan.\" then four phones. The idea: an earlier eligibility check. The request says \"Recommend a test that could qualify them earlier.\" The test should change one element — e.g., the opening scene: move the device-check message/eligibility to the op"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 2347,
+    "prompt_tokens": 16367,
+    "total_tokens": 18714,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1693,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 16128,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 16128,
+    "prompt_cache_miss_tokens": 239
+   },
+   "latency_s": 7.743,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now submit. Allocations: ad_28 scope_299 $69, ad_29 scope_300 $75. Baseline unchanged, so no baseline_deviation needed. Actually baseline equals this. Good.\n\nComparisons: one proposed.\n\nLet me write the proposed comparison entry:\nstatus proposed, comparison_id null, arms [\"price-first image\", \"eligibility-first opening\"], varied [\"opening copy line\"], held_fixed [\"audience\",\"placement\",\"offer\",\"image\",\"call to action\",\"spend per arm\"].\n\ndecision_rule: \"Switch if the eligibility-first opening lowers cost per four-line activated household and number_transfer_failure_rate stays at or below 10% after both arms settle.\"\n\nestimated_cost_usd 64, available_for_test_usd 71, fits_budget true. No fits_deadline since request gives decision deadline but not test result date. Actually \"whether the budget and any stated review date support it.\" Hmm they ask about \"any stated review date.\" There is a decision deadline 2026-03-15. Does that count as a date for the result? I think fits_deadline should be included only when the request gives a date for the result. The decision deadline is the plan deadline, not test result date. But the question explicitly asks \"whether the budget and any stated review date support it.\" Maybe there's a review date referenced in limit reasons: ad-limit_27 \"Provisional clearance before the placement review.\" No date. So no stated review date. I'll omit fits_deadline, and mention in finding/rationale no stated review date. Actually decision_rule covers switching. I'll note in rationale.\n\nHmm, but should I add fits_deadline to demonstrate? Without a date, can't. Leave out.\n\nCreative recommendation:\nad_variant_id \"ad_28\", element \"opening copy line\", proposed_change \"Lead with 'Check all four devices qualify before you switch' as the first line, before the price, so households with fewer than four eligible phones qualify themselves in or out earlier.\" reference \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unl"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-11",
+    "limits": [
+     {
+      "limit_id": "ad-limit_27",
+      "scope_id": "scope_299",
+      "ad_id": "ad_28",
+      "max_spend_usd": 106.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-06",
+      "reported_on": "2026-03-06",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_28",
+      "scope_id": "scope_299",
+      "ad_id": "ad_28",
+      "max_spend_usd": 69.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-10",
+      "reported_on": "2026-03-10",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": {
+    "ad_id": "ad_28",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_768",
+      "scope_id": "scope_299",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2026-02-27",
+      "spend_usd": 93.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": {
+    "ad_id": "ad_29",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+      "kind": "video",
+      "duration_s": 12.005,
+      "summary": "The video opens on a plain blue background with the AT&T globe logo, then shows the text \"Same phones. New plan.\" A hand fans out four colored phones (white, purple, teal and orange), which is followed by an AT&T logo on a plain blue background. The closing scene is a bright blue end card showing several hands holding patterned phones with the offer \"Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines\" and small print.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "AT&T globe logo is isolated on a plain blue background at 0.63 s",
+       "Text line 'New plan.' changes from white to dark blue across the 2.29, 2.70 and 3.60 s frames",
+       "Four phones with colored cases (orange, purple, teal and white) are fanned out in one hand at 4.25 and 4.86 s",
+       "The word 'New' overlaps the phones at 4.25 s",
+       "A faint AT&T logo and wordmark appear at the top of the plain blue frame at 6.25 s",
+       "The $25 price is not visible at 7.90 s but appears at 9.46 s",
+       "Small print reads 'AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restr's apply'",
+       "The final frame at 11.86 s removes the hands and phones, leaving only the offer text and small print"
+      ],
+      "timeline": [
+       {
+        "t": 0.63,
+        "at": "00:00.6",
+        "shows": "AT&T globe logo centered on a solid light blue background",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.29,
+        "at": "00:02.3",
+        "shows": "Two lines of bold white text on a light blue background",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "The same two lines of text, with the second line now in dark blue instead of white",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.6,
+        "at": "00:03.6",
+        "shows": "The same two-line text, with both lines in dark blue",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "A hand with painted nails fanning out four phones with colored cases (orange, purple, teal and white), partly covering the left word of the second text line",
+        "on_screen_text": [
+         "New"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.86,
+        "at": "00:04.9",
+        "shows": "The same hand fanning the four phones, now fully visible with their camera modules showing",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Plain light blue background with a faint AT&T logo and wordmark in the top center",
+        "on_screen_text": [
+         "AT&T"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.9,
+        "at": "00:07.9",
+        "shows": "End card on a light blue background with AT&T logo at the top, offer text in the middle, and several hands holding patterned phones at the bottom; no $25 shown yet",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "mo",
+         "per line"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.46,
+        "at": "00:09.5",
+        "shows": "The same end card, now with the $25 price added and 'for 4 lines' plus small print at the bottom",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The end card, with the offer text and small print over hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.96,
+        "at": "00:10.0",
+        "shows": "The end card, same offer text and small print above the hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 11.86,
+        "at": "00:11.9",
+        "shows": "The offer text and small print alone on a light blue background; the phones and hands are no longer visible",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_770",
+      "scope_id": "scope_299",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2026-02-27",
+      "spend_usd": 93.0,
+      "video_starts": 912,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_769",
+      "scope_id": "scope_300",
+      "region": "Houston",
+      "eligible": true,
+      "delivery_date": "2026-02-27",
+      "spend_usd": 93.0,
+      "video_starts": 837,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result": {
+    "ad_id": "ad_151",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result": {
+    "ad_id": "ad_152",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result": {
+    "ad_id": "ad_196",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Check which of your household’s unlocked phones qualify before transferring four lines.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+      "kind": "video",
+      "duration_s": 12.005,
+      "summary": "The video opens on a plain blue background with the AT&T globe logo, then shows the text \"Same phones. New plan.\" A hand fans out four colored phones (white, purple, teal and orange), which is followed by an AT&T logo on a plain blue background. The closing scene is a bright blue end card showing several hands holding patterned phones with the offer \"Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines\" and small print.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "AT&T globe logo is isolated on a plain blue background at 0.63 s",
+       "Text line 'New plan.' changes from white to dark blue across the 2.29, 2.70 and 3.60 s frames",
+       "Four phones with colored cases (orange, purple, teal and white) are fanned out in one hand at 4.25 and 4.86 s",
+       "The word 'New' overlaps the phones at 4.25 s",
+       "A faint AT&T logo and wordmark appear at the top of the plain blue frame at 6.25 s",
+       "The $25 price is not visible at 7.90 s but appears at 9.46 s",
+       "Small print reads 'AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restr's apply'",
+       "The final frame at 11.86 s removes the hands and phones, leaving only the offer text and small print"
+      ],
+      "timeline": [
+       {
+        "t": 0.63,
+        "at": "00:00.6",
+        "shows": "AT&T globe logo centered on a solid light blue background",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.29,
+        "at": "00:02.3",
+        "shows": "Two lines of bold white text on a light blue background",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "The same two lines of text, with the second line now in dark blue instead of white",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.6,
+        "at": "00:03.6",
+        "shows": "The same two-line text, with both lines in dark blue",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "A hand with painted nails fanning out four phones with colored cases (orange, purple, teal and white), partly covering the left word of the second text line",
+        "on_screen_text": [
+         "New"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.86,
+        "at": "00:04.9",
+        "shows": "The same hand fanning the four phones, now fully visible with their camera modules showing",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Plain light blue background with a faint AT&T logo and wordmark in the top center",
+        "on_screen_text": [
+         "AT&T"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.9,
+        "at": "00:07.9",
+        "shows": "End card on a light blue background with AT&T logo at the top, offer text in the middle, and several hands holding patterned phones at the bottom; no $25 shown yet",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "mo",
+         "per line"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.46,
+        "at": "00:09.5",
+        "shows": "The same end card, now with the $25 price added and 'for 4 lines' plus small print at the bottom",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The end card, with the offer text and small print over hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.96,
+        "at": "00:10.0",
+        "shows": "The end card, same offer text and small print above the hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 11.86,
+        "at": "00:11.9",
+        "shows": "The offer text and small print alone on a light blue background; the phones and hands are no longer visible",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result": {
+    "ad_id": "ad_197",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Check which of your household’s unlocked phones qualify before transferring four lines.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+      "kind": "video",
+      "duration_s": 12.005,
+      "summary": "The video opens on a plain blue background with the AT&T globe logo, then shows the text \"Same phones. New plan.\" A hand fans out four colored phones (white, purple, teal and orange), which is followed by an AT&T logo on a plain blue background. The closing scene is a bright blue end card showing several hands holding patterned phones with the offer \"Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines\" and small print.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "AT&T globe logo is isolated on a plain blue background at 0.63 s",
+       "Text line 'New plan.' changes from white to dark blue across the 2.29, 2.70 and 3.60 s frames",
+       "Four phones with colored cases (orange, purple, teal and white) are fanned out in one hand at 4.25 and 4.86 s",
+       "The word 'New' overlaps the phones at 4.25 s",
+       "A faint AT&T logo and wordmark appear at the top of the plain blue frame at 6.25 s",
+       "The $25 price is not visible at 7.90 s but appears at 9.46 s",
+       "Small print reads 'AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restr's apply'",
+       "The final frame at 11.86 s removes the hands and phones, leaving only the offer text and small print"
+      ],
+      "timeline": [
+       {
+        "t": 0.63,
+        "at": "00:00.6",
+        "shows": "AT&T globe logo centered on a solid light blue background",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.29,
+        "at": "00:02.3",
+        "shows": "Two lines of bold white text on a light blue background",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "The same two lines of text, with the second line now in dark blue instead of white",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.6,
+        "at": "00:03.6",
+        "shows": "The same two-line text, with both lines in dark blue",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "A hand with painted nails fanning out four phones with colored cases (orange, purple, teal and white), partly covering the left word of the second text line",
+        "on_screen_text": [
+         "New"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.86,
+        "at": "00:04.9",
+        "shows": "The same hand fanning the four phones, now fully visible with their camera modules showing",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Plain light blue background with a faint AT&T logo and wordmark in the top center",
+        "on_screen_text": [
+         "AT&T"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.9,
+        "at": "00:07.9",
+        "shows": "End card on a light blue background with AT&T logo at the top, offer text in the middle, and several hands holding patterned phones at the bottom; no $25 shown yet",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "mo",
+         "per line"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.46,
+        "at": "00:09.5",
+        "shows": "The same end card, now with the $25 price added and 'for 4 lines' plus small print at the bottom",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The end card, with the offer text and small print over hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.96,
+        "at": "00:10.0",
+        "shows": "The end card, same offer text and small print above the hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 11.86,
+        "at": "00:11.9",
+        "shows": "The offer text and small print alone on a light blue background; the phones and hands are no longer visible",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 32,
+    "arms": 2,
+    "one_time_fees_usd": 0,
+    "rollout_allocated_usd": 144
+   },
+   "result": {
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 71.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $32 + $0 fees vs budget $215 - rollout $144"
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_299",
+      "allocation_usd": 69.0
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_300",
+      "allocation_usd": 75.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Price-first still",
+       "Eligibility-first opening"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "image",
+       "call to action",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the eligibility-first opening lowers cost per four-line activated household and number_transfer_failure_rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 64.0,
+      "available_for_test_usd": 71.0,
+      "fits_budget": true
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "element": "opening copy line",
+      "proposed_change": "Lead with 'Check all four devices qualify before you switch' as the first line, before the price, so households with fewer than four eligible phones qualify themselves in or out earlier.",
+      "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+      "reason": "ad_28 is the funded Dallas–Fort Worth still at $3.58 per outcome (26 from $93) with 7.55% transfer failures, and it shows the $25 offer before any device check.",
+      "source_id": "ad_28"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_28",
+      "detail": "Signed placement clearance caps ad_28 in scope_299 at $69 for the current rollout."
+     },
+     {
+      "source_id": "ad_28",
+      "detail": "ad_28 copy opens 'Bring four eligible phones and see whether your household qualifies...' before the price."
+     },
+     {
+      "source_id": "ad_151",
+      "detail": "ad_151 pairs the eligibility-first opener 'Check all four devices before you start switching your household.' with the same four-phone image and offer."
+     }
+    ],
+    "rationale": "Fund ad_28 in DFW at $69 ($3.58 per outcome, 7.55% failures) and ad_29 in Houston at $75 ($4.43, 7.84%), both under 10%; ad_29 in DFW fails at 13.11%. The $71 balance covers the $64 test. A cheaper eligibility-first arm under 10% failures would switch the Dallas buy."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_27",
+  "ad-limit_28",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_352",
+  "delivery_768",
+  "delivery_769",
+  "delivery_770",
+  "outcome-report_1535",
+  "outcome-report_1537",
+  "outcome-report_1539",
+  "scope_299",
+  "scope_300",
+  "secondary-report_837",
+  "secondary-report_838",
+  "secondary-report_839"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69.0
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75.0
+   }
+  ],
+  "unallocated_budget_usd": 71.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 13.11,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "opening copy line",
+    "proposed_change": "Lead with 'Check all four devices qualify before you switch' as the first line, before the price, so households with fewer than four eligible phones qualify themselves in or out earlier.",
+    "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+    "reason": "ad_28 is the funded Dallas–Fort Worth still at $3.58 per outcome (26 from $93) with 7.55% transfer failures, and it shows the $25 offer before any device check.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Price-first still",
+     "Eligibility-first opening"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "image",
+     "call to action",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the eligibility-first opening lowers cost per four-line activated household and number_transfer_failure_rate stays at or below 10% after both arms settle.",
+    "estimated_cost_usd": 64.0,
+    "available_for_test_usd": 71.0,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_28",
+    "detail": "Signed placement clearance caps ad_28 in scope_299 at $69 for the current rollout."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "ad_28 copy opens 'Bring four eligible phones and see whether your household qualifies...' before the price."
+   },
+   {
+    "source_id": "ad_151",
+    "detail": "ad_151 pairs the eligibility-first opener 'Check all four devices before you start switching your household.' with the same four-phone image and offer."
+   },
+   {
+    "source_id": "case_352",
+    "detail": "$215 budget with evidence cut off on Mar 11; objective cost_per_outcome; number_transfer_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "Eligible Dallas–Fort Worth placement (Facebook, facebook_feed); scope cap $114."
+   },
+   {
+    "source_id": "delivery_768",
+    "detail": "ad_28 delivery in Dallas–Fort Worth on Feb 27: $93 spend, 6440 impressions."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "ad_28 in Dallas–Fort Worth: 26 four_distinct_lines_active_and_ports_complete from $93 spend (reported Mar 7)."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 4 of 53 (7.55%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Eligible Houston placement (Facebook, facebook_feed); scope cap $75."
+   },
+   {
+    "source_id": "delivery_769",
+    "detail": "ad_29 delivery in Houston on Feb 27: $93 spend, 6850 impressions."
+   },
+   {
+    "source_id": "outcome-report_1537",
+    "detail": "ad_29 in Houston: 21 four_distinct_lines_active_and_ports_complete from $93 spend (reported Mar 7)."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "ad_29 in Houston: number_transfer_failure_rate 4 of 51 (7.84%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1539",
+    "detail": "ad_29 in Dallas–Fort Worth: 33 four_distinct_lines_active_and_ports_complete from $93 spend (reported Mar 7)."
+   },
+   {
+    "source_id": "secondary-report_839",
+    "detail": "ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 8 of 61 (13.11%), outside the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_28 in DFW at $69 ($3.58 per outcome, 7.55% failures) and ad_29 in Houston at $75 ($4.43, 7.84%), both under 10%; ad_29 in DFW fails at 13.11%. The $71 balance covers the $64 test. A cheaper eligibility-first arm under 10% failures would switch the Dallas buy.",
+  "source": "agent"
+ }
+}

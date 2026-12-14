@@ -1,0 +1,1065 @@
+{
+ "case_id": "case_107",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_107",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "arm_01",
+  "arm_02",
+  "campaign_09",
+  "case_107",
+  "delivery_573",
+  "delivery_574",
+  "delivery_575",
+  "outcome-report_1202",
+  "outcome-report_1204",
+  "outcome-report_1206",
+  "scope_160",
+  "scope_161",
+  "secondary-report_664",
+  "secondary-report_665",
+  "secondary-report_666"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 282,
+    "prompt_tokens": 6074,
+    "total_tokens": 6356,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 160,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1722
+   },
+   "latency_s": 1.477,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: Samsung strong Fold8 challenger result. Decide which version earns next California booking and which part of the gain carried forward. Use experiment delivery and household eligibility audit to specify rerun. Count first paid and fulfilled switcher order kept after return window, once per eligible household.\n\nNeed to look at A/B test, creative, limits. Budget $160, cap scope_160 $160. Baseline funds ad_156 $160.\n\nLet me fetch tools: get_ab_test(\"ab-test_107\"), get_creative for ad_156, ad_41, get_limits, maybe get_delivery for experiment delivery, get_peer_ads since peers mentioned? Request mentions \"challenger result\" — probably ad_156 challenger. Let's fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 224,
+    "prompt_tokens": 10305,
+    "total_tokens": 10529,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 109,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 4033
+   },
+   "latency_s": 1.278,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "No limits records. Request: \"Use the experiment delivery and household eligibility audit to specify any rerun.\" Need delivery detail perhaps to check household eligibility audit. The assignment_method mentions roster reconciliation and distinct eligible keys. \"Household eligibility audit\" — maybe get_delivery on delivery_574/575 to see funnel events. Also countable outcome: \"count first paid and fulfilled switcher order still kept after return window, once per eligible household\" — that's the qualifying outcome definition; maybe audit finds duplicate household counting? Let's check deliveries."
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 9416,
+    "prompt_tokens": 11780,
+    "total_tokens": 21196,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 8550,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 10496,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 10496,
+    "prompt_cache_miss_tokens": 1284
+   },
+   "latency_s": 42.142,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Hmm, arm_02 counts: outcomes 168 = 40+128, spend 582.48 = 349.44+233.04. Secondary counts [80, 936]: numerator 48+32 = 80, denominator 600+336=936. But pooled return rate 80/936 = 8.547% = 8.55%. Yes. But delivery_574 says 48/600 = 8%, delivery_575 32/336 = 9.52%. Pooled 8.55%.\n\nWait inconsistency: arm_02 secondary numerator listed 48+32=80, denominator 600+336=936. Yes.\n\nBut the \"household eligibility audit\" — the assignment method says independent post-flight roster reconciliation found one eligible assignment per subject across both arms; second treatment batch preassigned on same roster with disjoint subjects; event export used distinct eligible keys. So no duplicate household counting. But question says \"Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.\" This is the measurement definition; maybe the challenger's raw order count (600) includes duplicates and the audit found something. Let's check: delivery_574 funnel placed 600 but outcome 40. That's a big drop; returns and cancellation. Secondary return rate 48/600. Hmm.\n\nMaybe there's a data nuance: \"experiment delivery and household eligibility audit\" likely refers to assignment method in get_ab_test. It says distinct eligible keys across experiment, mutually exclusive. So rerun needs same household audit.\n\nThe question: \"Decide which version earns the next California booking and which part of the gain can be carried forward.\" So ad_156 wins (cost $3.47 vs $7.28). But which part of the gain can be carried forward? The gain is from adding the first sentence caption \"See what happens to your group chats when you switch to the Fold8.\" The test changed only caption (varied: first sentence/caption), holding media, offer, CTA, market, channel fixed. So carry forward the winning opening line; media held fixed.\n\nAlso the request asks to \"specify any rerun\" using experiment delivery and household eligibility audit. Need propose a new test. The test is A/"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_107"
+   },
+   "result": {
+    "comparison_id": "ab-test_107",
+    "reported_on": "2026-03-27",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_573"
+      ],
+      "ad_id": "ad_41",
+      "scope_ids": [
+       "scope_160"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.",
+      "changed_element": "The incumbent retains the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 582.48,
+      "qualifying_outcomes": 80,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.28,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_fold8_return_rate",
+       "unit": "percent",
+       "value": 8.7,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       48,
+       552
+      ],
+      "report_ids": [
+       "outcome-report_1202",
+       "secondary-report_664"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_574",
+       "delivery_575"
+      ],
+      "ad_id": "ad_156",
+      "scope_ids": [
+       "scope_160"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "First treatment delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.",
+      "changed_element": "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 582.48,
+      "qualifying_outcomes": 168,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.47,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_fold8_return_rate",
+       "unit": "percent",
+       "value": 8.55,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       80,
+       936
+      ],
+      "report_ids": [
+       "outcome-report_1204",
+       "outcome-report_1206",
+       "secondary-report_665",
+       "secondary-report_666"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result": {
+    "ad_id": "ad_156",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "See what happens to your group chats when you switch to the Fold8.\nCurious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A Samsung ad opens with a title card over a woman in a living room, then shows two men on a blue sofa, one holding a phone and gesturing. It cuts to close-ups of a man explaining and giving a thumbs up while holding the device, then reveals two folded Galaxy Z Fold8 phones on a table, and ends on a black screen with the white Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The opening overlay reads \"SAMSUNG presents\" over the woman at 0.25 s.",
+       "The folded phone first appears held by the man in the green jacket at 1.73 s.",
+       "The product name appears on screen only at 12.25 s: \"The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging\".",
+       "The small disclaimer text block appears at the bottom of frame at 8.25 s and remains at 10.25 s.",
+       "The folded phone screen shows \"12:45\" in the close-ups.",
+       "The video ends on a black screen with the white SAMSUNG logo at 14.25 s and 14.87 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman with long brown hair sitting in a white armchair, hands gesturing, with a bookshelf behind her; a white title overlay sits over her chest.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.73,
+        "at": "00:01.7",
+        "shows": "Two men sitting on a blue sofa; the man on the right in a green zip-up jacket touches the shoulder of the man on the left in a grey shirt and holds a phone in his other hand. White stylized text is partly visible over the center.",
+        "on_screen_text": [
+         "Wil"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same two men on the blue sofa; the right man in the green jacket talks with his hand on the other man's shoulder and holds a phone in his lap. White text is partly visible across the center.",
+        "on_screen_text": [
+         "wi chen"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.21,
+        "at": "00:04.2",
+        "shows": "Close-up of the woman in the white armchair looking toward the foreground, with blurred blue and grey shapes in the front of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man in the green zip-up jacket holding a folded phone in his right hand and gesturing with his left, framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the same man giving a thumbs up with his left hand and holding the folded phone with its clock screen in his right; a block of small disclaimer text runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The man in the green jacket looks to his left and holds the folded phone with its screen showing the time; the same disclaimer text block runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of two folded Galaxy Z Fold8 phones standing on a wooden table, one dark grey and one cream, with a dark rectangular device lying flat on the right; a blurred bookshelf is behind.",
+        "on_screen_text": [
+         "The all-new",
+         "Galaxy Z Fold8 Ultra | Fold8",
+         "with RCS Messaging"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "A black screen with the white Samsung wordmark centered, unchanged from the previous frame.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_574",
+      "scope_id": "scope_160",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-13",
+      "spend_usd": 349.44,
+      "video_starts": 3136,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_575",
+      "scope_id": "scope_160",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-13",
+      "spend_usd": 233.04,
+      "video_starts": 2568,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": {
+    "ad_id": "ad_41",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A Samsung ad opens with a title card over a woman in a living room, then shows two men on a blue sofa, one holding a phone and gesturing. It cuts to close-ups of a man explaining and giving a thumbs up while holding the device, then reveals two folded Galaxy Z Fold8 phones on a table, and ends on a black screen with the white Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The opening overlay reads \"SAMSUNG presents\" over the woman at 0.25 s.",
+       "The folded phone first appears held by the man in the green jacket at 1.73 s.",
+       "The product name appears on screen only at 12.25 s: \"The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging\".",
+       "The small disclaimer text block appears at the bottom of frame at 8.25 s and remains at 10.25 s.",
+       "The folded phone screen shows \"12:45\" in the close-ups.",
+       "The video ends on a black screen with the white SAMSUNG logo at 14.25 s and 14.87 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman with long brown hair sitting in a white armchair, hands gesturing, with a bookshelf behind her; a white title overlay sits over her chest.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.73,
+        "at": "00:01.7",
+        "shows": "Two men sitting on a blue sofa; the man on the right in a green zip-up jacket touches the shoulder of the man on the left in a grey shirt and holds a phone in his other hand. White stylized text is partly visible over the center.",
+        "on_screen_text": [
+         "Wil"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same two men on the blue sofa; the right man in the green jacket talks with his hand on the other man's shoulder and holds a phone in his lap. White text is partly visible across the center.",
+        "on_screen_text": [
+         "wi chen"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.21,
+        "at": "00:04.2",
+        "shows": "Close-up of the woman in the white armchair looking toward the foreground, with blurred blue and grey shapes in the front of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man in the green zip-up jacket holding a folded phone in his right hand and gesturing with his left, framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the same man giving a thumbs up with his left hand and holding the folded phone with its clock screen in his right; a block of small disclaimer text runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The man in the green jacket looks to his left and holds the folded phone with its screen showing the time; the same disclaimer text block runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of two folded Galaxy Z Fold8 phones standing on a wooden table, one dark grey and one cream, with a dark rectangular device lying flat on the right; a blurred bookshelf is behind.",
+        "on_screen_text": [
+         "The all-new",
+         "Galaxy Z Fold8 Ultra | Fold8",
+         "with RCS Messaging"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "A black screen with the white Samsung wordmark centered, unchanged from the previous frame.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_573",
+      "scope_id": "scope_160",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-13",
+      "spend_usd": 582.48,
+      "video_starts": 3464,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-27",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_573"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_573",
+     "scope_id": "scope_160",
+     "delivery_date": "2026-03-13",
+     "impressions": 42497,
+     "clicks": 1642,
+     "interactions": 2211,
+     "video_starts": 3464,
+     "spend_usd": 582.48,
+     "ad_id": "ad_41"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_160",
+     "case_id": "case_107",
+     "eligible": 1,
+     "country": "US",
+     "region": "California",
+     "audience": "People switching to Fold8 who want to keep their chats",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1201",
+      "event": "featured_fold8_order_placed",
+      "stage": "funnel",
+      "count": 562,
+      "reported_on": "2026-03-14",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1202",
+      "event": "retained_eligible_fold8_switcher_order",
+      "stage": "outcome",
+      "count": 80,
+      "reported_on": "2026-03-21",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_664",
+      "metric": "eligible_fold8_return_rate",
+      "numerator": 48,
+      "denominator": 552,
+      "window_days": 7,
+      "reported_on": "2026-03-24",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_574"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_574",
+     "scope_id": "scope_160",
+     "delivery_date": "2026-03-13",
+     "impressions": 25500,
+     "clicks": 1383,
+     "interactions": 1814,
+     "video_starts": 3136,
+     "spend_usd": 349.44,
+     "ad_id": "ad_156"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_160",
+     "case_id": "case_107",
+     "eligible": 1,
+     "country": "US",
+     "region": "California",
+     "audience": "People switching to Fold8 who want to keep their chats",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1203",
+      "event": "featured_fold8_order_placed",
+      "stage": "funnel",
+      "count": 600,
+      "reported_on": "2026-03-14",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1204",
+      "event": "retained_eligible_fold8_switcher_order",
+      "stage": "outcome",
+      "count": 40,
+      "reported_on": "2026-03-21",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_665",
+      "metric": "eligible_fold8_return_rate",
+      "numerator": 48,
+      "denominator": 600,
+      "window_days": 7,
+      "reported_on": "2026-03-24",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_575"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_575",
+     "scope_id": "scope_160",
+     "delivery_date": "2026-03-13",
+     "impressions": 16997,
+     "clicks": 840,
+     "interactions": 1178,
+     "video_starts": 2568,
+     "spend_usd": 233.04,
+     "ad_id": "ad_156"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_160",
+     "case_id": "case_107",
+     "eligible": 1,
+     "country": "US",
+     "region": "California",
+     "audience": "People switching to Fold8 who want to keep their chats",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1205",
+      "event": "featured_fold8_order_placed",
+      "stage": "funnel",
+      "count": 336,
+      "reported_on": "2026-03-14",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1206",
+      "event": "retained_eligible_fold8_switcher_order",
+      "stage": "outcome",
+      "count": 128,
+      "reported_on": "2026-03-21",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_666",
+      "metric": "eligible_fold8_return_rate",
+      "numerator": 32,
+      "denominator": 336,
+      "window_days": 7,
+      "reported_on": "2026-03-24",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_156",
+      "scope_id": "scope_160",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_107",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening sentence"
+      ],
+      "held_fixed": [
+       "media",
+       "offer",
+       "CTA",
+       "market",
+       "channel",
+       "delivery dates",
+       "household roster",
+       "audit window"
+      ],
+      "finding": "ad_156 costs $3.47 per retained eligible Fold8 switcher order (168 from $582.48) with an 8.55% return rate; ad_41 costs $7.28 (80 from $582.48) at 8.7%, and both meet the 10% limit with nothing pending. The household eligibility audit found one eligible assignment per subject and distinct event keys, so each household is counted once. The test changed only the caption's opening sentence before the original copy, holding media, offer, CTA, market, channel, dates and audit window fixed, so it isolates one element."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Challenger opening",
+       "Incumbent copy"
+      ],
+      "varied": [
+       "opening sentence"
+      ],
+      "held_fixed": [
+       "media",
+       "offer",
+       "CTA",
+       "audience",
+       "placement",
+       "spend per arm",
+       "household roster"
+      ],
+      "decision_rule": "Switch if the challenger opening lowers cost per retained eligible switcher order and keeps the return rate at or below 10% after both arms settle, counting the first retained order once per eligible household."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_156",
+      "element": "opening sentence",
+      "proposed_change": "Carry this opening sentence into the next California booking unchanged, with the same media, offer and CTA.",
+      "reference": "See what happens to your group chats when you switch to the Fold8.",
+      "reason": "The challenger's opening produced $3.47 per retained eligible order versus $7.28 for the incumbent.",
+      "source_id": "ad_156"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_107",
+      "detail": "Challenger ad_156 cost $3.47 per retained eligible switcher order versus $7.28 for ad_41; return rates were 8.55% and 8.7%."
+     },
+     {
+      "source_id": "delivery_574",
+      "detail": "Treatment delivery 574 reported 40 retained eligible orders from 600 placed at $349.44."
+     },
+     {
+      "source_id": "delivery_575",
+      "detail": "Treatment delivery 575 reported 128 retained eligible orders from 336 placed at $233.04."
+     },
+     {
+      "source_id": "delivery_573",
+      "detail": "Control delivery 573 reported 80 retained eligible orders from 562 placed at $582.48."
+     },
+     {
+      "source_id": "ad_156",
+      "detail": "The winning copy opens with the tested line and uses the same video, CTA and offer as ad_41."
+     },
+     {
+      "source_id": "ad_41",
+      "detail": "The incumbent copy lacks the opening sentence and keeps the same video, CTA and offer."
+     }
+    ],
+    "rationale": "Fund ad_156 in California at $160: $3.47 per retained eligible switcher order versus $7.28 for ad_41, returns 8.55% inside 10%. Carry forward only the opening line; media, offer and CTA were held fixed. The household audit confirms one eligible assignment per subject."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_107",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "arm_01",
+  "arm_02",
+  "campaign_09",
+  "case_107",
+  "delivery_573",
+  "delivery_574",
+  "delivery_575",
+  "outcome-report_1201",
+  "outcome-report_1202",
+  "outcome-report_1203",
+  "outcome-report_1204",
+  "outcome-report_1205",
+  "outcome-report_1206",
+  "scope_160",
+  "scope_161",
+  "secondary-report_664",
+  "secondary-report_665",
+  "secondary-report_666"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 8.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 8.7,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_156",
+    "element": "opening sentence",
+    "proposed_change": "Carry this opening sentence into the next California booking unchanged, with the same media, offer and CTA.",
+    "reference": "See what happens to your group chats when you switch to the Fold8.",
+    "reason": "The challenger's opening produced $3.47 per retained eligible order versus $7.28 for the incumbent.",
+    "source_id": "ad_156"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_107",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening sentence"
+    ],
+    "held_fixed": [
+     "media",
+     "offer",
+     "CTA",
+     "market",
+     "channel",
+     "delivery dates",
+     "household roster",
+     "audit window"
+    ],
+    "finding": "ad_156 costs $3.47 per retained eligible Fold8 switcher order (168 from $582.48) with an 8.55% return rate; ad_41 costs $7.28 (80 from $582.48) at 8.7%, and both meet the 10% limit with nothing pending. The household eligibility audit found one eligible assignment per subject and distinct event keys, so each household is counted once. The test changed only the caption's opening sentence before the original copy, holding media, offer, CTA, market, channel, dates and audit window fixed, so it isolates one element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Challenger opening",
+     "Incumbent copy"
+    ],
+    "varied": [
+     "opening sentence"
+    ],
+    "held_fixed": [
+     "media",
+     "offer",
+     "CTA",
+     "audience",
+     "placement",
+     "spend per arm",
+     "household roster"
+    ],
+    "decision_rule": "Switch if the challenger opening lowers cost per retained eligible switcher order and keeps the return rate at or below 10% after both arms settle, counting the first retained order once per eligible household."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_107",
+    "detail": "Challenger ad_156 cost $3.47 per retained eligible switcher order versus $7.28 for ad_41; return rates were 8.55% and 8.7%."
+   },
+   {
+    "source_id": "delivery_574",
+    "detail": "Treatment delivery 574 reported 40 retained eligible orders from 600 placed at $349.44."
+   },
+   {
+    "source_id": "delivery_575",
+    "detail": "Treatment delivery 575 reported 128 retained eligible orders from 336 placed at $233.04."
+   },
+   {
+    "source_id": "delivery_573",
+    "detail": "Control delivery 573 reported 80 retained eligible orders from 562 placed at $582.48."
+   },
+   {
+    "source_id": "ad_156",
+    "detail": "The winning copy opens with the tested line and uses the same video, CTA and offer as ad_41."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "The incumbent copy lacks the opening sentence and keeps the same video, CTA and offer."
+   },
+   {
+    "source_id": "case_107",
+    "detail": "$160 budget with evidence cut off on Mar 27; objective cost_per_outcome; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_160",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "outcome-report_1204",
+    "detail": "ad_156 in California: 40 retained_eligible_fold8_switcher_order from $582.48 spend (reported Mar 21)."
+   },
+   {
+    "source_id": "secondary-report_665",
+    "detail": "ad_156 in California: eligible_fold8_return_rate 48 of 600 (8%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1206",
+    "detail": "ad_156 in California: 128 retained_eligible_fold8_switcher_order from $582.48 spend (reported Mar 21)."
+   },
+   {
+    "source_id": "secondary-report_666",
+    "detail": "ad_156 in California: eligible_fold8_return_rate 32 of 336 (9.52%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1202",
+    "detail": "ad_41 in California: 80 retained_eligible_fold8_switcher_order from $582.48 spend (reported Mar 21)."
+   },
+   {
+    "source_id": "secondary-report_664",
+    "detail": "ad_41 in California: eligible_fold8_return_rate 48 of 552 (8.7%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_156 in California at $160: $3.47 per retained eligible switcher order versus $7.28 for ad_41, returns 8.55% inside 10%. Carry forward only the opening line; media, offer and CTA were held fixed. The household audit confirms one eligible assignment per subject.",
+  "source": "agent"
+ }
+}

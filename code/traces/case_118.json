@@ -1,0 +1,278 @@
+{
+ "case_id": "case_118",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_81",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_118",
+  "delivery_885",
+  "delivery_886",
+  "outcome-report_1792",
+  "outcome-report_1793",
+  "scope_376",
+  "secondary-report_954",
+  "secondary-report_955"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 280,
+    "prompt_tokens": 6014,
+    "total_tokens": 6294,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 257,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1662
+   },
+   "latency_s": 1.465,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand. Budget $155. Candidates: ad_37 pending, ad_38 confirmed with primary $10.39, secondary 5.49% meets, pair cap $77. Baseline funds ad_38 at $77. Question: \"Can we commit the last $155 today? ... Require at least 8 confirmed outcomes before funding an unproven option.\"\n\nad_37 primary pending until 2026-11-09 (after deadline 11-08). So can't fund ad_37. ad_38 is confirmed with 10 outcomes ≥ 8. So fund ad_38 up to cap $77. Remaining $78 unallocated.\n\nWait \"the last $155 today\" - budget 155. ad_38 cap 77. So allocate 77, leave 78 unallocated. Same as baseline.\n\nBut check limit records - maybe there's signed terms. Let me check get_limits. Also the request mentions \"first completed eligible trade-in estimates\" - success event already defined. Let me fetch limits.\n\nAlso there may be creative recommendation? Request doesn't ask for creative edit or test. Completed comparisons empty. So comparisons [].\n\nLet me check limits to be sure.\n\nActually let me just call get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 476,
+    "prompt_tokens": 6426,
+    "total_tokens": 6902,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 89,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 154
+   },
+   "latency_s": 1.895,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No special terms. So plan: fund ad_38 at $77, leave $78 unallocated. ad_37 pending until 11-09, after deadline 11-08, can't fund.\n\nNo comparisons, no creative recs.\n\nLet me submit. Need baseline_deviation? Allocations same as baseline, so no deviation needed (only required when differ). Same.\n\nEvidence refs: limits ad-limit_81."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-04",
+    "limits": [
+     {
+      "limit_id": "ad-limit_81",
+      "scope_id": "scope_376",
+      "ad_id": "ad_38",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-03",
+      "reported_on": "2026-11-03",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_376",
+      "allocation_usd": 77.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_81",
+      "detail": "Approved ceiling of $77 on ad_38 in scope_376, in force from 2026-11-03."
+     },
+     {
+      "source_id": "outcome-report_1792",
+      "detail": "ad_38 confirmed 10 qualifying outcomes at $10.39 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_955",
+      "detail": "ad_38 invalid_estimate_rate 5.49% (5 of 91), within the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_1793",
+      "detail": "ad_37 primary result pending until 2026-11-09, after the 2026-11-08 deadline."
+     }
+    ],
+    "rationale": "Fund ad_38 in California at $77: $10.39 per completed trade-in estimate with 10 confirmed outcomes and a 5.49% invalid-estimate rate inside the 8% limit. It clears the 8-outcome bar and sits at its $77 cap, so $78 of the $155 stays unallocated. ad_37 is unproven, pending until Nov 9 after the deadline."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_81",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_118",
+  "delivery_885",
+  "delivery_886",
+  "outcome-report_1792",
+  "outcome-report_1793",
+  "scope_376",
+  "secondary-report_954",
+  "secondary-report_955"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "spend_usd": 103.95,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.19,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "spend_usd": 103.95,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.39,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_81",
+    "detail": "Approved ceiling of $77 on ad_38 in scope_376, in force from 2026-11-03."
+   },
+   {
+    "source_id": "outcome-report_1792",
+    "detail": "ad_38 confirmed 10 qualifying outcomes at $10.39 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_955",
+    "detail": "ad_38 invalid_estimate_rate 5.49% (5 of 91), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1793",
+    "detail": "ad_37 primary result pending until 2026-11-09, after the 2026-11-08 deadline."
+   },
+   {
+    "source_id": "case_118",
+    "detail": "$155 budget with evidence cut off on Nov 4; objective cost_per_outcome; invalid_estimate_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_376",
+    "detail": "Eligible California placement (Google Ads, google_display); scope cap none."
+   },
+   {
+    "source_id": "delivery_886",
+    "detail": "ad_38 delivery in California on Oct 24: $103.95 spend, 8840 impressions."
+   },
+   {
+    "source_id": "secondary-report_954",
+    "detail": "ad_37 in California: invalid_estimate_rate 6 of 97 (6.19%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_38 in California at $77: $10.39 per completed trade-in estimate with 10 confirmed outcomes and a 5.49% invalid-estimate rate inside the 8% limit. It clears the 8-outcome bar and sits at its $77 cap, so $78 of the $155 stays unallocated. ad_37 is unproven, pending until Nov 9 after the deadline.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,668 @@
+{
+ "case_id": "case_390",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_107",
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_390",
+  "delivery_1119",
+  "delivery_1120",
+  "outcome-report_2332",
+  "outcome-report_2333",
+  "scope_529",
+  "secondary-report_1188",
+  "secondary-report_1189"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 690,
+    "prompt_tokens": 6041,
+    "total_tokens": 6731,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 635,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1689
+   },
+   "latency_s": 3.302,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $150. Only one scope, two candidates. ad_117 pending until 2026-07-18 (after deadline), not fundable. ad_118 fundable, primary cost $7.46, secondary 8% within 10%, pair cap $75 (scope cap $150 but ad-limit_107 $75). So max allocation to ad_118 is $75.\n\nThe question: \"Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option.\"\n\nSo ad_117 has pending outcomes. The request requires at least 9 confirmed outcomes before funding an unproven option. ad_117 is unproven (pending, null outcomes) but even if unproven threshold were considered, it has pending primary result, can't fund.\n\nSo the plan: allocate $75 to ad_118 (within pair cap). The remaining $75 cannot be allocated because ad_117 pending until 2026-07-18 after deadline 2026-07-17, and ad_118 capped at $75.\n\nBaseline already allocates $75 to ad_118. So no deviation needed. Actually baseline is identical.\n\nWait, but \"commit the last $150 today\" - the budget is $150. Can we commit all? Only $75 supportable. The rest stays unallocated.\n\nLet me check limits to confirm no contribution terms needed. Objective is cost_per_outcome, not net value, so no compute_value needed. But let me fetch get_limits to check for any signed conditions. Also the request doesn't ask for a test proposal or creative edit. But let me check. The question: \"Can we commit the last $150 today?... wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option.\" No test, no creative.\n\nWait, but budget_usd is 150.0 while brief says total budget 570. The request budget is $150 (the last $150). Only one scope. So allocate.\n\nLet me check get_limits for limit reasons, and maybe get_creative not needed. Let me just call get_limits and get_ab_test? No completed comparisons. completed_comparisons empty. So no analyzed comparison.\n\nad_117 vs ad"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 753,
+    "prompt_tokens": 10444,
+    "total_tokens": 11197,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 390,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 3788
+   },
+   "latency_s": 3.458,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now I have the info. The request doesn't ask for a creative edit or test. So creative_recommendations = []. comparisons = [] (no completed comparisons, no test requested).\n\nWait — request says \"Can we commit the last $150 today?... wants a plan before the booking deadline.\" No test proposal. So comparisons empty.\n\nBudget $150, allocate $75 to ad_118 (pair cap $75). The rest unallocated.\n\nBut wait — let me reconsider the request. It asks about \"the last $150\". Only ad_118 is fundable at $75 cap. ad_117 pending until 2026-07-18, after deadline, and unproven (doesn't have 9 confirmed outcomes). So $75 unallocated.\n\nBaseline is identical ($75 ad_118). So no baseline_deviation required.\n\nLet me write the plan.\n\nRationale: Fund ad_118 California at $75 (cap), $7.46 per retained order from 11 confirmed outcomes, return rate 8.0% within 10%. Hold back $75: ad_117's primary is pending until Jul 18, after the Jul 17 deadline, and has no confirmed outcomes to meet the 9-outcome bar.\n\nEvidence refs: ad_118 creative, ad-limit_107 limit. Let me include the limit record.\n\nThe auto-added refs include request, outcome and secondary reports of funded pair, scopes, deliveries, live limits. I should add the ad_118 creative? Not strictly needed. I'll add limit record ad-limit_107, and maybe ad_117 pending. Let me add ad-limit_107 with detail.\n\nActually evidence_refs should be records I relied on beyond auto. The ad_117 pending is in candidates. I'll add ad-limit_107. Let me keep it minimal but meaningful.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-14",
+    "limits": [
+     {
+      "limit_id": "ad-limit_107",
+      "scope_id": "scope_529",
+      "ad_id": "ad_118",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-13",
+      "reported_on": "2026-07-13",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": {
+    "ad_id": "ad_118",
+    "brand": "JBL",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_25",
+    "ad_copy": "Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.",
+    "cta": "Shop now",
+    "media": [
+     {
+      "path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+      "kind": "video",
+      "duration_s": 53.939,
+      "summary": "A women's fitness/wellness brand ad told in a vlog/skit style. It opens with a woman running outdoors wearing a weighted vest with earphones in, captioning that she signed up for a 5K with her runner sister but accidentally joined a training camp. The action moves into a hotel room where her sister convinces her, then they get ready with the vest and blue earbuds, and the video cuts through a DJ set, a group fun run on city streets, a dog walk, on-lookers cheering, and ends with the two women taking a selfie at a crowded finish-line/after-party with JBL branding, a DJ booth, and a beaded-bracelet craft station.",
+      "captions_or_sound_labels": [
+       "Signed up for a 5K with my runner sister...accidentally joined training camp",
+       "...her two seconds later"
+      ],
+      "notable_details": [
+       "Caption text stays on screen from 0.25 s to 4.25 s reading 'Signed up for a 5K with my runner sister...accidentally joined training camp'.",
+       "Blue wireless earbuds are shown in hand and in ears around 18-22 s.",
+       "A blue earbud charging case is held out at about 20 s.",
+       "Black weighted vest is worn by both women in different scenes.",
+       "DJ equipment labeled Pioneer DJ and a white JBL cap appear around 44 s.",
+       "Outdoor event signage includes tents labeled SALTY around 40 s.",
+       "A golden retriever is walked across a street at about 32 s.",
+       "Bracelet-making station with colorful beads appears from about 48 s.",
+       "JBL-branded red structure visible in the final after-party shots."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A smiling woman in a pink sports bra and pink leggings runs outdoors toward the camera in a residential street, wearing a black weighted vest with straps and white earphones. Trees and houses behind her.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.04,
+        "at": "00:01",
+        "shows": "Same woman continues running, holding a phone in her right hand and the vest strap with her left; pink bra, pink leggings, black vest visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.2,
+        "at": "00:02.2",
+        "shows": "The running woman passes a tree with bright yellow autumn leaves; she still wears the vest and pink outfit.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.46,
+        "at": "00:02.5",
+        "shows": "Side view of the same woman running past the yellow tree, black vest straps across her chest, pink leggings.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.82,
+        "at": "00:03.8",
+        "shows": "The woman, still running, holds her phone up near her chest; a blue earbud is visible in her ear; suburban houses behind.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The woman runs on a sunny suburban street, looking toward the camera; cell phone in hand, vest and earphones visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Indoor hotel room: a woman in a dark zip-up long-sleeve top and dark leggings stands by a bed with hands clasped near her face; a second woman in a mauve top is in the background by a door.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.3,
+        "at": "00:07.3",
+        "shows": "Same hotel room scene; woman in black top clasps hands; the mauve-clad woman in background is partly obscured.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Woman in black top gestures with both hands, smiling, toward the camera; the mauve-clad woman behind is looking at her phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The woman in black is close to the camera with hands clasped in a pleading gesture; the other woman behind raises one arm and holds a phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close side view of the woman in black facing the mauve-clad woman, who waves a hand and holds a phone; a folded black-and-white garment lies on the bed.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The woman in mauve stands in front of a wooden door, buckling the black weighted vest over her pink sports bra.",
+        "on_screen_text": [
+         "...her two seconds later"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Woman in black zip-up top stands beside a bed with a wooden headboard against a teal wall, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Both women side by side: left in mauve top holding a small blue case, right in black top touching her ear with a blue earbud visible.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "The left woman holds out an open blue earbud charging case; the right woman holds up a blue wireless earbud near her face.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Both women pose smiling, left arm over the other's shoulder; the right woman wears the black vest/leggings and raises an arm; both have blue earbuds in.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Close-up of a DJ's hands adjusting knobs on a Pioneer DJ mixer/controller labeled BREAKAWAY, with cables coiled below.",
+        "on_screen_text": [
+         "BREAKAWAY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Selfie-style running shot on a suburban road; the woman in black runs toward the camera while her sister in mauve and vest runs alongside; trees and mountains in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The woman in black laughs while running toward the camera on a sunny street with houses and bushes.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "Wide shot of a city street with many runners and walkers in athletic wear crossing near traffic lights; mountains in the distance.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.36,
+        "at": "00:32.4",
+        "shows": "Crowd of runners on a road crosswalk, one person walking a golden retriever; street signs and mountains visible.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 33.81,
+        "at": "00:33.8",
+        "shows": "Side profile of the woman in mauve and black vest, blue earbud in ear, raising one hand in a peace sign on a street corner.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "Same woman in profile holding a phone to her ear/mouth, wearing the weighted vest and a blue earbud.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 35.2,
+        "at": "00:35.2",
+        "shows": "Low-angle shot looking up at the woman in black smiling with a green street sign and light pole against a blue sky.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "Ground-level view of a small fluffy dog on a leash walking on a sidewalk, with a person's leg and white sneaker in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "Shadows of two people walking with raised arms cast on pavement.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The woman in black gives two thumbs up in a crowded outdoor finish-line area with tents (one labeled SALTY) and other people in athletic gear.",
+        "on_screen_text": [
+         "SALTY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The woman in mauve and weighted vest runs toward the camera with arms out for a high-five; a first-person hand is raised near the lens; other runners in a parking lot behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "DJ booth close-up with a Pioneer DJ controller, a microphone, and a white JBL cap in the foreground on a table.",
+        "on_screen_text": [
+         "Pioneer DJ",
+         "JBL"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.25,
+        "at": "00:46.2",
+        "shows": "Selfie of the two women smiling, arms around each other, in a crowded outdoor venue with a wooden fence and metal pergola; others in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 48.25,
+        "at": "00:48.2",
+        "shows": "Overhead view of hands picking beaded bracelets from white and orange bins on a table at what appears to be a craft station.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 50.25,
+        "at": "00:50.2",
+        "shows": "A woman with a white visor and high bun leans over a divided plastic tray of colorful charms and beads, selecting one; bins of bracelets nearby.",
+        "on_screen_text": [
+         "C"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 52.25,
+        "at": "00:52.2",
+        "shows": "A hand makes a pinching/OK gesture in front of the camera; in the background people stand around a DJ table under a pergola with a red JBL-branded structure and a speaker labeled BREAKAWAY.",
+        "on_screen_text": [
+         "JBL",
+         "BREAKAWAY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 53.79,
+        "at": "00:53.8",
+        "shows": "The two women embrace and smile for a selfie at the outdoor after-party, with JBL-red structure, pergola, and crowd behind them.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1120",
+      "scope_id": "scope_529",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-07-03",
+      "spend_usd": 82.11,
+      "video_starts": 1794,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_529",
+      "allocation_usd": 75.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_107",
+      "detail": "Live ceiling for ad_118 is $75, capping the funded pair at $75 against the $150 scope cap."
+     },
+     {
+      "source_id": "ad_118",
+      "detail": "ad_118 has 11 confirmed retained orders, clearing the 9-outcome bar at $7.46 per outcome."
+     },
+     {
+      "source_id": "ad_117",
+      "detail": "ad_117 primary result is pending until 2026-07-18, after the Jul 17 deadline, and has no confirmed outcomes."
+     }
+    ],
+    "rationale": "Fund ad_118 in California at $75, its live cap: $7.46 per retained Soundgear Clips order from 11 confirmed outcomes, return rate 8.0% within the 10% limit and clear of the 9-outcome bar. The other $75 stays unallocated: ad_117 has no confirmed outcomes and its result settles Jul 18, after the Jul 17 deadline. A confirmed ad_117 result before the deadline would free the remainder."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_107",
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_390",
+  "delivery_1119",
+  "delivery_1120",
+  "outcome-report_2332",
+  "outcome-report_2333",
+  "scope_529",
+  "secondary-report_1188",
+  "secondary-report_1189"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "allocation_usd": 75.0
+   }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "spend_usd": 82.11,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "spend_usd": 82.11,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_107",
+    "detail": "Live ceiling for ad_118 is $75, capping the funded pair at $75 against the $150 scope cap."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "ad_118 has 11 confirmed retained orders, clearing the 9-outcome bar at $7.46 per outcome."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "ad_117 primary result is pending until 2026-07-18, after the Jul 17 deadline, and has no confirmed outcomes."
+   },
+   {
+    "source_id": "case_390",
+    "detail": "$150 budget with evidence cut off on Jul 14; objective cost_per_outcome; eligible_soundgear_clips_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_529",
+    "detail": "Eligible California placement (Instagram, instagram_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_1120",
+    "detail": "ad_118 delivery in California on Jul 3: $82.11 spend, 5299 impressions."
+   },
+   {
+    "source_id": "outcome-report_2332",
+    "detail": "ad_118 in California: 11 retained_eligible_soundgear_clips_order from $82.11 spend (reported Jul 10)."
+   },
+   {
+    "source_id": "secondary-report_1189",
+    "detail": "ad_118 in California: eligible_soundgear_clips_return_rate 4 of 50 (8%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2333",
+    "detail": "ad_117 in California: retained_eligible_soundgear_clips_order still pending at the cutoff; settles Jul 18."
+   },
+   {
+    "source_id": "secondary-report_1188",
+    "detail": "ad_117 in California: eligible_soundgear_clips_return_rate 3 of 42 (7.14%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_118 in California at $75, its live cap: $7.46 per retained Soundgear Clips order from 11 confirmed outcomes, return rate 8.0% within the 10% limit and clear of the 9-outcome bar. The other $75 stays unallocated: ad_117 has no confirmed outcomes and its result settles Jul 18, after the Jul 17 deadline. A confirmed ad_117 result before the deadline would free the remainder.",
+  "source": "agent"
+ }
+}

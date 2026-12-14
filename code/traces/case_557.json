@@ -1,0 +1,317 @@
+{
+ "case_id": "case_557",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_429",
+  "ad-limit_430",
+  "ad-limit_431",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_557",
+  "delivery_1864",
+  "delivery_1865",
+  "outcome-report_3919",
+  "outcome-report_3921",
+  "scope_1017",
+  "scope_1018",
+  "secondary-report_1933",
+  "secondary-report_1934"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 344,
+    "prompt_tokens": 6200,
+    "total_tokens": 6544,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 321,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1848
+   },
+   "latency_s": 2.096,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget 125. Two candidates.\n\nad_50 scope_1017: pair_cap 0 (live limit max_spend 0). So cannot fund.\nad_51 scope_1018: pair_cap 62, fundable, net value 4232.93, secondary 5.56% within limit. Fund $62.\n\nBaseline same. So allocations = baseline. Need to check limit records maybe. The request mentions \"net contribution from retained eligible playsets\" — contribution terms? Let me check limits. But compute_value: contribution from question? outcome_value_usd 26.0, incentive null. The candidates' primary is already net_value confirmed. Should I recompute? The objective is net_value. The request says \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\" No reservation price. The candidates already have net_value computed. I think we use as is. But maybe limit reasons carry signed contribution terms. Let me check get_limits and maybe creative since request asks creative? The question doesn't explicitly ask for creative edit or test. It just asks which spend to use. So creative_recommendations = [].\n\nBut rule: \"Call compute_value for every pair you compare on net value when the contribution comes from the question or from limit reasons.\" outcome_value_usd = 26.0 in request. The candidates already have net_value. Hmm. But maybe the contribution comes from question. Let me check limits to see if there are signed terms.\n\nLet me call get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 479,
+    "prompt_tokens": 7025,
+    "total_tokens": 7504,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 191,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 497
+   },
+   "latency_s": 2.366,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms. Net value already in candidates. ad_50 cap 0, can't fund. ad_51 fund 62.\n\nThe request doesn't ask for test or creative. So comparisons [], creative []. But do we need compute_value? The net_value is already computed and confirmed in candidates. No contribution terms in limits. I'll use candidate value.\n\nActually rule 2: fund pair only when primary confirmed and secondary within limit. ad_51 qualifies. Net value positive 4232.93.\n\nBaseline same so no baseline_deviation needed.\n\nLet me submit. Evidence refs: include outcome-report_3921, secondary-report_1934? Code auto adds outcome/secondary reports of compared pairs. I'll add limit records maybe. Let me add ad-limit_429 detail (0 cap blocks ad_50) and ad-limit_430 upcoming not in force. And ad-limit_431.\n\nSubmitting."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_428",
+      "scope_id": "scope_1017",
+      "ad_id": "ad_50",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-11",
+      "reported_on": "2026-12-11",
+      "reason": "Provisional allocation before review of playset SKU stock before the gift-delivery promise.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_429",
+      "scope_id": "scope_1017",
+      "ad_id": "ad_50",
+      "max_spend_usd": 0.0,
+      "remaining_capacity": 0,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_430",
+      "scope_id": "scope_1017",
+      "ad_id": "ad_50",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-21",
+      "reported_on": "2026-12-17",
+      "reason": "Next release for playset SKU stock before the gift-delivery promise.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_431",
+      "scope_id": "scope_1018",
+      "ad_id": "ad_51",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1018",
+      "allocation_usd": 62.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_431",
+      "detail": "Approved local backup capacity caps ad_51 at $62."
+     },
+     {
+      "source_id": "ad-limit_429",
+      "detail": "Updated operations approval leaves ad_50 at $0 remaining capacity, so it cannot be funded."
+     },
+     {
+      "source_id": "ad-limit_430",
+      "detail": "The $125 release for ad_50 is effective 2026-12-21, after the cutoff, so it does not apply today."
+     }
+    ],
+    "rationale": "Fund ad_51 in the Midwest at $62: $4,232.93 net value from 208 outcomes and a 5.56% late gift delivery rate, inside the 8% limit. Hold the remaining $63 back: ad_50's live limit is $0 and its next $125 release only starts 2026-12-21."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_428",
+  "ad-limit_429",
+  "ad-limit_430",
+  "ad-limit_431",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_557",
+  "delivery_1864",
+  "delivery_1865",
+  "outcome-report_3919",
+  "outcome-report_3921",
+  "scope_1017",
+  "scope_1018",
+  "secondary-report_1933",
+  "secondary-report_1934"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1018"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1017"
+    },
+    "spend_usd": 1175.07,
+    "qualifying_outcomes": 286,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 6260.93,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.19,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1018"
+    },
+    "spend_usd": 1175.07,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4232.93,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_431",
+    "detail": "Approved local backup capacity caps ad_51 at $62."
+   },
+   {
+    "source_id": "ad-limit_429",
+    "detail": "Updated operations approval leaves ad_50 at $0 remaining capacity, so it cannot be funded."
+   },
+   {
+    "source_id": "ad-limit_430",
+    "detail": "The $125 release for ad_50 is effective 2026-12-21, after the cutoff, so it does not apply today."
+   },
+   {
+    "source_id": "case_557",
+    "detail": "$125 budget with evidence cut off on Dec 17; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1018",
+    "detail": "Eligible Midwest placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1865",
+    "detail": "ad_51 delivery in Midwest on Dec 3: $1,175.07 spend, 90127 impressions."
+   },
+   {
+    "source_id": "outcome-report_3921",
+    "detail": "ad_51 in Midwest: 208 retained_eligible_playset_order from $1,175.07 spend (reported Dec 10)."
+   },
+   {
+    "source_id": "secondary-report_1934",
+    "detail": "ad_51 in Midwest: late_gift_delivery_rate 31 of 558 (5.56%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3919",
+    "detail": "ad_50 in Northeast: 286 retained_eligible_playset_order from $1,175.07 spend (reported Dec 10)."
+   },
+   {
+    "source_id": "secondary-report_1933",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 35 of 675 (5.19%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_51 in the Midwest at $62: $4,232.93 net value from 208 outcomes and a 5.56% late gift delivery rate, inside the 8% limit. Hold the remaining $63 back: ad_50's live limit is $0 and its next $125 release only starts 2026-12-21.",
+  "source": "agent"
+ }
+}

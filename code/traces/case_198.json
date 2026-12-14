@@ -1,0 +1,329 @@
+{
+ "case_id": "case_198",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_198",
+  "delivery_2079",
+  "delivery_2080",
+  "delivery_2082",
+  "outcome-report_4368",
+  "outcome-report_4370",
+  "scope_1166",
+  "scope_1167",
+  "scope_1168",
+  "secondary-report_2131",
+  "secondary-report_2132"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 338,
+    "prompt_tokens": 6134,
+    "total_tokens": 6472,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 279,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1782
+   },
+   "latency_s": 1.804,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. There's a \"past campaign report looks stronger. Does it give us a usable benchmark for this client\" and \"Use delivery_2082 as the reference extract for this review.\" So I need to look at delivery_2082. The request asks about benchmark and where to spend.\n\nLet me gather data. Budget $160. Two candidates ad_81 and ad_82 in scope_1167 (Atlanta). ad_81 $3.99, ad_82 $4.92. Baseline funds ad_81 at $160.\n\nBut the question mentions a past campaign report, delivery_2082. Let me get it. Also get_creative? The request doesn't ask for a creative edit explicitly. Actually \"recommend a creative edit\" no. Let me focus.\n\nLet me get delivery_2082 and limits.\n\nAlso check if there's a completed comparison — none. So comparisons = []? The request doesn't ask to propose a test. It asks about benchmark usability and where to spend. Maybe no test.\n\nLet me call get_delivery(2082), get_limits(), maybe get_peer_ads (peer_ad_ids empty). Let's get delivery first.\n\nAlso the reference extract delivery_2082 might be a peer/other campaign with different measurement window - need to judge benchmark comparability.\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2034,
+    "prompt_tokens": 6885,
+    "total_tokens": 8919,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1710,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 485
+   },
+   "latency_s": 7.733,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now, delivery_2082 is ad_81 in scope_1166 (Atlanta), which is NOT eligible (eligible=0). It's a past campaign report from June 3. It shows funnel events: landing_engaged_session 240, landing_page_session 9750. It doesn't show qualifying outcomes, spend $1185.9. No secondary metrics. Also measurement window has partial final day. So it's not a usable benchmark: ineligible scope, no qualifying outcome data, no substitution metric, different measurement window, partial export.\n\nWait — the question: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2082 as the reference extract for this review.\"\n\nSo delivery_2082 is the reference extract. It's ad_81 in scope_1166, which is ineligible (eligible=0). So can't fund it. It also lacks qualifying outcome. So benchmark not usable.\n\nNow for spend: candidates ad_81 and ad_82 both in scope_1167, eligible. ad_81 $3.99 confirmed, substitution 6.25% <=10%. ad_82 $4.92 confirmed, 7.94% <=10%. Budget $160, scope cap $160 shared. So both share scope_1167 cap $160. Baseline: fund ad_81 at full $160. That's optimal by cost per outcome (lower is better). So keep baseline.\n\nWait — but can we allocate $160 to ad_81? Scope cap is $160 shared. Pair cap $160. Budget $160. Yes.\n\nSo allocations: ad_81 scope_1167 $160. Baseline unchanged, so no baseline_deviation needed.\n\nNow, does the request ask for a creative edit or test? \"Does it give us a usable benchmark for this client, and where should we spend\" — no test, no creative edit. So comparisons = [], creative_recommendations = [].\n\nBut wait, let me consider \"reference extract for this review\" — using delivery_2082 as reference. The past report \"looks stronger\" — maybe it shows lower cost per something. But it's a different scope (ineligible) and lacks qualifying outcome.\n\nLet me verify by checking creative? Not needed. Peer ads empty.\n\nActually the request might want a benchmark "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2082"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2082",
+     "scope_id": "scope_1166",
+     "delivery_date": "2026-06-03",
+     "impressions": 105795,
+     "clicks": 2880,
+     "interactions": 5325,
+     "video_starts": 30495,
+     "spend_usd": 1185.9,
+     "ad_id": "ad_81"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1166",
+     "case_id": "case_198",
+     "eligible": 0,
+     "country": "US",
+     "region": "Atlanta",
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4374",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 240,
+      "reported_on": "2026-06-04",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-05-28 through 2026-06-03."
+     },
+     {
+      "report_id": "outcome-report_4375",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 9750,
+      "reported_on": "2026-06-04",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-05",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1167",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2082",
+      "detail": "Reference extract is ad_81 in ineligible scope_1166, $1,185.90 on funnel sessions only, no fulfilled-order count."
+     },
+     {
+      "source_id": "outcome-report_4375",
+      "detail": "9,750 landing_page_session, final day a partial export."
+     },
+     {
+      "source_id": "outcome-report_4374",
+      "detail": "240 engaged sessions reported 2026-06-04, not a qualifying grocery order."
+     }
+    ],
+    "rationale": "Fund ad_81 in Atlanta at $160: $3.99 per fulfilled first grocery order (315 outcomes), 6.25% substitution within the 10% limit. delivery_2082 is no benchmark: ineligible scope_1166, funnel sessions only, no fulfilled orders or substitution. A cheaper confirmed order cost would change the pick."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_198",
+  "delivery_2079",
+  "delivery_2080",
+  "delivery_2082",
+  "outcome-report_4368",
+  "outcome-report_4370",
+  "outcome-report_4374",
+  "outcome-report_4375",
+  "scope_1166",
+  "scope_1167",
+  "scope_1168",
+  "secondary-report_2131",
+  "secondary-report_2132"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 315,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.99,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 255,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.94,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2082",
+    "detail": "Reference extract is ad_81 in ineligible scope_1166, $1,185.90 on funnel sessions only, no fulfilled-order count."
+   },
+   {
+    "source_id": "outcome-report_4375",
+    "detail": "9,750 landing_page_session, final day a partial export."
+   },
+   {
+    "source_id": "outcome-report_4374",
+    "detail": "240 engaged sessions reported 2026-06-04, not a qualifying grocery order."
+   },
+   {
+    "source_id": "case_198",
+    "detail": "$160 budget with evidence cut off on Jul 5; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1167",
+    "detail": "Eligible Atlanta placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_2079",
+    "detail": "ad_81 delivery in Atlanta on Jun 24: $1,255.65 spend, 98595 impressions."
+   },
+   {
+    "source_id": "outcome-report_4368",
+    "detail": "ad_81 in Atlanta: 315 fulfilled_eligible_first_grocery_order from $1,255.65 spend (reported Jun 28)."
+   },
+   {
+    "source_id": "secondary-report_2131",
+    "detail": "ad_81 in Atlanta: substitution_rate 30 of 480 (6.25%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4370",
+    "detail": "ad_82 in Atlanta: 255 fulfilled_eligible_first_grocery_order from $1,255.65 spend (reported Jun 28)."
+   },
+   {
+    "source_id": "secondary-report_2132",
+    "detail": "ad_82 in Atlanta: substitution_rate 75 of 945 (7.94%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta at $160: $3.99 per fulfilled first grocery order (315 outcomes), 6.25% substitution within the 10% limit. delivery_2082 is no benchmark: ineligible scope_1166, funnel sessions only, no fulfilled orders or substitution. A cheaper confirmed order cost would change the pick.",
+  "source": "agent"
+ }
+}

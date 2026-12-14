@@ -1,0 +1,1412 @@
+{
+ "case_id": "case_126",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_126",
+  "ad-limit_807",
+  "ad-limit_808",
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "arm_01",
+  "arm_02",
+  "campaign_24",
+  "case_126",
+  "delivery_2015",
+  "delivery_2016",
+  "outcome-report_5230",
+  "outcome-report_5231",
+  "scope_1120",
+  "scope_1121",
+  "secondary-report_2077",
+  "secondary-report_2078"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 148,
+    "prompt_tokens": 6377,
+    "total_tokens": 6525,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 26,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2025
+   },
+   "latency_s": 0.838,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me fetch the needed records: A/B test, creative for ad_199 and ad_198, limits, deliveries maybe."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5861,
+    "prompt_tokens": 14330,
+    "total_tokens": 20191,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4902,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 7930
+   },
+   "latency_s": 24.016,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now analyze. Both ads share same asset (same media path), same copy, same CTA. What differed between arms? The changed element: \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"\n\nLook at delivery segments: ad_199's delivery_2015 segments cover 0.0–5.2 s (opening problem + prompt typed). ad_198's delivery_2016 segments cover 6.3–11.5 s (app UI + headline). So the comparison actually tested which portion of the same master ran — the \"portion that actually ran\". The two arms ran different windows of the same video. Ad_199 ran the opening group-chat problem + prompt; ad_198 ran the app UI + results. Wait, segments reported are just windows measured, not necessarily \"ran only that portion\". But the request says \"The edits came from the same master, so check the portion that actually ran and the current handoff.\"\n\nHmm. The signed handoff (ad-limit_807/808) requires: \"The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.\" Both variants use the same master which opens on the group chat (00:00.5). So the signed handoff is satisfied by the same asset. Also \"Apply the limit to the footage that actually played in this placement.\"\n\nThe delivery segment windows differ: ad_199 delivery reported segments 00:00–00:05.2 (group chat and prompt), ad_198 reported 00:06.3–00:11.5 (app + headline). So the \"portion that actually ran\" differed: arm_01 (ad_198) ran the results portion; arm_02 (ad_199) ran the opening/prompt portion. But ad_199 has better cost per outcome (15.13 vs 20.56) and better secondary (6.45% vs 7.35%). Both fundable, tied? No, different values; ad_199 is cheaper, so it's the winner. But which is \"rollout-ready\"? The signed handoff requires the original group-chat problem visible before introducing build workflow — the master opens on group chat, so both satisfy. But the preliminary slot spec (ad-limit_803, 805) says viewers must see "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_126"
+   },
+   "result": {
+    "comparison_id": "ab-test_126",
+    "reported_on": "2026-02-05",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2016"
+      ],
+      "ad_id": "ad_198",
+      "scope_ids": [
+       "scope_1120"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2016 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 801.9,
+      "qualifying_outcomes": 39,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 20.56,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "post_publish_verification_failure_rate",
+       "unit": "percent",
+       "value": 7.35,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       45,
+       612
+      ],
+      "report_ids": [
+       "outcome-report_5231",
+       "secondary-report_2078"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2015"
+      ],
+      "ad_id": "ad_199",
+      "scope_ids": [
+       "scope_1120"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2015 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 801.9,
+      "qualifying_outcomes": 53,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 15.13,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "post_publish_verification_failure_rate",
+       "unit": "percent",
+       "value": 6.45,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       36,
+       558
+      ],
+      "report_ids": [
+       "outcome-report_5230",
+       "secondary-report_2077"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result": {
+    "ad_id": "ad_199",
+    "brand": "Lovable",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_24",
+    "ad_copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens on a group chat about shift swaps, overlaid with the question 'Still sorting shifts in the group chat?'. A text prompt is then typed out asking to create a shared shift schedule with attendance and leave, which transitions into a scheduling app UI with a weekly shift table and time-off approval. The app screen is then captioned 'One schedule the whole team can see', before ending on a black card reading 'Build what you need with Lovable'.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Group chat card is labeled 'Damson & Rye crew · 10' and shows three staff messages about covering a Thursday close, running late, and being off Fri–Mon.",
+       "The prompt is typed progressively across frames: 'Create a shared sh' (2.25 s) → 'Create a shared shift sched' (2.68 s) → '...with atten' (3.37 s) → '...with attendance and leave' (4.45 s).",
+       "The scheduling app UI first appears at 6.25 s with a 'This week' grid for Thu, Nov 12 to Sun, Nov 15.",
+       "An approve action is shown: initially '1 request' with Decline/Approve buttons, later 'All caught up' with 'Approved' at 8.98 s.",
+       "Priya Nair's Friday–Sunday cells change to 'Off / Leave' at 8.98 s.",
+       "'Check in' status counters change from '1 of 2 in' to '2 of 2 in' between 6.25 s and 8.25 s.",
+       "Headline 'One schedule the whole team can see' appears at 10.25 s over the app screen and alone at 12.25 s.",
+       "End card at 14.25 s and 14.87 s reads 'Build what you need with Lovable' with a gradient heart logo."
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "Dark gradient background with white headline above a mock group chat card labeled 'Damson & Rye crew · 10' containing three messages from Maya, Sam and Priya.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Damson & Rye crew · 10",
+         "Maya",
+         "Anyone take my Thu close?",
+         "Sam",
+         "Running 10 late",
+         "Priya",
+         "Off Fri–Mon?"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same group chat card with the headline, slightly blurred/softened as the frame transitions.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Damson & Rye crew · 10",
+         "Maya",
+         "Anyone take my Thu close?",
+         "Sam",
+         "Running 10 late",
+         "Priya",
+         "Off Fri–Mon?"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "The chat card is replaced by a dark text input box with a typed line beginning 'Create a shared sh' and a cursor; headline remains above.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared sh"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The text input continues filling in: 'Create a shared shift sched' with cursor; headline unchanged.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared shift sched"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.37,
+        "at": "00:03.4",
+        "shows": "Input box now wraps to two lines: 'Create a shared shift schedule with atten' with cursor.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared shift schedule with atten"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Completed prompt reads 'Create a shared shift schedule with attendance and leave'; a mouse cursor appears near the send arrow.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared shift schedule with attendance and leave"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A shift scheduling app screen appears: header 'Damson & Rye' with 'Shifts' tab and 'Shared with 10' avatars, title 'This week' with date range, a weekly grid of crew rows and shift cells, and a 'Time off' request from Priya Nair with Decline and Approve buttons.",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Shift lead",
+         "Leo Ramos",
+         "Barista",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Front of house",
+         "3-10p",
+         "Close",
+         "6a-1p",
+         "Open",
+         "10a-4p",
+         "Mid",
+         "9a-3p",
+         "6a-1p",
+         "7a-2p",
+         "10a-4p",
+         "Today",
+         "1 of 2 in",
+         "In 5:58a",
+         "Check in",
+         "Time off",
+         "1 request",
+         "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+         "Decline",
+         "Approve"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.13,
+        "at": "00:07.1",
+        "shows": "Same scheduling app view; a mouse cursor hovers over a shift cell on Friday (Leo Ramos row).",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Shift lead",
+         "Leo Ramos",
+         "Barista",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Front of house",
+         "3-10p",
+         "Close",
+         "6a-1p",
+         "Open",
+         "10a-4p",
+         "Mid",
+         "9a-3p",
+         "6a-1p",
+         "7a-2p",
+         "10a-4p",
+         "Today",
+         "1 of 2 in",
+         "In 5:58a",
+         "Check in",
+         "Time off",
+         "1 request",
+         "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+         "Decline",
+         "Approve"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Same app view; the 'Today' panel now shows '2 of 2 in' and Sam Whitfield marked 'In 9:10a'.",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Today",
+         "2 of 2 in",
+         "In 5:58a",
+         "In 9:10a",
+         "Check in",
+         "Time off",
+         "1 request",
+         "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+         "Decline",
+         "Approve"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.98,
+        "at": "00:08.0",
+        "shows": "Same app view with Priya Nair's Friday through Sunday cells changed to 'Off / Leave' and the Time off panel reading 'All caught up' with an 'Approved' indicator.",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Off",
+         "Leave",
+         "Today",
+         "2 of 2 in",
+         "In 5:58a",
+         "In 9:10a",
+         "Time off",
+         "All caught up",
+         "Approved"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The app screen shifts down and a white headline 'One schedule the whole team can see' appears above it.",
+        "on_screen_text": [
+         "One schedule the whole team can see",
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Off",
+         "Leave",
+         "Approved"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.75,
+        "at": "00:10.8",
+        "shows": "Same composition as the previous frame: headline above the scheduling app screen.",
+        "on_screen_text": [
+         "One schedule the whole team can see",
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Off",
+         "Leave",
+         "Approved"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "The app screen is mostly gone or fading at the bottom of the frame; the headline 'One schedule the whole team can see' remains centered on the dark gradient background.",
+        "on_screen_text": [
+         "One schedule the whole team can see"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black end card with centered white text and a gradient heart logo followed by the brand name 'Lovable'.",
+        "on_screen_text": [
+         "Build what you need with",
+         "Lovable"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Same black end card held on screen: 'Build what you need with Lovable' and the heart logo.",
+        "on_screen_text": [
+         "Build what you need with",
+         "Lovable"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2015",
+      "scope_id": "scope_1120",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2025-10-07",
+      "spend_usd": 801.9,
+      "video_starts": 13099,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_546",
+        "start_s": 0.0,
+        "end_s": 1.663,
+        "window": "00:00–00:01.7",
+        "playbacks_at_start": 13099,
+        "playbacks_at_end": 10348,
+        "retained_pct": 79.0,
+        "cta_clicks": 39,
+        "cta_clicks_per_100_playbacks": 0.3,
+        "reported_on": "2026-02-05",
+        "frames_at": [
+         "00:00.5",
+         "00:00.8"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_547",
+        "start_s": 1.663,
+        "end_s": 3.691,
+        "window": "00:01.7–00:03.7",
+        "playbacks_at_start": 10348,
+        "playbacks_at_end": 8121,
+        "retained_pct": 78.48,
+        "cta_clicks": 66,
+        "cta_clicks_per_100_playbacks": 0.64,
+        "reported_on": "2026-02-05",
+        "frames_at": [
+         "00:02.2",
+         "00:02.7",
+         "00:03.4"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_548",
+        "start_s": 3.691,
+        "end_s": 5.2,
+        "window": "00:03.7–00:05.2",
+        "playbacks_at_start": 8121,
+        "playbacks_at_end": 7204,
+        "retained_pct": 88.71,
+        "cta_clicks": 52,
+        "cta_clicks_per_100_playbacks": 0.64,
+        "reported_on": "2026-02-05",
+        "frames_at": [
+         "00:04.5"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result": {
+    "ad_id": "ad_198",
+    "brand": "Lovable",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_24",
+    "ad_copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens on a group chat about shift swaps, overlaid with the question 'Still sorting shifts in the group chat?'. A text prompt is then typed out asking to create a shared shift schedule with attendance and leave, which transitions into a scheduling app UI with a weekly shift table and time-off approval. The app screen is then captioned 'One schedule the whole team can see', before ending on a black card reading 'Build what you need with Lovable'.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Group chat card is labeled 'Damson & Rye crew · 10' and shows three staff messages about covering a Thursday close, running late, and being off Fri–Mon.",
+       "The prompt is typed progressively across frames: 'Create a shared sh' (2.25 s) → 'Create a shared shift sched' (2.68 s) → '...with atten' (3.37 s) → '...with attendance and leave' (4.45 s).",
+       "The scheduling app UI first appears at 6.25 s with a 'This week' grid for Thu, Nov 12 to Sun, Nov 15.",
+       "An approve action is shown: initially '1 request' with Decline/Approve buttons, later 'All caught up' with 'Approved' at 8.98 s.",
+       "Priya Nair's Friday–Sunday cells change to 'Off / Leave' at 8.98 s.",
+       "'Check in' status counters change from '1 of 2 in' to '2 of 2 in' between 6.25 s and 8.25 s.",
+       "Headline 'One schedule the whole team can see' appears at 10.25 s over the app screen and alone at 12.25 s.",
+       "End card at 14.25 s and 14.87 s reads 'Build what you need with Lovable' with a gradient heart logo."
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "Dark gradient background with white headline above a mock group chat card labeled 'Damson & Rye crew · 10' containing three messages from Maya, Sam and Priya.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Damson & Rye crew · 10",
+         "Maya",
+         "Anyone take my Thu close?",
+         "Sam",
+         "Running 10 late",
+         "Priya",
+         "Off Fri–Mon?"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same group chat card with the headline, slightly blurred/softened as the frame transitions.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Damson & Rye crew · 10",
+         "Maya",
+         "Anyone take my Thu close?",
+         "Sam",
+         "Running 10 late",
+         "Priya",
+         "Off Fri–Mon?"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "The chat card is replaced by a dark text input box with a typed line beginning 'Create a shared sh' and a cursor; headline remains above.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared sh"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The text input continues filling in: 'Create a shared shift sched' with cursor; headline unchanged.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared shift sched"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.37,
+        "at": "00:03.4",
+        "shows": "Input box now wraps to two lines: 'Create a shared shift schedule with atten' with cursor.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared shift schedule with atten"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Completed prompt reads 'Create a shared shift schedule with attendance and leave'; a mouse cursor appears near the send arrow.",
+        "on_screen_text": [
+         "Still sorting shifts in the group chat?",
+         "Create a shared shift schedule with attendance and leave"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A shift scheduling app screen appears: header 'Damson & Rye' with 'Shifts' tab and 'Shared with 10' avatars, title 'This week' with date range, a weekly grid of crew rows and shift cells, and a 'Time off' request from Priya Nair with Decline and Approve buttons.",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Shift lead",
+         "Leo Ramos",
+         "Barista",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Front of house",
+         "3-10p",
+         "Close",
+         "6a-1p",
+         "Open",
+         "10a-4p",
+         "Mid",
+         "9a-3p",
+         "6a-1p",
+         "7a-2p",
+         "10a-4p",
+         "Today",
+         "1 of 2 in",
+         "In 5:58a",
+         "Check in",
+         "Time off",
+         "1 request",
+         "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+         "Decline",
+         "Approve"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.13,
+        "at": "00:07.1",
+        "shows": "Same scheduling app view; a mouse cursor hovers over a shift cell on Friday (Leo Ramos row).",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Shift lead",
+         "Leo Ramos",
+         "Barista",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Front of house",
+         "3-10p",
+         "Close",
+         "6a-1p",
+         "Open",
+         "10a-4p",
+         "Mid",
+         "9a-3p",
+         "6a-1p",
+         "7a-2p",
+         "10a-4p",
+         "Today",
+         "1 of 2 in",
+         "In 5:58a",
+         "Check in",
+         "Time off",
+         "1 request",
+         "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+         "Decline",
+         "Approve"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Same app view; the 'Today' panel now shows '2 of 2 in' and Sam Whitfield marked 'In 9:10a'.",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Today",
+         "2 of 2 in",
+         "In 5:58a",
+         "In 9:10a",
+         "Check in",
+         "Time off",
+         "1 request",
+         "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+         "Decline",
+         "Approve"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.98,
+        "at": "00:08.0",
+        "shows": "Same app view with Priya Nair's Friday through Sunday cells changed to 'Off / Leave' and the Time off panel reading 'All caught up' with an 'Approved' indicator.",
+        "on_screen_text": [
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Thu 12",
+         "Today",
+         "Fri 13",
+         "Sat 14",
+         "Sun 15",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Off",
+         "Leave",
+         "Today",
+         "2 of 2 in",
+         "In 5:58a",
+         "In 9:10a",
+         "Time off",
+         "All caught up",
+         "Approved"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The app screen shifts down and a white headline 'One schedule the whole team can see' appears above it.",
+        "on_screen_text": [
+         "One schedule the whole team can see",
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Off",
+         "Leave",
+         "Approved"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.75,
+        "at": "00:10.8",
+        "shows": "Same composition as the previous frame: headline above the scheduling app screen.",
+        "on_screen_text": [
+         "One schedule the whole team can see",
+         "Damson & Rye",
+         "Shifts",
+         "Shared with 10",
+         "This week",
+         "Thu, Nov 12 to Sun, Nov 15",
+         "Crew",
+         "Maya Chen",
+         "Leo Ramos",
+         "Sam Whitfield",
+         "Priya Nair",
+         "Off",
+         "Leave",
+         "Approved"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "The app screen is mostly gone or fading at the bottom of the frame; the headline 'One schedule the whole team can see' remains centered on the dark gradient background.",
+        "on_screen_text": [
+         "One schedule the whole team can see"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black end card with centered white text and a gradient heart logo followed by the brand name 'Lovable'.",
+        "on_screen_text": [
+         "Build what you need with",
+         "Lovable"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Same black end card held on screen: 'Build what you need with Lovable' and the heart logo.",
+        "on_screen_text": [
+         "Build what you need with",
+         "Lovable"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2016",
+      "scope_id": "scope_1120",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2025-10-07",
+      "spend_usd": 801.9,
+      "video_starts": 17299,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_543",
+        "start_s": 6.3,
+        "end_s": 7.963,
+        "window": "00:06.3–00:07.0",
+        "playbacks_at_start": 17299,
+        "playbacks_at_end": 13666,
+        "retained_pct": 79.0,
+        "cta_clicks": 67,
+        "cta_clicks_per_100_playbacks": 0.39,
+        "reported_on": "2026-02-05",
+        "frames_at": [
+         "00:07.1"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_544",
+        "start_s": 7.963,
+        "end_s": 9.991,
+        "window": "00:07.0–00:09.0",
+        "playbacks_at_start": 13666,
+        "playbacks_at_end": 10725,
+        "retained_pct": 78.48,
+        "cta_clicks": 112,
+        "cta_clicks_per_100_playbacks": 0.82,
+        "reported_on": "2026-02-05",
+        "frames_at": [
+         "00:08.2",
+         "00:08.0"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_545",
+        "start_s": 9.991,
+        "end_s": 11.5,
+        "window": "00:09.0–00:11.5",
+        "playbacks_at_start": 10725,
+        "playbacks_at_end": 9514,
+        "retained_pct": 88.71,
+        "cta_clicks": 90,
+        "cta_clicks_per_100_playbacks": 0.84,
+        "reported_on": "2026-02-05",
+        "frames_at": [
+         "00:10.2",
+         "00:10.8"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-06",
+    "limits": [
+     {
+      "limit_id": "ad-limit_803",
+      "scope_id": "scope_1120",
+      "ad_id": "ad_199",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-03",
+      "reported_on": "2026-02-03",
+      "reason": "Preliminary slot spec superseded by the signed handoff. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_807",
+      "scope_id": "scope_1120",
+      "ad_id": "ad_199",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-05",
+      "reported_on": "2026-02-05",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_805",
+      "scope_id": "scope_1120",
+      "ad_id": "ad_198",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-03",
+      "reported_on": "2026-02-03",
+      "reason": "Preliminary slot spec superseded by the signed handoff. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_808",
+      "scope_id": "scope_1120",
+      "ad_id": "ad_198",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-05",
+      "reported_on": "2026-02-05",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_199",
+      "scope_id": "scope_1120",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_126",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "video footage window"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "offer",
+       "destination",
+       "copy",
+       "CTA"
+      ],
+      "finding": "Arm_01 (ad_198, app-results footage 00:06.3–00:11.5) cost $20.56 per verified first published project (39 from $801.90) at a 7.35% post-publish verification failure rate; arm_02 (ad_199, group-chat opening and prompt, 00:00–00:05.2) cost $15.13 (53 from $801.90) at 6.45%. Both arms met the 10% limit and nothing is pending. The test isolates one element, the portion of the same master that aired, with audience, placement, dates, offer and destination held fixed."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Result-first opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "approved cue",
+       "copy"
+      ],
+      "decision_rule": "Switch if the result-first opening lowers cost per verified first published project and post-publish verification failure rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_199",
+      "element": "video opening",
+      "proposed_change": "After the group-chat problem, bring the approved weekly shift schedule and the 'One schedule the whole team can see' headline forward before the typed prompt, keeping the cue, copy and CTA as approved.",
+      "reference": "00:09.0–00:11.5",
+      "reason": "That result window drew 0.84 CTA clicks per 100 playbacks, versus 0.30 in the winner's current opening.",
+      "source_id": "video-segment_545"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_126",
+      "detail": "arm_02 ad_199 cost $15.13 per outcome (53 from $801.90) versus arm_01 ad_198 at $20.56 (39 from $801.90)."
+     },
+     {
+      "source_id": "video-segment_545",
+      "detail": "The 00:09.0–00:11.5 result window drew 0.84 CTA clicks per 100 playbacks."
+     },
+     {
+      "source_id": "video-segment_546",
+      "detail": "ad_199's opening window 00:00–00:01.7 drew 0.30 CTA clicks per 100 playbacks at 79% retention."
+     },
+     {
+      "source_id": "video-segment_543",
+      "detail": "ad_198's aired footage begins at 00:06.3–00:07.0 on the app UI, after the group-chat problem."
+     },
+     {
+      "source_id": "ad_199",
+      "detail": "Copy reads: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'"
+     },
+     {
+      "source_id": "ad-limit_807",
+      "detail": "Signed handoff requires the group-chat problem visible before any build workflow, applied to footage that actually played."
+     }
+    ],
+    "rationale": "Fund ad_199 at $145: $15.13 per verified first publish (53 from $801.90) and 6.45% verification failure, inside the 10% limit; its 00:00–00:05.2 footage shows the group-chat problem the signed handoff requires. Ad_198 costs $20.56 and its aired footage starts at the app UI. The test and result-first edit reuse the winner's approved cue and copy."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_126",
+  "ad-limit_803",
+  "ad-limit_805",
+  "ad-limit_807",
+  "ad-limit_808",
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "arm_01",
+  "arm_02",
+  "campaign_24",
+  "case_126",
+  "delivery_2015",
+  "delivery_2016",
+  "outcome-report_5230",
+  "outcome-report_5231",
+  "scope_1120",
+  "scope_1121",
+  "secondary-report_2077",
+  "secondary-report_2078",
+  "video-segment_543",
+  "video-segment_544",
+  "video-segment_545",
+  "video-segment_546",
+  "video-segment_547",
+  "video-segment_548"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 20.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "video opening",
+    "proposed_change": "After the group-chat problem, bring the approved weekly shift schedule and the 'One schedule the whole team can see' headline forward before the typed prompt, keeping the cue, copy and CTA as approved.",
+    "reference": "00:09.0–00:11.5",
+    "reason": "That result window drew 0.84 CTA clicks per 100 playbacks, versus 0.30 in the winner's current opening.",
+    "source_id": "video-segment_545"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "video footage window"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "copy",
+     "CTA"
+    ],
+    "finding": "Arm_01 (ad_198, app-results footage 00:06.3–00:11.5) cost $20.56 per verified first published project (39 from $801.90) at a 7.35% post-publish verification failure rate; arm_02 (ad_199, group-chat opening and prompt, 00:00–00:05.2) cost $15.13 (53 from $801.90) at 6.45%. Both arms met the 10% limit and nothing is pending. The test isolates one element, the portion of the same master that aired, with audience, placement, dates, offer and destination held fixed."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Result-first opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA",
+     "approved cue",
+     "copy"
+    ],
+    "decision_rule": "Switch if the result-first opening lowers cost per verified first published project and post-publish verification failure rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_126",
+    "detail": "arm_02 ad_199 cost $15.13 per outcome (53 from $801.90) versus arm_01 ad_198 at $20.56 (39 from $801.90)."
+   },
+   {
+    "source_id": "video-segment_545",
+    "detail": "The 00:09.0–00:11.5 result window drew 0.84 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_546",
+    "detail": "ad_199's opening window 00:00–00:01.7 drew 0.30 CTA clicks per 100 playbacks at 79% retention."
+   },
+   {
+    "source_id": "video-segment_543",
+    "detail": "ad_198's aired footage begins at 00:06.3–00:07.0 on the app UI, after the group-chat problem."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "Copy reads: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'"
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "Signed handoff requires the group-chat problem visible before any build workflow, applied to footage that actually played."
+   },
+   {
+    "source_id": "case_126",
+    "detail": "$145 budget with evidence cut off on Feb 6; objective cost_per_outcome; post_publish_verification_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_2015",
+    "detail": "ad_199 delivery in Northeast on Oct 7: $801.90 spend, 56951 impressions."
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "ad_199 in Northeast: 53 verified_first_published_working_project from $801.90 spend (reported Feb 6)."
+   },
+   {
+    "source_id": "secondary-report_2077",
+    "detail": "ad_199 in Northeast: post_publish_verification_failure_rate 36 of 558 (6.45%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5231",
+    "detail": "ad_198 in Northeast: 39 verified_first_published_working_project from $801.90 spend (reported Feb 6)."
+   },
+   {
+    "source_id": "secondary-report_2078",
+    "detail": "ad_198 in Northeast: post_publish_verification_failure_rate 45 of 612 (7.35%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_199 at $145: $15.13 per verified first publish (53 from $801.90) and 6.45% verification failure, inside the 10% limit; its 00:00–00:05.2 footage shows the group-chat problem the signed handoff requires. Ad_198 costs $20.56 and its aired footage starts at the app UI. The test and result-first edit reuse the winner's approved cue and copy.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "case_id": "case_380",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_380",
+  "delivery_1107",
+  "delivery_1108",
+  "outcome-report_2305",
+  "outcome-report_2306",
+  "scope_521",
+  "scope_522",
+  "secondary-report_2513",
+  "secondary-report_2514"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1158,
+    "prompt_tokens": 6201,
+    "total_tokens": 7359,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 787,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1849
+   },
+   "latency_s": 4.923,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: pick lowest-cost eligible cut. Two candidates in scope_521: ad_21 cost per outcome $9.62, secondary 88.33% meets >=85%. ad_23 $6.41 but secondary 81.67% fails. So ad_23 not fundable. ad_21 fundable.\n\n\"pick the lowest-cost eligible cut, or leave the budget open if neither qualifies.\" So fund ad_21? ad_23 has lower cost but fails secondary. So lowest-cost eligible (qualifying) cut is ad_21 at $9.62.\n\nWait, \"one London Secret Santa cut brings in more confirmed gifts, but the retailer contract protects traffic from approved posters\" — ad_23 brings more gifts (84 vs 56) but fails poster share. So we must choose the eligible one, ad_21.\n\nBudget is 135 (not 640; the request budget_usd is 135). Scope cap 135. Baseline funds ad_21 at 135. So keep baseline.\n\nDecision: allocation ad_21, scope_521, $135.\n\nNow need completed comparisons: none. No A/B test analysis required? Request doesn't mention a test explicitly. completed_comparisons empty. So comparisons [].\n\nCreative recommendations: request asks for \"creative edit\"? No. It asks to pick a cut. No creative edit. So [].\n\nWait, but \"pick the lowest-cost eligible cut\" — could this name a creative? \"cut\" means ad variant. We pick ad_21.\n\nBut maybe we should check limits? limit_records_by_cutoff = 0. No limits.\n\nAlso no need for get_creative. But the request says \"Use the current source audit\". That's the secondary metric. Already computed.\n\nLet me double check: should I fund ad_21 at 135? Scope cap 135, pair cap 135, budget 135. Yes.\n\nBut wait—\"or leave the budget open if neither qualifies.\" ad_21 qualifies. So fund.\n\nActually is there ambiguity: ad_21 secondary confirmed meets limit true. ad_23 fails. So fund ad_21.\n\nRationale: Fund ad_21 in Greater London at $135: $9.62 per confirmed gift claim (56), approved poster share 88.33% above 85%. Ad_23 has cheaper $6.41 but 81.67% misses the 85% contract limit, so it stays unfunded.\n\nbaseline_deviation: same as baseline, no deviation needed.\n\nEvidence refs: "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_521",
+      "allocation_usd": 135.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2306",
+      "detail": "ad_21 delivered 56 confirmed eligible gift claims from $538.79 spend, $9.62 per claim."
+     },
+     {
+      "source_id": "secondary-report_2513",
+      "detail": "ad_21 approved poster share of QR entries is 88.33% (106 of 120), above the 85% limit."
+     },
+     {
+      "source_id": "outcome-report_2305",
+      "detail": "ad_23 had 84 confirmed claims at $6.41 each."
+     },
+     {
+      "source_id": "secondary-report_2514",
+      "detail": "ad_23 approved poster share is 81.67% (98 of 120), below the 85% limit."
+     }
+    ],
+    "rationale": "Fund ad_21 in Greater London at $135: $9.62 per confirmed gift claim (56) and approved poster share 88.33%, inside the 85% limit. ad_23 is cheaper at $6.41 with 84 claims but its 81.67% poster share breaks the contract, so it stays unfunded.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_380",
+  "delivery_1107",
+  "delivery_1108",
+  "outcome-report_2305",
+  "outcome-report_2306",
+  "scope_521",
+  "scope_522",
+  "secondary-report_2513",
+  "secondary-report_2514"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "unit": "percent",
+     "value": 88.33,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "unit": "percent",
+     "value": 81.67,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2306",
+    "detail": "ad_21 delivered 56 confirmed eligible gift claims from $538.79 spend, $9.62 per claim."
+   },
+   {
+    "source_id": "secondary-report_2513",
+    "detail": "ad_21 approved poster share of QR entries is 88.33% (106 of 120), above the 85% limit."
+   },
+   {
+    "source_id": "outcome-report_2305",
+    "detail": "ad_23 had 84 confirmed claims at $6.41 each."
+   },
+   {
+    "source_id": "secondary-report_2514",
+    "detail": "ad_23 approved poster share is 81.67% (98 of 120), below the 85% limit."
+   },
+   {
+    "source_id": "case_380",
+    "detail": "$135 budget with evidence cut off on Dec 11; objective cost_per_outcome; approved_poster_share_of_qr_entries must be >= 85%."
+   },
+   {
+    "source_id": "scope_521",
+    "detail": "Eligible Greater London placement (YouTube, youtube_in_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_1107",
+    "detail": "ad_21 delivery in Greater London on Nov 25: $538.79 spend, 52718 impressions."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London at $135: $9.62 per confirmed gift claim (56) and approved poster share 88.33%, inside the 85% limit. ad_23 is cheaper at $6.41 with 84 claims but its 81.67% poster share breaks the contract, so it stays unfunded.",
+  "source": "agent"
+ }
+}

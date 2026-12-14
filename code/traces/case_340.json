@@ -1,0 +1,289 @@
+{
+ "case_id": "case_340",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_340",
+  "delivery_1621",
+  "delivery_1622",
+  "delivery_1623",
+  "delivery_1624",
+  "outcome-report_3410",
+  "outcome-report_3412",
+  "outcome-report_3414",
+  "outcome-report_3416",
+  "scope_854",
+  "scope_855",
+  "scope_856",
+  "secondary-report_1690",
+  "secondary-report_1691",
+  "secondary-report_1692",
+  "secondary-report_1693"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1231,
+    "prompt_tokens": 6505,
+    "total_tokens": 7736,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 961,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2153
+   },
+   "latency_s": 5.391,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. Budget $145. Wait, request budget_usd is 145.0. Scopes: scope_854 eligible, cap 145. scope_855 eligible but max_spend 0. scope_856 not eligible.\n\nCandidates in scope_854: ad_113 at $5.94 per outcome, ad_114 at $10.26. ad_113 better (lower cost per outcome). Both fundable, secondary meets limit.\n\nScope_855 has cap 0, so can't fund despite lower cost per outcome for ad_114 ($4.91). Not eligible to spend.\n\nSo the best efficient qualified delivery is ad_113 in scope_854 at $5.94. Baseline already funds ad_113 scope_854 $145. Budget is 145, cap 145.\n\nQuestion: \"Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters.\"\n\n\"Explain which breakdown matters\" - maybe device/placement breakdown matters. The desktop scope has cap 0 (can't spend), mobile iOS is the one. Actually the lowest cost per outcome is ad_114 in scope_855 at $4.91 but that scope's cap is 0, so it can't be funded. That's the trap: the cheapest isn't fundable due to cap. So the breakdown that matters is the scope cap/eligibility, not just cost.\n\nLet me check limits and creative maybe. No completed comparisons. The request doesn't ask for a test or creative edit explicitly. It asks \"Where would the next spend be backed by the most efficient qualified delivery... Explain which breakdown matters.\"\n\nDo I need get_limits? limit_records_by_cutoff is 0, so no limits. Probably not needed. But let me check creative? Not needed for funding decision. The request doesn't ask creative edit or test.\n\nLet me just verify baseline. Budget 145, fund ad_113 scope_854 145. That matches baseline. Good.\n\nShould I consider funding ad_114 too? Budget only 145 which fully consumes ad_113. Cost per outcome: ad_113 $5.94 is best in eligible scope. Fund it fully at cap.\n\nSo allocations: ad_113 scope_854 145. unallocated 0.\n\nThe \"explain which breakdown matters\" — the device/placement breakdown matters: desktop s"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_854",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "scope_855",
+      "detail": "Desktop scope_855 shows ad_114 at $4.91 per outcome but carries a $0 spend cap, so the cheapest pair cannot take new spend."
+     }
+    ],
+    "rationale": "Fund ad_113 in Northeast mobile iOS at $145: $5.94 per verified first published project with 6.45% post-publish failure, inside the 10% limit. The cheaper desktop pair (ad_114, $4.91) is capped at $0, so placement eligibility is the breakdown that matters. The $145 budget is fully used, leaving no room for another booking."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_340",
+  "delivery_1621",
+  "delivery_1622",
+  "delivery_1623",
+  "delivery_1624",
+  "outcome-report_3410",
+  "outcome-report_3412",
+  "outcome-report_3414",
+  "outcome-report_3416",
+  "scope_854",
+  "scope_855",
+  "scope_856",
+  "secondary-report_1690",
+  "secondary-report_1691",
+  "secondary-report_1692",
+  "secondary-report_1693"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.94,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.62,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_855"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.87,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_855"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "scope_855",
+    "detail": "Desktop scope_855 shows ad_114 at $4.91 per outcome but carries a $0 spend cap, so the cheapest pair cannot take new spend."
+   },
+   {
+    "source_id": "case_340",
+    "detail": "$145 budget with evidence cut off on Feb 7; objective cost_per_outcome; post_publish_verification_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_854",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_1621",
+    "detail": "ad_113 delivery in Northeast on Nov 26: $902.96 spend, 68738 impressions."
+   },
+   {
+    "source_id": "outcome-report_3410",
+    "detail": "ad_113 in Northeast: 152 verified_first_published_working_project from $902.96 spend (reported Nov 30)."
+   },
+   {
+    "source_id": "secondary-report_1690",
+    "detail": "ad_113 in Northeast: post_publish_verification_failure_rate 32 of 496 (6.45%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3412",
+    "detail": "ad_114 in Northeast: 88 verified_first_published_working_project from $902.96 spend (reported Nov 30)."
+   },
+   {
+    "source_id": "secondary-report_1691",
+    "detail": "ad_114 in Northeast: post_publish_verification_failure_rate 64 of 840 (7.62%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3414",
+    "detail": "ad_113 in Northeast: 80 verified_first_published_working_project from $902.96 spend (reported Nov 30)."
+   },
+   {
+    "source_id": "secondary-report_1692",
+    "detail": "ad_113 in Northeast: post_publish_verification_failure_rate 56 of 712 (7.87%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3416",
+    "detail": "ad_114 in Northeast: 184 verified_first_published_working_project from $902.96 spend (reported Nov 30)."
+   },
+   {
+    "source_id": "secondary-report_1693",
+    "detail": "ad_114 in Northeast: post_publish_verification_failure_rate 24 of 360 (6.67%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_113 in Northeast mobile iOS at $145: $5.94 per verified first published project with 6.45% post-publish failure, inside the 10% limit. The cheaper desktop pair (ad_114, $4.91) is capped at $0, so placement eligibility is the breakdown that matters. The $145 budget is fully used, leaving no room for another booking.",
+  "source": "agent"
+ }
+}

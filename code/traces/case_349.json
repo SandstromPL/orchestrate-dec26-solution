@@ -1,0 +1,217 @@
+{
+ "case_id": "case_349",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_349",
+  "delivery_1086",
+  "delivery_1087",
+  "outcome-report_2256",
+  "outcome-report_2258",
+  "scope_507",
+  "scope_508",
+  "secondary-report_2501",
+  "secondary-report_2502"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1267,
+    "prompt_tokens": 6188,
+    "total_tokens": 7455,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 928,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1836
+   },
+   "latency_s": 5.45,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: minimize cost per confirmed intended-guide download among ads whose delivered guides pass audience audit (>=80%). Budget $140. Scope 507 max spend $140. ad_24 fails secondary (77.5% <80), ad_25 passes 80.0%. So only ad_25 fundable. Baseline funds ad_25 at $140. Budget $140.\n\nThe question also says \"justify the next US guide buy\" — there are campaign ads ad_27, ad_26, ad_149, ad_150, ad_210, ad_211 but these are not delivered in scope 507 (delivered_ad_ids are ad_24, ad_25). So only ad_24 and ad_25 candidates.\n\nWait, but the question mentions \"the acquisition lead needs to justify the next US guide buy\" and \"Credit the first confirmed delivery of the version advertised to that person.\" Hmm. ad_25 is the FinServ edition; ad_24 is platform engineering guide. But only ad_25 passes.\n\nSo allocation: ad_25 scope_507 $140. Baseline same. No deviation needed.\n\nNo completed comparisons, no test requested explicitly? The question doesn't ask for a test. It asks to justify a buy. Let me check whether there's a creative edit request. \"Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit.\" No creative request. So comparisons [], creative_recommendations [].\n\nLet me double-check that ad_24 fails and there's nothing to do. ad_24 cost per outcome $5.01 is cheaper but secondary 77.5 < 80, so excluded. ad_25 at $7.01, 80.0% passes.\n\nShould I verify limits? limit_records_by_cutoff 0, live_limit null. No need.\n\nBudget $140, scope cap $140. Fund ad_25 $140.\n\nThe question also says \"The audit combines role verification with the guide's audience list. It excludes failed deliveries.\" The secondary metric is intended_audience_share_of_delivered_guides. ad_25 104/130 = 80.0%. ad_24 93/120 = 77.5%. Confirmed.\n\nI don't think I need tools. But should I call get_creative? No creative claim needed. No test. Just submit.\n\nActually the \"minimize cost per confirmed intended-guide download among ads whose delivered guides"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_507",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_2501",
+      "detail": "ad_24 intended-audience share is 77.5% (93 of 120 audited deliveries), below the 80% audit."
+     },
+     {
+      "source_id": "secondary-report_2502",
+      "detail": "ad_25 intended-audience share is 80.0% (104 of 130 audited deliveries), meeting the audit."
+     },
+     {
+      "source_id": "outcome-report_2258",
+      "detail": "ad_25 shows $7.01 per confirmed download from 90 outcomes on $631.08 spend."
+     }
+    ],
+    "rationale": "Fund ad_25 in scope_507 at $140: $7.01 per confirmed download and 80.0% intended-audience share, inside the audit and the $140 scope cap. ad_24 is cheaper at $5.01 but fails at 77.5%, so it stays unfunded. Nothing else qualifies."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_349",
+  "delivery_1086",
+  "delivery_1087",
+  "outcome-report_2256",
+  "outcome-report_2258",
+  "scope_507",
+  "scope_508",
+  "secondary-report_2501",
+  "secondary-report_2502"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "unit": "percent",
+     "value": 77.5,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "unit": "percent",
+     "value": 80.0,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_2501",
+    "detail": "ad_24 intended-audience share is 77.5% (93 of 120 audited deliveries), below the 80% audit."
+   },
+   {
+    "source_id": "secondary-report_2502",
+    "detail": "ad_25 intended-audience share is 80.0% (104 of 130 audited deliveries), meeting the audit."
+   },
+   {
+    "source_id": "outcome-report_2258",
+    "detail": "ad_25 shows $7.01 per confirmed download from 90 outcomes on $631.08 spend."
+   },
+   {
+    "source_id": "case_349",
+    "detail": "$140 budget with evidence cut off on Feb 20; objective cost_per_outcome; intended_audience_share_of_delivered_guides must be >= 80%."
+   },
+   {
+    "source_id": "scope_507",
+    "detail": "Eligible United States placement (LinkedIn, linkedin_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_1087",
+    "detail": "ad_25 delivery in United States on Feb 6: $631.08 spend, 39109 impressions."
+   },
+   {
+    "source_id": "outcome-report_2256",
+    "detail": "ad_24 in United States: 126 unique_confirmed_intended_guide_download from $631.08 spend (reported Feb 12)."
+   }
+  ],
+  "rationale": "Fund ad_25 in scope_507 at $140: $7.01 per confirmed download and 80.0% intended-audience share, inside the audit and the $140 scope cap. ad_24 is cheaper at $5.01 but fails at 77.5%, so it stays unfunded. Nothing else qualifies.",
+  "source": "agent"
+ }
+}

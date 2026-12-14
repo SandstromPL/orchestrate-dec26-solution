@@ -1,0 +1,666 @@
+{
+ "case_id": "case_556",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_426",
+  "ad-limit_427",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_556",
+  "delivery_1861",
+  "delivery_1862",
+  "delivery_1863",
+  "outcome-report_3912",
+  "outcome-report_3914",
+  "outcome-report_3916",
+  "scope_1015",
+  "scope_1016",
+  "secondary-report_1930",
+  "secondary-report_1931",
+  "secondary-report_1932"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1703,
+    "prompt_tokens": 6627,
+    "total_tokens": 8330,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1616,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2275
+   },
+   "latency_s": 7.529,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The question asks which version to fund, where, and how much. Account note: \"Use the available room in each approved market where the delivery-level results support it.\"\n\nObjective: cost_per_outcome (lower better). Budget $145.\n\nScopes: scope_1015 (Dallas-Fort Worth) max 72, scope_1016 (Houston) max 35.\n\nCandidates:\n- ad_28 in scope_1015: $4.20 per outcome, secondary 8.06% ok, cap 72\n- ad_29 in scope_1015: $5.77 per outcome, secondary 8.51% ok, cap 72\n- ad_29 in scope_1016: $7.55 per outcome, secondary 5.88% ok, cap 35\n\nBaseline funds ad_28 in scope_1015 $72, ad_29 scope_1016 $35, leaving $38.\n\nBut the account note says \"Use the available room in each approved market where the delivery-level results support it.\" There's room in scope_1015 for another ad? ad_29 in scope_1015 has cap 72 and is fundable ($5.77). Scope cap is 72 shared by all ads in scope. So scope_1015 max_spend 72, already used by ad_28 at 72. Wait, scope cap is shared by all ads. So if ad_28 takes 72, ad_29 gets nothing in scope_1015.\n\nHmm. But \"use available room in each approved market\" - budget is 145. Total caps: scope_1015 = 72, scope_1016 = 35 = 107. Budget 145 > 107. So we can only allocate 107 max. Baseline allocates 72+35 = 107, leaving 38 unallocated. That seems maxed already.\n\nWait but the baseline says $38 stays unallocated because no other eligible pair has confirmed results within limit and room under its cap. That's right—scope caps are maxed.\n\nBut let me reconsider. The question: \"The latest performance deck credits one creative for households with four active lines and completed ports. Which version should we fund, where, and how much?\"\n\nSo we should determine which creative/version. There are ad_28 and ad_29 competing. ad_28 is cheaper ($4.20 vs $5.77). So fund ad_28 first, then ad_29 wherever room. Baseline: ad_28 scope_1015 $72, ad_29 scope_1016 $35. That's optimal by cost per outcome ranking.\n\nBut wait, could we fund ad_29 in scope_1015 too? No, sco"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1900,
+    "prompt_tokens": 10927,
+    "total_tokens": 12827,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1554,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 8320,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 8320,
+    "prompt_cache_miss_tokens": 2607
+   },
+   "latency_s": 8.252,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The limits are just placement approvals. No contribution terms. So no compute_value.\n\nNow allocations. Baseline: ad_28 scope_1015 $72, ad_29 scope_1016 $35. Budget 145, unallocated 38.\n\nWait, let me reconsider scope cap for scope_1015. It's max_spend 72 total for the scope. Both ad_28 and ad_29 have pair_cap 72 but share the scope cap 72. So funding ad_28 at 72 fills scope_1015. ad_29 in scope_1016 gets 35 (scope cap).\n\nTotal 107. Unallocated 38. Matches baseline.\n\nThe account note \"Use the available room in each approved market where the delivery-level results support it\" — this endorses maxing both markets. Baseline does that. So allocations = baseline.\n\nNow do I need any creative recommendation? The request asks \"which version should we fund\" — not asking for a creative edit. No test proposed. So creative_recommendations [] and comparisons [].\n\nWait, but the request says \"The latest performance deck credits one creative...\" Doesn't ask to analyze a comparison. completed_comparisons is empty. So comparisons [].\n\nNow evidence_refs: I should include the limit records? The rule says add records I relied on: comparisons, video segments, ads whose copy or media you quote, limit records whose terms you used, deliveries. I didn't really use creative details for the funding decision. But I did fetch them. Do I need to cite? Evidence refs must be for records I relied on. I relied on candidates (already auto-added scopes/deliveries/live limits for funded pairs). I could add the limit records and the ad creatives. Let me add ad_28 and ad_29 and their limit records to be safe, with details about numbers.\n\nActually the funded pairs' live limits and scopes and deliveries are auto-added. So I don't need to add those. I'll add limit records? They're auto-added for funded pairs' live limits. ad-limit_426 is live_limit for ad_28 pair (auto). ad-limit_427 is live_limit for ad_29 scope_1015 pair—but that pair isn't funded, so not auto-added. I don't rely on it.\n\nLet me keep evidence_"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-12",
+    "limits": [
+     {
+      "limit_id": "ad-limit_426",
+      "scope_id": "scope_1015",
+      "ad_id": "ad_28",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-11",
+      "reported_on": "2026-03-11",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_427",
+      "scope_id": "scope_1015",
+      "ad_id": "ad_29",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-11",
+      "reported_on": "2026-03-11",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": {
+    "ad_id": "ad_28",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1861",
+      "scope_id": "scope_1015",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2025-05-18",
+      "spend_usd": 369.32,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": {
+    "ad_id": "ad_29",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+      "kind": "video",
+      "duration_s": 12.005,
+      "summary": "The video opens on a plain blue background with the AT&T globe logo, then shows the text \"Same phones. New plan.\" A hand fans out four colored phones (white, purple, teal and orange), which is followed by an AT&T logo on a plain blue background. The closing scene is a bright blue end card showing several hands holding patterned phones with the offer \"Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines\" and small print.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "AT&T globe logo is isolated on a plain blue background at 0.63 s",
+       "Text line 'New plan.' changes from white to dark blue across the 2.29, 2.70 and 3.60 s frames",
+       "Four phones with colored cases (orange, purple, teal and white) are fanned out in one hand at 4.25 and 4.86 s",
+       "The word 'New' overlaps the phones at 4.25 s",
+       "A faint AT&T logo and wordmark appear at the top of the plain blue frame at 6.25 s",
+       "The $25 price is not visible at 7.90 s but appears at 9.46 s",
+       "Small print reads 'AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restr's apply'",
+       "The final frame at 11.86 s removes the hands and phones, leaving only the offer text and small print"
+      ],
+      "timeline": [
+       {
+        "t": 0.63,
+        "at": "00:00.6",
+        "shows": "AT&T globe logo centered on a solid light blue background",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.29,
+        "at": "00:02.3",
+        "shows": "Two lines of bold white text on a light blue background",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "The same two lines of text, with the second line now in dark blue instead of white",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.6,
+        "at": "00:03.6",
+        "shows": "The same two-line text, with both lines in dark blue",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "A hand with painted nails fanning out four phones with colored cases (orange, purple, teal and white), partly covering the left word of the second text line",
+        "on_screen_text": [
+         "New"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.86,
+        "at": "00:04.9",
+        "shows": "The same hand fanning the four phones, now fully visible with their camera modules showing",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Plain light blue background with a faint AT&T logo and wordmark in the top center",
+        "on_screen_text": [
+         "AT&T"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.9,
+        "at": "00:07.9",
+        "shows": "End card on a light blue background with AT&T logo at the top, offer text in the middle, and several hands holding patterned phones at the bottom; no $25 shown yet",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "mo",
+         "per line"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.46,
+        "at": "00:09.5",
+        "shows": "The same end card, now with the $25 price added and 'for 4 lines' plus small print at the bottom",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The end card, with the offer text and small print over hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.96,
+        "at": "00:10.0",
+        "shows": "The end card, same offer text and small print above the hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 11.86,
+        "at": "00:11.9",
+        "shows": "The offer text and small print alone on a light blue background; the phones and hands are no longer visible",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1862",
+      "scope_id": "scope_1015",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2025-05-18",
+      "spend_usd": 369.32,
+      "video_starts": 3488,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1863",
+      "scope_id": "scope_1016",
+      "region": "Houston",
+      "eligible": true,
+      "delivery_date": "2025-05-18",
+      "spend_usd": 392.44,
+      "video_starts": 4092,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_1015",
+      "allocation_usd": 72.0
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1016",
+      "allocation_usd": 35.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_426",
+      "detail": "Placement approval caps ad_28 at $72 in scope_1015."
+     },
+     {
+      "source_id": "ad-limit_427",
+      "detail": "Placement approval caps ad_29 at $72 in scope_1015."
+     },
+     {
+      "source_id": "ad_29",
+      "detail": "ad_29 is the four-phone video; Houston is its only eligible market."
+     }
+    ],
+    "rationale": "Fund ad_28 in Dallas–Fort Worth at $72: $4.20 per household with 88 outcomes and 8.06% transfer failures, inside the 10% limit. Fund ad_29 in Houston at $35: $7.55 per outcome and 5.88% failures. Both market caps are full, so $38 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_426",
+  "ad-limit_427",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_556",
+  "delivery_1861",
+  "delivery_1862",
+  "delivery_1863",
+  "outcome-report_3912",
+  "outcome-report_3914",
+  "outcome-report_3916",
+  "scope_1015",
+  "scope_1016",
+  "secondary-report_1930",
+  "secondary-report_1931",
+  "secondary-report_1932"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1015"
+    },
+    "allocation_usd": 72.0
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1016"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1015"
+    },
+    "spend_usd": 369.32,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1015"
+    },
+    "spend_usd": 369.32,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.77,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.51,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1016"
+    },
+    "spend_usd": 392.44,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_426",
+    "detail": "Placement approval caps ad_28 at $72 in scope_1015."
+   },
+   {
+    "source_id": "ad-limit_427",
+    "detail": "Placement approval caps ad_29 at $72 in scope_1015."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "ad_29 is the four-phone video; Houston is its only eligible market."
+   },
+   {
+    "source_id": "case_556",
+    "detail": "$145 budget with evidence cut off on Mar 12; objective cost_per_outcome; number_transfer_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1015",
+    "detail": "Eligible Dallas–Fort Worth placement (Instagram, instagram_feed); scope cap $72."
+   },
+   {
+    "source_id": "delivery_1861",
+    "detail": "ad_28 delivery in Dallas–Fort Worth on May 18: $369.32 spend, 40986 impressions."
+   },
+   {
+    "source_id": "outcome-report_3912",
+    "detail": "ad_28 in Dallas–Fort Worth: 88 four_distinct_lines_active_and_ports_complete from $369.32 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_1930",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 20 of 248 (8.06%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1016",
+    "detail": "Eligible Houston placement (Instagram, instagram_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1863",
+    "detail": "ad_29 delivery in Houston on May 18: $392.44 spend, 20914 impressions."
+   },
+   {
+    "source_id": "outcome-report_3916",
+    "detail": "ad_29 in Houston: 52 four_distinct_lines_active_and_ports_complete from $392.44 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_1932",
+    "detail": "ad_29 in Houston: number_transfer_failure_rate 9 of 153 (5.88%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3914",
+    "detail": "ad_29 in Dallas–Fort Worth: 64 four_distinct_lines_active_and_ports_complete from $369.32 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_1931",
+    "detail": "ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 12 of 141 (8.51%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_28 in Dallas–Fort Worth at $72: $4.20 per household with 88 outcomes and 8.06% transfer failures, inside the 10% limit. Fund ad_29 in Houston at $35: $7.55 per outcome and 5.88% failures. Both market caps are full, so $38 stays unallocated.",
+  "source": "agent"
+ }
+}

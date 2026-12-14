@@ -1,0 +1,213 @@
+{
+ "case_id": "case_574",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_447",
+  "ad-limit_448",
+  "ad-limit_449",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_574",
+  "delivery_1875",
+  "delivery_1876",
+  "outcome-report_3942",
+  "outcome-report_3944",
+  "scope_1027",
+  "scope_1028",
+  "secondary-report_1944",
+  "secondary-report_1945"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1001,
+    "prompt_tokens": 6204,
+    "total_tokens": 7205,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 777,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1852
+   },
+   "latency_s": 4.869,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: budget $150. Objective cost_per_outcome lower better. Candidates ad_33 (Mumbai, $4.55, cap $150) and ad_34 (Delhi NCR, $7.03, cap $75). Both fundable. Baseline funds ad_33 $150.\n\nBudget is $150. Baseline uses all on ad_33. Question asks \"Which additional spend can we actually use... before the next operating cutoff?\" This is just fund best objective. Baseline keeps ad_33 at $150.\n\nBut budget is 150 total, ad_33 cap 150. So fund ad_33 $150. That matches baseline. No deviation.\n\nWait, but ad_34 is cheaper per... no, $7.03 > $4.55, so ad_33 better. Budget fully used by ad_33. So no room for ad_34.\n\nDo I need any tools? The question doesn't mention a test, creative edit, or comparison. completed_comparisons empty. So no comparisons, no creative recommendations. Just fund baseline.\n\nBut should I check anything? Limit records: live_limit says remaining_capacity null, max 150. The upcoming limit effective 2026-05-17 (after cutoff). Fine.\n\nLet me consider: is there \"additional spend we can actually use\"? Both pairs already spent $618.48 past their caps. Cap limits new booking. Budget $150. Fund ad_33 $150 (best objective, cap 150). No room left for ad_34.\n\nActually the phrase \"additional spend we can actually use\" - budget $150. Fund ad_33 fully.\n\nI'll submit matching baseline. Do I need to call get_limits? Not necessarily since candidates include live_limit. Baseline matches so no deviation. But let me be safe—the question mentions \"retained eligible case orders\" counting paid, fulfilled, kept after return window. The candidate already reflects that. Secondary metric eligible_case_return_rate 5.71% <= 10%.\n\nI think just submit. But rules say include evidence_refs I relied on. I can cite reports implicitly auto-added. Let me just submit with no extra tool calls. Actually let me verify there's nothing in question requiring creative. No.\n\nLet me submit.\n\nEvidence refs: I could add limit records. Auto-adds funded pairs' scopes, deliveries and live "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_1027",
+      "allocation_usd": 150.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_447",
+      "detail": "Local operations approval caps ad_33 new bookings at $150 with non-transferable availability."
+     }
+    ],
+    "rationale": "Fund ad_33 in Mumbai at its full $150 cap: $4.55 per retained eligible order from 136 outcomes, with eligible_case_return_rate 5.71% inside the 10% limit. Delhi NCR's ad_34 costs $7.03 per outcome, and the $150 budget is already exhausted, so it stays unfunded. The May 17 limit is not yet in force."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_447",
+  "ad-limit_448",
+  "ad-limit_449",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_574",
+  "delivery_1875",
+  "delivery_1876",
+  "outcome-report_3942",
+  "outcome-report_3944",
+  "scope_1027",
+  "scope_1028",
+  "secondary-report_1944",
+  "secondary-report_1945"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "spend_usd": 618.48,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 5.71,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1028"
+    },
+    "spend_usd": 618.48,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.03,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_447",
+    "detail": "Local operations approval caps ad_33 new bookings at $150 with non-transferable availability."
+   },
+   {
+    "source_id": "case_574",
+    "detail": "$150 budget with evidence cut off on May 14; objective cost_per_outcome; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1027",
+    "detail": "Eligible Mumbai placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_1875",
+    "detail": "ad_33 delivery in Mumbai on Feb 22: $618.48 spend, 111717 impressions."
+   },
+   {
+    "source_id": "outcome-report_3942",
+    "detail": "ad_33 in Mumbai: 136 retained_eligible_stack_case_order from $618.48 spend (reported Mar 1)."
+   },
+   {
+    "source_id": "secondary-report_1944",
+    "detail": "ad_33 in Mumbai: eligible_case_return_rate 16 of 280 (5.71%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3944",
+    "detail": "ad_34 in Delhi NCR: 88 retained_eligible_stack_case_order from $618.48 spend (reported Mar 1)."
+   },
+   {
+    "source_id": "secondary-report_1945",
+    "detail": "ad_34 in Delhi NCR: eligible_case_return_rate 40 of 560 (7.14%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_33 in Mumbai at its full $150 cap: $4.55 per retained eligible order from 136 outcomes, with eligible_case_return_rate 5.71% inside the 10% limit. Delhi NCR's ad_34 costs $7.03 per outcome, and the $150 budget is already exhausted, so it stays unfunded. The May 17 limit is not yet in force.",
+  "source": "agent"
+ }
+}

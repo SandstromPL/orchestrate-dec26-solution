@@ -1,0 +1,559 @@
+{
+ "case_id": "case_329",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_329",
+  "delivery_1066",
+  "delivery_1067",
+  "outcome-report_2209",
+  "outcome-report_2211",
+  "scope_493",
+  "scope_494",
+  "scope_495",
+  "secondary-report_1135",
+  "secondary-report_1136"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 466,
+    "prompt_tokens": 6122,
+    "total_tokens": 6588,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 307,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1770
+   },
+   "latency_s": 2.11,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze the request. The question: \"why parlour directions taps and the final result disagree. Where should the next $150 go?\" This suggests a funnel discrepancy: directions taps (maybe a decoy event) vs final verified purchases. Need to look at delivery records, maybe get_delivery to see funnel events.\n\nBudget $150. Objective cost_per_outcome. Candidates: ad_72 scope_493 cap $150, primary $2.80 confirmed. ad_71 scope_494 no cap, $4.00 confirmed. Baseline funds ad_72 at $150. But the question asks where the next $150 should go, and asks why directions taps and final result disagree. Maybe there's a funnel step to inspect.\n\nLet me fetch deliveries, creatives. Also maybe limits (0 records). Completed comparisons empty. No tests.\n\nThe question might involve a decoy metric \"directions taps\" which is a funnel event. Let's get delivery_1066 and delivery_1067, get_creative for ad_72 and ad_71. Also maybe ad_73, ad_74, ad_167, ad_188 are other campaign ads (not delivered eligible). The tied_with not present.\n\nLet me fetch.\n\nAlso the \"why directions taps and final result disagree\" — possibly the delivery record has funnel events showing many direction taps but few verified purchases because of invalid campaign codes, or direction taps counted from a different scope (nonparticipating). Let's look.\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1784,
+    "prompt_tokens": 8687,
+    "total_tokens": 10471,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1369,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 2159
+   },
+   "latency_s": 7.648,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now understand the \"directions taps vs final result disagree\" question. For ad_72, directions taps 325, purchases 120; invalid code rate 8.0% (26/325). Wait secondary counts [26, 325], so invalid code rate 26/325 = 8%. Interesting: secondary denominator equals directions taps (325). So the \"final result\" maybe purchases 120 vs directions taps 325. The client asks why they disagree: because directions taps are a funnel step (325 taps) but only 120 verified purchases; and the invalid campaign code rate (26/325) means some taps had invalid codes. Actually discrepancy: 325 taps → 120 purchases. So ~205 didn't convert. Not all taps lead to purchase. Hmm.\n\nActually the question: \"why parlour directions taps and the final result disagree.\" The final result (verified purchases). The discrepancy arises because directions taps are not the qualifying outcome; a tap only counts as a purchase once verified by store receipt with a valid campaign code, and 26 of 325 codes were invalid (8% invalid rate). So the directions-tap count overstates the verified outcome.\n\nWhere should the next $150 go? Budget $150. Objective cost per outcome. ad_72 $2.80 per outcome confirmed, secondary 8% within limit. ad_71 $4.00 per outcome, secondary 6.67%. So best is ad_72. But ad_72 pair cap is $150 (scope cap). Its past spend $335.76 already exceeds cap, but cap limits only new booking. So we can allocate $150 to ad_72 at most. Budget is $150, so fund ad_72 at $150. That matches baseline.\n\nBut wait—scope_495 is ineligible, ad_72 also delivered there but can't fund. Fine.\n\nHowever, is there any nuance: \"Where should the next $150 go?\" Possibly the request implies a single booking of $150. Baseline already funds ad_72. So keep baseline.\n\nBut could there be an issue: ad_72 delivers in Parbhani but the ad copy says \"Near a participating Amul parlour in Parbhani?\" Fine. But the creative references Vidya Nagar, Nandkheda Road, Parbhani. That's fine.\n\nBut wait: the \"directions taps and final result disagr"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1066"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1066",
+     "scope_id": "scope_493",
+     "delivery_date": "2026-05-08",
+     "impressions": 45384,
+     "clicks": 1071,
+     "interactions": 1552,
+     "video_starts": null,
+     "spend_usd": 335.76,
+     "ad_id": "ad_72"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_493",
+     "case_id": "case_329",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Parbhani",
+     "audience": "People searching for directions to a participating parlour",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "tablet",
+     "os": "iPadOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2208",
+      "event": "parlour_directions_tap",
+      "stage": "funnel",
+      "count": 325,
+      "reported_on": "2026-05-11",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2209",
+      "event": "verified_eligible_in_store_purchase",
+      "stage": "outcome",
+      "count": 120,
+      "reported_on": "2026-05-13",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1135",
+      "metric": "invalid_campaign_code_rate",
+      "numerator": 26,
+      "denominator": 325,
+      "window_days": 3,
+      "reported_on": "2026-05-13",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1067"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1067",
+     "scope_id": "scope_494",
+     "delivery_date": "2026-05-08",
+     "impressions": 74340,
+     "clicks": 2839,
+     "interactions": 3853,
+     "video_starts": null,
+     "spend_usd": 335.76,
+     "ad_id": "ad_71"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_494",
+     "case_id": "case_329",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Nashik",
+     "audience": "People searching for directions to a participating parlour",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "mobile",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2210",
+      "event": "parlour_directions_tap",
+      "stage": "funnel",
+      "count": 450,
+      "reported_on": "2026-05-11",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2211",
+      "event": "verified_eligible_in_store_purchase",
+      "stage": "outcome",
+      "count": 84,
+      "reported_on": "2026-05-13",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1136",
+      "metric": "invalid_campaign_code_rate",
+      "numerator": 30,
+      "denominator": 450,
+      "window_days": 3,
+      "reported_on": "2026-05-13",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": {
+    "ad_id": "ad_72",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+      "kind": "image",
+      "summary": "The image is an announcement for a newly opened Amul parlour in Parbhani, Maharashtra. It features an illustration-style storefront of the parlour set against a light blue background with clouds.",
+      "on_screen_text": [
+       "ALL OF AMUL.",
+       "ALL IN ONE PLACE.",
+       "Amul",
+       "Amul Milk",
+       "Amul Milk",
+       "AMUL PARLOUR NOW OPEN AT",
+       "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+      ],
+      "products": [
+       {
+        "name": "packaged dairy products on display shelves (specific product types unclear)",
+        "count": 1
+       }
+      ],
+      "people": "two people standing inside the illustrated storefront, wearing red uniforms and red caps; one appears to be behind a counter",
+      "setting": "an Amul parlour storefront, illustrated against a sky background",
+      "brand_elements": [
+       "Amul logo on the storefront sign",
+       "Amul logo on the awning signs",
+       "the Amul girl mascot illustration",
+       "red and white colour scheme"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "centred illustration of a storefront on a light blue background; the headline text sits at the top; a red location pin icon and location text sit below the storefront on a white curved band; a red polka-dot pattern fills the bottom border",
+      "notable_details": [
+       "one shop shown",
+       "two awning signs reading 'Amul Milk'",
+       "the Amul girl mascot is illustrated above the storefront sign",
+       "headline is in white capital letters on a blue background",
+       "red location pin icon above the location text",
+       "red polka dot pattern along the bottom edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1066",
+      "scope_id": "scope_493",
+      "region": "Parbhani",
+      "eligible": true,
+      "delivery_date": "2026-05-08",
+      "spend_usd": 335.76,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1068",
+      "scope_id": "scope_495",
+      "region": "nonparticipating parlour catchment",
+      "eligible": false,
+      "delivery_date": "2026-05-08",
+      "spend_usd": 335.76,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": {
+    "ad_id": "ad_71",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+      "kind": "image",
+      "summary": "An advertisement for an Amul ice cream parlour, showing the storefront with seating and signage, followed by a message that flavours are now closer, and the store address.",
+      "on_screen_text": [
+       "Amul",
+       "The Taste of India",
+       "Amul",
+       "अमूल",
+       "Ice-cream Parlour",
+       "The Taste of India",
+       "Real Milk Real Ice-cream",
+       "Real Milk Real Ice-cream",
+       "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+       "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO",
+       "WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+      ],
+      "products": [
+       {
+        "name": "ice cream scoop illustration in a cup",
+        "count": 1
+       }
+      ],
+      "people": "one person visible inside the parlour, standing behind the counter",
+      "setting": "an ice cream parlour storefront with glass frontage",
+      "brand_elements": [
+       "Amul logo (top left)",
+       "Amul and अमूल signs on the storefront",
+       "The Taste of India tagline",
+       "Amul dark blue and red brand colours"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Portrait layout. Top half shows the parlour storefront with signage. Bottom half is a dark blue block with large white headline text and the address below, with illustrated ice cream cups and circle graphics on a light blue background.",
+      "notable_details": [
+       "The storefront has four yellow-orange lounge chairs and round tables",
+       "A red circle tag on the right reads Ice-cream Parlour",
+       "Text in green on the right of the storefront reads Real Milk Real Ice-cream",
+       "The address line is in all caps below the headline",
+       "There is an Amul logo at the top left and small decorative icons at top right"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1067",
+      "scope_id": "scope_494",
+      "region": "Nashik",
+      "eligible": true,
+      "delivery_date": "2026-05-08",
+      "spend_usd": 335.76,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-21",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_493",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1066",
+      "detail": "Parbhani delivery: 325 parlour directions taps, 120 verified eligible in-store purchases from $335.76 spend."
+     },
+     {
+      "source_id": "outcome-report_2208",
+      "detail": "Parlour directions taps are a funnel-stage event with 325 counts, not the qualifying outcome."
+     },
+     {
+      "source_id": "secondary-report_1135",
+      "detail": "26 of 325 codes invalid, an 8.0% invalid campaign code rate within the 10% limit."
+     },
+     {
+      "source_id": "delivery_1067",
+      "detail": "Nashik delivery: 450 directions taps but 84 verified purchases from $335.76, cost per outcome $4.00."
+     },
+     {
+      "source_id": "outcome-report_2210",
+      "detail": "Nashik funnel shows 450 parlour directions taps, again above the 84 verified purchases."
+     }
+    ],
+    "rationale": "Fund ad_72 at $150: $2.80 per verified purchase (120 outcomes, 8.0% invalid codes, inside the 10% limit). The 325 directions taps are a funnel step, not outcomes; 26 invalid codes widen the gap. Nashik's ad_71 costs $4.00 per outcome, so it loses."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_329",
+  "delivery_1066",
+  "delivery_1067",
+  "delivery_1068",
+  "outcome-report_2208",
+  "outcome-report_2209",
+  "outcome-report_2210",
+  "outcome-report_2211",
+  "scope_493",
+  "scope_494",
+  "scope_495",
+  "secondary-report_1135",
+  "secondary-report_1136"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_494"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1066",
+    "detail": "Parbhani delivery: 325 parlour directions taps, 120 verified eligible in-store purchases from $335.76 spend."
+   },
+   {
+    "source_id": "outcome-report_2208",
+    "detail": "Parlour directions taps are a funnel-stage event with 325 counts, not the qualifying outcome."
+   },
+   {
+    "source_id": "secondary-report_1135",
+    "detail": "26 of 325 codes invalid, an 8.0% invalid campaign code rate within the 10% limit."
+   },
+   {
+    "source_id": "delivery_1067",
+    "detail": "Nashik delivery: 450 directions taps but 84 verified purchases from $335.76, cost per outcome $4.00."
+   },
+   {
+    "source_id": "outcome-report_2210",
+    "detail": "Nashik funnel shows 450 parlour directions taps, again above the 84 verified purchases."
+   },
+   {
+    "source_id": "case_329",
+    "detail": "$150 budget with evidence cut off on May 21; objective cost_per_outcome; invalid_campaign_code_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_493",
+    "detail": "Eligible Parbhani placement (Instagram, instagram_feed); scope cap $150."
+   },
+   {
+    "source_id": "outcome-report_2209",
+    "detail": "ad_72 in Parbhani: 120 verified_eligible_in_store_purchase from $335.76 spend (reported May 13)."
+   },
+   {
+    "source_id": "outcome-report_2211",
+    "detail": "ad_71 in Nashik: 84 verified_eligible_in_store_purchase from $335.76 spend (reported May 13)."
+   },
+   {
+    "source_id": "secondary-report_1136",
+    "detail": "ad_71 in Nashik: invalid_campaign_code_rate 30 of 450 (6.67%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_72 at $150: $2.80 per verified purchase (120 outcomes, 8.0% invalid codes, inside the 10% limit). The 325 directions taps are a funnel step, not outcomes; 26 invalid codes widen the gap. Nashik's ad_71 costs $4.00 per outcome, so it loses.",
+  "source": "agent"
+ }
+}

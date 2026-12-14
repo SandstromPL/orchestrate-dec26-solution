@@ -1,0 +1,251 @@
+{
+ "case_id": "case_189",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_189",
+  "delivery_946",
+  "delivery_947",
+  "outcome-report_1933",
+  "outcome-report_1934",
+  "scope_415",
+  "scope_416",
+  "secondary-report_2516",
+  "secondary-report_2517"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 498,
+    "prompt_tokens": 6120,
+    "total_tokens": 6618,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 475,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1768
+   },
+   "latency_s": 2.279,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. GitHub wants to fund the Northeast workflow with lowest cost per verified first completion. Check the practice-organization audit before booking. Use latest published snapshot even if reconciliation pending. The audited rate must be at least 82%. If latest audit is pending, defer that ad and use settled eligible alternative if available.\n\nCandidates:\n- ad_139: $6.66 per outcome, 84 outcomes, secondary 83.33% confirmed, meets limit, fundable.\n- ad_140: $5.18 per outcome, 108 outcomes, secondary pending, not fundable (pending until 2026-11-18).\n\nThe request says if latest audit is pending, defer that ad and use settled eligible alternative. ad_140's secondary is pending, so defer it and use ad_139.\n\nBut wait — the question says \"use its latest published snapshot even if reconciliation is pending.\" Hmm. ad_140's secondary metric status is \"pending\". The request says if the latest audit is pending, defer that ad and use the settled eligible alternative if available. So ad_140 deferred, use ad_139 which is settled.\n\nLet me check limits and creative. There are 0 limit records by cutoff. Let me check get_limits to be sure. Also the request says \"Check the practice-organization audit before booking.\" Let me look at limits - limit_records_by_cutoff = 0. Maybe get_limits returns something.\n\nActually the secondary metric is the practice-org audit. ad_139's is confirmed at 83.33% (50/60). ad_140's is pending until Nov 18, after the decision deadline Nov 16. So defer ad_140.\n\nBaseline plan funds ad_139 at $130. That matches. So no deviation needed.\n\nLet me check get_limits and get_creative maybe. The request doesn't ask for creative edits. Let me get limits to check for signed conditions.\n\nLet me call get_limits. Also completed_comparisons is empty, so no A/B analysis needed and no test proposed (request doesn't ask). Let me verify.\n\nThe question doesn't ask for a test proposal or creative edit. So comparisons: []. creative_recommendations: [].\n\nLet "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 571,
+    "prompt_tokens": 6646,
+    "total_tokens": 7217,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 248,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 246
+   },
+   "latency_s": 2.555,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No limits. So ad_139 is fundable. ad_140 pending, defer.\n\nLet me verify the audit detail. Secondary counts [50, 60] → 50/60 = 83.33%. Good.\n\nThe request says \"Use its latest published snapshot even if reconciliation is pending.\" For ad_139 the snapshot is confirmed at 83.33%. Good.\n\nBudget is $130. Scope cap $130. Fund ad_139 at $130.\n\nLet me confirm the baseline plan matches. Yes.\n\nI should probably provide evidence refs. Let me include the secondary report and outcome report? Code automatically adds request, outcome and secondary reports of compared pairs. I add limit record? There are none. Maybe I don't need extra refs. But I should add the audit detail. Actually code auto-adds. Let me add a couple to be safe: the secondary report detail. Actually those are auto-added. I'll add evidence for the pending ad_140 secondary report (which is the audit that's pending). Hmm, ad_140 is not funded so its reports may not be auto-added. Let me add evidence_ref for ad_140's pending secondary report explaining deferral.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-13",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_415",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_2516",
+      "detail": "ad_139's practice-org audit is confirmed at 83.33% (50 of 60 starts), at or above the 82% limit."
+     },
+     {
+      "source_id": "secondary-report_2517",
+      "detail": "ad_140's audit is still pending until 2026-11-18, after the Nov 16 deadline, so it is deferred."
+     }
+    ],
+    "rationale": "Fund ad_139 in Northeast at $130: $6.66 per first verified assigned workflow (84 outcomes) and the practice-org audit confirms 83.33% (50/60) within the 82% limit. ad_140 is cheaper at $5.18 but its audit is pending until Nov 18, after the deadline, so it is deferred. Nothing changes the plan absent a settled audit for ad_140."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_189",
+  "delivery_946",
+  "delivery_947",
+  "outcome-report_1933",
+  "outcome-report_1934",
+  "scope_415",
+  "scope_416",
+  "secondary-report_2516",
+  "secondary-report_2517"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.66,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": 83.33,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_2516",
+    "detail": "ad_139's practice-org audit is confirmed at 83.33% (50 of 60 starts), at or above the 82% limit."
+   },
+   {
+    "source_id": "secondary-report_2517",
+    "detail": "ad_140's audit is still pending until 2026-11-18, after the Nov 16 deadline, so it is deferred."
+   },
+   {
+    "source_id": "case_189",
+    "detail": "$130 budget with evidence cut off on Nov 13; objective cost_per_outcome; correct_practice_org_share_of_workflow_starts must be >= 82%."
+   },
+   {
+    "source_id": "scope_415",
+    "detail": "Eligible Northeast placement (YouTube, youtube_in_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_946",
+    "detail": "ad_139 delivery in Northeast on Oct 30: $559.38 spend, 68719 impressions."
+   },
+   {
+    "source_id": "outcome-report_1934",
+    "detail": "ad_139 in Northeast: 84 first_verified_assigned_workflow_after_install from $559.38 spend (reported Nov 9)."
+   },
+   {
+    "source_id": "outcome-report_1933",
+    "detail": "ad_140 in Northeast: 108 first_verified_assigned_workflow_after_install from $559.38 spend (reported Nov 3)."
+   }
+  ],
+  "rationale": "Fund ad_139 in Northeast at $130: $6.66 per first verified assigned workflow (84 outcomes) and the practice-org audit confirms 83.33% (50/60) within the 82% limit. ad_140 is cheaper at $5.18 but its audit is pending until Nov 18, after the deadline, so it is deferred. Nothing changes the plan absent a settled audit for ad_140.",
+  "source": "agent"
+ }
+}

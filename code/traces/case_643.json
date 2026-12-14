@@ -1,0 +1,1449 @@
+{
+ "case_id": "case_643",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_643",
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "arm_01",
+  "arm_02",
+  "campaign_23",
+  "case_643",
+  "delivery_2485",
+  "delivery_2486",
+  "outcome-report_5206",
+  "outcome-report_5208",
+  "scope_1464",
+  "scope_1465",
+  "secondary-report_2496",
+  "secondary-report_2497"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1416,
+    "prompt_tokens": 6300,
+    "total_tokens": 7716,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1222,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1948
+   },
+   "latency_s": 7.388,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_delivery",
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. This is a what-if/sensitivity question about live_mode_misrouting_rate for the Spanish delivery (ad_107, scope_1464, Spanish). The fixed 100-checkout cohort: 98 adjudicated, 2 unresolved. Each unresolved can add at most one misroute, denominator stays 100. Handoff records 1 misroute among 98. So best case: 1/100 = 1%. Worst case: 1+2 = 3/100 = 3%. Wait but secondary_counts for ad_107 is [1, 101] = 1 misroute out of 101? Hmm. The candidate says secondary value 0.99, counts [1,101]. That's 1/101 = 0.99%. But the request says use the fixed 100-checkout cohort audit handoff: 1 misroute among 98 adjudicated, 2 unresolved, denominator 100.\n\nThe request requires the Spanish variant's worst-case rate to be at or below 2% limit before spending. Worst case = 3/100 = 3% > 2%. So the condition fails → don't spend today on ad_107.\n\nBest case = 1/100 = 1%. Worst case = 3/100 = 3%. Most additional misroutes the option can tolerate: at 2% of 100 = 2 total misroutes allowed. Currently 1 confirmed. So can tolerate 1 additional misroute (still 2/100 = 2%, at limit). Two additional would be 3/100=3% > 2%. So tolerates 1 more.\n\nSince worst-case 3% exceeds 2%, funding condition not met. So today's authorization should not fund the Spanish variant. But the request says \"Require the Spanish variant's worst-case rate to be at or below the 2% limit before spending today.\" That's an explicit condition for booking. So we must not fund ad_107 because worst case fails.\n\nWhat about ad_191? Its secondary is pending until 2026-10-26, which is before decision deadline 2026-10-27, but the request says \"assume no new reports after the request cutoff\" for today's authorization. ad_191 is a Spanish variant too? ad_191 scope_1464, Spanish audience, Spanish copy. Its secondary is pending. Not fundable on evidence. And it's a Spanish variant whose secondary rate is pending. So also can't fund.\n\nWait, but which is \"the Spanish variant\"? Both ad_107 and ad_191 are in the Spanis"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 7404,
+    "prompt_tokens": 16151,
+    "total_tokens": 23555,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6859,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7680,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7680,
+    "prompt_cache_miss_tokens": 8471
+   },
+   "latency_s": 36.002,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now let me carefully reason about the routing audit. The request: \"Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 1 misroutes among the 98 adjudicated checkouts.\"\n\nBut wait: which is \"the Spanish delivery\"? ad_107 is the control (English copy, Spanish audience). ad_191 is Spanish copy (treatment). Hmm. Both arms ran in Spanish-audience scope. But ad_107's ad_copy is English, ad_191's is Spanish.\n\nThe request says \"Both English and Spanish arms used the same video.\" So arm_01 = English copy, arm_02 = Spanish copy. Both used same video. So \"the Spanish variant\" = ad_191 (arm_02, Spanish copy)? Or \"the Spanish delivery\" refers to the delivery to Spanish-preferring audience?\n\nLet me re-read: \"Stripe must commit today’s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery.\"\n\nHmm. The A/B test: arm_01 (ad_107, English copy) control, arm_02 (ad_191, Spanish copy) treatment. Both delivered to Spanish-preferring audience in US Eastern.\n\n\"the Spanish delivery\" — could be delivery_2486 (ad_191, Spanish copy). But ad_107's secondary is confirmed at 1/101 = 0.99%. ad_191's secondary is pending, settles 2026-10-26.\n\nThe routing audit mentioned: \"fixed 100-checkout cohort: 98 adjudicated, 2 unresolved... 1 misroute among 98 adjudicated.\" That looks like it corresponds to ad_191's secondary report: numerator null, denominator 100, settles 2026-10-26. Yes! The denominator 100 matches. The audit is for the Spanish variant = ad_191. So the pending secondary of ad_191 has a 100-checkout cohort: 98 adjudicated with 1 misroute, 2 unresolved.\n\nSo best case: 1 misroute / 100 = 1%. Worst case: (1 + 2) / 100 = 3%. The 2% limit allows 2 total misroutes (2"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_643"
+   },
+   "result": {
+    "comparison_id": "ab-test_643",
+    "reported_on": "2026-10-22",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2485"
+      ],
+      "ad_id": "ad_107",
+      "scope_ids": [
+       "scope_1464"
+      ],
+      "regions": [
+       "US Eastern"
+      ],
+      "assignment_method": "Stripe ran this ad in US Eastern on 2026-10-13. Arm A drew its control group at random from “eligible small merchants in the test exercise. Preferred language: Spanish”.",
+      "changed_element": "This is the Stripe control in US Eastern. Arm B contains the change. Primary ad copy language from English to Spanish. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”.",
+      "held_fixed": "The Stripe control ran on Facebook feed in US Eastern on 2026-10-13. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend.",
+      "spend_usd": 112.7,
+      "qualifying_outcomes": 14,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.05,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "live_mode_misrouting_rate",
+       "unit": "percent",
+       "value": 0.99,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 2.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       1,
+       101
+      ],
+      "report_ids": [
+       "outcome-report_5206",
+       "secondary-report_2496"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2486"
+      ],
+      "ad_id": "ad_191",
+      "scope_ids": [
+       "scope_1464"
+      ],
+      "regions": [
+       "US Eastern"
+      ],
+      "assignment_method": "Stripe ran this ad in US Eastern on 2026-10-13. Arm B received a randomized share of “eligible small merchants in the test exercise. Preferred language: Spanish”.",
+      "changed_element": "This is the Stripe treatment in US Eastern. Primary ad copy language from English to Spanish. The caption opens with “Prueba el proceso de Payment Link en modo de prueba. Comparte tu enlace, ábrelo como si fueras un…” The button reads “Sign Up”.",
+      "held_fixed": "The Stripe treatment ran on Facebook feed in US Eastern on 2026-10-13. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend.",
+      "spend_usd": 112.7,
+      "qualifying_outcomes": 28,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 4.03,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "live_mode_misrouting_rate",
+       "unit": "percent",
+       "value": null,
+       "status": "pending",
+       "operator": "<=",
+       "limit": 2.0,
+       "meets_limit": null
+      },
+      "secondary_counts": null,
+      "report_ids": [
+       "outcome-report_5208",
+       "secondary-report_2497"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result": {
+    "ad_id": "ad_107",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+      "kind": "video",
+      "duration_s": 46.315,
+      "summary": "The video features a man in a black t-shirt and 'ORIGINAL' cap speaking directly to camera, with a series of short captions appearing on screen throughout. The captions narrate a workflow for creating and sharing payment links using a dashboard, with inserted screen recordings of a payment link builder, checkout page, and analytics dashboard. The video ends with the Stripe logo on a white background.",
+      "captions_or_sound_labels": [
+       "TESTING",
+       "CONSULTING",
+       "BUSINESS,",
+       "SOMETHING",
+       "I USE",
+       "LINKS",
+       "TAKES",
+       "CREATE",
+       "PAID",
+       "FEATURE",
+       "LINKS",
+       "SIGNATURE,",
+       "BIOS.",
+       "WHATEVER",
+       "THEY",
+       "WALLETS,",
+       "EVEN",
+       "METHODS.",
+       "DASHBOARD",
+       "TIME.",
+       "THE",
+       "BUILT",
+       "JUST",
+       "I PROCESSED",
+       "COUNTRIES.",
+       "FOR",
+       "MULTIPLE",
+       "NEEDS"
+      ],
+      "notable_details": [
+       "A single black word caption appears overlaid at nearly every second of the video, forming a fragmented sentence.",
+       "The speaker wears an 'ORIGINAL' brand cap and clear glasses.",
+       "Screen recordings of Stripe payment link creation, checkout, and dashboard are interleaved with the speaker.",
+       "The checkout page shows many payment methods including Card, AU BECS Direct Debit, WeChat, and Alipay.",
+       "A green 'Pay with link' button is visible in the checkout demo.",
+       "The video ends with a white screen and the purple 'stripe' logo at 46 seconds.",
+       "The dashboard shows monetary values like A$498.00 and A$479.97."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A man wearing a black 'ORIGINAL' cap and clear glasses speaks to the camera in a room with a white shelf and red boxes in the background. The caption 'TESTING' is overlaid on his chest.",
+        "on_screen_text": [
+         "TESTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same man speaking to camera, close-up. The caption 'CONSULTING' is overlaid.",
+        "on_screen_text": [
+         "CONSULTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.09,
+        "at": "00:03.1",
+        "shows": "Same man speaking to camera. The caption 'BUSINESS,' is overlaid.",
+        "on_screen_text": [
+         "BUSINESS,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Same man speaking to camera. The caption 'SOMETHING' is overlaid.",
+        "on_screen_text": [
+         "SOMETHING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A split screen: the top half shows a web page with a payment link creation form, and the bottom half shows the man speaking to camera. The caption 'I USE' is overlaid.",
+        "on_screen_text": [
+         "I USE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.15,
+        "at": "00:07.2",
+        "shows": "A screen recording of a Stripe payment link creation page titled 'Create a payment link' with 'Select type' options and a preview pane showing 'A$0.00'. The caption 'LINKS' is overlaid over the man's face at the bottom.",
+        "on_screen_text": [
+         "Create a payment link",
+         "Select type",
+         "Products or subscriptions",
+         "Customers choose what to pay",
+         "Preview",
+         "A$0.00",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The payment link creation page scrolls to show an 'Add a product' form with fields for Name, Description, Image, and Pricing. The caption 'TAKES' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Name",
+         "Description",
+         "Image",
+         "Pricing",
+         "TAKES"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The 'Add a product' form is shown with a preview to the right. The caption 'CREATE' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Preview",
+         "1 x A$299.00",
+         "Subtotal A$299.00",
+         "CREATE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A preview of a payment page for a 'Professional dashboard' product at A$299.00, with payment method options. The caption 'PAID' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Preview",
+         "Professional dashboard",
+         "A$299.00",
+         "PAID"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A payment link page showing a product 'Session - 60 Minutes' for A$299.00 AUD, with a 'Buy button' and 'Tips for using your link'. The caption 'FEATURE' is overlaid.",
+        "on_screen_text": [
+         "Session - 60 Minutes",
+         "A$299.00 AUD",
+         "Buy button",
+         "Tips for using your link",
+         "FEATURE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A 'Buy button' configuration modal with code to copy to your site and a preview of a card form. The caption 'LINKS' is overlaid.",
+        "on_screen_text": [
+         "Buy button",
+         "COPY CODE TO YOUR SITE",
+         "Preview",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "A blurred white screen with faint UI elements. The caption 'SIGNATURE,' is overlaid.",
+        "on_screen_text": [
+         "SIGNATURE,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "A smartphone mockup displaying a Stripe payment page with a URL and 'Professional dashboard', 'Edit profile', 'Share profile', and 'Email' buttons. The caption 'BIOS.' is overlaid.",
+        "on_screen_text": [
+         "Professional dashboard",
+         "Edit profile",
+         "Share profile",
+         "Email",
+         "BIOS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 21.77,
+        "at": "00:21.8",
+        "shows": "A checkout page with 'Email', 'Payment method' options including Card, AU BECS Direct Debit, WeChat, and Alipay. The caption 'WHATEVER' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS Direct Debit",
+         "WeChat",
+         "Alipay",
+         "WHATEVER"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Similar checkout page with payment methods; a cursor hovers over 'AU BECS'. The caption 'THEY' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS",
+         "WeChat",
+         "Alipay",
+         "THEY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 23.49,
+        "at": "00:23.5",
+        "shows": "The checkout page now shows a green 'Pay with link' button at the top, and 'WeChat' is selected as the payment method with a 'Generate QR code' button. The caption 'WALLETS,' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "WeChat",
+         "Generate QR code",
+         "WALLETS,"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "The checkout page with 'Alipay' selected and a blue 'Continue with Alipay' button. The caption 'EVEN' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "EVEN"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.12,
+        "at": "00:25.1",
+        "shows": "Same checkout page with Alipay selected and 'Continue with Alipay' button. The caption 'METHODS.' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "METHODS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "A split screen: top half shows a Stripe dashboard with 'Today' overview and charts, bottom half shows the man speaking. The caption 'DASHBOARD' is overlaid.",
+        "on_screen_text": [
+         "Today",
+         "Your overview",
+         "DASHBOARD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The dashboard is visible with graphs and totals like 'A$498.00' and 'A$479.97'. The caption 'TIME.' is overlaid.",
+        "on_screen_text": [
+         "A$498.00",
+         "A$479.97",
+         "TIME."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "The dashboard shows more detailed charts including 'Failed payments' and 'Top locations'. The caption 'THE' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "THE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.25,
+        "at": "00:32.2",
+        "shows": "Slightly different view of the dashboard with a cursor. The caption 'BUILT' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "BUILT"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "The man speaking to camera, same background. The caption 'JUST' is overlaid.",
+        "on_screen_text": [
+         "JUST"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "The man speaking to camera. The caption 'I PROCESSED' is overlaid.",
+        "on_screen_text": [
+         "I PROCESSED"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "The man speaking to camera. The caption 'COUNTRIES.' is overlaid.",
+        "on_screen_text": [
+         "COUNTRIES."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The man speaking to camera. The caption 'FOR' is overlaid.",
+        "on_screen_text": [
+         "FOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The man speaking to camera. The caption 'MULTIPLE' is overlaid.",
+        "on_screen_text": [
+         "MULTIPLE"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "The man speaking to camera. The caption 'NEEDS' is overlaid.",
+        "on_screen_text": [
+         "NEEDS"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.16,
+        "at": "00:46.2",
+        "shows": "A white screen with the purple 'stripe' logo centered.",
+        "on_screen_text": [
+         "stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2485",
+      "scope_id": "scope_1464",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-10-13",
+      "spend_usd": 112.7,
+      "video_starts": 660,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_191"
+   },
+   "result": {
+    "ad_id": "ad_191",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Prueba el proceso de Payment Link en modo de prueba. Comparte tu enlace, ábrelo como si fueras un cliente y completa tu primer pago de prueba.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+      "kind": "video",
+      "duration_s": 46.315,
+      "summary": "The video features a man in a black t-shirt and 'ORIGINAL' cap speaking directly to camera, with a series of short captions appearing on screen throughout. The captions narrate a workflow for creating and sharing payment links using a dashboard, with inserted screen recordings of a payment link builder, checkout page, and analytics dashboard. The video ends with the Stripe logo on a white background.",
+      "captions_or_sound_labels": [
+       "TESTING",
+       "CONSULTING",
+       "BUSINESS,",
+       "SOMETHING",
+       "I USE",
+       "LINKS",
+       "TAKES",
+       "CREATE",
+       "PAID",
+       "FEATURE",
+       "LINKS",
+       "SIGNATURE,",
+       "BIOS.",
+       "WHATEVER",
+       "THEY",
+       "WALLETS,",
+       "EVEN",
+       "METHODS.",
+       "DASHBOARD",
+       "TIME.",
+       "THE",
+       "BUILT",
+       "JUST",
+       "I PROCESSED",
+       "COUNTRIES.",
+       "FOR",
+       "MULTIPLE",
+       "NEEDS"
+      ],
+      "notable_details": [
+       "A single black word caption appears overlaid at nearly every second of the video, forming a fragmented sentence.",
+       "The speaker wears an 'ORIGINAL' brand cap and clear glasses.",
+       "Screen recordings of Stripe payment link creation, checkout, and dashboard are interleaved with the speaker.",
+       "The checkout page shows many payment methods including Card, AU BECS Direct Debit, WeChat, and Alipay.",
+       "A green 'Pay with link' button is visible in the checkout demo.",
+       "The video ends with a white screen and the purple 'stripe' logo at 46 seconds.",
+       "The dashboard shows monetary values like A$498.00 and A$479.97."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A man wearing a black 'ORIGINAL' cap and clear glasses speaks to the camera in a room with a white shelf and red boxes in the background. The caption 'TESTING' is overlaid on his chest.",
+        "on_screen_text": [
+         "TESTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same man speaking to camera, close-up. The caption 'CONSULTING' is overlaid.",
+        "on_screen_text": [
+         "CONSULTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.09,
+        "at": "00:03.1",
+        "shows": "Same man speaking to camera. The caption 'BUSINESS,' is overlaid.",
+        "on_screen_text": [
+         "BUSINESS,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Same man speaking to camera. The caption 'SOMETHING' is overlaid.",
+        "on_screen_text": [
+         "SOMETHING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A split screen: the top half shows a web page with a payment link creation form, and the bottom half shows the man speaking to camera. The caption 'I USE' is overlaid.",
+        "on_screen_text": [
+         "I USE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.15,
+        "at": "00:07.2",
+        "shows": "A screen recording of a Stripe payment link creation page titled 'Create a payment link' with 'Select type' options and a preview pane showing 'A$0.00'. The caption 'LINKS' is overlaid over the man's face at the bottom.",
+        "on_screen_text": [
+         "Create a payment link",
+         "Select type",
+         "Products or subscriptions",
+         "Customers choose what to pay",
+         "Preview",
+         "A$0.00",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The payment link creation page scrolls to show an 'Add a product' form with fields for Name, Description, Image, and Pricing. The caption 'TAKES' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Name",
+         "Description",
+         "Image",
+         "Pricing",
+         "TAKES"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The 'Add a product' form is shown with a preview to the right. The caption 'CREATE' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Preview",
+         "1 x A$299.00",
+         "Subtotal A$299.00",
+         "CREATE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A preview of a payment page for a 'Professional dashboard' product at A$299.00, with payment method options. The caption 'PAID' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Preview",
+         "Professional dashboard",
+         "A$299.00",
+         "PAID"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A payment link page showing a product 'Session - 60 Minutes' for A$299.00 AUD, with a 'Buy button' and 'Tips for using your link'. The caption 'FEATURE' is overlaid.",
+        "on_screen_text": [
+         "Session - 60 Minutes",
+         "A$299.00 AUD",
+         "Buy button",
+         "Tips for using your link",
+         "FEATURE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A 'Buy button' configuration modal with code to copy to your site and a preview of a card form. The caption 'LINKS' is overlaid.",
+        "on_screen_text": [
+         "Buy button",
+         "COPY CODE TO YOUR SITE",
+         "Preview",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "A blurred white screen with faint UI elements. The caption 'SIGNATURE,' is overlaid.",
+        "on_screen_text": [
+         "SIGNATURE,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "A smartphone mockup displaying a Stripe payment page with a URL and 'Professional dashboard', 'Edit profile', 'Share profile', and 'Email' buttons. The caption 'BIOS.' is overlaid.",
+        "on_screen_text": [
+         "Professional dashboard",
+         "Edit profile",
+         "Share profile",
+         "Email",
+         "BIOS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 21.77,
+        "at": "00:21.8",
+        "shows": "A checkout page with 'Email', 'Payment method' options including Card, AU BECS Direct Debit, WeChat, and Alipay. The caption 'WHATEVER' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS Direct Debit",
+         "WeChat",
+         "Alipay",
+         "WHATEVER"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Similar checkout page with payment methods; a cursor hovers over 'AU BECS'. The caption 'THEY' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS",
+         "WeChat",
+         "Alipay",
+         "THEY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 23.49,
+        "at": "00:23.5",
+        "shows": "The checkout page now shows a green 'Pay with link' button at the top, and 'WeChat' is selected as the payment method with a 'Generate QR code' button. The caption 'WALLETS,' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "WeChat",
+         "Generate QR code",
+         "WALLETS,"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "The checkout page with 'Alipay' selected and a blue 'Continue with Alipay' button. The caption 'EVEN' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "EVEN"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.12,
+        "at": "00:25.1",
+        "shows": "Same checkout page with Alipay selected and 'Continue with Alipay' button. The caption 'METHODS.' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "METHODS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "A split screen: top half shows a Stripe dashboard with 'Today' overview and charts, bottom half shows the man speaking. The caption 'DASHBOARD' is overlaid.",
+        "on_screen_text": [
+         "Today",
+         "Your overview",
+         "DASHBOARD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The dashboard is visible with graphs and totals like 'A$498.00' and 'A$479.97'. The caption 'TIME.' is overlaid.",
+        "on_screen_text": [
+         "A$498.00",
+         "A$479.97",
+         "TIME."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "The dashboard shows more detailed charts including 'Failed payments' and 'Top locations'. The caption 'THE' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "THE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.25,
+        "at": "00:32.2",
+        "shows": "Slightly different view of the dashboard with a cursor. The caption 'BUILT' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "BUILT"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "The man speaking to camera, same background. The caption 'JUST' is overlaid.",
+        "on_screen_text": [
+         "JUST"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "The man speaking to camera. The caption 'I PROCESSED' is overlaid.",
+        "on_screen_text": [
+         "I PROCESSED"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "The man speaking to camera. The caption 'COUNTRIES.' is overlaid.",
+        "on_screen_text": [
+         "COUNTRIES."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The man speaking to camera. The caption 'FOR' is overlaid.",
+        "on_screen_text": [
+         "FOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The man speaking to camera. The caption 'MULTIPLE' is overlaid.",
+        "on_screen_text": [
+         "MULTIPLE"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "The man speaking to camera. The caption 'NEEDS' is overlaid.",
+        "on_screen_text": [
+         "NEEDS"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.16,
+        "at": "00:46.2",
+        "shows": "A white screen with the purple 'stripe' logo centered.",
+        "on_screen_text": [
+         "stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2486",
+      "scope_id": "scope_1464",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-10-13",
+      "spend_usd": 112.7,
+      "video_starts": 690,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2485"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2485",
+     "scope_id": "scope_1464",
+     "delivery_date": "2026-10-13",
+     "impressions": 6061,
+     "clicks": 263,
+     "interactions": 304,
+     "video_starts": 660,
+     "spend_usd": 112.7,
+     "ad_id": "ad_107"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1464",
+     "case_id": "case_643",
+     "eligible": 1,
+     "country": "US",
+     "region": "US Eastern",
+     "audience": "eligible small merchants in the test exercise. Preferred language: Spanish",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "desktop",
+     "os": "web",
+     "language": "es-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5205",
+      "event": "assigned_test_checkout_started",
+      "stage": "funnel",
+      "count": 202,
+      "reported_on": "2026-10-14",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_5206",
+      "event": "first_completed_assigned_test_mode_checkout",
+      "stage": "outcome",
+      "count": 14,
+      "reported_on": "2026-10-16",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2496",
+      "metric": "live_mode_misrouting_rate",
+      "numerator": 1,
+      "denominator": 101,
+      "window_days": 3,
+      "reported_on": "2026-10-23",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2486"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2486",
+     "scope_id": "scope_1464",
+     "delivery_date": "2026-10-13",
+     "impressions": 6061,
+     "clicks": 312,
+     "interactions": 354,
+     "video_starts": 690,
+     "spend_usd": 112.7,
+     "ad_id": "ad_191"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1464",
+     "case_id": "case_643",
+     "eligible": 1,
+     "country": "US",
+     "region": "US Eastern",
+     "audience": "eligible small merchants in the test exercise. Preferred language: Spanish",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "desktop",
+     "os": "web",
+     "language": "es-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5207",
+      "event": "assigned_test_checkout_started",
+      "stage": "funnel",
+      "count": 283,
+      "reported_on": "2026-10-14",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_5208",
+      "event": "first_completed_assigned_test_mode_checkout",
+      "stage": "outcome",
+      "count": 28,
+      "reported_on": "2026-10-16",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2497",
+      "metric": "live_mode_misrouting_rate",
+      "numerator": null,
+      "denominator": 100,
+      "window_days": 3,
+      "reported_on": "2026-10-23",
+      "settles_on": "2026-10-26"
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-24",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_1464",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_643",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "copy language"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "video",
+       "CTA",
+       "offer",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "finding": "English arm_01 (ad_107) delivers $8.05 per completed test checkout (14 outcomes from $112.70) with a confirmed 0.99% live-mode misroute rate (1 of 101), inside the 2% limit. Spanish arm_02 (ad_191) is cheaper at $4.03 per outcome (28 from $112.70) but its routing audit is pending: 1 misroute among 98 of a fixed 100-checkout cohort gives a best case of 1% and a worst case of 3%, so it tolerates one more misroute but not two. Only the copy language differs (audience stayed Spanish-preferred; placement, video, CTA, offer and spend held fixed), so the test isolates one element."
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_643",
+      "detail": "Spanish copy arm_02 costs $4.03 per outcome vs $8.05 for English arm_01, but its routing audit is still pending."
+     },
+     {
+      "source_id": "delivery_2486",
+      "detail": "Spanish ad_191 delivery's secondary report covers a 100-checkout cohort, numerator still pending and settling Oct 26."
+     }
+    ],
+    "rationale": "Fund English ad_107 at $140 in US Eastern: $8.05 per completed test checkout, 0.99% misroutes inside the 2% limit. Hold Spanish ad_191: its audit worst case is 3% (best 1%), breaching the 2% rule; it clears only if the two unresolved checkouts add at most one misroute."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_643",
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "arm_01",
+  "arm_02",
+  "campaign_23",
+  "case_643",
+  "delivery_2485",
+  "delivery_2486",
+  "outcome-report_5205",
+  "outcome-report_5206",
+  "outcome-report_5207",
+  "outcome-report_5208",
+  "scope_1464",
+  "scope_1465",
+  "secondary-report_2496",
+  "secondary-report_2497"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.99,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_191",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.03,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_643",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "copy language"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "video",
+     "CTA",
+     "offer",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "finding": "English arm_01 (ad_107) delivers $8.05 per completed test checkout (14 outcomes from $112.70) with a confirmed 0.99% live-mode misroute rate (1 of 101), inside the 2% limit. Spanish arm_02 (ad_191) is cheaper at $4.03 per outcome (28 from $112.70) but its routing audit is pending: 1 misroute among 98 of a fixed 100-checkout cohort gives a best case of 1% and a worst case of 3%, so it tolerates one more misroute but not two. Only the copy language differs (audience stayed Spanish-preferred; placement, video, CTA, offer and spend held fixed), so the test isolates one element."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_643",
+    "detail": "Spanish copy arm_02 costs $4.03 per outcome vs $8.05 for English arm_01, but its routing audit is still pending."
+   },
+   {
+    "source_id": "delivery_2486",
+    "detail": "Spanish ad_191 delivery's secondary report covers a 100-checkout cohort, numerator still pending and settling Oct 26."
+   },
+   {
+    "source_id": "case_643",
+    "detail": "$140 budget with evidence cut off on Oct 24; objective cost_per_outcome; live_mode_misrouting_rate must be <= 2%."
+   },
+   {
+    "source_id": "scope_1464",
+    "detail": "Eligible US Eastern placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_2485",
+    "detail": "ad_107 delivery in US Eastern on Oct 13: $112.70 spend, 6061 impressions."
+   },
+   {
+    "source_id": "outcome-report_5206",
+    "detail": "ad_107 in US Eastern: 14 first_completed_assigned_test_mode_checkout from $112.70 spend (reported Oct 16)."
+   },
+   {
+    "source_id": "secondary-report_2496",
+    "detail": "ad_107 in US Eastern: live_mode_misrouting_rate 1 of 101 (0.99%), within the 2% limit."
+   },
+   {
+    "source_id": "outcome-report_5208",
+    "detail": "ad_191 in US Eastern: 28 first_completed_assigned_test_mode_checkout from $112.70 spend (reported Oct 16)."
+   },
+   {
+    "source_id": "secondary-report_2497",
+    "detail": "ad_191 in US Eastern: live_mode_misrouting_rate still pending at the cutoff; settles Oct 26."
+   }
+  ],
+  "rationale": "Fund English ad_107 at $140 in US Eastern: $8.05 per completed test checkout, 0.99% misroutes inside the 2% limit. Hold Spanish ad_191: its audit worst case is 3% (best 1%), breaching the 2% rule; it clears only if the two unresolved checkouts add at most one misroute.",
+  "source": "agent"
+ }
+}

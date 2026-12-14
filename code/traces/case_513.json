@@ -1,0 +1,632 @@
+{
+ "case_id": "case_513",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_656",
+  "ad-limit_659",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_513",
+  "delivery_2295",
+  "delivery_2296",
+  "outcome-report_4821",
+  "outcome-report_4823",
+  "scope_1323",
+  "scope_1324",
+  "secondary-report_2314",
+  "secondary-report_2499"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 606,
+    "prompt_tokens": 6333,
+    "total_tokens": 6939,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 447,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1981
+   },
+   "latency_s": 2.462,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. The request: LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If placement blocked, tell designer what to preserve for a later approved run.\n\nLet me gather info. Need get_limits (terms, creative conditions), get_creative on ads (ad_101, ad_102, maybe ad_103, ad_104), peer ads maybe. Let me think about what's needed.\n\nCandidates: ad_101 fails secondary (8.91% > 8%). ad_102 passes (5.88%), cost per outcome $5.33 confirmed.\n\nBoth have live_limit reason: \"current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.\"\n\nSo we need to identify which image matches inventory-approved product card that shows both matcha presentations together including green-topped cup. Need get_creative for ad_101 and ad_102 to see images.\n\nThe \"latest closed cancellation cohort\" — secondary_counts [31, 348] for ad_101 and [18, 306] for ad_102, value 8.91% and 5.88%. ad_102 is latest? Actually need to check delivery records maybe. The request says \"check the latest closed cancellation cohort\". Let me get delivery for delivery_2295 and delivery_2296 to check funnel/cancellation.\n\nLet me call tools: get_limits, get_creative(ad_101), get_creative(ad_102), get_delivery(delivery_2295), get_delivery(delivery_2296), and maybe get_peer_ads since peer ad exists but request doesn't mention peer. Skip peers.\n\nAlso completed_comparisons empty, no A/B test. Request doesn't ask to propose a test. It asks creative edit if placement blocked (tell designer what to preserve). Actually \"If the placement is blocked, tell the designer what to preserve for a later approved run.\" This is a creative recommendation.\n\nLet me fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2901,
+    "prompt_tokens": 9502,
+    "total_tokens": 12403,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2192,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 2590
+   },
+   "latency_s": 14.387,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now let's reason.\n\nRequest: LA pickup slot with inventory-approved product card. Identify matching image. Live limit: current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork excluded.\n\nad_101 image: two tiramisu matcha lattes in clear cups, one with domed lid, labels matcha. Shows two matcha presentations. Does it include green-topped cup? Let me look: products: iced matcha latte with tiramisu base open lid, and with lid. On-screen \"Matcha Latte\" and \"Matcha Latte with Cap\". Both are matcha presentations. \"green-topped cup\" — matcha is green. So ad_101 matches the inventory-approved product card (\"both matcha presentations together, including the green-topped cup\").\n\nad_102 image: single Da Hong Pao milk tea with cap — one cup, single serve oolong. This is EXCLUDED by the live limit (\"Single-serve oolong artwork is excluded\"). So ad_102 fails the creative condition even though numeric fundable_on_evidence true.\n\nWait but the rules say: \"Restrict which creative may run only when the request names an ad ID or a signed condition (for example in a limit reason) requires it.\" Here limit reason (signed condition) requires the pickup card to show both matcha presentations, and excludes single-serve oolong. So ad_102 is blocked by creative condition. And ad_101 matches the image but fails the secondary metric (cancellation 8.91% > 8% limit).\n\nSo both candidates are blocked: ad_102 fundable on numbers but creative doesn't match (single-serve oolong excluded); ad_101 matches creative but fails secondary metric. Hence nothing can be reserved today — placement is blocked.\n\nHmm. Let me re-check. This is the crux. The request: \"LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run.\""
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-24",
+    "limits": [
+     {
+      "limit_id": "ad-limit_655",
+      "scope_id": "scope_1323",
+      "ad_id": "ad_101",
+      "max_spend_usd": 135.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-20",
+      "reported_on": "2026-07-20",
+      "reason": "The earlier pickup brief requested a single Da Hong Pao cup.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_656",
+      "scope_id": "scope_1323",
+      "ad_id": "ad_101",
+      "max_spend_usd": 135.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-23",
+      "reported_on": "2026-07-23",
+      "reason": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_658",
+      "scope_id": "scope_1323",
+      "ad_id": "ad_102",
+      "max_spend_usd": 135.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-20",
+      "reported_on": "2026-07-20",
+      "reason": "The earlier pickup brief requested a single Da Hong Pao cup.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_659",
+      "scope_id": "scope_1323",
+      "ad_id": "ad_102",
+      "max_spend_usd": 135.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-23",
+      "reported_on": "2026-07-23",
+      "reason": "Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": {
+    "ad_id": "ad_101",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+      "kind": "image",
+      "summary": "An ad image for Chagee showing two tiramisu matcha latte drinks in clear cups, with handwritten-style labels pointing to the layers of each drink.",
+      "on_screen_text": [
+       "CHAGEE",
+       "① tea ramisu Matcha Latte",
+       "(earthy, creamy, smooth)",
+       "tiramisu base",
+       "1",
+       "CHAGEE",
+       "2",
+       "CHAGEE",
+       "Matcha tea base",
+       "lilky cap",
+       "② tea ramisu Matcha Latte with Cap",
+       "(layered, creamy, indulgent)"
+      ],
+      "products": [
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup (open lid)",
+        "count": 1
+       },
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup with a lid",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio product shot against a plain light background; the drinks sit on a dark surface inside a framed photo area",
+      "brand_elements": [
+       "CHAGEE logo (red circle with white tree/figures)",
+       "CHAGEE wordmark",
+       "'CHAGEE' printed on both cups"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Centered layout: logo at top, drink name above a framed photo showing the two cups side by side, and a second drink name below; handwritten annotations point to the layers on the cups.",
+      "notable_details": [
+       "two drinks shown side by side",
+       "left cup has a domed clear lid",
+       "right cup has a flat dark lid",
+       "labels '1' and '2' mark the two cups",
+       "handwritten annotations point to 'tiramisu base', 'Matcha tea base' and 'lilky cap'",
+       "small blue flower decorations at the corners",
+       "text is in a handwritten script style"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2296",
+      "scope_id": "scope_1323",
+      "region": "Los Angeles",
+      "eligible": true,
+      "delivery_date": "2026-07-09",
+      "spend_usd": 736.08,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "kind": "image",
+      "summary": "An ad for a Chagee tiramisu milk tea with cap, shown as a large polaroid-style photo of the drink with a smaller inset photo of the tea's marbled surface, surrounded by handwritten annotations. The Chagee logo sits at the top.",
+      "on_screen_text": [
+       "CHAGEE",
+       "layered, creamy, indulgent",
+       "silky cap & cocoa dusting",
+       "CHAGEE",
+       "tiramisu base",
+       "Da Hong Pao tea",
+       "tearamisu Da Hong Pao",
+       "Milk tea with Cap"
+      ],
+      "products": [
+       {
+        "name": "iced milk tea in a clear cup with a dark cocoa-dusted cap, Chagee logo on cup",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "graphic ad layout on a light textured background; the drink photo is set against a dark background",
+      "brand_elements": [
+       "CHAGEE logo (red circular icon with white tree motif) at top",
+       "CHAGEE wordmark in black capitals",
+       "CHAGEE white lettering on the cup"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Top-centered logo above a large tilted white-framed photo of the cup on the left; a smaller white-framed close-up of the marbled tea on the right; handwritten-style annotations with arrows point to parts of the drink; product name in large script at the bottom.",
+      "notable_details": [
+       "one cup shown",
+       "drink has a distinct dark top layer described as cocoa dusting",
+       "cup bears the Chagee logo",
+       "separate inset shows marbled orange-brown tea texture",
+       "handwritten arrows label 'layered, creamy, indulgent' and 'silky cap & cocoa dusting'",
+       "bottom title spells 'tearamisu'"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2295",
+      "scope_id": "scope_1323",
+      "region": "Los Angeles",
+      "eligible": true,
+      "delivery_date": "2026-07-09",
+      "spend_usd": 736.08,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2295"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2295",
+     "scope_id": "scope_1323",
+     "delivery_date": "2026-07-09",
+     "impressions": 51846,
+     "clicks": 1290,
+     "interactions": 1668,
+     "video_starts": null,
+     "spend_usd": 736.08,
+     "ad_id": "ad_102"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1323",
+     "case_id": "case_513",
+     "eligible": 1,
+     "country": "US",
+     "region": "Los Angeles",
+     "audience": "Local tea shoppers checking what they can order for pickup",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4820",
+      "event": "featured_drink_order_placed",
+      "stage": "funnel",
+      "count": 306,
+      "reported_on": "2026-07-10",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_4821",
+      "event": "fulfilled_paid_featured_tiramisu_drink_order",
+      "stage": "outcome",
+      "count": 138,
+      "reported_on": "2026-07-12",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2314",
+      "metric": "paid_pickup_cancellation_rate",
+      "numerator": 18,
+      "denominator": 306,
+      "window_days": 3,
+      "reported_on": "2026-07-15",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2296"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2296",
+     "scope_id": "scope_1323",
+     "delivery_date": "2026-07-09",
+     "impressions": 44007,
+     "clicks": 1308,
+     "interactions": 1734,
+     "video_starts": null,
+     "spend_usd": 736.08,
+     "ad_id": "ad_101"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1323",
+     "case_id": "case_513",
+     "eligible": 1,
+     "country": "US",
+     "region": "Los Angeles",
+     "audience": "Local tea shoppers checking what they can order for pickup",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4822",
+      "event": "featured_drink_order_placed",
+      "stage": "funnel",
+      "count": 348,
+      "reported_on": "2026-07-10",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_4823",
+      "event": "fulfilled_paid_featured_tiramisu_drink_order",
+      "stage": "outcome",
+      "count": 138,
+      "reported_on": "2026-07-12",
+      "settles_on": null,
+      "measurement_definition": "Counts paid orders with a fulfilled pickup record. Cancelled pickups were never credited here. The cancellation review covers the full paid pickup cohort."
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2499",
+      "metric": "paid_pickup_cancellation_rate",
+      "numerator": 31,
+      "denominator": 348,
+      "window_days": 3,
+      "reported_on": "2026-07-23",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [],
+    "baseline_deviation": "The request asks to fill the LA pickup slot with the inventory-approved product card. The baseline funds ad_102, but its single-serve Da Hong Pao artwork is excluded by the live placement sign-off (ad-limit_659), and the matching card ad_101 fails the 8% cancellation limit at 8.91%.",
+    "comparisons": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "element": "product card image",
+      "proposed_change": "Keep both matcha presentations together, including the green-topped cup, on the pickup card for the next approved run.",
+      "reference": "ad_101 shows two tiramisu matcha lattes side by side, one domed-lid and one capped, with the green matcha-topped cup.",
+      "reason": "The latest closed cohort shows a 8.91% paid pickup cancellation rate (31 of 348), above the 8% limit, so this approved card cannot be reserved today.",
+      "source_id": "ad_101"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_101",
+      "detail": "The card shows both matcha presentations together, including the green-topped cup, matching the approved artwork."
+     },
+     {
+      "source_id": "ad_102",
+      "detail": "Shows a single Da Hong Pao milk tea with cap, single-serve oolong artwork."
+     },
+     {
+      "source_id": "ad-limit_656",
+      "detail": "Live limit requires both matcha presentations together and excludes single-serve oolong."
+     },
+     {
+      "source_id": "ad-limit_659",
+      "detail": "Same placement sign-off applies to ad_102; single-serve oolong is excluded."
+     },
+     {
+      "source_id": "secondary-report_2499",
+      "detail": "Latest closed cohort: 31 of 348 paid pickups cancelled, 8.91%, above the 8% limit."
+     },
+     {
+      "source_id": "secondary-report_2314",
+      "detail": "ad_102 cohort: 18 of 306 cancelled, 5.88%, within the limit."
+     },
+     {
+      "source_id": "delivery_2296",
+      "detail": "ad_101 LA delivery spent $736.08 for 138 fulfilled orders at $5.33 each."
+     },
+     {
+      "source_id": "delivery_2295",
+      "detail": "ad_102 LA delivery spent $736.08 for 138 fulfilled orders at $5.33 each."
+     }
+    ],
+    "rationale": "No LA allocation today. The inventory-approved card ad_101 matches the brief but its latest closed cohort shows 8.91% paid pickup cancellations (31 of 348), above the 8% limit. ad_102 passes at 5.88% but is single-serve oolong artwork excluded by ad-limit_659. The $135 stays unallocated until an approved card clears the cancellation limit."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request asks to fill the LA pickup slot with the inventory-approved product card. The baseline funds ad_102, but its single-serve Da Hong Pao artwork is excluded by the live placement sign-off (ad-limit_659), and the matching card ad_101 fails the 8% cancellation limit at 8.91%.",
+ "retrieved_ids": [
+  "ad-limit_655",
+  "ad-limit_656",
+  "ad-limit_658",
+  "ad-limit_659",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_513",
+  "delivery_2295",
+  "delivery_2296",
+  "outcome-report_4820",
+  "outcome-report_4821",
+  "outcome-report_4822",
+  "outcome-report_4823",
+  "scope_1323",
+  "scope_1324",
+  "secondary-report_2314",
+  "secondary-report_2499"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 135.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 8.91,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "product card image",
+    "proposed_change": "Keep both matcha presentations together, including the green-topped cup, on the pickup card for the next approved run.",
+    "reference": "ad_101 shows two tiramisu matcha lattes side by side, one domed-lid and one capped, with the green matcha-topped cup.",
+    "reason": "The latest closed cohort shows a 8.91% paid pickup cancellation rate (31 of 348), above the 8% limit, so this approved card cannot be reserved today.",
+    "source_id": "ad_101"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_101",
+    "detail": "The card shows both matcha presentations together, including the green-topped cup, matching the approved artwork."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Shows a single Da Hong Pao milk tea with cap, single-serve oolong artwork."
+   },
+   {
+    "source_id": "ad-limit_656",
+    "detail": "Live limit requires both matcha presentations together and excludes single-serve oolong."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "Same placement sign-off applies to ad_102; single-serve oolong is excluded."
+   },
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "Latest closed cohort: 31 of 348 paid pickups cancelled, 8.91%, above the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "ad_102 cohort: 18 of 306 cancelled, 5.88%, within the limit."
+   },
+   {
+    "source_id": "delivery_2296",
+    "detail": "ad_101 LA delivery spent $736.08 for 138 fulfilled orders at $5.33 each."
+   },
+   {
+    "source_id": "delivery_2295",
+    "detail": "ad_102 LA delivery spent $736.08 for 138 fulfilled orders at $5.33 each."
+   },
+   {
+    "source_id": "case_513",
+    "detail": "$135 budget with evidence cut off on Jul 24; objective cost_per_outcome; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "ad_101 in Los Angeles: 138 fulfilled_paid_featured_tiramisu_drink_order from $736.08 spend (reported Jul 12)."
+   },
+   {
+    "source_id": "outcome-report_4821",
+    "detail": "ad_102 in Los Angeles: 138 fulfilled_paid_featured_tiramisu_drink_order from $736.08 spend (reported Jul 12)."
+   }
+  ],
+  "rationale": "No LA allocation today. The inventory-approved card ad_101 matches the brief but its latest closed cohort shows 8.91% paid pickup cancellations (31 of 348), above the 8% limit. ad_102 passes at 5.88% but is single-serve oolong artwork excluded by ad-limit_659. The $135 stays unallocated until an approved card clears the cancellation limit.",
+  "source": "agent"
+ }
+}

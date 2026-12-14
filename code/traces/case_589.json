@@ -1,0 +1,315 @@
+{
+ "case_id": "case_589",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_461",
+  "ad-limit_462",
+  "ad-limit_463",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_589",
+  "delivery_1888",
+  "delivery_1889",
+  "outcome-report_3971",
+  "outcome-report_3973",
+  "scope_1037",
+  "scope_1038",
+  "secondary-report_1957",
+  "secondary-report_1958"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1644,
+    "prompt_tokens": 6176,
+    "total_tokens": 7820,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1488,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1824
+   },
+   "latency_s": 7.53,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze the case. We have two candidates: ad_50 in scope_1037 (cap 125), ad_51 in scope_1038 (cap 62). Budget 125. Objective net_value.\n\nWait, baseline plan funds ad_50 with $125, unallocated 0. But budget is 125. However ad_51 has net value 5009.12 for 256 outcomes. Question: \"Which additional spend can we actually use for net contribution...\" We need to rank by net_value.\n\nWait, actually the objective is net_value. But ranking should be by net value per... Hmm. \"Funding always ranks fundable pairs by the request's objective on the qualifying outcome.\" Objective net_value, higher is better. ad_50 has higher net value (7505.12) than ad_51 (5009.12). So ad_50 first. But budget is 125 total.\n\nWait but the question asks \"Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff?\" So we want to allocate money to the best pairs. Budget 125.\n\nBudget is only 125. ad_50 cap 125, ad_51 cap 62. If we fund ad_50 at 125, we use entire budget, unallocated 0. That's the baseline.\n\nBut wait — is there a reason to prefer spreading? The objective is net_value total. Should we rank by net value, or net value per dollar? The request says net_value objective, higher is better. The instructions: \"Funding always ranks fundable pairs by the request's objective on the qualifying outcome.\" So rank by net value itself. ad_50 = 7505.12 > ad_51 = 5009.12. So ad_50 gets funded first, up to cap 125, consuming all budget. So baseline stands.\n\nBut wait — is this the right reading? The request asks \"which additional spend can we actually use for net contribution...\" Perhaps they want to know both pairs are fundable, but budget limited. Hmm.\n\nActually let me reconsider. The candidates' primary net_value values are computed from historical spend/outcomes. But the objective for allocation—should we consider net value per dollar? The rules say rank by the request's objective on the qualifying outcome. Net value higher is bett"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 420,
+    "prompt_tokens": 8018,
+    "total_tokens": 8438,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 43,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7808,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7808,
+    "prompt_cache_miss_tokens": 210
+   },
+   "latency_s": 2.039,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both confirmed, positive. ad_50 higher net value and higher per dollar. Budget 125, ad_50 cap 125. Fund ad_50 at 125. Baseline stands, no deviation.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1037",
+    "contribution_per_outcome_usd": 26
+   },
+   "result": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1037",
+    "outcomes": 352,
+    "net_value_usd": 7505.12,
+    "net_value_per_dollar": 4.56,
+    "status": "confirmed",
+    "formula": "352 x (26 - 0) - 1646.88",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1038",
+    "contribution_per_outcome_usd": 26
+   },
+   "result": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1038",
+    "outcomes": 256,
+    "net_value_usd": 5009.12,
+    "net_value_per_dollar": 3.04,
+    "status": "confirmed",
+    "formula": "256 x (26 - 0) - 1646.88",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1037",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3971",
+      "detail": "ad_50 delivered 352 qualifying retained playset orders, $7,505.12 net value."
+     },
+     {
+      "source_id": "secondary-report_1957",
+      "detail": "ad_50 late_gift_delivery_rate 5.19%, within the 8% limit."
+     },
+     {
+      "source_id": "ad-limit_461",
+      "detail": "ad_50 live cap $125 effective Dec 16, local stock approval in force."
+     },
+     {
+      "source_id": "outcome-report_3973",
+      "detail": "ad_51 delivered 256 qualifying orders, $5,009.12 net value, lower than ad_50."
+     },
+     {
+      "source_id": "ad-limit_463",
+      "detail": "ad_51 pair cap $62, below ad_50 net value so unfunded at the $125 budget."
+     }
+    ],
+    "rationale": "Fund ad_50 in the Northeast at the full $125 cap: $7,505.12 net value from 352 retained playset orders and a 5.19% late-gift rate, inside the 8% limit. ad_51 is also fundable but its $5,009.12 net value trails and the $125 budget is fully used; nothing stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_461",
+  "ad-limit_462",
+  "ad-limit_463",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_589",
+  "delivery_1888",
+  "delivery_1889",
+  "outcome-report_3971",
+  "outcome-report_3973",
+  "scope_1037",
+  "scope_1038",
+  "secondary-report_1957",
+  "secondary-report_1958"
+ ],
+ "computed_primary": {
+  "ad_50|scope_1037": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 7505.12,
+   "status": "confirmed"
+  },
+  "ad_51|scope_1038": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 5009.12,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1037"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1037"
+    },
+    "spend_usd": 1646.88,
+    "qualifying_outcomes": 352,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7505.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.19,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1038"
+    },
+    "spend_usd": 1646.88,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 5009.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3971",
+    "detail": "ad_50 delivered 352 qualifying retained playset orders, $7,505.12 net value."
+   },
+   {
+    "source_id": "secondary-report_1957",
+    "detail": "ad_50 late_gift_delivery_rate 5.19%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_461",
+    "detail": "ad_50 live cap $125 effective Dec 16, local stock approval in force."
+   },
+   {
+    "source_id": "outcome-report_3973",
+    "detail": "ad_51 delivered 256 qualifying orders, $5,009.12 net value, lower than ad_50."
+   },
+   {
+    "source_id": "ad-limit_463",
+    "detail": "ad_51 pair cap $62, below ad_50 net value so unfunded at the $125 budget."
+   },
+   {
+    "source_id": "case_589",
+    "detail": "$125 budget with evidence cut off on Dec 17; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1037",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1888",
+    "detail": "ad_50 delivery in Northeast on Dec 3: $1,646.88 spend, 153380 impressions."
+   },
+   {
+    "source_id": "secondary-report_1958",
+    "detail": "ad_51 in Midwest: late_gift_delivery_rate 35 of 630 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_50 in the Northeast at the full $125 cap: $7,505.12 net value from 352 retained playset orders and a 5.19% late-gift rate, inside the 8% limit. ad_51 is also fundable but its $5,009.12 net value trails and the $125 budget is fully used; nothing stays unallocated.",
+  "source": "agent"
+ }
+}

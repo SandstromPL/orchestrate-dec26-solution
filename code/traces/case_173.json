@@ -1,0 +1,212 @@
+{
+ "case_id": "case_173",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_173",
+  "delivery_1436",
+  "delivery_1437",
+  "outcome-report_3023",
+  "outcome-report_3025",
+  "scope_735",
+  "scope_736",
+  "scope_737",
+  "secondary-report_1505",
+  "secondary-report_1506"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1095,
+    "prompt_tokens": 6013,
+    "total_tokens": 7108,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 771,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1661
+   },
+   "latency_s": 5.083,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request asks: where would next spend be backed by the most efficient qualified delivery. Objective cost_per_outcome. ad_68 is best at $4.43 with 210 outcomes, secondary 5.38% within 8%. Only eligible scope is scope_736. ad_67 also fundable but worse ($11.62). Budget 145, scope cap 145. Baseline funds ad_68 at 145. That's fine.\n\nQuestion asks \"explain which breakdown matters.\" Probably means which breakdown (placement/device?) matters. Only eligible scope is desktop in Greater London. So fund ad_68 $145 in scope_736.\n\nWait, budget_usd is 145 here (not the campaign total 720). So allocate 145 to ad_68.\n\nNo completed comparisons, no test request? The question doesn't ask to propose a test or creative edit. So comparisons [] and creative_recommendations [].\n\nLet me check limits? There are 0 limit_records_by_cutoff. No need.\n\nLet me double check the candidates: ad_67 and ad_68 both in scope_736. ad_68 wins. Fund 145.\n\nShould I fetch anything? Maybe get_creative to explain breakdown? Question says \"Explain which breakdown matters.\" The breakdown likely refers to scope dimensions — device/OS (desktop vs mobile). Eligible scope is desktop web. Mobile ones (iOS, Android) are ineligible. So the breakdown that matters is eligibility/device-placement, not creative. I can explain in rationale.\n\nNo need to call tools since all numbers present. But maybe I should verify no comparisons. completed_comparisons is empty {}.\n\nLet me just submit. But rules say \"Call tools for what you need.\" I don't need any. However maybe get_creative helps explain breakdown? The question is about \"which breakdown matters\" — could refer to ad performance breakdown vs placement. I think the answer: the placement/device breakdown matters — desktop web scope_736 is the only eligible placement and delivers far better cost per outcome. Actually within scope_736, ad_68 vs ad_67 differ in creative. The breakdown that matters is creative (ad_68 vs ad_67): same scope, same spend, but ad_68 delivers 210 outc"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_736",
+      "allocation_usd": 145.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3025",
+      "detail": "ad_68 delivers 210 fulfilled featured multipack orders from $929.60, $4.43 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1506",
+      "detail": "ad_68 stock_related_cancellation_rate is 5.38%, inside the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_3023",
+      "detail": "ad_67 delivers only 80 orders from $929.60, $11.62 per outcome, over twice ad_68's cost."
+     }
+    ],
+    "rationale": "Fund ad_68 at the full $145 in scope_736: $4.43 per fulfilled order (210 outcomes) and 5.38% stock cancellations, inside the 8% limit. The creative breakdown matters here, not market or device: desktop Greater London is the only eligible scope and ad_68 beats ad_67's $11.62 threefold.",
+    "baseline_deviation": ""
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_173",
+  "delivery_1436",
+  "delivery_1437",
+  "outcome-report_3023",
+  "outcome-report_3025",
+  "scope_735",
+  "scope_736",
+  "scope_737",
+  "secondary-report_1505",
+  "secondary-report_1506"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3025",
+    "detail": "ad_68 delivers 210 fulfilled featured multipack orders from $929.60, $4.43 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1506",
+    "detail": "ad_68 stock_related_cancellation_rate is 5.38%, inside the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3023",
+    "detail": "ad_67 delivers only 80 orders from $929.60, $11.62 per outcome, over twice ad_68's cost."
+   },
+   {
+    "source_id": "case_173",
+    "detail": "$145 budget with evidence cut off on Dec 19; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_736",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_1437",
+    "detail": "ad_68 delivery in Greater London on Dec 3: $929.60 spend, 54163 impressions."
+   },
+   {
+    "source_id": "secondary-report_1505",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 34 of 612 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_68 at the full $145 in scope_736: $4.43 per fulfilled order (210 outcomes) and 5.38% stock cancellations, inside the 8% limit. The creative breakdown matters here, not market or device: desktop Greater London is the only eligible scope and ad_68 beats ad_67's $11.62 threefold.",
+  "source": "agent"
+ }
+}

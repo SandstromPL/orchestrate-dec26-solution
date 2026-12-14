@@ -1,0 +1,707 @@
+{
+ "case_id": "case_294",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_294",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "arm_01",
+  "arm_02",
+  "campaign_06",
+  "case_294",
+  "delivery_558",
+  "delivery_559",
+  "outcome-report_1172",
+  "outcome-report_1174",
+  "scope_150",
+  "scope_151",
+  "secondary-report_648",
+  "secondary-report_649"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 220,
+    "prompt_tokens": 6179,
+    "total_tokens": 6399,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 79,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1827
+   },
+   "latency_s": 1.137,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me look at the case. The request asks: what can we claim about a single creative edit for the improvement, and where could we repeat it. There's a completed comparison ab-test_294 with arms arm_01, arm_02. Need to get_ab_test. Also get_creative for ad_152 and maybe ad_28, ad_151.\n\nLet me fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 8418,
+    "prompt_tokens": 8728,
+    "total_tokens": 17146,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 7592,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 2456
+   },
+   "latency_s": 39.482,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The comparison changed two things: added opening line AND changed CTA. So cannot credit a single element. \"What can we claim\" — answer: cannot attribute to a single creative edit because two changes (opening line + CTA). Where could we repeat it: repeat in eligible scope? Only scope_150 eligible; scope_151 not eligible (Houston ineligible). Also could repeat the edit on other ads (ad_151, ad_196, ad_197) but only eligible scopes count. Actually \"where could we repeat it\" = Dallas–Fort Worth Instagram feed scope_150. Perhaps also could apply the same edit to other ads but no eligible scope.\n\nFunding: objective cost_per_outcome, fund ad_152 (best) at $145 in scope_150. Budget 145, scope cap 145. Baseline identical. So allocations = ad_152 $145.\n\nThe request asks \"where could we repeat it\" — perhaps propose a test? The question mentions \"single creative edit\" and \"where could we repeat it.\" It asks what can we claim and where could we repeat it. This may call for a proposed test to isolate the opening line, and/or a creative recommendation.\n\nThe rule: Include a proposed entry whenever the request asks you to propose, recommend, design, draft, sketch, price or evaluate a test or an edit to try. Here \"where could we repeat it\" — repeating an edit. Hmm. Could interpret as asking to design a clean test to isolate the single element. Since the completed test changed two things, we can't claim a single edit. To repeat, we need a clean test isolating the opening line. I think propose a test.\n\nAlso creative recommendation: the request asks where we could repeat it — a creative edit. Add a creative recommendation on ad_152 to apply the winning opening line? But ad_152 already has it. Hmm. The edit to repeat: the opening line \"Check all four devices before you start switching your household.\" The comparison credit is confounded (opening line + CTA). To repeat in other ads, apply the opening line to the current winner? Actually the winner ad_152 already has it.\n\nLet me think. The"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_294"
+   },
+   "result": {
+    "comparison_id": "ab-test_294",
+    "reported_on": "2026-03-11",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_558"
+      ],
+      "ad_id": "ad_28",
+      "scope_ids": [
+       "scope_150"
+      ],
+      "regions": [
+       "Dallas–Fort Worth"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Households checking whether four unlocked phones can switch”. AT&T ran this ad in Dallas–Fort Worth on 2026-03-01.",
+      "changed_element": "This is the AT&T control in Dallas–Fort Worth. The caption opens with “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The AT&T control ran on Instagram feed in Dallas–Fort Worth on 2026-03-01.",
+      "spend_usd": 621.54,
+      "qualifying_outcomes": 78,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.97,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "number_transfer_failure_rate",
+       "unit": "percent",
+       "value": 8.57,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       21,
+       245
+      ],
+      "report_ids": [
+       "outcome-report_1172",
+       "secondary-report_648"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_559"
+      ],
+      "ad_id": "ad_152",
+      "scope_ids": [
+       "scope_150"
+      ],
+      "regions": [
+       "Dallas–Fort Worth"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Households checking whether four unlocked phones can switch”. AT&T ran this ad in Dallas–Fort Worth on 2026-03-01.",
+      "changed_element": "This is the AT&T treatment in Dallas–Fort Worth. The caption opens with “Check all four devices before you start switching your household.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The AT&T treatment ran on Instagram feed in Dallas–Fort Worth on 2026-03-01.",
+      "spend_usd": 621.54,
+      "qualifying_outcomes": 162,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.84,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "number_transfer_failure_rate",
+       "unit": "percent",
+       "value": 8.66,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       33,
+       381
+      ],
+      "report_ids": [
+       "outcome-report_1174",
+       "secondary-report_649"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result": {
+    "ad_id": "ad_152",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_559",
+      "scope_id": "scope_150",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2026-03-01",
+      "spend_usd": 621.54,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result": {
+    "ad_id": "ad_151",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": {
+    "ad_id": "ad_28",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_558",
+      "scope_id": "scope_150",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2026-03-01",
+      "spend_usd": 621.54,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_152",
+      "scope_id": "scope_150",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_294",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line",
+       "call to action"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "spend per arm"
+      ],
+      "finding": "The treatment (ad_152) produced 162 qualifying households at $3.84 each versus 78 at $7.97 for the control (ad_28), a $4.13 gap per outcome. Both arms stayed inside the 10% limit on number_transfer_failure_rate: 8.66% (33/381) versus 8.57% (21/245), and nothing is pending. The test changed two things at once, adding an opening line and switching the CTA from Shop Now to Learn More, so it does not isolate a single creative edit; the gain belongs to the package."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Learn More CTA",
+       "Shop Now CTA"
+      ],
+      "varied": [
+       "call to action"
+      ],
+      "held_fixed": [
+       "opening line",
+       "body copy",
+       "media asset",
+       "audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the Shop Now button only if it lowers cost per qualifying household versus Learn More and number_transfer_failure_rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_152",
+      "element": "call to action",
+      "proposed_change": "Run a Shop Now version of the funded copy so the button is the only difference from the current Learn More ad, using ad_151 as that arm.",
+      "reference": "Learn More",
+      "reason": "The completed test moved the opening line and CTA together, so the 162 vs 78 household gap ($3.84 vs $7.97) cannot be credited to either edit alone.",
+      "source_id": "ad_152"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_294",
+      "detail": "Treatment 162 households at $3.84 vs control 78 at $7.97; transfer-failure rates 8.66% and 8.57%, both within 10%."
+     },
+     {
+      "source_id": "ad_152",
+      "detail": "Funded ad opens with 'Check all four devices before you start switching your household.' and carries CTA Learn More."
+     },
+     {
+      "source_id": "ad_28",
+      "detail": "Control has no opening line and CTA Shop Now, so it differs from the treatment in two elements."
+     },
+     {
+      "source_id": "ad_151",
+      "detail": "Same opening line and body copy but CTA Shop Now, giving a clean single-element CTA test against ad_152."
+     }
+    ],
+    "rationale": "Fund ad_152 in Dallas–Fort Worth scope_150 at $145: $3.84 per qualifying household, 162 outcomes, 8.66% transfer-failure rate inside the 10% limit. The test changed opening line and CTA together, so it cannot credit one edit. Repeat only in scope_150; Houston scope_151 is ineligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_294",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "arm_01",
+  "arm_02",
+  "campaign_06",
+  "case_294",
+  "delivery_558",
+  "delivery_559",
+  "outcome-report_1172",
+  "outcome-report_1174",
+  "scope_150",
+  "scope_151",
+  "secondary-report_648",
+  "secondary-report_649"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.66,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.57,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_152",
+    "element": "call to action",
+    "proposed_change": "Run a Shop Now version of the funded copy so the button is the only difference from the current Learn More ad, using ad_151 as that arm.",
+    "reference": "Learn More",
+    "reason": "The completed test moved the opening line and CTA together, so the 162 vs 78 household gap ($3.84 vs $7.97) cannot be credited to either edit alone.",
+    "source_id": "ad_152"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_294",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "call to action"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "spend per arm"
+    ],
+    "finding": "The treatment (ad_152) produced 162 qualifying households at $3.84 each versus 78 at $7.97 for the control (ad_28), a $4.13 gap per outcome. Both arms stayed inside the 10% limit on number_transfer_failure_rate: 8.66% (33/381) versus 8.57% (21/245), and nothing is pending. The test changed two things at once, adding an opening line and switching the CTA from Shop Now to Learn More, so it does not isolate a single creative edit; the gain belongs to the package."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Learn More CTA",
+     "Shop Now CTA"
+    ],
+    "varied": [
+     "call to action"
+    ],
+    "held_fixed": [
+     "opening line",
+     "body copy",
+     "media asset",
+     "audience",
+     "placement",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the Shop Now button only if it lowers cost per qualifying household versus Learn More and number_transfer_failure_rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_294",
+    "detail": "Treatment 162 households at $3.84 vs control 78 at $7.97; transfer-failure rates 8.66% and 8.57%, both within 10%."
+   },
+   {
+    "source_id": "ad_152",
+    "detail": "Funded ad opens with 'Check all four devices before you start switching your household.' and carries CTA Learn More."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Control has no opening line and CTA Shop Now, so it differs from the treatment in two elements."
+   },
+   {
+    "source_id": "ad_151",
+    "detail": "Same opening line and body copy but CTA Shop Now, giving a clean single-element CTA test against ad_152."
+   },
+   {
+    "source_id": "case_294",
+    "detail": "$145 budget with evidence cut off on Mar 14; objective cost_per_outcome; number_transfer_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_150",
+    "detail": "Eligible Dallas–Fort Worth placement (Instagram, instagram_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_559",
+    "detail": "ad_152 delivery in Dallas–Fort Worth on Mar 1: $621.54 spend, 46485 impressions."
+   },
+   {
+    "source_id": "outcome-report_1174",
+    "detail": "ad_152 in Dallas–Fort Worth: 162 four_distinct_lines_active_and_ports_complete from $621.54 spend (reported Mar 9)."
+   },
+   {
+    "source_id": "secondary-report_649",
+    "detail": "ad_152 in Dallas–Fort Worth: number_transfer_failure_rate 33 of 381 (8.66%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1172",
+    "detail": "ad_28 in Dallas–Fort Worth: 78 four_distinct_lines_active_and_ports_complete from $621.54 spend (reported Mar 9)."
+   },
+   {
+    "source_id": "secondary-report_648",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 21 of 245 (8.57%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_152 in Dallas–Fort Worth scope_150 at $145: $3.84 per qualifying household, 162 outcomes, 8.66% transfer-failure rate inside the 10% limit. The test changed opening line and CTA together, so it cannot credit one edit. Repeat only in scope_150; Houston scope_151 is ineligible.",
+  "source": "agent"
+ }
+}

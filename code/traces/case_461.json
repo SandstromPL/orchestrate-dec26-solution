@@ -1,0 +1,215 @@
+{
+ "case_id": "case_461",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_461",
+  "delivery_1166",
+  "delivery_1167",
+  "outcome-report_2437",
+  "outcome-report_2439",
+  "scope_560",
+  "scope_561",
+  "secondary-report_1235",
+  "secondary-report_1236"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1168,
+    "prompt_tokens": 5884,
+    "total_tokens": 7052,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 796,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1532
+   },
+   "latency_s": 4.786,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request: Which creative earns the next $130, optimizing cost per fulfilled first app order, cap uninstall at 10%. Baseline funds ad_97 at $130. ad_97 has $3.69, 10.0% uninstall (meets limit true, exactly at 10). ad_98 has $4.85, 8%. So baseline is correct — cheaper cost per outcome. Both fundable. ad_97 wins.\n\nNo completed comparisons. No creative edit requested? The question asks \"Which creative earns the next $130\" — that's a funding question, not a creative edit request. So creative_recommendations can be [].\n\nScope_561 ineligible. Only scope_560.\n\nBudget $130, pair cap null, scope cap null. So fund ad_97 at $130.\n\nWait — should we consider that ad_97 is exactly at 10% limit, \"meets_limit\": true, status confirmed. Fine.\n\nLet me check whether there's a live limit or anything. limit_records_by_cutoff: 0, so no limits. No need to call get_limits. But maybe good to confirm no terms. It says 0 limit records. So nothing.\n\nShould I call get_creative? The request asks \"which creative\" — but it's about funding. No creative change asked. The baseline already correct. No deviation needed.\n\nDo I need completed comparisons? None exist. So comparisons: [].\n\nLet me just submit. But should I verify anything? The candidate numbers are given. I'll submit directly.\n\nActually, let me double check: is ad_97 the baseline and correct? Yes, lower cost per outcome $3.69 vs $4.85. Both meet uninstall limit. So fund ad_97 at $130.\n\nevidence_refs: need to add other records relied on. Code auto-adds request, outcome and secondary reports, funded pairs' scopes, deliveries, live limits. I should add candidate records? I could add the outcome reports for ad_98 to support comparing. Let me add evidence for ad_98's outcome report and secondary report to justify we compared and chose ad_97.\n\nevidence_refs: source_ids like \"outcome-report_2439\" (ad_98's outcomes), \"secondary-report_1236\" (ad_98 8%). And note ad_97's.\n\nLet me write rationale and submit.\n\nRationale 30-45 words. \"Fund ad_97 in Col"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_560",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2437",
+      "detail": "ad_97 confirms 210 fulfilled first orders from $775.40, $3.69 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1235",
+      "detail": "ad_97 seven-day uninstall rate 10.0%, within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_2439",
+      "detail": "ad_98 confirms 160 outcomes from $775.40, $4.85 per outcome, costlier than ad_97."
+     },
+     {
+      "source_id": "secondary-report_1236",
+      "detail": "ad_98 uninstall rate 8.0%, also within limit but higher cost per outcome."
+     }
+    ],
+    "rationale": "Fund ad_97 in Colorado at $130: $3.69 per fulfilled first app order and 10.0% seven-day uninstalls, inside the 10% limit. ad_98 is eligible but costlier at $4.85 with 8.0% uninstalls, so it stays unfunded. A cheaper confirmed result would change this."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_461",
+  "delivery_1166",
+  "delivery_1167",
+  "outcome-report_2437",
+  "outcome-report_2439",
+  "scope_560",
+  "scope_561",
+  "secondary-report_1235",
+  "secondary-report_1236"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "spend_usd": 775.4,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "spend_usd": 775.4,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2437",
+    "detail": "ad_97 confirms 210 fulfilled first orders from $775.40, $3.69 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1235",
+    "detail": "ad_97 seven-day uninstall rate 10.0%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2439",
+    "detail": "ad_98 confirms 160 outcomes from $775.40, $4.85 per outcome, costlier than ad_97."
+   },
+   {
+    "source_id": "secondary-report_1236",
+    "detail": "ad_98 uninstall rate 8.0%, also within limit but higher cost per outcome."
+   },
+   {
+    "source_id": "case_461",
+    "detail": "$130 budget with evidence cut off on Oct 18; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_560",
+    "detail": "Eligible Colorado placement (Google Ads, google_display); scope cap none."
+   },
+   {
+    "source_id": "delivery_1166",
+    "detail": "ad_97 delivery in Colorado on Jun 23: $775.40 spend, 73501 impressions."
+   }
+  ],
+  "rationale": "Fund ad_97 in Colorado at $130: $3.69 per fulfilled first app order and 10.0% seven-day uninstalls, inside the 10% limit. ad_98 is eligible but costlier at $4.85 with 8.0% uninstalls, so it stays unfunded. A cheaper confirmed result would change this.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,682 @@
+{
+ "case_id": "case_515",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_598",
+  "ad-limit_599",
+  "ad-limit_600",
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_515",
+  "delivery_2445",
+  "delivery_2446",
+  "outcome-report_5126",
+  "outcome-report_5128",
+  "scope_1437",
+  "scope_1438",
+  "secondary-report_2456",
+  "secondary-report_2457"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1073,
+    "prompt_tokens": 6401,
+    "total_tokens": 7474,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 903,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2049
+   },
+   "latency_s": 4.293,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "I'll pull the limit records and the creatives for the two running ads and the draft variants.",
+   "reasoning": "Let me analyze. Budget $150. Candidates: ad_72 in scope_1437, pair cap $85, cost per outcome $5.11, secondary 8% confirmed, fundable. ad_71 in scope_1438, pair cap $65, cost per outcome $6.65, secondary 9.09% confirmed, fundable.\n\nAlso there's a shared cap covering ad_72 and ad_71 together. The shared cap published 2026-05-12 was $158, and published effective 2026-05-18 is $150. Need to check limits. The shared cap limits only... Well the pair caps are $85 + $65 = $150. The shared cap $150 covers both together. So total allocation for both = $150, within shared cap.\n\nWait, but there's also the question about \"next week's budget to support receipt-verified eligible in-store purchases\" and testing. Total shared cap $150 = budget. So fund ad_72 $85 and ad_71 $65 = $150. That's the baseline plan.\n\nBut testing allowance up to $220. Hmm, the request: \"How many dollars can go into next week's budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later?\" The $150 budget is for the rollout. The test is separate (test cost doesn't reduce unallocated budget).\n\nWait, but the budget is $150 total and the shared cap is $150. So full $150 goes to rollout. But then test would need money left after rollout = $150 - $150 = $0. Hmm. But brief says testing allowance up to $220 of total budget $450. The test cost isn't part of allocation.\n\nActually let me reconsider. The question: \"How many dollars can go into next week's budget to support...\" Budget is $150. The paired caps total $150. So rollout allocation = $85 + $65 = $150.\n\nNow let me check limits for the shared cap and any contribution terms. Let me call get_limits. Also get_creative for ad_167, ad_188, ad_72, ad_71 possibly. The creative question: \"would showing the correct parlour name first reduce location errors?\" This relates to ad_167 copy which starts \"Visit the Panchvati parlour in Nashik for this campaign.\" Then ad_188 is Marathi version.\n\nLet me think about the test. \"h"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4823,
+    "prompt_tokens": 10226,
+    "total_tokens": 15049,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4033,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7424,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7424,
+    "prompt_cache_miss_tokens": 2802
+   },
+   "latency_s": 21.733,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "All evidence gathered. The live limits confirm ad_72 at $85 and ad_71 at $65 (the $97 provisional is superseded; the $150 for ad_72 is a May 22 next-window limit not in force). Together $150 fits the current shared cap and budget. The draft variant (ad_167) leads with the parlour name, so it directly tests the question.",
+   "reasoning": "Now I have data. Limits: ad_72 live $85 (ad-limit_598), ad_71 live $65 (ad-limit_599). Shared cap effective 2026-05-18 = $150 covers both (from request). ad-limit_597 $97 was earlier provisional, ad-limit_600 $150 upcoming not in force.\n\nTotal allocation: ad_72 $85 + ad_71 $65 = $150, within budget $150 and shared cap $150.\n\nNow the test: \"how would you test the second variant later?\" and \"The draft creative question is 'would showing the correct parlour name first reduce location errors?' The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question.\"\n\nSo we recommend a comparison: ad_71 (control, current copy) vs ad_167 (parlour name first). Varying copy/opening, holding audience, placement, offer, spend, creative fixed. ad_167's copy starts \"Visit the Panchvati parlour in Nashik for this campaign.\" before the same line. ad_188 is the Marathi translation of ad_71's copy. The question about \"showing the correct parlour name first\" - ad_167 leads with the parlour name. This addresses the question.\n\nNote: There's a confound—ad_167 says \"Panchvati parlour in Nashik\" first. That does show correct parlour name first. Good.\n\nBut wait—\"the second variant\". Could the second variant refer to ad_188 (Marathi)? Actually the case has ad_73, ad_74, ad_72, ad_71, ad_167, ad_188. The \"second variant\" might be ad_167 which is a variant of ad_71. Let me think. ad_167 consists of an added sentence plus the ad_71 copy. It's a variant. The question about parlour name first clearly maps to ad_167.\n\nActually let me reconsider: ad_71's copy starts \"In Panchvati, Nashik? Visit the Amul Scooping Parlour...\" That shows \"Panchvati, Nashik\" first, then parlour. ad_167 adds \"Visit the Panchvati parlour in Nashik for this campaign.\" at the front. So it leads with \"Visit the Panchvati parlour\". Shows correct parlour name first.\n\nHmm, but actually ad_71 already says Panchvati, Nashik at the start. So both mention the location first. The"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-19",
+    "limits": [
+     {
+      "limit_id": "ad-limit_597",
+      "scope_id": "scope_1437",
+      "ad_id": "ad_72",
+      "max_spend_usd": 97.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-12",
+      "reported_on": "2026-05-12",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_598",
+      "scope_id": "scope_1437",
+      "ad_id": "ad_72",
+      "max_spend_usd": 85.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-18",
+      "reported_on": "2026-05-18",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_600",
+      "scope_id": "scope_1437",
+      "ad_id": "ad_72",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-22",
+      "reported_on": "2026-05-19",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_599",
+      "scope_id": "scope_1438",
+      "ad_id": "ad_71",
+      "max_spend_usd": 65.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-18",
+      "reported_on": "2026-05-18",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": {
+    "ad_id": "ad_71",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+      "kind": "image",
+      "summary": "An advertisement for an Amul ice cream parlour, showing the storefront with seating and signage, followed by a message that flavours are now closer, and the store address.",
+      "on_screen_text": [
+       "Amul",
+       "The Taste of India",
+       "Amul",
+       "अमूल",
+       "Ice-cream Parlour",
+       "The Taste of India",
+       "Real Milk Real Ice-cream",
+       "Real Milk Real Ice-cream",
+       "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+       "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO",
+       "WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+      ],
+      "products": [
+       {
+        "name": "ice cream scoop illustration in a cup",
+        "count": 1
+       }
+      ],
+      "people": "one person visible inside the parlour, standing behind the counter",
+      "setting": "an ice cream parlour storefront with glass frontage",
+      "brand_elements": [
+       "Amul logo (top left)",
+       "Amul and अमूल signs on the storefront",
+       "The Taste of India tagline",
+       "Amul dark blue and red brand colours"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Portrait layout. Top half shows the parlour storefront with signage. Bottom half is a dark blue block with large white headline text and the address below, with illustrated ice cream cups and circle graphics on a light blue background.",
+      "notable_details": [
+       "The storefront has four yellow-orange lounge chairs and round tables",
+       "A red circle tag on the right reads Ice-cream Parlour",
+       "Text in green on the right of the storefront reads Real Milk Real Ice-cream",
+       "The address line is in all caps below the headline",
+       "There is an Amul logo at the top left and small decorative icons at top right"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2446",
+      "scope_id": "scope_1438",
+      "region": "Nashik",
+      "eligible": true,
+      "delivery_date": "2026-05-05",
+      "spend_usd": 531.88,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result": {
+    "ad_id": "ad_72",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+      "kind": "image",
+      "summary": "The image is an announcement for a newly opened Amul parlour in Parbhani, Maharashtra. It features an illustration-style storefront of the parlour set against a light blue background with clouds.",
+      "on_screen_text": [
+       "ALL OF AMUL.",
+       "ALL IN ONE PLACE.",
+       "Amul",
+       "Amul Milk",
+       "Amul Milk",
+       "AMUL PARLOUR NOW OPEN AT",
+       "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+      ],
+      "products": [
+       {
+        "name": "packaged dairy products on display shelves (specific product types unclear)",
+        "count": 1
+       }
+      ],
+      "people": "two people standing inside the illustrated storefront, wearing red uniforms and red caps; one appears to be behind a counter",
+      "setting": "an Amul parlour storefront, illustrated against a sky background",
+      "brand_elements": [
+       "Amul logo on the storefront sign",
+       "Amul logo on the awning signs",
+       "the Amul girl mascot illustration",
+       "red and white colour scheme"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "centred illustration of a storefront on a light blue background; the headline text sits at the top; a red location pin icon and location text sit below the storefront on a white curved band; a red polka-dot pattern fills the bottom border",
+      "notable_details": [
+       "one shop shown",
+       "two awning signs reading 'Amul Milk'",
+       "the Amul girl mascot is illustrated above the storefront sign",
+       "headline is in white capital letters on a blue background",
+       "red location pin icon above the location text",
+       "red polka dot pattern along the bottom edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2445",
+      "scope_id": "scope_1437",
+      "region": "Parbhani",
+      "eligible": true,
+      "delivery_date": "2026-05-05",
+      "spend_usd": 531.88,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result": {
+    "ad_id": "ad_167",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+      "kind": "image",
+      "summary": "An advertisement for an Amul ice cream parlour, showing the storefront with seating and signage, followed by a message that flavours are now closer, and the store address.",
+      "on_screen_text": [
+       "Amul",
+       "The Taste of India",
+       "Amul",
+       "अमूल",
+       "Ice-cream Parlour",
+       "The Taste of India",
+       "Real Milk Real Ice-cream",
+       "Real Milk Real Ice-cream",
+       "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+       "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO",
+       "WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+      ],
+      "products": [
+       {
+        "name": "ice cream scoop illustration in a cup",
+        "count": 1
+       }
+      ],
+      "people": "one person visible inside the parlour, standing behind the counter",
+      "setting": "an ice cream parlour storefront with glass frontage",
+      "brand_elements": [
+       "Amul logo (top left)",
+       "Amul and अमूल signs on the storefront",
+       "The Taste of India tagline",
+       "Amul dark blue and red brand colours"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Portrait layout. Top half shows the parlour storefront with signage. Bottom half is a dark blue block with large white headline text and the address below, with illustrated ice cream cups and circle graphics on a light blue background.",
+      "notable_details": [
+       "The storefront has four yellow-orange lounge chairs and round tables",
+       "A red circle tag on the right reads Ice-cream Parlour",
+       "Text in green on the right of the storefront reads Real Milk Real Ice-cream",
+       "The address line is in all caps below the headline",
+       "There is an Amul logo at the top left and small decorative icons at top right"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "result": {
+    "ad_id": "ad_188",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+      "kind": "image",
+      "summary": "An advertisement for an Amul ice cream parlour, showing the storefront with seating and signage, followed by a message that flavours are now closer, and the store address.",
+      "on_screen_text": [
+       "Amul",
+       "The Taste of India",
+       "Amul",
+       "अमूल",
+       "Ice-cream Parlour",
+       "The Taste of India",
+       "Real Milk Real Ice-cream",
+       "Real Milk Real Ice-cream",
+       "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+       "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO",
+       "WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+      ],
+      "products": [
+       {
+        "name": "ice cream scoop illustration in a cup",
+        "count": 1
+       }
+      ],
+      "people": "one person visible inside the parlour, standing behind the counter",
+      "setting": "an ice cream parlour storefront with glass frontage",
+      "brand_elements": [
+       "Amul logo (top left)",
+       "Amul and अमूल signs on the storefront",
+       "The Taste of India tagline",
+       "Amul dark blue and red brand colours"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Portrait layout. Top half shows the parlour storefront with signage. Bottom half is a dark blue block with large white headline text and the address below, with illustrated ice cream cups and circle graphics on a light blue background.",
+      "notable_details": [
+       "The storefront has four yellow-orange lounge chairs and round tables",
+       "A red circle tag on the right reads Ice-cream Parlour",
+       "Text in green on the right of the storefront reads Real Milk Real Ice-cream",
+       "The address line is in all caps below the headline",
+       "There is an Amul logo at the top left and small decorative icons at top right"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1437",
+      "allocation_usd": 85.0
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1438",
+      "allocation_usd": 65.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_71 current copy",
+       "ad_167 parlour first"
+      ],
+      "varied": [
+       "copy opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "creative image",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the parlour-name-first copy if it lowers cost per verified purchase and the invalid campaign code rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "element": "first sentence of the copy",
+      "proposed_change": "Open with 'Visit the Panchvati parlour in Nashik for this campaign' so the correct parlour name leads, then keep the existing invitation.",
+      "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+      "reason": "ad_71's 9.09% invalid campaign code rate points to location confusion; test whether the parlour name first lowers it.",
+      "source_id": "ad_71"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_598",
+      "detail": "ad_72 live signed clearance of $85 effective May 18."
+     },
+     {
+      "source_id": "ad-limit_599",
+      "detail": "ad_71 live signed clearance of $65 effective May 18."
+     },
+     {
+      "source_id": "ad-limit_597",
+      "detail": "Earlier $97 provisional limit for ad_72, superseded by the $85 live limit."
+     },
+     {
+      "source_id": "ad-limit_600",
+      "detail": "ad_72 next-window $150 limit effective May 22 is not in force for this booking."
+     },
+     {
+      "source_id": "ad_71",
+      "detail": "Nashik copy starts 'In Panchvati, Nashik? Visit the Amul Scooping Parlour...' at $6.65 per purchase."
+     },
+     {
+      "source_id": "ad_167",
+      "detail": "Draft variant leads with 'Visit the Panchvati parlour in Nashik for this campaign' before the same copy."
+     }
+    ],
+    "rationale": "Fund the full $150: ad_72 $85 in Parbhani at $5.11 per verified purchase (8% invalid) and ad_71 $65 in Nashik at $6.65 (9.09% invalid), both within the 10% limit and the $150 shared cap. Hold nothing back; test the parlour-name-first copy ad_167 after rollout."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_597",
+  "ad-limit_598",
+  "ad-limit_599",
+  "ad-limit_600",
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_515",
+  "delivery_2445",
+  "delivery_2446",
+  "outcome-report_5126",
+  "outcome-report_5128",
+  "scope_1437",
+  "scope_1438",
+  "secondary-report_2456",
+  "secondary-report_2457"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "allocation_usd": 85.0
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1438"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "spend_usd": 531.88,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1438"
+    },
+    "spend_usd": 531.88,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.65,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "first sentence of the copy",
+    "proposed_change": "Open with 'Visit the Panchvati parlour in Nashik for this campaign' so the correct parlour name leads, then keep the existing invitation.",
+    "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "reason": "ad_71's 9.09% invalid campaign code rate points to location confusion; test whether the parlour name first lowers it.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_71 current copy",
+     "ad_167 parlour first"
+    ],
+    "varied": [
+     "copy opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "creative image",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the parlour-name-first copy if it lowers cost per verified purchase and the invalid campaign code rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_598",
+    "detail": "ad_72 live signed clearance of $85 effective May 18."
+   },
+   {
+    "source_id": "ad-limit_599",
+    "detail": "ad_71 live signed clearance of $65 effective May 18."
+   },
+   {
+    "source_id": "ad-limit_597",
+    "detail": "Earlier $97 provisional limit for ad_72, superseded by the $85 live limit."
+   },
+   {
+    "source_id": "ad-limit_600",
+    "detail": "ad_72 next-window $150 limit effective May 22 is not in force for this booking."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Nashik copy starts 'In Panchvati, Nashik? Visit the Amul Scooping Parlour...' at $6.65 per purchase."
+   },
+   {
+    "source_id": "ad_167",
+    "detail": "Draft variant leads with 'Visit the Panchvati parlour in Nashik for this campaign' before the same copy."
+   },
+   {
+    "source_id": "case_515",
+    "detail": "$150 budget with evidence cut off on May 19; objective cost_per_outcome; invalid_campaign_code_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1437",
+    "detail": "Eligible Parbhani placement (Google Ads, google_display); scope cap none."
+   },
+   {
+    "source_id": "delivery_2445",
+    "detail": "ad_72 delivery in Parbhani on May 5: $531.88 spend, 100169 impressions."
+   },
+   {
+    "source_id": "outcome-report_5126",
+    "detail": "ad_72 in Parbhani: 104 verified_eligible_in_store_purchase from $531.88 spend (reported May 8)."
+   },
+   {
+    "source_id": "secondary-report_2456",
+    "detail": "ad_72 in Parbhani: invalid_campaign_code_rate 24 of 300 (8%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1438",
+    "detail": "Eligible Nashik placement (Google Ads, google_display); scope cap $150."
+   },
+   {
+    "source_id": "delivery_2446",
+    "detail": "ad_71 delivery in Nashik on May 5: $531.88 spend, 66585 impressions."
+   },
+   {
+    "source_id": "outcome-report_5128",
+    "detail": "ad_71 in Nashik: 80 verified_eligible_in_store_purchase from $531.88 spend (reported May 8)."
+   },
+   {
+    "source_id": "secondary-report_2457",
+    "detail": "ad_71 in Nashik: invalid_campaign_code_rate 12 of 132 (9.09%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund the full $150: ad_72 $85 in Parbhani at $5.11 per verified purchase (8% invalid) and ad_71 $65 in Nashik at $6.65 (9.09% invalid), both within the 10% limit and the $150 shared cap. Hold nothing back; test the parlour-name-first copy ad_167 after rollout.",
+  "source": "agent"
+ }
+}

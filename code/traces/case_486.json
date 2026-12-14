@@ -1,0 +1,607 @@
+{
+ "case_id": "case_486",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_486",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "arm_01",
+  "arm_02",
+  "campaign_14",
+  "case_486",
+  "delivery_608",
+  "delivery_609",
+  "outcome-report_1272",
+  "outcome-report_1274",
+  "scope_183",
+  "scope_184",
+  "secondary-report_700",
+  "secondary-report_701"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 255,
+    "prompt_tokens": 5998,
+    "total_tokens": 6253,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 146,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1646
+   },
+   "latency_s": 1.269,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it?\n\nWe have completed comparison ab-test_486 with arm_01 and arm_02. Need to get A/B test, creative for ads ad_165 and ad_63 (candidates). Also maybe get_creative for ad_63 and ad_165. Let me fetch.\n\nBudget 140. Objective cost per outcome (lower better). Baseline funds ad_165 $140. Need to check the A/B test to see if a single element changed.\n\nLet me call get_ab_test and get_creative for ad_165, ad_63."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4030,
+    "prompt_tokens": 8247,
+    "total_tokens": 12277,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3256,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6144,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 2103
+   },
+   "latency_s": 17.857,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The test changed two things: added an opening line AND changed CTA from \"Install Now\" to \"Learn More\". So it does NOT isolate a single element. The account team credits a single creative edit — we cannot claim that. Both changed. So finding: treatment $3.25 vs control $6.75, both within limit, but two elements changed (opening line and CTA), so cannot credit a single edit.\n\nNow funding: budget 140, scope_183 cap 140. Both candidates eligible, both fundable. ad_165 better cost per outcome ($3.25 vs $6.75), baseline funds ad_165 $140. Keep baseline.\n\nQuestion: \"What can we claim and where could we repeat it?\" — asks proposed test? \"where could we repeat it\" — repeat the improvement. So we should propose a test to isolate a single element (the opening line), since the current test confounded two changes. Also a creative recommendation for the edit. The ask: \"What can we claim and where could we repeat it?\" We can claim the treatment did better but not a single element. To repeat, propose testing the opening line alone (keeping CTA fixed) in designated area A. Also scope_184 is ineligible (Android), so repeat only in scope_183. Actually \"where could we repeat it\" - only designated area A (scope_183) is eligible; scope_184 ineligible.\n\nProposed test: arms \"opening line added\" vs \"current copy\" varying opening line, holding CTA fixed. Actually the treatment's winning element we want to isolate. Which change to test? The opening line. Change one thing: opening line (add \"Eligible adults can open the fantasy app to see the Battle Royale format.\" as opening line) while keeping CTA \"Install Now\" (control's CTA). Test change to current winner? The winner is ad_165 which has CTA \"Learn More\". Hmm.\n\nActually the guidance: \"Base the edit on the ad you keep funding (or the ad the request names); test a change to the current winner rather than redesigning the loser.\" We fund ad_165 (winner). For the proposed test, we should isolate one element. Since two changed, propose a test tha"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_486"
+   },
+   "result": {
+    "comparison_id": "ab-test_486",
+    "reported_on": "2026-09-13",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_608"
+      ],
+      "ad_id": "ad_63",
+      "scope_ids": [
+       "scope_183"
+      ],
+      "regions": [
+       "designated area A"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Eligible adults exploring their first fantasy football app”. DraftKings ran this ad in designated area A on 2026-09-04.",
+      "changed_element": "This is the DraftKings control in designated area A. The caption opens with “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the…” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Install Now” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The DraftKings control ran on Facebook feed in designated area A on 2026-09-04.",
+      "spend_usd": 614.18,
+      "qualifying_outcomes": 91,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 6.75,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "install_eligibility_rejection_rate",
+       "unit": "percent",
+       "value": 3.66,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 5.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       15,
+       410
+      ],
+      "report_ids": [
+       "outcome-report_1272",
+       "secondary-report_700"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_609"
+      ],
+      "ad_id": "ad_165",
+      "scope_ids": [
+       "scope_183"
+      ],
+      "regions": [
+       "designated area A"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Eligible adults exploring their first fantasy football app”. DraftKings ran this ad in designated area A on 2026-09-04.",
+      "changed_element": "This is the DraftKings treatment in designated area A. The caption opens with “Eligible adults can open the fantasy app to see the Battle Royale format.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Install Now” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The DraftKings treatment ran on Facebook feed in designated area A on 2026-09-04.",
+      "spend_usd": 614.18,
+      "qualifying_outcomes": 189,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.25,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "install_eligibility_rejection_rate",
+       "unit": "percent",
+       "value": 4.35,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 5.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       24,
+       552
+      ],
+      "report_ids": [
+       "outcome-report_1274",
+       "secondary-report_701"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_165"
+   },
+   "result": {
+    "ad_id": "ad_165",
+    "brand": "DraftKings",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_14",
+    "ad_copy": "Eligible adults can open the fantasy app to see the Battle Royale format.\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+      "kind": "image",
+      "summary": "A dark, textured promotional graphic with an orange banner reading 'INTRODUCING' above a large 'BATTLE ROYALE' title with a crown icon. Small responsible-gambling text and DraftKings branding sit at the bottom.",
+      "on_screen_text": [
+       "INTRODUCING",
+       "BATTLE",
+       "ROYALE",
+       "GAMBLING PROBLEM? CALL 1-800-GAMBLER",
+       "or 877-8-HOPENY/text HOPENY (467369)",
+       "(NY). Help is available for problem gambling.",
+       "Call (888) 789-7777 or visit ccpg.org (CT).",
+       "18+ in most eligible states, but age varies by jurisdiction.",
+       "Check state availability at draftkings.com/sportsbook.",
+       "DRAFT",
+       "KINGS",
+       "Official Daily Fantasy Partner of the NFL"
+      ],
+      "products": [
+       {
+        "name": "promotional graphic for a 'Battle Royale' promotion",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "not a physical scene; a dark textured background resembling scales",
+      "brand_elements": [
+       "DraftKings logo with 'DRAFT KINGS' text",
+       "NFL shield logo",
+       "orange crown icon",
+       "orange and white colour scheme"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout: orange 'INTRODUCING' band at the top, large 'BATTLE ROYALE' wordmark with crown in the centre, small legal text and partner logos at the bottom, all over a dark scale-textured background.",
+      "notable_details": [
+       "'BATTLE ROYALE' in bold white italic capitals",
+       "orange crown above the wordmark",
+       "orange corner brackets around the title",
+       "two small logos at bottom right (DraftKings and NFL)",
+       "multi-line responsible-gambling fine print at the bottom",
+       "background texture resembles dark overlapping scales"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_609",
+      "scope_id": "scope_183",
+      "region": "designated area A",
+      "eligible": true,
+      "delivery_date": "2026-09-04",
+      "spend_usd": 614.18,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result": {
+    "ad_id": "ad_63",
+    "brand": "DraftKings",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_14",
+    "ad_copy": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+      "kind": "image",
+      "summary": "A dark, textured promotional graphic with an orange banner reading 'INTRODUCING' above a large 'BATTLE ROYALE' title with a crown icon. Small responsible-gambling text and DraftKings branding sit at the bottom.",
+      "on_screen_text": [
+       "INTRODUCING",
+       "BATTLE",
+       "ROYALE",
+       "GAMBLING PROBLEM? CALL 1-800-GAMBLER",
+       "or 877-8-HOPENY/text HOPENY (467369)",
+       "(NY). Help is available for problem gambling.",
+       "Call (888) 789-7777 or visit ccpg.org (CT).",
+       "18+ in most eligible states, but age varies by jurisdiction.",
+       "Check state availability at draftkings.com/sportsbook.",
+       "DRAFT",
+       "KINGS",
+       "Official Daily Fantasy Partner of the NFL"
+      ],
+      "products": [
+       {
+        "name": "promotional graphic for a 'Battle Royale' promotion",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "not a physical scene; a dark textured background resembling scales",
+      "brand_elements": [
+       "DraftKings logo with 'DRAFT KINGS' text",
+       "NFL shield logo",
+       "orange crown icon",
+       "orange and white colour scheme"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout: orange 'INTRODUCING' band at the top, large 'BATTLE ROYALE' wordmark with crown in the centre, small legal text and partner logos at the bottom, all over a dark scale-textured background.",
+      "notable_details": [
+       "'BATTLE ROYALE' in bold white italic capitals",
+       "orange crown above the wordmark",
+       "orange corner brackets around the title",
+       "two small logos at bottom right (DraftKings and NFL)",
+       "multi-line responsible-gambling fine print at the bottom",
+       "background texture resembles dark overlapping scales"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_608",
+      "scope_id": "scope_183",
+      "region": "designated area A",
+      "eligible": true,
+      "delivery_date": "2026-09-04",
+      "spend_usd": 614.18,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_165",
+      "scope_id": "scope_183",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_486",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "arm spend"
+      ],
+      "finding": "Control ad_63 returned $6.75 per eligible first app open from 91 outcomes on $614.18; treatment ad_165 returned $3.25 from 189 outcomes on the same spend. Both met the limit, with install-rejection 3.66% (15/410) for control and 4.35% (24/552) for treatment. The test is confounded: it added an opening line and changed the CTA from Install Now to Learn More, so the improvement cannot be credited to a single edit."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "with opening line",
+       "without opening line"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "CTA",
+       "media",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Keep the opening line only if the version with it lowers cost per eligible first app open and install rejection stays at or below 5% after both arms settle; otherwise drop it."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_165",
+      "element": "opening copy line",
+      "proposed_change": "Keep the winning opening line on the funded creative and test it against the same copy without it, holding the Learn More CTA fixed.",
+      "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+      "reason": "The version with this opening line returned $3.25 per first app open versus $6.75 for the control, but the CTA also changed, so the line needs a clean test.",
+      "source_id": "ad_165"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_486",
+      "detail": "Treatment ad_165 gave $3.25 per first app open (189) versus $6.75 (91) for control ad_63, both rejection rates under 5%, but two elements changed."
+     },
+     {
+      "source_id": "ad_165",
+      "detail": "Funded winner: Learn More CTA with the opening line, $3.25 per outcome and 4.35% install rejection."
+     },
+     {
+      "source_id": "ad_63",
+      "detail": "Control copy without the opening line and with Install Now CTA, $6.75 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_165 at $140 in eligible area A: $3.25 per first app open, 4.35% install rejection within the 5% limit. The A/B test doubled outcomes but changed both the opening line and the CTA, so no single edit is claimable. Repeat only in area A, the sole eligible scope."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_486",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "arm_01",
+  "arm_02",
+  "campaign_14",
+  "case_486",
+  "delivery_608",
+  "delivery_609",
+  "outcome-report_1272",
+  "outcome-report_1274",
+  "scope_183",
+  "scope_184",
+  "secondary-report_700",
+  "secondary-report_701"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_165",
+    "scope": {
+     "scope_id": "scope_183"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_165",
+    "scope": {
+     "scope_id": "scope_183"
+    },
+    "spend_usd": 614.18,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 4.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_183"
+    },
+    "spend_usd": 614.18,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 3.66,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_165",
+    "element": "opening copy line",
+    "proposed_change": "Keep the winning opening line on the funded creative and test it against the same copy without it, holding the Learn More CTA fixed.",
+    "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+    "reason": "The version with this opening line returned $3.25 per first app open versus $6.75 for the control, but the CTA also changed, so the line needs a clean test.",
+    "source_id": "ad_165"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_486",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "arm spend"
+    ],
+    "finding": "Control ad_63 returned $6.75 per eligible first app open from 91 outcomes on $614.18; treatment ad_165 returned $3.25 from 189 outcomes on the same spend. Both met the limit, with install-rejection 3.66% (15/410) for control and 4.35% (24/552) for treatment. The test is confounded: it added an opening line and changed the CTA from Install Now to Learn More, so the improvement cannot be credited to a single edit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "with opening line",
+     "without opening line"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "CTA",
+     "media",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Keep the opening line only if the version with it lowers cost per eligible first app open and install rejection stays at or below 5% after both arms settle; otherwise drop it."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_486",
+    "detail": "Treatment ad_165 gave $3.25 per first app open (189) versus $6.75 (91) for control ad_63, both rejection rates under 5%, but two elements changed."
+   },
+   {
+    "source_id": "ad_165",
+    "detail": "Funded winner: Learn More CTA with the opening line, $3.25 per outcome and 4.35% install rejection."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Control copy without the opening line and with Install Now CTA, $6.75 per outcome."
+   },
+   {
+    "source_id": "case_486",
+    "detail": "$140 budget with evidence cut off on Sep 18; objective cost_per_outcome; install_eligibility_rejection_rate must be <= 5%."
+   },
+   {
+    "source_id": "scope_183",
+    "detail": "Eligible designated area A placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_609",
+    "detail": "ad_165 delivery in designated area A on Sep 4: $614.18 spend, 48215 impressions."
+   },
+   {
+    "source_id": "outcome-report_1274",
+    "detail": "ad_165 in designated area A: 189 eligible_attributed_first_app_open from $614.18 spend (reported Sep 7)."
+   },
+   {
+    "source_id": "secondary-report_701",
+    "detail": "ad_165 in designated area A: install_eligibility_rejection_rate 24 of 552 (4.35%), within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_1272",
+    "detail": "ad_63 in designated area A: 91 eligible_attributed_first_app_open from $614.18 spend (reported Sep 7)."
+   },
+   {
+    "source_id": "secondary-report_700",
+    "detail": "ad_63 in designated area A: install_eligibility_rejection_rate 15 of 410 (3.66%), within the 5% limit."
+   }
+  ],
+  "rationale": "Fund ad_165 at $140 in eligible area A: $3.25 per first app open, 4.35% install rejection within the 5% limit. The A/B test doubled outcomes but changed both the opening line and the CTA, so no single edit is claimable. Repeat only in area A, the sole eligible scope.",
+  "source": "agent"
+ }
+}

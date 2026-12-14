@@ -1,0 +1,299 @@
+{
+ "case_id": "case_243",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_243",
+  "delivery_994",
+  "delivery_995",
+  "outcome-report_2043",
+  "outcome-report_2045",
+  "scope_447",
+  "scope_448",
+  "secondary-report_1063",
+  "secondary-report_1064"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1561,
+    "prompt_tokens": 5892,
+    "total_tokens": 7453,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1407,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1540
+   },
+   "latency_s": 7.222,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The request asks which creative earns the next $155, optimizing net contribution, cap return rate at 8%.\n\nCandidates: ad_123 (net value 7094.28, 192 outcomes, return rate 8.0% meets limit), ad_124 (net value 4574.28, 132 outcomes, return rate 6.0% meets limit). Both fundable in scope_447.\n\nObjective is net_value, higher is better. So ad_123 wins on net value. Baseline funds ad_123 with $155.\n\nScope_447 cap is $155, budget $155. So baseline allocation is correct: ad_123 gets $155.\n\nBut wait — the request mentions \"cost per outcome\" essentially? No, objective is net_value. The question asks \"which creative earns the next $155 when optimizing for net contribution.\" Net value is higher-is-better. ad_123 has higher net value. \n\nBut we could also consider net value per dollar. Both have same spend $969.72. ad_123: 7094.28/969.72 = 7.32. ad_124: 4574.28/969.72 = 4.72. ad_123 is better per dollar too.\n\nThe request says \"next $155\" - budget is $155. Scope cap $155. So allocate $155 to ad_123.\n\nSince this is a simple case, baseline is fine. No completed comparisons (empty). No limits. No creative edit requested? The question asks \"which creative earns the next $155\" — that's the booking, not a creative edit. So no creative recommendations needed.\n\nWait, \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\" This is just the qualifying outcome description.\n\nDo we need compute_value? The primary is already net_value confirmed. The request has outcome_value_usd 42.0 and incentive null. Hmm. Should we recompute primary via compute_value? The candidates already give primary net_value confirmed. The rules say call compute_value for every pair you compare on net value when the contribution comes from the question or from limit reasons. Here outcome_value_usd 42.0 is in request. Contribution per outcome... 42? But then 192 * 42 = 8064, minus returns... net value given is 7094.28. Let me not recompute. Actually th"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 422,
+    "prompt_tokens": 7647,
+    "total_tokens": 8069,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 55,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7424,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7424,
+    "prompt_cache_miss_tokens": 223
+   },
+   "latency_s": 1.892,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both confirmed, ad_123 higher net value and per dollar. Fund ad_123 at $155 (scope cap and full budget).\n\nad_123 return rate 8.0% is exactly at the 8% limit (<=), meets limit. Good.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_447",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_447",
+    "outcomes": 192,
+    "net_value_usd": 7094.28,
+    "net_value_per_dollar": 7.32,
+    "status": "confirmed",
+    "formula": "192 x (42 - 0) - 969.72",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_447",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_447",
+    "outcomes": 132,
+    "net_value_usd": 4574.28,
+    "net_value_per_dollar": 4.72,
+    "status": "confirmed",
+    "formula": "132 x (42 - 0) - 969.72",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_447",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2043",
+      "detail": "ad_123 produced 192 qualifying Coastal Collection orders worth $7,094.28 net value."
+     },
+     {
+      "source_id": "secondary-report_1063",
+      "detail": "ad_123 return rate is 8.0%, exactly within the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_2045",
+      "detail": "ad_124 produced 132 qualifying orders worth $4,574.28 net value."
+     },
+     {
+      "source_id": "secondary-report_1064",
+      "detail": "ad_124 return rate is 6.0%, within the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_123 in New York at the $155 booking: $7,094.28 net value from 192 orders and 8.0% returns, inside the 8% cap. ad_124 is fundable but earns less ($4,574.28, $4.72 per dollar vs $7.32). Budget and scope cap both cap at $155, so nothing stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_243",
+  "delivery_994",
+  "delivery_995",
+  "outcome-report_2043",
+  "outcome-report_2045",
+  "scope_447",
+  "scope_448",
+  "secondary-report_1063",
+  "secondary-report_1064"
+ ],
+ "computed_primary": {
+  "ad_123|scope_447": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 7094.28,
+   "status": "confirmed"
+  },
+  "ad_124|scope_447": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 4574.28,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "spend_usd": 969.72,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7094.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "spend_usd": 969.72,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4574.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2043",
+    "detail": "ad_123 produced 192 qualifying Coastal Collection orders worth $7,094.28 net value."
+   },
+   {
+    "source_id": "secondary-report_1063",
+    "detail": "ad_123 return rate is 8.0%, exactly within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2045",
+    "detail": "ad_124 produced 132 qualifying orders worth $4,574.28 net value."
+   },
+   {
+    "source_id": "secondary-report_1064",
+    "detail": "ad_124 return rate is 6.0%, within the 8% limit."
+   },
+   {
+    "source_id": "case_243",
+    "detail": "$155 budget with evidence cut off on Jun 21; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_447",
+    "detail": "Eligible New York placement (Instagram, instagram_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_994",
+    "detail": "ad_123 delivery in New York on Jun 1: $969.72 spend, 93455 impressions."
+   }
+  ],
+  "rationale": "Fund ad_123 in New York at the $155 booking: $7,094.28 net value from 192 orders and 8.0% returns, inside the 8% cap. ad_124 is fundable but earns less ($4,574.28, $4.72 per dollar vs $7.32). Budget and scope cap both cap at $155, so nothing stays unallocated.",
+  "source": "agent"
+ }
+}

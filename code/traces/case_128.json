@@ -1,0 +1,557 @@
+{
+ "case_id": "case_128",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_128",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "arm_01",
+  "arm_02",
+  "campaign_02",
+  "case_128",
+  "delivery_532",
+  "delivery_533",
+  "outcome-report_1120",
+  "outcome-report_1122",
+  "scope_133",
+  "scope_134",
+  "secondary-report_621",
+  "secondary-report_622"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 266,
+    "prompt_tokens": 6046,
+    "total_tokens": 6312,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 144,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1694
+   },
+   "latency_s": 1.404,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me fetch the A/B test and creative for the ads, plus limits.\n\nCase: budget 125, scope_133 cap 125. ad_09 fundable confirmed 91 outcomes, secondary 5.49% confirmed meets limit. ad_145 154 outcomes but secondary pending until 2026-12-23, after deadline 2026-12-22. So can't fund ad_145.\n\nQuestion asks: Review A/B report, and can the team apply the proposed creative edit in Twin Cities before next flight? Need analyzed comparison and creative recommendation.\n\nLet me get_ab_test(ab-test_128), get_creative for ad_09 and ad_145, get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1861,
+    "prompt_tokens": 8113,
+    "total_tokens": 9974,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1212,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 1841
+   },
+   "latency_s": 7.219,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The A/B test: ad_145 (added opening line about pickup availability) got 154 outcomes vs 91, but secondary pending until 2026-12-23, after decision deadline 2026-12-22. Question asks: can the team apply proposed creative edit in Twin Cities before next flight? The creative edit is the opening line. But ad_145's secondary is pending until Dec 23, one day after decision deadline Dec 22. So we cannot confirm the edit's secondary metric before the deadline; answer: no, not before the deadline — the treatment's late gift fulfillment rate settles 2026-12-23.\n\nFunding: only ad_09 is fundable (ad_145 pending secondary). Budget 125 = scope cap. Baseline funds ad_09 at 125. Keep.\n\nCreative recommendation: the request asks about applying the proposed creative edit — \"apply the proposed creative edit in Twin Cities\". The edit is adding the opening line \"Check holiday pickup availability for this Apple Watch before you order.\" Base the edit on the ad we keep funding (ad_09). So recommend adding opening line to ad_09 copy. Element: \"opening line of the copy\". Reference: quote current first line: \"Apple Watch Series 12.\" Actually reference for copy = quote the current line word for word, source_id = ad_09. The current opening line is \"Apple Watch Series 12.\" Hmm. Proposed change: add the pickup-availability opening line before the existing copy. Reason: treatment lifted outcomes 154 vs 91 (+69%) but secondary pending until Dec 23.\n\nWait—but the instruction says base the edit on the ad you keep funding. We fund ad_09. The edit is to add the opening line that ad_145 had. Good.\n\nSince the test changed only the opening line (a single element) with everything else held fixed, it isolates one element. But secondary pending means it can't be confirmed before deadline. The edit can be recommended but not applied with confirmed evidence before next flight? The request: \"Can the team apply the proposed creative edit in Twin Cities before the next flight?\" Interpret: the creative edit is the "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_128"
+   },
+   "result": {
+    "comparison_id": "ab-test_128",
+    "reported_on": "2026-12-17",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_532"
+      ],
+      "ad_id": "ad_09",
+      "scope_ids": [
+       "scope_133"
+      ],
+      "regions": [
+       "Twin Cities"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Holiday shoppers browsing Apple gifts at Target”. Target ran this ad in Twin Cities on 2026-12-05.",
+      "changed_element": "This is the Target control in Twin Cities. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-05.",
+      "spend_usd": 814.87,
+      "qualifying_outcomes": 91,
+      "primary": {
+       "name": "max_confirmed_outcomes",
+       "unit": "count",
+       "value": 91,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "late_gift_fulfillment_rate",
+       "unit": "percent",
+       "value": 5.49,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 6.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       637
+      ],
+      "report_ids": [
+       "outcome-report_1120",
+       "secondary-report_621"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_533"
+      ],
+      "ad_id": "ad_145",
+      "scope_ids": [
+       "scope_133"
+      ],
+      "regions": [
+       "Twin Cities"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Holiday shoppers browsing Apple gifts at Target”. Target ran this ad in Twin Cities on 2026-12-05.",
+      "changed_element": "This is the Target treatment in Twin Cities. The caption opens with “Check holiday pickup availability for this Apple Watch before you order.” The button reads “Shop Now”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target treatment ran on Facebook feed in Twin Cities on 2026-12-05.",
+      "spend_usd": 814.87,
+      "qualifying_outcomes": 154,
+      "primary": {
+       "name": "max_confirmed_outcomes",
+       "unit": "count",
+       "value": 154,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "late_gift_fulfillment_rate",
+       "unit": "percent",
+       "value": null,
+       "status": "pending",
+       "operator": "<=",
+       "limit": 6.0,
+       "meets_limit": null
+      },
+      "secondary_counts": null,
+      "report_ids": [
+       "outcome-report_1122",
+       "secondary-report_622"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": {
+    "ad_id": "ad_09",
+    "brand": "Target",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_02",
+    "ad_copy": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "kind": "image",
+      "summary": "A product ad for the Apple Watch Series 12 showing two watches with woven bands arranged with overlapping faces against a plain off-white background, with a red 'New' badge at the top and feature text above.",
+      "on_screen_text": [
+       "New",
+       "The most accurate heart rate sensing in a wearable.",
+       "WATCH SERIES 12",
+       "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+      ],
+      "products": [
+       {
+        "name": "Apple Watch Series 12 in dark finish with a woven/braided band",
+        "count": 2
+       }
+      ],
+      "people": "none",
+      "setting": "plain off-white studio background with no visible environment",
+      "brand_elements": [
+       "Apple logo beside 'WATCH SERIES 12'",
+       "Apple Watch product design",
+       "red 'New' badge"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Red 'New' badge top centre, headline below it, two watches centred in the middle, product name beneath, small footnote at the bottom.",
+      "notable_details": [
+       "two watches shown overlapping",
+       "one watch face shows a heart rate reading of 62",
+       "watch face includes a heart icon",
+       "green sensor light visible on the back of one watch",
+       "bands are dark woven/braided style",
+       "footnote cites a 2026 heart rate accuracy study"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_532",
+      "scope_id": "scope_133",
+      "region": "Twin Cities",
+      "eligible": true,
+      "delivery_date": "2026-12-05",
+      "spend_usd": 814.87,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result": {
+    "ad_id": "ad_145",
+    "brand": "Target",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_02",
+    "ad_copy": "Check holiday pickup availability for this Apple Watch before you order.\nApple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "kind": "image",
+      "summary": "A product ad for the Apple Watch Series 12 showing two watches with woven bands arranged with overlapping faces against a plain off-white background, with a red 'New' badge at the top and feature text above.",
+      "on_screen_text": [
+       "New",
+       "The most accurate heart rate sensing in a wearable.",
+       "WATCH SERIES 12",
+       "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+      ],
+      "products": [
+       {
+        "name": "Apple Watch Series 12 in dark finish with a woven/braided band",
+        "count": 2
+       }
+      ],
+      "people": "none",
+      "setting": "plain off-white studio background with no visible environment",
+      "brand_elements": [
+       "Apple logo beside 'WATCH SERIES 12'",
+       "Apple Watch product design",
+       "red 'New' badge"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Red 'New' badge top centre, headline below it, two watches centred in the middle, product name beneath, small footnote at the bottom.",
+      "notable_details": [
+       "two watches shown overlapping",
+       "one watch face shows a heart rate reading of 62",
+       "watch face includes a heart icon",
+       "green sensor light visible on the back of one watch",
+       "bands are dark woven/braided style",
+       "footnote cites a 2026 heart rate accuracy study"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_533",
+      "scope_id": "scope_133",
+      "region": "Twin Cities",
+      "eligible": true,
+      "delivery_date": "2026-12-05",
+      "spend_usd": 814.87,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-19",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_133",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_128",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery date",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend per arm"
+      ],
+      "finding": "The treatment (ad_145) produced 154 net fulfilled featured Apple units against 91 for the control (ad_09), at the same $814.87 spend per arm. The control met the 6% late-gift limit at 5.49%; the treatment's late-gift fulfillment rate is still pending and settles 2026-12-23, one day after the decision deadline. Only the added opening line changed, so the test isolates a single element."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "element": "opening line of the copy",
+      "proposed_change": "Add 'Check holiday pickup availability for this Apple Watch before you order.' as a new first line above the existing body copy.",
+      "reference": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+      "reason": "The pickup opening line lifted net fulfilled units to 154 from 91 at equal spend, but its late-gift rate must settle Dec 23 before the edit is booked.",
+      "source_id": "ad_09"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_128",
+      "detail": "Treatment ad_145 had 154 net fulfilled units vs 91 for control ad_09 at $814.87 each; treatment secondary pending 2026-12-23."
+     },
+     {
+      "source_id": "ad_145",
+      "detail": "Treatment copy opened with 'Check holiday pickup availability for this Apple Watch before you order.'"
+     },
+     {
+      "source_id": "ad_09",
+      "detail": "Control copy opens 'Apple Watch Series 12.' and met the limit at 5.49%; funded in scope_133."
+     }
+    ],
+    "rationale": "Fund ad_09 in Twin Cities at $125: 91 confirmed net fulfilled units, 5.49% late-gift rate inside 6%. Hold ad_145 despite its 154 units because its secondary settles Dec 23, after the Dec 22 deadline. Apply the pickup opening line only once that rate confirms."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_128",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "arm_01",
+  "arm_02",
+  "campaign_02",
+  "case_128",
+  "delivery_532",
+  "delivery_533",
+  "outcome-report_1120",
+  "outcome-report_1122",
+  "scope_133",
+  "scope_134",
+  "secondary-report_621",
+  "secondary-report_622"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 154,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "opening line of the copy",
+    "proposed_change": "Add 'Check holiday pickup availability for this Apple Watch before you order.' as a new first line above the existing body copy.",
+    "reference": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "reason": "The pickup opening line lifted net fulfilled units to 154 from 91 at equal spend, but its late-gift rate must settle Dec 23 before the edit is booked.",
+    "source_id": "ad_09"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery date",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA",
+     "spend per arm"
+    ],
+    "finding": "The treatment (ad_145) produced 154 net fulfilled featured Apple units against 91 for the control (ad_09), at the same $814.87 spend per arm. The control met the 6% late-gift limit at 5.49%; the treatment's late-gift fulfillment rate is still pending and settles 2026-12-23, one day after the decision deadline. Only the added opening line changed, so the test isolates a single element."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_128",
+    "detail": "Treatment ad_145 had 154 net fulfilled units vs 91 for control ad_09 at $814.87 each; treatment secondary pending 2026-12-23."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "Treatment copy opened with 'Check holiday pickup availability for this Apple Watch before you order.'"
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Control copy opens 'Apple Watch Series 12.' and met the limit at 5.49%; funded in scope_133."
+   },
+   {
+    "source_id": "case_128",
+    "detail": "$125 budget with evidence cut off on Dec 19; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Eligible Twin Cities placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_532",
+    "detail": "ad_09 delivery in Twin Cities on Dec 5: $814.87 spend, 50095 impressions."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "ad_09 in Twin Cities: 91 net_fulfilled_featured_apple_unit from $814.87 spend (reported Dec 13)."
+   },
+   {
+    "source_id": "secondary-report_621",
+    "detail": "ad_09 in Twin Cities: late_gift_fulfillment_rate 35 of 637 (5.49%), within the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "ad_145 in Twin Cities: 154 net_fulfilled_featured_apple_unit from $814.87 spend (reported Dec 13)."
+   },
+   {
+    "source_id": "secondary-report_622",
+    "detail": "ad_145 in Twin Cities: late_gift_fulfillment_rate still pending at the cutoff; settles Dec 23."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities at $125: 91 confirmed net fulfilled units, 5.49% late-gift rate inside 6%. Hold ad_145 despite its 154 units because its secondary settles Dec 23, after the Dec 22 deadline. Apply the pickup opening line only once that rate confirms.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "case_id": "case_395",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_395",
+  "delivery_1121",
+  "delivery_1122",
+  "outcome-report_2336",
+  "outcome-report_2338",
+  "scope_530",
+  "scope_531",
+  "secondary-report_1190",
+  "secondary-report_1191"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1025,
+    "prompt_tokens": 6517,
+    "total_tokens": 7542,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 810,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2165
+   },
+   "latency_s": 4.846,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nBudget $120. Only eligible scope is scope_530 (Hyderabad). ad_85 fails secondary (11% > 10%). ad_86 is fundable: $5.30 per outcome, 8% failure rate, cap $120.\n\nBaseline funds ad_86 at $120. Request asks \"which creative earns the next $120\" optimizing cost per outcome with failure rate cap 10%. Only ad_86 is fundable. So fund ad_86 at $120.\n\nNo completed comparisons. The request doesn't explicitly ask for a test proposal, or a creative edit. Question asks \"Which creative earns the next $120\". So just allocation.\n\nShould I check creative? The request names creative \"which creative earns the next $120\". Not asking for a creative edit. So creative_recommendations [] probably.\n\nBut wait, \"Which creative\" - there are two candidates ad_85 and ad_86. ad_85 fails. So ad_86.\n\nBaseline matches my allocation, so no baseline_deviation.\n\nLet me consider whether I should look at the creative to distinguish. The candidates are ad_85 and ad_86, different cost per outcome. ad_86 wins and passes secondary. ad_85 fails. So clear.\n\nNo comparisons exist, no test requested. So comparisons []. creative []? The request doesn't ask for creative edit. But \"which creative\" might just be identifying. I'll keep [] since no edit asked.\n\nActually should I verify secondary for ad_86 confirmed 8% within limit. Yes.\n\nEvidence refs: I should add limit records? There are 0. Add the creative? I don't need to. But the funded pair's scopes/deliveries/limits auto-added. I should add evidence for the outcome/secondary of compared pairs — code auto-adds those for compared pairs. Since ad_85 and ad_86 are the candidates I compared, code adds their outcome/secondary reports automatically. I need to add other records I relied on. I didn't call tools. Hmm, should I call get_creative to justify? Not necessary.\n\nLet me maybe verify there's nothing hidden. The task says call tools for what you need. I think I can just submit. But let me double check no limit records affecting. limit_recor"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_530",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_1190",
+      "detail": "ad_85's first-order delivery failure rate is 11.0%, above the 10% limit, so it is not fundable."
+     }
+    ],
+    "rationale": "Fund ad_86 in Hyderabad at $120: $5.30 per first paid delivered eligible order (156 outcomes) with delivery failure 8.0%, inside the 10% limit. ad_85 fails at 11.0%, and scope_531 (Pune) is ineligible, so nothing else qualifies."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_395",
+  "delivery_1121",
+  "delivery_1122",
+  "outcome-report_2336",
+  "outcome-report_2338",
+  "scope_530",
+  "scope_531",
+  "secondary-report_1190",
+  "secondary-report_1191"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 11.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_1190",
+    "detail": "ad_85's first-order delivery failure rate is 11.0%, above the 10% limit, so it is not fundable."
+   },
+   {
+    "source_id": "case_395",
+    "detail": "$120 budget with evidence cut off on Nov 21; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_530",
+    "detail": "Eligible Hyderabad placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1122",
+    "detail": "ad_86 delivery in Hyderabad on Sep 29: $826.54 spend, 231499 impressions."
+   },
+   {
+    "source_id": "outcome-report_2338",
+    "detail": "ad_86 in Hyderabad: 156 first_paid_delivered_eligible_app_order from $826.54 spend (reported Oct 4)."
+   },
+   {
+    "source_id": "secondary-report_1191",
+    "detail": "ad_86 in Hyderabad: first_order_delivery_failure_rate 104 of 1300 (8%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2336",
+    "detail": "ad_85 in Hyderabad: 221 first_paid_delivered_eligible_app_order from $826.54 spend (reported Oct 4)."
+   }
+  ],
+  "rationale": "Fund ad_86 in Hyderabad at $120: $5.30 per first paid delivered eligible order (156 outcomes) with delivery failure 8.0%, inside the 10% limit. ad_85 fails at 11.0%, and scope_531 (Pune) is ineligible, so nothing else qualifies.",
+  "source": "agent"
+ }
+}

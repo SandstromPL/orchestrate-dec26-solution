@@ -1,0 +1,217 @@
+{
+ "case_id": "case_147",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_147",
+  "delivery_909",
+  "delivery_910",
+  "outcome-report_1848",
+  "outcome-report_1850",
+  "scope_391",
+  "scope_392",
+  "secondary-report_978",
+  "secondary-report_979"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1054,
+    "prompt_tokens": 6009,
+    "total_tokens": 7063,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 681,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1657
+   },
+   "latency_s": 4.314,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: which creative earns next $130 optimizing attended qualified demos, cap no-show 20%.\n\nCandidates: ad_54 fails secondary (21% > 20%), ad_55 passes (18%), primary $5.49. scope_391 cap $130. Budget $130. Baseline funds ad_55 at $130.\n\nNote ad_55's primary is $5.49 vs ad_54's $4.05 but ad_54 is not fundable. So ad_55 is the only fundable pair. Baseline is already correct.\n\nBut the question asks \"Which creative earns the next $130\" - implies comparing creatives. No completed comparisons. Let me check creative? The request mentions creative? Not asking for edit explicitly. \"Which creative earns the next $130\" - this is funding decision. Maybe I need get_creative to describe? Actually the question is simply which creative to fund. No creative edit requested, no test proposal requested (\"propose, recommend, design, draft, sketch, price or evaluate a test or an edit to try\"). The question doesn't ask to propose a test or edit. It asks which creative to fund.\n\nSo just fund ad_55 at $130 in scope_391. Baseline matches, no deviation needed.\n\nBut let me consider whether I should look at things. The rules say fundability: ad_55 confirmed primary and secondary 18% ≤ 20%, fundable. ad_54 fails secondary. So only ad_55.\n\nDo I need any tool calls? The candidates have all the numbers. No completed comparisons. No limit records. Peers empty. I think I can submit directly. But maybe check creatives to explain? The question doesn't require creative claim. But \"Which creative earns the next $130\" - I could just answer with the number.\n\nActually let me think about whether held_fixed/comparisons needed. completed_comparisons is empty {}. So comparisons = []. creative_recommendations = [].\n\nLet me verify no limits. limit_records_by_cutoff: 0. So no need.\n\nI'll just submit. Evidence refs: outcome-report_1848, secondary-report_978 for ad_54 (the failing one)? Code auto-adds outcome and secondary reports of every compared pair. Hmm \"the outcome and secondary reports"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_391",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1850",
+      "detail": "ad_55 delivered 56 attended qualified demos at $5.49 per outcome from $307.44 spend, confirmed."
+     },
+     {
+      "source_id": "secondary-report_979",
+      "detail": "ad_55 qualified_demo_no_show_rate is 18.0%, within the 20% limit."
+     },
+     {
+      "source_id": "outcome-report_1848",
+      "detail": "ad_54 sits at $4.05 per outcome, cheaper on primary."
+     },
+     {
+      "source_id": "secondary-report_978",
+      "detail": "ad_54 qualified_demo_no_show_rate is 21.0%, above the 20% limit, so it is not fundable."
+     }
+    ],
+    "rationale": "Fund ad_55 in Northeast with $130: $5.49 per attended demo from 56 outcomes and an 18% no-show rate inside the 20% cap, and it fits the $130 scope cap. ad_54 is cheaper at $4.05 but its 21% no-show fails the limit. No completed tests bear on this."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_147",
+  "delivery_909",
+  "delivery_910",
+  "outcome-report_1848",
+  "outcome-report_1850",
+  "scope_391",
+  "scope_392",
+  "secondary-report_978",
+  "secondary-report_979"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 21.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.49,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1850",
+    "detail": "ad_55 delivered 56 attended qualified demos at $5.49 per outcome from $307.44 spend, confirmed."
+   },
+   {
+    "source_id": "secondary-report_979",
+    "detail": "ad_55 qualified_demo_no_show_rate is 18.0%, within the 20% limit."
+   },
+   {
+    "source_id": "outcome-report_1848",
+    "detail": "ad_54 sits at $4.05 per outcome, cheaper on primary."
+   },
+   {
+    "source_id": "secondary-report_978",
+    "detail": "ad_54 qualified_demo_no_show_rate is 21.0%, above the 20% limit, so it is not fundable."
+   },
+   {
+    "source_id": "case_147",
+    "detail": "$130 budget with evidence cut off on Jan 17; objective cost_per_outcome; qualified_demo_no_show_rate must be <= 20%."
+   },
+   {
+    "source_id": "scope_391",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_910",
+    "detail": "ad_55 delivery in Northeast on Dec 28: $307.44 spend, 16396 impressions."
+   }
+  ],
+  "rationale": "Fund ad_55 in Northeast with $130: $5.49 per attended demo from 56 outcomes and an 18% no-show rate inside the 20% cap, and it fits the $130 scope cap. ad_54 is cheaper at $4.05 but its 21% no-show fails the limit. No completed tests bear on this.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,1042 @@
+{
+ "case_id": "case_89",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_89",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "arm_01",
+  "arm_02",
+  "campaign_07",
+  "case_89",
+  "delivery_564",
+  "delivery_565",
+  "outcome-report_1184",
+  "outcome-report_1186",
+  "scope_154",
+  "scope_155",
+  "secondary-report_654",
+  "secondary-report_655"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 317,
+    "prompt_tokens": 6007,
+    "total_tokens": 6324,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 195,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1655
+   },
+   "latency_s": 1.524,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The question asks: Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.\n\nSo I need to look at the A/B test (ab-test_89), get creative for ads, and decide funding.\n\nLet me fetch the A/B test, limits, and creatives.\n\nCandidates: ad_153 secondary pending (2026-05-19, after deadline 2026-05-18). Not fundable. ad_33 fundable, cost per outcome $8.17, secondary 8.74% within limit.\n\nBaseline funds ad_33 at $150 in Mumbai.\n\nBut request asks about creative edit in Mumbai before next flight. There's a proposed creative edit — need to check A/B test and creative. Let me get data."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5035,
+    "prompt_tokens": 12540,
+    "total_tokens": 17575,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4242,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 6268
+   },
+   "latency_s": 18.818,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "Now I have what I need. The A/B report (ab-test_89) tested adding an opening copy line: control ad_33 at $8.17/outcome (84 outcomes) with 8.74% returns confirmed; treatment ad_153 at $4.97/outcome (138 outcomes) but its return rate is pending until May 19, past the May 18 deadline. So ad_153 isn't fundable today; ad_33 stays.",
+   "reasoning": "Let me analyze the A/B test.\n\nab-test_89: Arm A (arm_01 = ad_33, control): cost per outcome $8.17 (84 outcomes from $686.16), secondary 8.74% confirmed, meets limit. Arm B (arm_02 = ad_153, treatment): cost per outcome $4.97 (138 outcomes from $686.16), secondary pending, settles 2026-05-19 (after deadline 2026-05-18).\n\nChanged element: Added an opening line to the existing ad copy. Held fixed: audience, placement, dates, media, offer, original body copy, CTA, spend. So it isolates one element (the opening copy line). Good, single element changed.\n\nQuestion: \"Can the team apply the proposed creative edit in Mumbai before the next flight?\" The proposed creative edit — the treatment adds an opening line \"Check your iPhone model before choosing a Stack Leatherette color.\" However, the treatment's secondary (return rate) is pending until 2026-05-19, after the deadline 2026-05-18. So we cannot confirm the return rate stays within 10%.\n\nWait but the question asks \"Can the team apply the proposed creative edit in Mumbai before the next flight?\" This is asking about a creative edit to apply. The answer: the treatment improves cost per outcome dramatically ($4.97 vs $8.17) but its return rate is pending until May 19, after the decision deadline of May 18. So we cannot confirm the secondary metric meets the limit in time. Per rules, pending pairs are never funded.\n\nBut which ad do we fund? ad_153 has better cost per outcome ($4.97) but secondary pending → not fundable. ad_33 is fundable at $8.17, 8.74% within limit. Baseline funds ad_33 at $150.\n\nSo funding stays with ad_33 despite it being the control. The creative edit cannot be applied because its secondary metric settles after the deadline.\n\nBut wait — is this a question about applying a creative edit (adding the winning opening line to ad_33)? The \"proposed creative edit\" might be to add the opening line from the treatment to the current winner. But the current fundable ad is ad_33 (control). The request asks \"Can the te"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_89"
+   },
+   "result": {
+    "comparison_id": "ab-test_89",
+    "reported_on": "2026-05-14",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_564"
+      ],
+      "ad_id": "ad_33",
+      "scope_ids": [
+       "scope_154"
+      ],
+      "regions": [
+       "Mumbai"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “iPhone owners browsing Stack Leatherette colors”. DailyObjects ran this ad in Mumbai on 2026-05-04.",
+      "changed_element": "This is the DailyObjects control in Mumbai. The caption opens with “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects control ran on Instagram feed in Mumbai on 2026-05-04.",
+      "spend_usd": 686.16,
+      "qualifying_outcomes": 84,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.17,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_case_return_rate",
+       "unit": "percent",
+       "value": 8.74,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       54,
+       618
+      ],
+      "report_ids": [
+       "outcome-report_1184",
+       "secondary-report_654"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_565"
+      ],
+      "ad_id": "ad_153",
+      "scope_ids": [
+       "scope_154"
+      ],
+      "regions": [
+       "Mumbai"
+      ],
+      "assignment_method": "Arm B received a randomized share of “iPhone owners browsing Stack Leatherette colors”. DailyObjects ran this ad in Mumbai on 2026-05-04.",
+      "changed_element": "This is the DailyObjects treatment in Mumbai. The caption opens with “Check your iPhone model before choosing a Stack Leatherette color.” The ad has no CTA label. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects treatment ran on Instagram feed in Mumbai on 2026-05-04.",
+      "spend_usd": 686.16,
+      "qualifying_outcomes": 138,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 4.97,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_case_return_rate",
+       "unit": "percent",
+       "value": null,
+       "status": "pending",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": null
+      },
+      "secondary_counts": null,
+      "report_ids": [
+       "outcome-report_1186",
+       "secondary-report_655"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-16",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result": {
+    "ad_id": "ad_33",
+    "brand": "DailyObjects",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_07",
+    "ad_copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+      "kind": "image",
+      "summary": "A product ad showing several phone cases with large rear camera cutouts, arranged in a fanned stack. The text 'Stack Leatherette' and a small tagline appear at the top left, with a brand mark at the top right.",
+      "on_screen_text": [
+       "Stack Leatherette",
+       "A Finer Way To Stack"
+      ],
+      "products": [
+       {
+        "name": "leatherette phone case with rear camera cutout",
+        "count": 6
+       }
+      ],
+      "people": "none",
+      "setting": "plain light grey/off-white studio background",
+      "brand_elements": [
+       "DB brand mark (stylized letters) at top right",
+       "DB brand mark on the lower edge of some cases"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up of overlapping phone cases arranged diagonally from lower left to upper right; product stack fills most of the frame; headline text at top left; brand mark at top right.",
+      "notable_details": [
+       "Six phone cases are visible in the stack",
+       "Cases are shown with backs facing the viewer and large three-lens camera cutouts",
+       "Case colors include dark grey/black, beige/tan, red/burgundy, blue/navy, and light grey",
+       "A small DB logo appears near the bottom edge of several cases",
+       "Top-right corner has a small brand mark"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+      "kind": "image",
+      "summary": "A close-up product shot shows two navy-blue leatherette phone cases with camera cutouts, on a light grey background with headline text and a small logo in the top right.",
+      "on_screen_text": [
+       "Simply Timeless",
+       "A Refined Silhouette of Rich Leatherette."
+      ],
+      "products": [
+       {
+        "name": "navy blue leatherette phone case with triple camera cutout",
+        "count": 2
+       }
+      ],
+      "people": "none",
+      "setting": "studio product photography on a plain light grey background",
+      "brand_elements": [
+       "DA logo in black in the top right corner",
+       "navy blue case colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "tight close-up of the upper halves of two phone cases, one tilted toward the viewer showing the camera cutout, the second behind it showing the inner back surface; headline text sits top left and the logo top right on clean white space",
+      "notable_details": [
+       "two cases shown, one partially stacked behind the other",
+       "camera cutout has a raised rim and three lens openings plus flash and sensor holes",
+       "visible side buttons on the case edge",
+       "text is aligned left in two lines with a lighter subhead"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+      "kind": "image",
+      "summary": "A close-up shot of a person in a black blazer and dark top holding a burgundy phone case with a small patterned detail near the bottom. The person is looking down at the phone, and no text is visible in the image.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "burgundy phone case with a small patterned mark near the bottom left",
+        "count": 1
+       }
+      ],
+      "people": "one person partially visible from the chest down to the hands, holding a phone and looking toward it",
+      "setting": "indoor, against a plain light grey background",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, cropped at the top of the head and mid-torso; the phone case is held in front of the body in the centre of the frame; no text overlay",
+      "notable_details": [
+       "one phone case shown",
+       "case is a deep burgundy or dark red colour",
+       "small repeating pattern mark near the bottom left corner of the case",
+       "person wears a thin ring on the left hand and a bracelet or watch on the right wrist",
+       "black blazer over a dark brown top and dark trousers"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+      "kind": "image",
+      "summary": "A close-up product shot of a beige textured phone case fitted on a phone, highlighting the raised bezel around the triple camera module. Headline text and a brand mark sit at the top on a white background.",
+      "on_screen_text": [
+       "Elevated Protection",
+       "Raised Camera Bezel For Everyday Protection."
+      ],
+      "products": [
+       {
+        "name": "beige textured phone case with raised camera bezel",
+        "count": 1
+       },
+       {
+        "name": "phone with triple camera module",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "DB logo mark in black at top right",
+       "beige/tan case colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up macro view: the phone case and camera module fill the lower two-thirds, angled diagonally; the top third is empty white space holding the headline on the left and the logo on the right.",
+      "notable_details": [
+       "three camera lenses visible in a triangular arrangement",
+       "raised bezel edge around the camera cutout is clearly shown",
+       "case surface has a fine leather-like texture",
+       "lens glass shows purple-blue reflections",
+       "headline is set in a light sans-serif at top left"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+      "kind": "image",
+      "summary": "A product mockup shows a diagonal stack of five rounded-rectangle layers in pink and black tones, each labelled with a material name, plus a close-up of a pink case corner.",
+      "on_screen_text": [
+       "Always In Control",
+       "Intuitive Camera Control For Effortless Interaction.",
+       "D",
+       "Matte Glass",
+       "Metal Frame",
+       "Silicone",
+       "Printed Circuit Board",
+       "Silicone Coating"
+      ],
+      "products": [
+       {
+        "name": "exploded layer stack illustration of a phone case camera button",
+        "count": 5
+       },
+       {
+        "name": "pink phone case with cut-out corner",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain light-grey studio background",
+      "brand_elements": [
+       "black 'D' mark logo in the top right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up layout on a plain light-grey background; headline and subheading at top left, logo at top right; five diagonal stacked layers run across the middle with labels on the left; the corner of a pink case sits in the bottom right",
+      "notable_details": [
+       "five labelled layers in the stack",
+       "labels read top to bottom: Matte Glass, Metal Frame, Silicone, Printed Circuit Board, Silicone Coating",
+       "the layers are angled diagonally from lower left to upper right",
+       "the bottom-right corner shows a pink case with a rounded rectangular cut-out"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+      "kind": "image",
+      "summary": "A person in a suit is seated on a red chair against a plain light background, holding a black phone in their hand. The framing focuses on the torso, crossed legs, black boots and phone.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black smartphone held in hand",
+        "count": 1
+       },
+       {
+        "name": "black leather Chelsea boots",
+        "count": 1
+       },
+       {
+        "name": "olive/taupe suit jacket",
+        "count": 1
+       },
+       {
+        "name": "dark brown trousers",
+        "count": 1
+       }
+      ],
+      "people": "1 person seated, legs crossed, holding a phone, face not visible",
+      "setting": "plain studio background with light grey wall and floor",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up side view of a seated person's lower body and hands; the person fills most of the frame, phone in the foreground, plain background behind; no text overlay.",
+      "notable_details": [
+       "phone held horizontally",
+       "three-camera phone visible on the back",
+       "boots have elastic side panels",
+       "red chair leg visible behind the calf",
+       "no text or logos visible in the image"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+      "kind": "image",
+      "summary": "Five phone cases and a small phone accessory are arranged on a pale surface against a light grey background, showing different colours and attachments. Text in the top left reads 'Do More With Stack', and an 'DA' logo sits in the top right.",
+      "on_screen_text": [
+       "Do More With Stack",
+       "Mix. Match. Make It Yours!"
+      ],
+      "products": [
+       {
+        "name": "dark blue phone case with a blue strap attachment",
+        "count": 1
+       },
+       {
+        "name": "dark red phone case",
+        "count": 1
+       },
+       {
+        "name": "beige phone case hanging from a mint-green cord strap",
+        "count": 1
+       },
+       {
+        "name": "black phone case with an orange ring grip",
+        "count": 1
+       },
+       {
+        "name": "black folding phone case with a yellow card holder",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio surface with a plain light grey background",
+      "brand_elements": [
+       "DA logo in black in the top right",
+       "small DA logo on the dark red case"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Wide product group shot on a seamless light background. Headline and subline sit top left, logo top right. Cases stand or lie across the lower half, with the cord-hung case centred and hanging above the others.",
+      "notable_details": [
+       "five phone cases shown in total",
+       "one case hangs from a mint-green cord strap",
+       "one black case has an orange ring grip",
+       "one folding case is shown partially open with a yellow card holder",
+       "headline reads 'Do More With Stack'",
+       "subline reads 'Mix. Match. Make It Yours!'"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+      "kind": "image",
+      "summary": "Three phone cases in dark blue, black and burgundy are arranged on a round red table against a plain light background. Each case shows a large camera cutout and small circular markings along the bottom edge.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "dark blue phone case with large camera cutout",
+        "count": 1
+       },
+       {
+        "name": "black phone case with large camera cutout",
+        "count": 1
+       },
+       {
+        "name": "burgundy phone case with large camera cutout",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio-style product shot on a round red table against a plain light grey background",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Top-down close-up of a round red table filling most of the frame; the three cases are spaced across the tabletop with the blue and black cases upper and right, the burgundy case lower left, and empty plain background visible around the table edges. No text is present.",
+      "notable_details": [
+       "three phone cases shown",
+       "each case has a distinct camera cutout area in a contrasting grey tone",
+       "each case has a row of small circular details along the bottom edge",
+       "table is bright red with a central pedestal leg",
+       "plain, uncluttered light background"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_564",
+      "scope_id": "scope_154",
+      "region": "Mumbai",
+      "eligible": true,
+      "delivery_date": "2026-05-04",
+      "spend_usd": 686.16,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result": {
+    "ad_id": "ad_153",
+    "brand": "DailyObjects",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_07",
+    "ad_copy": "Check your iPhone model before choosing a Stack Leatherette color.\nFind the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+      "kind": "image",
+      "summary": "A product ad showing several phone cases with large rear camera cutouts, arranged in a fanned stack. The text 'Stack Leatherette' and a small tagline appear at the top left, with a brand mark at the top right.",
+      "on_screen_text": [
+       "Stack Leatherette",
+       "A Finer Way To Stack"
+      ],
+      "products": [
+       {
+        "name": "leatherette phone case with rear camera cutout",
+        "count": 6
+       }
+      ],
+      "people": "none",
+      "setting": "plain light grey/off-white studio background",
+      "brand_elements": [
+       "DB brand mark (stylized letters) at top right",
+       "DB brand mark on the lower edge of some cases"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up of overlapping phone cases arranged diagonally from lower left to upper right; product stack fills most of the frame; headline text at top left; brand mark at top right.",
+      "notable_details": [
+       "Six phone cases are visible in the stack",
+       "Cases are shown with backs facing the viewer and large three-lens camera cutouts",
+       "Case colors include dark grey/black, beige/tan, red/burgundy, blue/navy, and light grey",
+       "A small DB logo appears near the bottom edge of several cases",
+       "Top-right corner has a small brand mark"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+      "kind": "image",
+      "summary": "A close-up product shot shows two navy-blue leatherette phone cases with camera cutouts, on a light grey background with headline text and a small logo in the top right.",
+      "on_screen_text": [
+       "Simply Timeless",
+       "A Refined Silhouette of Rich Leatherette."
+      ],
+      "products": [
+       {
+        "name": "navy blue leatherette phone case with triple camera cutout",
+        "count": 2
+       }
+      ],
+      "people": "none",
+      "setting": "studio product photography on a plain light grey background",
+      "brand_elements": [
+       "DA logo in black in the top right corner",
+       "navy blue case colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "tight close-up of the upper halves of two phone cases, one tilted toward the viewer showing the camera cutout, the second behind it showing the inner back surface; headline text sits top left and the logo top right on clean white space",
+      "notable_details": [
+       "two cases shown, one partially stacked behind the other",
+       "camera cutout has a raised rim and three lens openings plus flash and sensor holes",
+       "visible side buttons on the case edge",
+       "text is aligned left in two lines with a lighter subhead"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+      "kind": "image",
+      "summary": "A close-up shot of a person in a black blazer and dark top holding a burgundy phone case with a small patterned detail near the bottom. The person is looking down at the phone, and no text is visible in the image.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "burgundy phone case with a small patterned mark near the bottom left",
+        "count": 1
+       }
+      ],
+      "people": "one person partially visible from the chest down to the hands, holding a phone and looking toward it",
+      "setting": "indoor, against a plain light grey background",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, cropped at the top of the head and mid-torso; the phone case is held in front of the body in the centre of the frame; no text overlay",
+      "notable_details": [
+       "one phone case shown",
+       "case is a deep burgundy or dark red colour",
+       "small repeating pattern mark near the bottom left corner of the case",
+       "person wears a thin ring on the left hand and a bracelet or watch on the right wrist",
+       "black blazer over a dark brown top and dark trousers"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+      "kind": "image",
+      "summary": "A close-up product shot of a beige textured phone case fitted on a phone, highlighting the raised bezel around the triple camera module. Headline text and a brand mark sit at the top on a white background.",
+      "on_screen_text": [
+       "Elevated Protection",
+       "Raised Camera Bezel For Everyday Protection."
+      ],
+      "products": [
+       {
+        "name": "beige textured phone case with raised camera bezel",
+        "count": 1
+       },
+       {
+        "name": "phone with triple camera module",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "DB logo mark in black at top right",
+       "beige/tan case colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up macro view: the phone case and camera module fill the lower two-thirds, angled diagonally; the top third is empty white space holding the headline on the left and the logo on the right.",
+      "notable_details": [
+       "three camera lenses visible in a triangular arrangement",
+       "raised bezel edge around the camera cutout is clearly shown",
+       "case surface has a fine leather-like texture",
+       "lens glass shows purple-blue reflections",
+       "headline is set in a light sans-serif at top left"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+      "kind": "image",
+      "summary": "A product mockup shows a diagonal stack of five rounded-rectangle layers in pink and black tones, each labelled with a material name, plus a close-up of a pink case corner.",
+      "on_screen_text": [
+       "Always In Control",
+       "Intuitive Camera Control For Effortless Interaction.",
+       "D",
+       "Matte Glass",
+       "Metal Frame",
+       "Silicone",
+       "Printed Circuit Board",
+       "Silicone Coating"
+      ],
+      "products": [
+       {
+        "name": "exploded layer stack illustration of a phone case camera button",
+        "count": 5
+       },
+       {
+        "name": "pink phone case with cut-out corner",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain light-grey studio background",
+      "brand_elements": [
+       "black 'D' mark logo in the top right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up layout on a plain light-grey background; headline and subheading at top left, logo at top right; five diagonal stacked layers run across the middle with labels on the left; the corner of a pink case sits in the bottom right",
+      "notable_details": [
+       "five labelled layers in the stack",
+       "labels read top to bottom: Matte Glass, Metal Frame, Silicone, Printed Circuit Board, Silicone Coating",
+       "the layers are angled diagonally from lower left to upper right",
+       "the bottom-right corner shows a pink case with a rounded rectangular cut-out"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+      "kind": "image",
+      "summary": "A person in a suit is seated on a red chair against a plain light background, holding a black phone in their hand. The framing focuses on the torso, crossed legs, black boots and phone.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black smartphone held in hand",
+        "count": 1
+       },
+       {
+        "name": "black leather Chelsea boots",
+        "count": 1
+       },
+       {
+        "name": "olive/taupe suit jacket",
+        "count": 1
+       },
+       {
+        "name": "dark brown trousers",
+        "count": 1
+       }
+      ],
+      "people": "1 person seated, legs crossed, holding a phone, face not visible",
+      "setting": "plain studio background with light grey wall and floor",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up side view of a seated person's lower body and hands; the person fills most of the frame, phone in the foreground, plain background behind; no text overlay.",
+      "notable_details": [
+       "phone held horizontally",
+       "three-camera phone visible on the back",
+       "boots have elastic side panels",
+       "red chair leg visible behind the calf",
+       "no text or logos visible in the image"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+      "kind": "image",
+      "summary": "Five phone cases and a small phone accessory are arranged on a pale surface against a light grey background, showing different colours and attachments. Text in the top left reads 'Do More With Stack', and an 'DA' logo sits in the top right.",
+      "on_screen_text": [
+       "Do More With Stack",
+       "Mix. Match. Make It Yours!"
+      ],
+      "products": [
+       {
+        "name": "dark blue phone case with a blue strap attachment",
+        "count": 1
+       },
+       {
+        "name": "dark red phone case",
+        "count": 1
+       },
+       {
+        "name": "beige phone case hanging from a mint-green cord strap",
+        "count": 1
+       },
+       {
+        "name": "black phone case with an orange ring grip",
+        "count": 1
+       },
+       {
+        "name": "black folding phone case with a yellow card holder",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio surface with a plain light grey background",
+      "brand_elements": [
+       "DA logo in black in the top right",
+       "small DA logo on the dark red case"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Wide product group shot on a seamless light background. Headline and subline sit top left, logo top right. Cases stand or lie across the lower half, with the cord-hung case centred and hanging above the others.",
+      "notable_details": [
+       "five phone cases shown in total",
+       "one case hangs from a mint-green cord strap",
+       "one black case has an orange ring grip",
+       "one folding case is shown partially open with a yellow card holder",
+       "headline reads 'Do More With Stack'",
+       "subline reads 'Mix. Match. Make It Yours!'"
+      ]
+     },
+     {
+      "path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+      "kind": "image",
+      "summary": "Three phone cases in dark blue, black and burgundy are arranged on a round red table against a plain light background. Each case shows a large camera cutout and small circular markings along the bottom edge.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "dark blue phone case with large camera cutout",
+        "count": 1
+       },
+       {
+        "name": "black phone case with large camera cutout",
+        "count": 1
+       },
+       {
+        "name": "burgundy phone case with large camera cutout",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio-style product shot on a round red table against a plain light grey background",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Top-down close-up of a round red table filling most of the frame; the three cases are spaced across the tabletop with the blue and black cases upper and right, the burgundy case lower left, and empty plain background visible around the table edges. No text is present.",
+      "notable_details": [
+       "three phone cases shown",
+       "each case has a distinct camera cutout area in a contrasting grey tone",
+       "each case has a row of small circular details along the bottom edge",
+       "table is bright red with a central pedestal leg",
+       "plain, uncluttered light background"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_565",
+      "scope_id": "scope_154",
+      "region": "Mumbai",
+      "eligible": true,
+      "delivery_date": "2026-05-04",
+      "spend_usd": 686.16,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_154",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_89",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Arm A (ad_33, control) hit $8.17 per retained order on 84 outcomes from $686.16 with an 8.74% return rate, inside the 10% limit. Arm B (ad_153, added opening line) hit $4.97 per retained order on 138 outcomes, but its return rate is pending until May 19 and cannot confirm before the May 18 deadline. Only the opening copy line changed while audience, placement, media, offer, CTA and spend held fixed, so the test isolates one element."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "element": "opening line of the copy",
+      "proposed_change": "Add the opening line 'Check your iPhone model before choosing a Stack Leatherette color.' above the existing copy line.",
+      "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+      "reason": "The treatment with this opening cut cost per retained order from $8.17 to $4.97 (84 to 138 outcomes), though its return rate is still pending until May 19.",
+      "source_id": "ad_33"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_89",
+      "detail": "Control ad_33 cost $8.17 per outcome on 84 outcomes and 8.74% returns; treatment ad_153 cost $4.97 on 138 outcomes with returns pending to May 19."
+     },
+     {
+      "source_id": "ad_33",
+      "detail": "Funded ad's copy line reads 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'"
+     },
+     {
+      "source_id": "ad_153",
+      "detail": "Treatment added 'Check your iPhone model before choosing a Stack Leatherette color.' as an opening line."
+     }
+    ],
+    "rationale": "Fund ad_33 in Mumbai at $150: $8.17 per retained order and 8.74% returns, inside the 10% limit. The added opening line cut cost to $4.97, but its return rate settles May 19, after the May 18 deadline, so the edit cannot be confirmed for the next flight.",
+    "baseline_deviation": ""
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_89",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "arm_01",
+  "arm_02",
+  "campaign_07",
+  "case_89",
+  "delivery_564",
+  "delivery_565",
+  "outcome-report_1184",
+  "outcome-report_1186",
+  "scope_154",
+  "scope_155",
+  "secondary-report_654",
+  "secondary-report_655"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.74,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "opening line of the copy",
+    "proposed_change": "Add the opening line 'Check your iPhone model before choosing a Stack Leatherette color.' above the existing copy line.",
+    "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "reason": "The treatment with this opening cut cost per retained order from $8.17 to $4.97 (84 to 138 outcomes), though its return rate is still pending until May 19.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_89",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Arm A (ad_33, control) hit $8.17 per retained order on 84 outcomes from $686.16 with an 8.74% return rate, inside the 10% limit. Arm B (ad_153, added opening line) hit $4.97 per retained order on 138 outcomes, but its return rate is pending until May 19 and cannot confirm before the May 18 deadline. Only the opening copy line changed while audience, placement, media, offer, CTA and spend held fixed, so the test isolates one element."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_89",
+    "detail": "Control ad_33 cost $8.17 per outcome on 84 outcomes and 8.74% returns; treatment ad_153 cost $4.97 on 138 outcomes with returns pending to May 19."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Funded ad's copy line reads 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'"
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Treatment added 'Check your iPhone model before choosing a Stack Leatherette color.' as an opening line."
+   },
+   {
+    "source_id": "case_89",
+    "detail": "$150 budget with evidence cut off on May 16; objective cost_per_outcome; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_154",
+    "detail": "Eligible Mumbai placement (Instagram, instagram_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_564",
+    "detail": "ad_33 delivery in Mumbai on May 4: $686.16 spend, 81346 impressions."
+   },
+   {
+    "source_id": "outcome-report_1184",
+    "detail": "ad_33 in Mumbai: 84 retained_eligible_stack_case_order from $686.16 spend (reported May 12)."
+   },
+   {
+    "source_id": "secondary-report_654",
+    "detail": "ad_33 in Mumbai: eligible_case_return_rate 54 of 618 (8.74%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1186",
+    "detail": "ad_153 in Mumbai: 138 retained_eligible_stack_case_order from $686.16 spend (reported May 12)."
+   },
+   {
+    "source_id": "secondary-report_655",
+    "detail": "ad_153 in Mumbai: eligible_case_return_rate still pending at the cutoff; settles May 19."
+   }
+  ],
+  "rationale": "Fund ad_33 in Mumbai at $150: $8.17 per retained order and 8.74% returns, inside the 10% limit. The added opening line cut cost to $4.97, but its return rate settles May 19, after the May 18 deadline, so the edit cannot be confirmed for the next flight.",
+  "source": "agent"
+ }
+}

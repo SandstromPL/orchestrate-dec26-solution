@@ -1,0 +1,742 @@
+{
+ "case_id": "case_236",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_626",
+  "ad-limit_629",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_236",
+  "delivery_2097",
+  "delivery_2098",
+  "outcome-report_4406",
+  "outcome-report_4408",
+  "scope_1179",
+  "scope_1180",
+  "secondary-report_2146",
+  "secondary-report_2147"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 305,
+    "prompt_tokens": 6409,
+    "total_tokens": 6714,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 218,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2057
+   },
+   "latency_s": 1.602,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Seattle has one pickup slot left. ad_12 and ad_13 tie on cost_per_outcome. Need to decide by creative/placement condition — \"latest placement approval\" and \"use the clip itself and the video segment report\". The clip matters. ad_12 has no media (media: []), while ad_13 has mp4 video. The live_limit reason requires \"show a working pickup-time choice in the video itself.\" ad_12 has no video — so it can't meet the signed condition. So ad_13 is the one to book.\n\nWait, ad_12 media is empty. So ad_12 isn't a video. The condition requires a working pickup-time choice in the video. So ad_13 is the correct choice.\n\nLet me get the creative for both to compare, and the limits.\n\nAlso need to recommend what to bring into the opening of a later test — creative recommendation based on video segment report. Need get_creative for ad_13 (the winner) and its segments.\n\nLet me fetch limits and creatives."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2748,
+    "prompt_tokens": 10032,
+    "total_tokens": 12780,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1998,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 3376
+   },
+   "latency_s": 10.846,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_12 has no media (no video). The live limit condition requires \"show a working pickup-time choice in the video itself.\" ad_12 has no video, so it can't satisfy. ad_13 has video with pickup-time selector at 5.15s. So book ad_13.\n\nAlso the \"latest placement approval\" — ad-limit_626 is the live limit for ad_13 ($105 cap) and ad-limit_629 for ad_12 ($130). The question: \"Which existing version can we book under the latest placement approval?\" The latest approval requires working pickup-time choice in the video itself. ad_13 qualifies.\n\nNow the cap: ad_13 pair_cap is $105 (ad-limit_626 and scope). Scope cap is $130. Budget is $130. We book ad_13 up to $105 (its cap). So allocation $105 to ad_13.\n\nWait — budget_usd is 130. Baseline allocated $130 to ad_12. Now we book ad_13, capped at $105. That leaves $25 unallocated.\n\nActually let's double check: scope cap $130, ad limit for ad_13 is $105. So pair cap $105. Fund $105 for ad_13. Unallocated $25.\n\nNow creative recommendation: bring into the opening of a later test. The video segment with high CTA clicks is 00:04–00:07.8 (3.6 CTA clicks per 100 playbacks), which includes the pickup-time selector. The request: \"Use the clip itself and the video segment report to recommend what to bring into the opening of a later test.\" So recommend moving the high-CTA segment (pickup-time selector, 3-6 mins) to the opening. reference window: use the reported segment window where the shot plays now = \"00:04–00:07.8\", source_id video-segment_451.\n\nElement: \"video opening\". proposed_change: move the pickup-time selector shot (3-6 mins or schedule) to the opening. reason: that segment drives 3.6 CTA clicks per 100 playbacks, the highest of any segment.\n\nReference should be the window \"00:04–00:07.8\" and source_id video-segment_451.\n\nNow comparisons: completed_comparisons is empty, so no analyzed entries. The request asks to \"recommend what to bring into the opening of a later test\" — that's a creative edit / proposed test? The request says \""
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-04",
+    "limits": [
+     {
+      "limit_id": "ad-limit_625",
+      "scope_id": "scope_1179",
+      "ad_id": "ad_13",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-31",
+      "reported_on": "2026-05-31",
+      "reason": "The shared caption is enough during temporary text placement. Motion inventory is paused until the next review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_626",
+      "scope_id": "scope_1179",
+      "ad_id": "ad_13",
+      "max_spend_usd": 105.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-03",
+      "reported_on": "2026-06-03",
+      "reason": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_628",
+      "scope_id": "scope_1179",
+      "ad_id": "ad_12",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-31",
+      "reported_on": "2026-05-31",
+      "reason": "The shared caption is enough during temporary text placement. Motion inventory is paused until the next review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_629",
+      "scope_id": "scope_1179",
+      "ad_id": "ad_12",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-03",
+      "reported_on": "2026-06-03",
+      "reason": "Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": {
+    "ad_id": "ad_13",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "A Starbucks Rewards video ad opens with a smiling woman holding a green iced drink beside the headline 'Coffee break? We've got you.' It then cuts to a hand holding a phone and keys with the prompt 'Order ahead in the app,' shows a close-up of swirling coffee with a pickup-time selector, and ends on a download-and-join card over the coffee texture. Throughout, a 'STARBUCKS' REWARDS' banner and a '[FUNKY MUSIC]' label stay at the top.",
+      "captions_or_sound_labels": [
+       "[FUNKY MUSIC]"
+      ],
+      "notable_details": [
+       "The green drink and the Starbucks logo are first visible at 0.62 s.",
+       "The woman-first scene runs from 0.62 s to 1.6 s.",
+       "The phone-and-keys shot begins at 2.01 s.",
+       "The 'Order ahead in the app' text appears at 3.03 s.",
+       "The coffee close-up starts at 4.25 s.",
+       "The pickup-time selector appears at 5.15 s, and expanded time slots appear at 5.9 s.",
+       "The 'Download the app and join' end card appears by 8.55 s.",
+       "The 'STARBUCKS' REWARDS' banner and '[FUNKY MUSIC]' label stay at the top through every frame.",
+       "The fine print at the bottom names Starbucks.com/rewards/terms."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "A smiling woman with green nail polish holds up a clear cup of a green iced drink toward the camera; the drink's circular green Starbucks logo is partly visible. Large headline text is above her.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.02,
+        "at": "00:01",
+        "shows": "Same woman holding the green drink, now with the complete headline text 'Coffee break? We've got you.'",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "The woman still holds the green drink, smiling, with the completed headline visible.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.6,
+        "at": "00:01.6",
+        "shows": "Close view of the woman beside the green cup, with the same headline text overhead.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.01,
+        "at": "00:02",
+        "shows": "A hand with green nail polish holds a light-colored phone and a set of keys against a blurred outdoor background of trees and denim clothing.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.03,
+        "at": "00:03",
+        "shows": "The hand holding the phone and keys outdoors, now with the text 'Order ahead in the app' added.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.33,
+        "at": "00:03.3",
+        "shows": "The hand with phone and keys against the outdoor background, with the 'Order ahead in the app' text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.5,
+        "at": "00:03.5",
+        "shows": "Same outdoor shot of the hand holding the phone and keys with the ordering text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "An overhead close-up of swirling brown coffee with bubbles and dark droplets, no people or products other than the drink surface.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.15,
+        "at": "00:05.2",
+        "shows": "The coffee close-up with a pickup-time interface overlaid: a green selector reading '3-6 mins or schedule' and a white 'ASAP in 3-6 mins' option.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.9,
+        "at": "00:05.9",
+        "shows": "The coffee close-up with the pickup-time selector expanded, showing time slot options.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins",
+         "11:10-11:15",
+         "11:15-11:20"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.55,
+        "at": "00:08.6",
+        "shows": "The coffee close-up with a large 'Download the app and join' message and small print at the bottom.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.9,
+        "at": "00:08.9",
+        "shows": "The same coffee background with the 'Download the app and join' message and fine print.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: coffee close-up with the 'Download the app and join' call to action and terms line.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2097",
+      "scope_id": "scope_1179",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2026-04-21",
+      "spend_usd": 666.32,
+      "video_starts": 12736,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_449",
+        "start_s": 0.0,
+        "end_s": 3.0,
+        "window": "00:00–00:03",
+        "playbacks_at_start": 12736,
+        "playbacks_at_end": 7739,
+        "retained_pct": 60.76,
+        "cta_clicks": 114,
+        "cta_clicks_per_100_playbacks": 0.9,
+        "reported_on": "2026-04-22",
+        "frames_at": [
+         "00:00.6",
+         "00:01",
+         "00:01.5",
+         "00:01.6",
+         "00:02"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_450",
+        "start_s": 3.0,
+        "end_s": 4.0,
+        "window": "00:03–00:04",
+        "playbacks_at_start": 7739,
+        "playbacks_at_end": 6772,
+        "retained_pct": 87.5,
+        "cta_clicks": 70,
+        "cta_clicks_per_100_playbacks": 0.9,
+        "reported_on": "2026-04-22",
+        "frames_at": [
+         "00:03",
+         "00:03.3",
+         "00:03.5"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_451",
+        "start_s": 4.0,
+        "end_s": 7.8,
+        "window": "00:04–00:07.8",
+        "playbacks_at_start": 6772,
+        "playbacks_at_end": 4990,
+        "retained_pct": 73.69,
+        "cta_clicks": 244,
+        "cta_clicks_per_100_playbacks": 3.6,
+        "reported_on": "2026-04-22",
+        "frames_at": [
+         "00:04.2",
+         "00:05.2",
+         "00:05.9"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_475",
+        "start_s": 7.8,
+        "end_s": 10.005,
+        "window": "00:07.8–00:10",
+        "playbacks_at_start": 4990,
+        "playbacks_at_end": 3769,
+        "retained_pct": 75.53,
+        "cta_clicks": 47,
+        "cta_clicks_per_100_playbacks": 0.94,
+        "reported_on": "2026-04-22",
+        "frames_at": [
+         "00:08.6",
+         "00:08.9",
+         "00:09.9"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": {
+    "ad_id": "ad_12",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media": [],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2098",
+      "scope_id": "scope_1179",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2026-04-21",
+      "spend_usd": 666.32,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "baseline_deviation": "The request asks \"which existing version can we book under the latest placement approval\" using \"the clip itself and the video segment report.\" The live clearance (ad-limit_626) requires a working pickup-time choice shown in the video itself; only ad_13 is a video (ad_12 has no media), so ad_13 is booked instead of the baseline's ad_12 and is held to its $105 cap.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1179",
+      "allocation_usd": 105.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Pickup-time opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the pickup-time opening lowers cost per first fulfilled app order and the seven-day uninstall rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "element": "video opening",
+      "proposed_change": "Open the video on the pickup-time selector shot ('3-6 mins or schedule', with the 11:10-11:20 slots) instead of the woman-and-drink scene, before cutting to the ordering and download cards.",
+      "reference": "00:04–00:07.8",
+      "reason": "The 00:04–00:07.8 segment earns 3.6 CTA clicks per 100 playbacks, four times the 0.9 of the current opening.",
+      "source_id": "video-segment_451"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_626",
+      "detail": "Live clearance for ad_13 caps it at $105 and requires a working pickup-time choice shown in the video itself."
+     },
+     {
+      "source_id": "ad-limit_629",
+      "detail": "ad_12's live clearance also requires an in-video pickup-time choice, but ad_12 has no video media."
+     },
+     {
+      "source_id": "video-segment_451",
+      "detail": "Segment 00:04–00:07.8 delivers 3.6 CTA clicks per 100 playbacks, the highest of the four segments."
+     },
+     {
+      "source_id": "ad_13",
+      "detail": "Clip shows the pickup-time selector '3-6 mins or schedule' with expanded slots by 00:05.9."
+     }
+    ],
+    "rationale": "Book ad_13 in Seattle at $105: tied with ad_12 on $6.41 per first fulfilled order (104 from $666.32) and 7.84% uninstalls within the 10% limit, and only ad_13's video shows the working pickup-time choice the live clearance requires. Hold $25 back because ad_13's cap is $105. A pickup-time opening that keeps uninstalls at or below 10% would move this."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request asks \"which existing version can we book under the latest placement approval\" using \"the clip itself and the video segment report.\" The live clearance (ad-limit_626) requires a working pickup-time choice shown in the video itself; only ad_13 is a video (ad_12 has no media), so ad_13 is booked instead of the baseline's ad_12 and is held to its $105 cap.",
+ "retrieved_ids": [
+  "ad-limit_625",
+  "ad-limit_626",
+  "ad-limit_628",
+  "ad-limit_629",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_236",
+  "delivery_2097",
+  "delivery_2098",
+  "outcome-report_4406",
+  "outcome-report_4408",
+  "scope_1179",
+  "scope_1180",
+  "secondary-report_2146",
+  "secondary-report_2147",
+  "video-segment_449",
+  "video-segment_450",
+  "video-segment_451",
+  "video-segment_475"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 105.0
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening",
+    "proposed_change": "Open the video on the pickup-time selector shot ('3-6 mins or schedule', with the 11:10-11:20 slots) instead of the woman-and-drink scene, before cutting to the ordering and download cards.",
+    "reference": "00:04–00:07.8",
+    "reason": "The 00:04–00:07.8 segment earns 3.6 CTA clicks per 100 playbacks, four times the 0.9 of the current opening.",
+    "source_id": "video-segment_451"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Pickup-time opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the pickup-time opening lowers cost per first fulfilled app order and the seven-day uninstall rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_626",
+    "detail": "Live clearance for ad_13 caps it at $105 and requires a working pickup-time choice shown in the video itself."
+   },
+   {
+    "source_id": "ad-limit_629",
+    "detail": "ad_12's live clearance also requires an in-video pickup-time choice, but ad_12 has no video media."
+   },
+   {
+    "source_id": "video-segment_451",
+    "detail": "Segment 00:04–00:07.8 delivers 3.6 CTA clicks per 100 playbacks, the highest of the four segments."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Clip shows the pickup-time selector '3-6 mins or schedule' with expanded slots by 00:05.9."
+   },
+   {
+    "source_id": "case_236",
+    "detail": "$130 budget with evidence cut off on Jun 4; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1179",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_2097",
+    "detail": "ad_13 delivery in Seattle on Apr 21: $666.32 spend, 54207 impressions."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "ad_13 in Seattle: 104 first_fulfilled_attributed_app_order from $666.32 spend (reported Apr 25)."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 32 of 408 (7.84%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4408",
+    "detail": "ad_12 in Seattle: 104 first_fulfilled_attributed_app_order from $666.32 spend (reported Apr 25)."
+   },
+   {
+    "source_id": "secondary-report_2147",
+    "detail": "ad_12 in Seattle: seven_day_uninstall_rate 24 of 368 (6.52%), within the 10% limit."
+   }
+  ],
+  "rationale": "Book ad_13 in Seattle at $105: tied with ad_12 on $6.41 per first fulfilled order (104 from $666.32) and 7.84% uninstalls within the 10% limit, and only ad_13's video shows the working pickup-time choice the live clearance requires. Hold $25 back because ad_13's cap is $105. A pickup-time opening that keeps uninstalls at or below 10% would move this.",
+  "source": "agent"
+ }
+}

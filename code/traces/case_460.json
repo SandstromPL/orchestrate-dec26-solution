@@ -1,0 +1,377 @@
+{
+ "case_id": "case_460",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_460",
+  "delivery_1745",
+  "delivery_1746",
+  "delivery_1747",
+  "delivery_1748",
+  "outcome-report_3668",
+  "outcome-report_3670",
+  "outcome-report_3672",
+  "outcome-report_3674",
+  "scope_935",
+  "scope_936",
+  "scope_937",
+  "secondary-report_1814",
+  "secondary-report_1815",
+  "secondary-report_1816",
+  "secondary-report_1817"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 3457,
+    "prompt_tokens": 6388,
+    "total_tokens": 9845,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3236,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2036
+   },
+   "latency_s": 15.403,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "I'll analyze the efficiency of the fundable pairs. Let me pull net value under the stated contribution terms.",
+   "reasoning": "Let me analyze this. The request asks: \"Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n\nObjective: net_value, but \"most efficient\" suggests net value per dollar of spend. The candidate's primary is net_value already (computed). But \"most efficient qualified delivery\" = net value per dollar. Let me think.\n\nScopes: scope_935 max spend 155, eligible. scope_936 max spend 0, eligible=1 but cap 0. scope_937 eligible=0.\n\nCandidates: only scope_935 has nonzero cap. ad_123 net value 10758.02 from 286 outcomes; ad_124 6390.02 from 182. Both confirmed, secondary within limit.\n\nScope_936 has cap 0, so can't fund anything there regardless of efficiency.\n\nBudget is 155. Pair cap 155 (scope_935 cap). Baseline funds ad_123 at 155.\n\nWait, budget_usd is 155, scope cap 155. So max 155 total.\n\nThe question asks \"most efficient qualified delivery.\" Efficiency = net value per dollar. Let's compute: ad_123 net value 10758.02 / spend 1253.98 = 8.58. ad_124: 6390.02/1253.98 = 5.10. So ad_123 is more efficient. Baseline already funds ad_123 at 155.\n\nBut maybe \"net contribution after accounting for returns\" and outcome_value_usd 42.0. Hmm, the net_value metric already computed. The objective is net_value. Should I use compute_value? The instruction says call compute_value for every pair compared on net value when contribution comes from question or limit reasons. Here outcome_value_usd = 42.0, but primary net_value is already computed by code. The candidate primary is \"net_value\" value 10758.02. I think this is already computed.\n\nActually the guidance: \"compute_value(...): net value from per-outcome contribution terms, optionally projected for a reservation price. Call it for every pair you compare on net value when the contribution comes from the question or from limit "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1274,
+    "prompt_tokens": 10078,
+    "total_tokens": 11352,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 776,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9728,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9728,
+    "prompt_cache_miss_tokens": 350
+   },
+   "latency_s": 5.096,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "Efficiency is clear: ad_123 projects 35 orders → $1,315 net at $8.48/dollar; ad_124 only $769 at $4.96/dollar. The desktop web scope_936 row (ad_124, 338 outcomes) has a $0 cap and cannot be booked. Baseline already matches, so I keep it.",
+   "reasoning": "ad_123 projects 35 outcomes → $1,315 net at $8.48/dollar; ad_124 projects 22 → $769 at $4.96. ad_123 is most efficient and most net. Fund ad_123 scope_935 at $155. Baseline same, so no deviation.\n\nThe desktop web scope_936 has $0 cap, so its rows (even ad_124's 338 outcomes) cannot be booked. So the device/placement breakdown matters.\n\nLet me submit. No completed comparisons, no test/creative request → comparisons [], creative_recommendations [].\n\nEvidence refs: I should add the limit/compute and the ad_124 scope_936 decoy. Also cite the candidate reports? Code auto-adds outcome and secondary reports of compared pairs, and funded pairs' scopes/deliveries/limits. I add other records I relied on: the decoy ad_124/scope_936 candidate (to explain why not funded) — but that's an outcome report of a non-compared pair? It's not funded. I could cite outcome-report_3674 or the scope 936. Let me add evidence_refs for the compute_value results (they don't have IDs though). I'll cite the candidate report IDs for comparing efficiency: outcome-report_3668 (ad_123 scope_935), outcome-report_3670 (ad_124 scope_935), and outcome-report_3674 (ad_124 scope_936 decoy). And secondary-report_1814.\n\nLet me add evidence_refs with source_ids that appear: outcome-report_3668, outcome-report_3670, outcome-report_3674. Detail short sentences with numbers.\n\nActually evidence_refs should reference records I relied on. The reports are auto-added for compared pairs (ad_123/scope_935 and ad_124/scope_935 are compared). The decoy ad_124/scope_936 might not be auto-added. I'll cite scope_936? scope_id can be source. Let me cite outcome-report_3674 detail \"ad_124 in the $0-cap desktop web scope logged 338 outcomes and $12,942.02 net value but cannot be booked.\"\n\nLet me write rationale 30-45 words.\n\nRationale: \"Fund ad_123 in mobile iOS scope_935 at $155: projected 35 retained Coastal Collection orders give $1,315 net value, $8.48 per dollar, return rate 5.77% within 8%. ad_124 projects only $769 ($4.9"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_935",
+    "contribution_per_outcome_usd": 42.0,
+    "reservation_usd": 155.0
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_935",
+    "projected_outcomes": 35,
+    "net_value_usd": 1315.0,
+    "net_value_per_dollar": 8.48,
+    "status": "projected",
+    "formula": "floor(155 x 286 / 1253.98) = 35 outcomes; 35 x (42 - 0) - 155",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_935",
+    "contribution_per_outcome_usd": 42.0,
+    "reservation_usd": 155.0
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_935",
+    "projected_outcomes": 22,
+    "net_value_usd": 769.0,
+    "net_value_per_dollar": 4.96,
+    "status": "projected",
+    "formula": "floor(155 x 182 / 1253.98) = 22 outcomes; 22 x (42 - 0) - 155",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_935",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3668",
+      "detail": "ad_123 in scope_935: 286 outcomes and $10,758.02 net; projects 35 orders and $1,315 net at $8.48/dollar."
+     },
+     {
+      "source_id": "outcome-report_3670",
+      "detail": "ad_124 in scope_935: 182 outcomes and $6,390.02 net; projects 22 orders and $769 net at $4.96/dollar."
+     },
+     {
+      "source_id": "secondary-report_1814",
+      "detail": "ad_123 scope_935 return rate 5.77%, inside the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_3674",
+      "detail": "ad_124 in scope_936 logged 338 outcomes and $12,942.02 net, but that desktop web scope is capped at $0 and cannot be booked."
+     }
+    ],
+    "rationale": "Fund ad_123 in mobile iOS scope_935 at $155: projected 35 retained Coastal Collection orders yield $1,315 net value, $8.48 per dollar, with 5.77% returns inside the 8% limit. ad_124 projects only $769 ($4.96/dollar). The desktop web scope_936 is capped at $0, so its 338-outcome row cannot be booked."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_460",
+  "delivery_1745",
+  "delivery_1746",
+  "delivery_1747",
+  "delivery_1748",
+  "outcome-report_3668",
+  "outcome-report_3670",
+  "outcome-report_3672",
+  "outcome-report_3674",
+  "scope_935",
+  "scope_936",
+  "scope_937",
+  "secondary-report_1814",
+  "secondary-report_1815",
+  "secondary-report_1816",
+  "secondary-report_1817"
+ ],
+ "computed_primary": {
+  "ad_123|scope_935": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 1315.0,
+   "status": "projected"
+  },
+  "ad_124|scope_935": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 769.0,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 286,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1315.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.77,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 769.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_936"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 169,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 5844.02,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_936"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 338,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 12942.02,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3668",
+    "detail": "ad_123 in scope_935: 286 outcomes and $10,758.02 net; projects 35 orders and $1,315 net at $8.48/dollar."
+   },
+   {
+    "source_id": "outcome-report_3670",
+    "detail": "ad_124 in scope_935: 182 outcomes and $6,390.02 net; projects 22 orders and $769 net at $4.96/dollar."
+   },
+   {
+    "source_id": "secondary-report_1814",
+    "detail": "ad_123 scope_935 return rate 5.77%, inside the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3674",
+    "detail": "ad_124 in scope_936 logged 338 outcomes and $12,942.02 net, but that desktop web scope is capped at $0 and cannot be booked."
+   },
+   {
+    "source_id": "case_460",
+    "detail": "$155 budget with evidence cut off on Jun 20; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_935",
+    "detail": "Eligible New York placement (Facebook, facebook_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_1745",
+    "detail": "ad_123 delivery in New York on Jun 3: $1,253.98 spend, 86644 impressions."
+   },
+   {
+    "source_id": "secondary-report_1815",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 36 of 816 (4.41%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3672",
+    "detail": "ad_123 in New York: 169 retained_eligible_coastal_collection_order from $1,253.98 spend (reported Jun 11)."
+   },
+   {
+    "source_id": "secondary-report_1816",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 48 of 834 (5.76%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1817",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 24 of 480 (5%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_123 in mobile iOS scope_935 at $155: projected 35 retained Coastal Collection orders yield $1,315 net value, $8.48 per dollar, with 5.77% returns inside the 8% limit. ad_124 projects only $769 ($4.96/dollar). The desktop web scope_936 is capped at $0, so its 338-outcome row cannot be booked.",
+  "source": "agent"
+ }
+}

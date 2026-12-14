@@ -1,0 +1,213 @@
+{
+ "case_id": "case_389",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_389",
+  "delivery_1116",
+  "delivery_1117",
+  "outcome-report_2326",
+  "outcome-report_2327",
+  "scope_527",
+  "scope_528",
+  "secondary-report_2509",
+  "secondary-report_2510"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1063,
+    "prompt_tokens": 6072,
+    "total_tokens": 7135,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 667,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1720
+   },
+   "latency_s": 4.717,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "Only ad_54 clears the sales condition: 75.0% target-company share (60/80) meets the 75% floor, while ad_55 is cheaper at $3.29 but fails at 72.0% (72/100). So the baseline stands.",
+   "reasoning": "The request: \"Sales signed off on a minimum share of relevant companies in the booking sample. Which Northeast Ramp ad should get the next budget at the lowest cost per attended qualifying demo? Each eligible company counts once after attendance. The audited rate must be at least 75%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.\"\n\nSo the secondary metric is target_company_share_of_booked_demos = 75% threshold. ad_54 has 75.0% (60/80) confirmed meets limit. ad_55 has 72.0% (72/100) fails. So only ad_54 is fundable.\n\nBudget $130, scope_527 cap $130. Baseline funds ad_54 at $130. So keep baseline.\n\nWait, \"next budget\" - which ad should get the next budget. The answer: ad_54.\n\nBudget is $130. Only ad_54 fundable, cap 130. Allocate 130.\n\nDo we need any tools? The question mentions \"sales signed off on a minimum share\" - just the secondary metric. No test mentioned. No creative edit requested. No completed comparisons.\n\nLet me check: does the request ask for anything requiring get_limits? \"limit_records_by_cutoff\": 0. No signed conditions. No.\n\nNo completed comparisons, no test proposal needed. So comparisons: [].\n\nCreative recommendations: no creative edit requested. [].\n\nEvidence refs: add nothing extra? We should cite the ads' secondary report maybe. Code automatically adds outcome and secondary reports of compared pairs. Actually code adds funded pairs' scopes, deliveries, live limits, and request/outcome/secondary reports. So evidence_refs could be minimal. But we might add ad_55's secondary report to justify holding it back? That's a compared pair. Actually we're only funding ad_54. ad_55 is a candidate we compared on cost per outcome (it's cheaper but fails secondary). Hmm, \"compared pairs\" — I think code adds reports for compared pairs. To be safe, I'll add evidence refs for ad_55's second"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_527",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_2509",
+      "detail": "ad_54 audited booking share is 75.0% (60 of 80), at the 75% floor."
+     },
+     {
+      "source_id": "secondary-report_2510",
+      "detail": "ad_55 audited booking share is 72.0% (72 of 100), below the 75% floor."
+     },
+     {
+      "source_id": "outcome-report_2327",
+      "detail": "ad_54 delivered 45 attended qualified demos from $187.77, $4.17 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_54 in Northeast scope_527 at $130, the scope cap: $4.17 per attended qualified demo and 75.0% audited booking share at the 75% floor. Hold back ad_55 despite its cheaper $3.29 because its 72.0% share fails the sales condition. No other eligible scope exists."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_389",
+  "delivery_1116",
+  "delivery_1117",
+  "outcome-report_2326",
+  "outcome-report_2327",
+  "scope_527",
+  "scope_528",
+  "secondary-report_2509",
+  "secondary-report_2510"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "unit": "percent",
+     "value": 75.0,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "unit": "percent",
+     "value": 72.0,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_2509",
+    "detail": "ad_54 audited booking share is 75.0% (60 of 80), at the 75% floor."
+   },
+   {
+    "source_id": "secondary-report_2510",
+    "detail": "ad_55 audited booking share is 72.0% (72 of 100), below the 75% floor."
+   },
+   {
+    "source_id": "outcome-report_2327",
+    "detail": "ad_54 delivered 45 attended qualified demos from $187.77, $4.17 per outcome."
+   },
+   {
+    "source_id": "case_389",
+    "detail": "$130 budget with evidence cut off on Jan 15; objective cost_per_outcome; target_company_share_of_booked_demos must be >= 75%."
+   },
+   {
+    "source_id": "scope_527",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_1116",
+    "detail": "ad_54 delivery in Northeast on Jan 1: $187.77 spend, 13352 impressions."
+   },
+   {
+    "source_id": "outcome-report_2326",
+    "detail": "ad_55 in Northeast: 57 attended_qualified_token_spend_demo from $187.77 spend (reported Jan 6)."
+   }
+  ],
+  "rationale": "Fund ad_54 in Northeast scope_527 at $130, the scope cap: $4.17 per attended qualified demo and 75.0% audited booking share at the 75% floor. Hold back ad_55 despite its cheaper $3.29 because its 72.0% share fails the sales condition. No other eligible scope exists.",
+  "source": "agent"
+ }
+}

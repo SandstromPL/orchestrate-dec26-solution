@@ -1,0 +1,233 @@
+{
+ "case_id": "case_514",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_401",
+  "ad-limit_402",
+  "ad-limit_403",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_514",
+  "delivery_1812",
+  "delivery_1813",
+  "outcome-report_3807",
+  "outcome-report_3809",
+  "scope_982",
+  "scope_983",
+  "secondary-report_1881",
+  "secondary-report_1882"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 755,
+    "prompt_tokens": 6189,
+    "total_tokens": 6944,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 437,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1837
+   },
+   "latency_s": 3.268,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget 125. Candidates: ad_92 scope_982 pair cap 0 (live limit max_spend 0, remaining 0) - so despite fundable_on_evidence true, the cap is 0, cannot fund. ad_93 scope_983 cap 62, fund at 62. Baseline = 62.\n\nQuestion asks \"Which additional spend can we actually use...\" Answer: $62 for ad_93; ad_92 is capped at 0 today because live limit ad-limit_401 has max_spend 0, effective 2026-09-23. The upcoming limit ad-limit_402 ($125, effective 2026-09-28) is after cutoff, not in force.\n\nNo completed comparisons, no test asked to propose? The question doesn't ask a test. Request just asks which additional spend. Creative change? Not asked. So comparisons [], creative_recommendations [].\n\nShould we check limits? The reasons are in candidates already. Maybe get_limits to confirm terms? Not needed but could. The candidate data gives reasons. Let's just submit.\n\nLet me verify ad_92's cap: pair_cap_usd 0.0, live_limit max_spend 0 remaining 0. So cannot fund now. Correct.\n\nBaseline deviation not needed since same allocation.\n\nevidence_refs: include ad-limit_401 reason detail, ad-limit_402 upcoming? Code auto-adds funded pairs' live limits (ad-limit_403). We should add ad-limit_401 detail for ad_92 zero capacity. Detail: \"ad-limit_401 caps ad_92 at $0 from 2026-09-23 (0 remaining), so no California spend is bookable today.\" Also could mention upcoming ad-limit_402 not in force.\n\nRatios: ad_92 $4.10 per outcome but cap 0. ad_93 $6.15 per outcome, return 7.64%.\n\nAllocations: ad_93 $62. Unallocated 63.\n\nRationale 30-45 words.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_983",
+      "allocation_usd": 62.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_401",
+      "detail": "ad_92 is capped at $0 with 0 remaining capacity from 2026-09-23, so no California spend is bookable today."
+     },
+     {
+      "source_id": "ad-limit_402",
+      "detail": "The $125 release for ad_92 takes effect 2026-09-28, after the 2026-09-24 cutoff, so it does not raise today's cap."
+     },
+     {
+      "source_id": "ad-limit_403",
+      "detail": "ad_93 has $62 of approved local backup capacity in New York, matching its $62 pair cap."
+     }
+    ],
+    "rationale": "Fund ad_93 in New York at $62: $6.15 per retained order (132 from $811.25) and 7.64% return rate within the 10% limit. ad_92 is cheaper at $4.10 but its live limit is $0 today. The remaining $63 stays unallocated until the Sep 28 release."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_401",
+  "ad-limit_402",
+  "ad-limit_403",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_514",
+  "delivery_1812",
+  "delivery_1813",
+  "outcome-report_3807",
+  "outcome-report_3809",
+  "scope_982",
+  "scope_983",
+  "secondary-report_1881",
+  "secondary-report_1882"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_982"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.64,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_401",
+    "detail": "ad_92 is capped at $0 with 0 remaining capacity from 2026-09-23, so no California spend is bookable today."
+   },
+   {
+    "source_id": "ad-limit_402",
+    "detail": "The $125 release for ad_92 takes effect 2026-09-28, after the 2026-09-24 cutoff, so it does not raise today's cap."
+   },
+   {
+    "source_id": "ad-limit_403",
+    "detail": "ad_93 has $62 of approved local backup capacity in New York, matching its $62 pair cap."
+   },
+   {
+    "source_id": "case_514",
+    "detail": "$125 budget with evidence cut off on Sep 24; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_983",
+    "detail": "Eligible New York placement (Instagram, instagram_feed); scope cap $80."
+   },
+   {
+    "source_id": "delivery_1813",
+    "detail": "ad_93 delivery in New York on Oct 18: $811.25 spend, 54308 impressions."
+   },
+   {
+    "source_id": "outcome-report_3809",
+    "detail": "ad_93 in New York: 132 retained_eligible_air_monarch_iv_order from $811.25 spend (reported Oct 26)."
+   },
+   {
+    "source_id": "secondary-report_1882",
+    "detail": "ad_93 in New York: eligible_air_monarch_iv_return_rate 72 of 942 (7.64%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3807",
+    "detail": "ad_92 in California: 198 retained_eligible_air_monarch_iv_order from $811.25 spend (reported Oct 26)."
+   },
+   {
+    "source_id": "secondary-report_1881",
+    "detail": "ad_92 in California: eligible_air_monarch_iv_return_rate 66 of 891 (7.41%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_93 in New York at $62: $6.15 per retained order (132 from $811.25) and 7.64% return rate within the 10% limit. ad_92 is cheaper at $4.10 but its live limit is $0 today. The remaining $63 stays unallocated until the Sep 28 release.",
+  "source": "agent"
+ }
+}

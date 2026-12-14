@@ -1,0 +1,262 @@
+{
+ "case_id": "case_348",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_105",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_348",
+  "delivery_1084",
+  "delivery_1085",
+  "outcome-report_2252",
+  "outcome-report_2254",
+  "scope_506",
+  "secondary-report_1153",
+  "secondary-report_1154"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 582,
+    "prompt_tokens": 5956,
+    "total_tokens": 6538,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 559,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1604
+   },
+   "latency_s": 2.945,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $150. Two candidates: ad_33 ($6.16, 22 outcomes, return 7.41%), ad_34 ($10.43, 13 outcomes, return 8.0%, pair cap $75).\n\nObjective: cost_per_outcome, lower better. Baseline funds ad_33 with $150.\n\nRequirement: at least 11 confirmed outcomes before funding an unproven option. Both ad_33 has 22, ad_34 has 13. Both meet that.\n\nScope cap: scope_506 max_spend_usd null. ad_34 pair cap $75. ad_33 no cap.\n\nQuestion asks: \"Can we commit the last $150 today?\" with requirement at least 11 confirmed outcomes. Baseline is fine — fund ad_33 $150. But should we consider ad_34? ad_33 is better on objective ($6.16 vs $10.43). So fund ad_33 fully at $150.\n\nWait, but let me reconsider. The requirement \"at least 11 confirmed outcomes before funding an unproven option\" — both meet. But the objective is lower cost per outcome, so ad_33 wins. Baseline already funds ad_33 $150. So keep baseline.\n\nBut is there anything else? No completed comparisons, no test asked, no creative edit asked. The request just asks to plan the booking. So comparisons: [], creative_recommendations: [].\n\nLet me check whether I need any tools. The candidates give everything. But let me check limits — there's 1 limit record. The live_limit for ad_34 is $75. That's fine.\n\nShould I verify with get_limits? The rule says read them whenever request mentions terms, contribution, cap, stock, pricing. The request mentions committing the last $150 and a booking deadline. There's a limit record. Let me check it to be safe.\n\nActually the case says limit_records_by_cutoff: 1, and ad_34's live_limit reason is \"Current approved ceiling for this delivery line.\" That's the one. Let me call get_limits to confirm there are no signed conditions.\n\nLet me also consider: could funding ad_33 $150 violate a scope cap? scope_506 max_spend_usd is null, so no cap. ad_33 pair_cap null. Good.\n\nActually, is there value in considering ad_34 to get more total outcomes? ad_33 has 22 outcomes from $135.61. At $6.16/outcome, $1"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 661,
+    "prompt_tokens": 6670,
+    "total_tokens": 7331,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 398,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 142
+   },
+   "latency_s": 3.39,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The limit is just a ceiling for ad_34. No signed terms. So the plan: fund ad_33 with $150 (best objective, $6.16, 22 outcomes, return 7.41% within 10%). Keep baseline.\n\nBoth candidates have >=11 confirmed outcomes. ad_34 costs $10.43 vs ad_33 $6.16, so ad_33 wins on objective.\n\nShould I allocate anything to ad_34? No—lower objective cost, so fund ad_33 fully. Budget fully used.\n\nEvidence refs: need to add limit record? I relied on it to understand ad_34 is capped but I'm not funding it. Actually I only fund ad_33. Code auto-adds funded pairs' scopes, deliveries, live limits. ad_33 has no live limit. I should add evidence for ad_34's cap maybe, but I'm not relying on it for my allocation. I'll add the limit record as evidence that ad_34 is not chosen... Actually rationale mentions ad_34. Let me add a ref for ad_34's cap.\n\nLet me keep it simple. Baseline dev none since same as baseline.\n\nevidence_refs: I'll cite the limit record ad-limit_105 explaining ad_34 ceiling $75, though not funded. And maybe nothing else needed since candidates auto-added.\n\nLet me write rationale: Fund ad_33 at $150: $6.16 per retained eligible order from 22 outcomes, 7.41% return rate under the 10% limit. ad_34 is fundable (13 outcomes, $10.43) but costs more per outcome and caps at $75, so it stays out. All $150 goes to the cheapest proven option.\n\nWord count 30-45. Good.\n\ncomparisons: []. creative_recommendations: [].\n\nbaseline_deviation: not needed since allocations match baseline.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-13",
+    "limits": [
+     {
+      "limit_id": "ad-limit_105",
+      "scope_id": "scope_506",
+      "ad_id": "ad_34",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-12",
+      "reported_on": "2026-05-12",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_506",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_105",
+      "detail": "ad_34 carries a $75 approved ceiling, so it could not absorb the full $150 anyway."
+     }
+    ],
+    "rationale": "Fund ad_33 at $150 in Mumbai: $6.16 per retained eligible order from 22 outcomes and a 7.41% return rate, inside the 10% limit. ad_34 also clears the 11-outcome bar (13) but costs $10.43 per outcome and caps at $75. Hold no unproven option; a cheaper confirmed cost per outcome would change the buy."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_105",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_348",
+  "delivery_1084",
+  "delivery_1085",
+  "outcome-report_2252",
+  "outcome-report_2254",
+  "scope_506",
+  "secondary-report_1153",
+  "secondary-report_1154"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_105",
+    "detail": "ad_34 carries a $75 approved ceiling, so it could not absorb the full $150 anyway."
+   },
+   {
+    "source_id": "case_348",
+    "detail": "$150 budget with evidence cut off on May 13; objective cost_per_outcome; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_506",
+    "detail": "Eligible Mumbai placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1084",
+    "detail": "ad_33 delivery in Mumbai on May 2: $135.61 spend, 25413 impressions."
+   },
+   {
+    "source_id": "outcome-report_2254",
+    "detail": "ad_33 in Mumbai: 22 retained_eligible_stack_case_order from $135.61 spend (reported May 13)."
+   },
+   {
+    "source_id": "secondary-report_1153",
+    "detail": "ad_33 in Mumbai: eligible_case_return_rate 8 of 108 (7.41%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2252",
+    "detail": "ad_34 in Mumbai: 13 retained_eligible_stack_case_order from $135.61 spend (reported May 9)."
+   },
+   {
+    "source_id": "secondary-report_1154",
+    "detail": "ad_34 in Mumbai: eligible_case_return_rate 8 of 100 (8%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_33 at $150 in Mumbai: $6.16 per retained eligible order from 22 outcomes and a 7.41% return rate, inside the 10% limit. ad_34 also clears the 11-outcome bar (13) but costs $10.43 per outcome and caps at $75. Hold no unproven option; a cheaper confirmed cost per outcome would change the buy.",
+  "source": "agent"
+ }
+}

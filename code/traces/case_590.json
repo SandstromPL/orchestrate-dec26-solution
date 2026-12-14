@@ -1,0 +1,213 @@
+{
+ "case_id": "case_590",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_590",
+  "delivery_1290",
+  "delivery_1291",
+  "outcome-report_2712",
+  "outcome-report_2714",
+  "scope_640",
+  "scope_641",
+  "secondary-report_1359",
+  "secondary-report_1360"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 488,
+    "prompt_tokens": 5905,
+    "total_tokens": 6393,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 240,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1553
+   },
+   "latency_s": 2.477,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request: budget $120, single scope (scope_640 Texas), cap $120. Candidates ad_131 ($4.96) and ad_132 ($6.62). Objective cost per outcome lower is better. ad_131 cheaper and meets limit. Fund ad_131 $120.\n\nNo completed comparisons. No creative edit asked? The question asks \"Which creative earns the next $120\" — just funding. No test proposal needed. No creative recommendation needed since request doesn't ask for edit.\n\nLet me check limits? limit_records_by_cutoff is 0. So no need.\n\nBaseline plan matches. Submit directly.\n\nLet me just submit with baseline allocation, no comparisons, no creative recs.\n\nEvidence refs: candidates ad_131, ad_132 maybe. Add the pair's outcome info. Code adds request, outcome reports, secondary reports, funded pairs' scopes/deliveries/live limits automatically. I can add ad creative? Not needed. I'll add a couple of refs.\n\nActually let me consider whether I need to call get_creative. The request doesn't ask for creative edit. Funding decided by numbers. Skip.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_640",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_131",
+      "detail": "Cost per verified first campaign published $4.96 from 80 outcomes on $397.12, lowest among fundable candidates."
+     },
+     {
+      "source_id": "ad_132",
+      "detail": "Cost per outcome $6.62 from 60 outcomes, above ad_131 so not funded."
+     }
+    ],
+    "rationale": "Fund ad_131 in Texas at the full $120: $4.96 per verified first sandbox campaign (80 outcomes) beats ad_132's $6.62, and its 10% publish failure rate sits within the limit. ad_132 stays out on higher cost per outcome. A cheaper fundable creative would change the pick."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_590",
+  "delivery_1290",
+  "delivery_1291",
+  "outcome-report_2712",
+  "outcome-report_2714",
+  "scope_640",
+  "scope_641",
+  "secondary-report_1359",
+  "secondary-report_1360"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_131",
+    "detail": "Cost per verified first campaign published $4.96 from 80 outcomes on $397.12, lowest among fundable candidates."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "Cost per outcome $6.62 from 60 outcomes, above ad_131 so not funded."
+   },
+   {
+    "source_id": "case_590",
+    "detail": "$120 budget with evidence cut off on Aug 29; objective cost_per_outcome; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_640",
+    "detail": "Eligible Texas placement (LinkedIn, linkedin_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1290",
+    "detail": "ad_131 delivery in Texas on Aug 16: $397.12 spend, 22575 impressions."
+   },
+   {
+    "source_id": "outcome-report_2712",
+    "detail": "ad_131 in Texas: 80 verified_first_sandbox_campaign_published from $397.12 spend (reported Aug 20)."
+   },
+   {
+    "source_id": "secondary-report_1359",
+    "detail": "ad_131 in Texas: first_sandbox_publish_failure_rate 21 of 210 (10%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2714",
+    "detail": "ad_132 in Texas: 60 verified_first_sandbox_campaign_published from $397.12 spend (reported Aug 20)."
+   },
+   {
+    "source_id": "secondary-report_1360",
+    "detail": "ad_132 in Texas: first_sandbox_publish_failure_rate 32 of 400 (8%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_131 in Texas at the full $120: $4.96 per verified first sandbox campaign (80 outcomes) beats ad_132's $6.62, and its 10% publish failure rate sits within the limit. ad_132 stays out on higher cost per outcome. A cheaper fundable creative would change the pick.",
+  "source": "agent"
+ }
+}

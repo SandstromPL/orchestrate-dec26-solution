@@ -1,0 +1,725 @@
+{
+ "case_id": "case_190",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_190",
+  "delivery_2068",
+  "delivery_2069",
+  "delivery_2071",
+  "outcome-report_4346",
+  "outcome-report_4348",
+  "scope_1158",
+  "scope_1159",
+  "scope_1160",
+  "secondary-report_2122",
+  "secondary-report_2123"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 454,
+    "prompt_tokens": 6252,
+    "total_tokens": 6706,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 329,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1900
+   },
+   "latency_s": 2.227,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_peer_ads",
+    "get_delivery",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. Client: CHAGEE. Question: \"Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n\nSo need:\n- Analyze peer ad (Gong cha Vietnam) — get_peer_ads.\n- Reference delivery_2071 — get_delivery.\n- Suggest one idea from peer creative with detail.\n- Propose next creative test (creative recommendation + proposed test).\n- Allocate budget to fundable pairs: ad_102 in scope_1159 at $135 (baseline) — best cost per outcome $4.33. ad_101 also fundable at $5.48 but scope cap shared $135, budget 135, so only ad_102 fits at 135. Baseline is essentially the plan. But the request asks \"Which client spend still makes sense\" — allocation is same as baseline.\n\nWait, delivery_2071 — is it a peer delivery? Let me check. Peer ad ad_105. Let me get those.\n\nLet me fetch peer ads, delivery_2071, and creative of ad_101, ad_102, ad_105.\n\nAlso get_creative for the ad we keep funding (ad_102) to base creative edit, and peer ad_105 creative.\n\nLet me call in parallel."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3345,
+    "prompt_tokens": 9601,
+    "total_tokens": 12946,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2699,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 2945
+   },
+   "latency_s": 14.688,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Peer ad ad_105 (Gong cha Vietnam): two deliveries in VN, Instagram Reels, language vi. Results: delivery_740 spend $749.52, 120 fulfilled mint drink pickups, cancellation 0/168. delivery_741 spend $936.84, 216 pickups, cancellation 48/252 = 19%. Combined outcomes 336. Not comparable to client (goal roughly comparable? Fulfilled drink pickup order — similar goal; but audience VN, Instagram Reels vs Facebook Feed, measurement window and currency different). Task: \"Can we use Gong cha Vietnam to set an engagement target for the next creative test?\" This is a what-if / benchmark question. Answer: peer's engagement (clicks/impressions, interactions) and its cancellation rate (0% vs 19%) — the reference is delivery_2071 as the reference extract for this review. Hmm.\n\nWait: \"Use delivery_2071 as the reference extract for this review.\" delivery_2071 is ad_102 in scope_1158 (ineligible scope, mixed_retail_placements). It has only outbound_click 912 (funnel), spend 621.28, impressions 35968, interactions 1184. So the reference for \"engagement\" benchmark: delivery_2071 gives 912 outbound clicks from 35968 impressions = 2.54% CTR. Peer engagement: delivery_740 1192 clicks/89495 impressions = 1.33%; delivery_741 1908/149222 = 1.28%.\n\nSo can we use Gong cha Vietnam to set an engagement target? The peer's engagement is lower than our own reference extract (1.28–1.33% vs 2.54% CTR; interactions 1368 vs 1184). Setting an engagement target from the peer's absolute numbers is risky because the peer's plays on a different market (Vietnam), language (vi), placement (Instagram Reels), and its cancellation rate is unstable (0% vs 19%). Also peer language is Vietnamese and audience vi; measurement window 3 days. So engagement target shouldn't be borrowed wholesale; use as directional idea (multiple drinks in one overhead shot) but not as the target. The next creative test should be measured on fulfilled paid orders as the primary, engagement secondary.\n\nBut the deliverable:"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_105",
+      "brand": "Gong cha Vietnam",
+      "ad_copy": "🪄TRIPLE MINT JOY ❄️ Phép màu chẳng ở đâu xa, nằm ngay trong bộ ba Mint Series vừa trở lại Gong Cha!",
+      "cta": null,
+      "media": [
+       {
+        "path": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+        "kind": "image",
+        "summary": "A festive overhead shot of three mint-themed drinks on a light blue surface, surrounded by holiday decorations and cookies. The word 'Mint' is written in blue script near the top.",
+        "on_screen_text": [
+         "Mint"
+        ],
+        "products": [
+         {
+          "name": "tall clear cup with pale blue mint drink, white foam top and dark cookie crumb topping",
+          "count": 1
+         },
+         {
+          "name": "short clear cup with pale mint drink, white foam and dark cookie crumb topping",
+          "count": 1
+         },
+         {
+          "name": "short clear glass with iced pale mint drink and dark boba pearls",
+          "count": 1
+         },
+         {
+          "name": "chocolate sandwich cookies with white filling (stack)",
+          "count": 3
+         }
+        ],
+        "people": "none",
+        "setting": "studio still life on a light blue seamless surface with a holiday theme",
+        "brand_elements": [
+         "blue script word 'Mint' with a small red star accent"
+        ],
+        "call_to_action": null,
+        "offer_or_price": null,
+        "composition": "Overhead close-up; the three drinks are grouped centrally, with cookies on the left, a red decoration on the right, and ornaments and mint leaves around the edges; the 'Mint' script sits in the upper middle background.",
+        "notable_details": [
+         "three drinks shown in clear cups/glass",
+         "two drinks have dark crumb topping over white foam",
+         "one drink is iced with ice cubes and dark boba pearls",
+         "three chocolate sandwich cookies, one broken open showing white filling",
+         "text 'Mint' in blue script with a small red star",
+         "a large red spiky decoration on the right edge",
+         "a blue glittery round ornament on the left",
+         "a red ribbon piece near the lower left",
+         "a blue star-shaped ornament near lower right",
+         "a red ribbed ornament near lower right",
+         "mint leaves in the lower left corner"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_740",
+         "scope_id": "scope_277",
+         "delivery_date": "2026-07-15",
+         "impressions": 89495,
+         "clicks": 1192,
+         "interactions": 1368,
+         "video_starts": null,
+         "spend_usd": 749.52,
+         "ad_id": "ad_105"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_277",
+         "case_id": null,
+         "eligible": null,
+         "country": "VN",
+         "region": "Ho Chi Minh City",
+         "audience": "adults near participating drink shops",
+         "platform": "Instagram",
+         "channel": "instagram_reels",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "vi",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1082",
+          "event": "fulfilled_mint_drink_pickup_order",
+          "stage": "outcome",
+          "count": 120,
+          "reported_on": "2026-07-18",
+          "settles_on": null,
+          "measurement_definition": "One fulfilled paid pickup order including a featured mint drink."
+         },
+         {
+          "report_id": "outcome-report_1081",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 488,
+          "reported_on": "2026-07-18",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_602",
+          "metric": "pickup_cancellation_rate",
+          "numerator": 0,
+          "denominator": 168,
+          "window_days": 3,
+          "reported_on": "2026-07-19",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_741",
+         "scope_id": "scope_278",
+         "delivery_date": "2026-07-16",
+         "impressions": 149222,
+         "clicks": 1908,
+         "interactions": 2268,
+         "video_starts": null,
+         "spend_usd": 936.84,
+         "ad_id": "ad_105"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_278",
+         "case_id": null,
+         "eligible": null,
+         "country": "VN",
+         "region": "Hanoi",
+         "audience": "adults near participating drink shops",
+         "platform": "Instagram",
+         "channel": "instagram_reels",
+         "device": "mobile",
+         "os": "Android",
+         "language": "vi",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1084",
+          "event": "fulfilled_mint_drink_pickup_order",
+          "stage": "outcome",
+          "count": 216,
+          "reported_on": "2026-07-19",
+          "settles_on": null,
+          "measurement_definition": "One fulfilled paid pickup order including a featured mint drink."
+         },
+         {
+          "report_id": "outcome-report_1083",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 456,
+          "reported_on": "2026-07-19",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_603",
+          "metric": "pickup_cancellation_rate",
+          "numerator": 48,
+          "denominator": 252,
+          "window_days": 3,
+          "reported_on": "2026-07-20",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2071"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2071",
+     "scope_id": "scope_1158",
+     "delivery_date": "2026-06-24",
+     "impressions": 35968,
+     "clicks": 912,
+     "interactions": 1184,
+     "video_starts": null,
+     "spend_usd": 621.28,
+     "ad_id": "ad_102"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1158",
+     "case_id": "case_190",
+     "eligible": 0,
+     "country": "US",
+     "region": "Los Angeles",
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "platform": "Facebook",
+     "channel": "mixed_retail_placements",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4352",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 912,
+      "reported_on": "2026-06-25",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks pooled across the outreach and retail placements. Reporting window 2026-06-18 through 2026-06-24."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "kind": "image",
+      "summary": "An ad for a Chagee tiramisu milk tea with cap, shown as a large polaroid-style photo of the drink with a smaller inset photo of the tea's marbled surface, surrounded by handwritten annotations. The Chagee logo sits at the top.",
+      "on_screen_text": [
+       "CHAGEE",
+       "layered, creamy, indulgent",
+       "silky cap & cocoa dusting",
+       "CHAGEE",
+       "tiramisu base",
+       "Da Hong Pao tea",
+       "tearamisu Da Hong Pao",
+       "Milk tea with Cap"
+      ],
+      "products": [
+       {
+        "name": "iced milk tea in a clear cup with a dark cocoa-dusted cap, Chagee logo on cup",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "graphic ad layout on a light textured background; the drink photo is set against a dark background",
+      "brand_elements": [
+       "CHAGEE logo (red circular icon with white tree motif) at top",
+       "CHAGEE wordmark in black capitals",
+       "CHAGEE white lettering on the cup"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Top-centered logo above a large tilted white-framed photo of the cup on the left; a smaller white-framed close-up of the marbled tea on the right; handwritten-style annotations with arrows point to parts of the drink; product name in large script at the bottom.",
+      "notable_details": [
+       "one cup shown",
+       "drink has a distinct dark top layer described as cocoa dusting",
+       "cup bears the Chagee logo",
+       "separate inset shows marbled orange-brown tea texture",
+       "handwritten arrows label 'layered, creamy, indulgent' and 'silky cap & cocoa dusting'",
+       "bottom title spells 'tearamisu'"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2071",
+      "scope_id": "scope_1158",
+      "region": "Los Angeles",
+      "eligible": false,
+      "delivery_date": "2026-06-24",
+      "spend_usd": 621.28,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2068",
+      "scope_id": "scope_1159",
+      "region": "Los Angeles",
+      "eligible": true,
+      "delivery_date": "2026-07-15",
+      "spend_usd": 657.76,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result": {
+    "ad_id": "ad_105",
+    "brand": "Gong cha Vietnam",
+    "ad_source": "peer",
+    "campaign_id": "campaign_22",
+    "ad_copy": "🪄TRIPLE MINT JOY ❄️ Phép màu chẳng ở đâu xa, nằm ngay trong bộ ba Mint Series vừa trở lại Gong Cha!",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+      "kind": "image",
+      "summary": "A festive overhead shot of three mint-themed drinks on a light blue surface, surrounded by holiday decorations and cookies. The word 'Mint' is written in blue script near the top.",
+      "on_screen_text": [
+       "Mint"
+      ],
+      "products": [
+       {
+        "name": "tall clear cup with pale blue mint drink, white foam top and dark cookie crumb topping",
+        "count": 1
+       },
+       {
+        "name": "short clear cup with pale mint drink, white foam and dark cookie crumb topping",
+        "count": 1
+       },
+       {
+        "name": "short clear glass with iced pale mint drink and dark boba pearls",
+        "count": 1
+       },
+       {
+        "name": "chocolate sandwich cookies with white filling (stack)",
+        "count": 3
+       }
+      ],
+      "people": "none",
+      "setting": "studio still life on a light blue seamless surface with a holiday theme",
+      "brand_elements": [
+       "blue script word 'Mint' with a small red star accent"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Overhead close-up; the three drinks are grouped centrally, with cookies on the left, a red decoration on the right, and ornaments and mint leaves around the edges; the 'Mint' script sits in the upper middle background.",
+      "notable_details": [
+       "three drinks shown in clear cups/glass",
+       "two drinks have dark crumb topping over white foam",
+       "one drink is iced with ice cubes and dark boba pearls",
+       "three chocolate sandwich cookies, one broken open showing white filling",
+       "text 'Mint' in blue script with a small red star",
+       "a large red spiky decoration on the right edge",
+       "a blue glittery round ornament on the left",
+       "a red ribbon piece near the lower left",
+       "a blue star-shaped ornament near lower right",
+       "a red ribbed ornament near lower right",
+       "mint leaves in the lower left corner"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_1159",
+      "allocation_usd": 135.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Two-drink hero image",
+       "Current single-cup image"
+      ],
+      "varied": [
+       "hero image"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the two-drink hero image lowers cost per fulfilled featured tiramisu order and paid pickup cancellation stays at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "hero image",
+      "proposed_change": "Show the Da Hong Pao oolong and matcha tiramisu teas together in one overhead shot, with a tiramisu dessert beside them, instead of the current single cup.",
+      "reference": "The Gong cha Vietnam still groups three drinks on one light surface with chocolate sandwich cookies, one broken open.",
+      "reason": "The peer's grouped three-drink still carried 216 fulfilled mint orders in Hanoi on $936.84 (delivery_741).",
+      "source_id": "ad_105"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2071",
+      "detail": "Reference extract: 912 outbound clicks on 35,968 impressions for $621.28, a 2.54% click rate."
+     },
+     {
+      "source_id": "delivery_740",
+      "detail": "Peer Ho Chi Minh run made 120 fulfilled mint orders on $749.52 with 0 of 168 pickups cancelled."
+     },
+     {
+      "source_id": "delivery_741",
+      "detail": "Peer Hanoi run made 216 fulfilled mint orders on $936.84, with 48 of 252 pickups cancelled (19%)."
+     },
+     {
+      "source_id": "ad_105",
+      "detail": "Peer creative groups three drinks and a broken cookie in one overhead still."
+     },
+     {
+      "source_id": "ad_102",
+      "detail": "Funded creative is the single-cup polaroid tiramisu image the test would edit."
+     }
+    ],
+    "rationale": "Fund ad_102 at $135: $4.33 per fulfilled tiramisu order and 4.35% cancellations, inside the 8% limit. Ad_101 is fundable but slower at $5.48 on the shared cap. Gong cha's 1.3% click rate trails delivery_2071's 2.5%, so its numbers guide the image, not the target."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_190",
+  "delivery_2068",
+  "delivery_2069",
+  "delivery_2071",
+  "delivery_740",
+  "delivery_741",
+  "outcome-report_1081",
+  "outcome-report_1082",
+  "outcome-report_1083",
+  "outcome-report_1084",
+  "outcome-report_4346",
+  "outcome-report_4348",
+  "outcome-report_4352",
+  "scope_1158",
+  "scope_1159",
+  "scope_1160",
+  "scope_277",
+  "scope_278",
+  "secondary-report_2122",
+  "secondary-report_2123",
+  "secondary-report_602",
+  "secondary-report_603"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 4.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "hero image",
+    "proposed_change": "Show the Da Hong Pao oolong and matcha tiramisu teas together in one overhead shot, with a tiramisu dessert beside them, instead of the current single cup.",
+    "reference": "The Gong cha Vietnam still groups three drinks on one light surface with chocolate sandwich cookies, one broken open.",
+    "reason": "The peer's grouped three-drink still carried 216 fulfilled mint orders in Hanoi on $936.84 (delivery_741).",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Two-drink hero image",
+     "Current single-cup image"
+    ],
+    "varied": [
+     "hero image"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the two-drink hero image lowers cost per fulfilled featured tiramisu order and paid pickup cancellation stays at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2071",
+    "detail": "Reference extract: 912 outbound clicks on 35,968 impressions for $621.28, a 2.54% click rate."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Peer Ho Chi Minh run made 120 fulfilled mint orders on $749.52 with 0 of 168 pickups cancelled."
+   },
+   {
+    "source_id": "delivery_741",
+    "detail": "Peer Hanoi run made 216 fulfilled mint orders on $936.84, with 48 of 252 pickups cancelled (19%)."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Peer creative groups three drinks and a broken cookie in one overhead still."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Funded creative is the single-cup polaroid tiramisu image the test would edit."
+   },
+   {
+    "source_id": "case_190",
+    "detail": "$135 budget with evidence cut off on Jul 26; objective cost_per_outcome; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1159",
+    "detail": "Eligible Los Angeles placement (Facebook, facebook_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_2068",
+    "detail": "ad_102 delivery in Los Angeles on Jul 15: $657.76 spend, 45480 impressions."
+   },
+   {
+    "source_id": "outcome-report_4346",
+    "detail": "ad_102 in Los Angeles: 152 fulfilled_paid_featured_tiramisu_drink_order from $657.76 spend (reported Jul 18)."
+   },
+   {
+    "source_id": "secondary-report_2122",
+    "detail": "ad_102 in Los Angeles: paid_pickup_cancellation_rate 10 of 230 (4.35%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4348",
+    "detail": "ad_101 in Los Angeles: 120 fulfilled_paid_featured_tiramisu_drink_order from $657.76 spend (reported Jul 18)."
+   },
+   {
+    "source_id": "secondary-report_2123",
+    "detail": "ad_101 in Los Angeles: paid_pickup_cancellation_rate 24 of 432 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_102 at $135: $4.33 per fulfilled tiramisu order and 4.35% cancellations, inside the 8% limit. Ad_101 is fundable but slower at $5.48 on the shared cap. Gong cha's 1.3% click rate trails delivery_2071's 2.5%, so its numbers guide the image, not the target.",
+  "source": "agent"
+ }
+}

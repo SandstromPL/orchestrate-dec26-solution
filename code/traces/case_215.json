@@ -1,0 +1,225 @@
+{
+ "case_id": "case_215",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_215",
+  "delivery_1513",
+  "delivery_1514",
+  "outcome-report_3182",
+  "outcome-report_3184",
+  "scope_780",
+  "scope_781",
+  "scope_782",
+  "secondary-report_1582",
+  "secondary-report_1583"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 830,
+    "prompt_tokens": 6127,
+    "total_tokens": 6957,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 492,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1775
+   },
+   "latency_s": 4.108,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $160. Only one eligible scope, scope_781, cap $160 shared. Two candidates ad_81 ($9.60 per outcome) and ad_82 ($4.17). ad_82 is best. But scope cap is $160 shared by all ads in scope. So only $160 total. Baseline funds ad_82 at $160. Request: \"Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explain which breakdown matters.\"\n\nNo test asked, no creative edit asked explicitly. Actually \"Explain which breakdown matters\" — breakdown meaning device/OS breakdown? scopes show mobile iOS, desktop web, mobile Android. Only scope_781 eligible. The breakdown that matters is eligibility (only desktop Atlanta eligible). Hmm.\n\nLet me check: eligible 0 for others. So only scope_781. Fund ad_82 at $160 (cap). That's baseline; no deviation.\n\nWait budget is $160 total? request budget_usd 160, brief total 640. Use request budget 160.\n\nBoth ads in same scope, shared cap 160. So allocate $160 to ad_82. Correct.\n\nDo I need to check creative? \"Explain which breakdown matters.\" Maybe the question about breakdown matters refers to device/OS breakdown: only desktop Atlanta eligible, mobile/Android scopes ineligible. That's the answer in rationale. No creative change requested. No test.\n\nBut wait — should I consider that scope cap is shared, so funding ad_82 fully uses it. ad_81 more expensive, no reason.\n\nLet me verify no limits records (0), no completed comparisons. get_limits returns nothing useful. Could call get_creative to explain breakdown? Not necessary. Question asks explain which breakdown matters — device/OS breakdown. The candidates are same audience.\n\nI think just submit baseline. Let me maybe call get_limits to confirm nothing, and get_creative not needed. Actually the request doesn't ask for creative edit or test, so creative_recommendations [] and comparisons [].\n\nEvidence refs: scope 781, ad_82, maybe ad_81. Let me submit.\n\nbaseline_deviation not needed since same as baseline.\n\nRationale 3"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_781",
+      "allocation_usd": 160.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "scope_781",
+      "detail": "Only eligible scope: Atlanta desktop web, cap $160; Atlanta iOS and Chicago Android scopes ineligible."
+     },
+     {
+      "source_id": "ad_82",
+      "detail": "Cheapest confirmed cost per fulfilled order at $4.17 (115 outcomes from $479.75), substitution rate 7.55% within 10%."
+     },
+     {
+      "source_id": "ad_81",
+      "detail": "Same scope but $9.60 per outcome (50 from $479.75), over twice the cost of ad_82."
+     }
+    ],
+    "rationale": "Fund ad_82 in Atlanta desktop at $160, the full scope cap, on $4.17 per fulfilled first grocery order and 7.55% substitution within the 10% limit. The breakdown that matters is eligibility: only desktop Atlanta qualifies, iOS and Android scopes are ineligible. Ad_81 at $9.60 stays unfunded.",
+    "creative_recommendations": [],
+    "comparisons": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_215",
+  "delivery_1513",
+  "delivery_1514",
+  "outcome-report_3182",
+  "outcome-report_3184",
+  "scope_780",
+  "scope_781",
+  "scope_782",
+  "secondary-report_1582",
+  "secondary-report_1583"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.32,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 115,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "scope_781",
+    "detail": "Only eligible scope: Atlanta desktop web, cap $160; Atlanta iOS and Chicago Android scopes ineligible."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Cheapest confirmed cost per fulfilled order at $4.17 (115 outcomes from $479.75), substitution rate 7.55% within 10%."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Same scope but $9.60 per outcome (50 from $479.75), over twice the cost of ad_82."
+   },
+   {
+    "source_id": "case_215",
+    "detail": "$160 budget with evidence cut off on Jul 4; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "delivery_1514",
+    "detail": "ad_82 delivery in Atlanta on Jun 18: $479.75 spend, 41321 impressions."
+   },
+   {
+    "source_id": "outcome-report_3184",
+    "detail": "ad_82 in Atlanta: 115 fulfilled_eligible_first_grocery_order from $479.75 spend (reported Jun 22)."
+   },
+   {
+    "source_id": "secondary-report_1583",
+    "detail": "ad_82 in Atlanta: substitution_rate 20 of 265 (7.55%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3182",
+    "detail": "ad_81 in Atlanta: 50 fulfilled_eligible_first_grocery_order from $479.75 spend (reported Jun 22)."
+   },
+   {
+    "source_id": "secondary-report_1582",
+    "detail": "ad_81 in Atlanta: substitution_rate 15 of 205 (7.32%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_82 in Atlanta desktop at $160, the full scope cap, on $4.17 per fulfilled first grocery order and 7.55% substitution within the 10% limit. The breakdown that matters is eligibility: only desktop Atlanta qualifies, iOS and Android scopes are ineligible. Ad_81 at $9.60 stays unfunded.",
+  "source": "agent"
+ }
+}

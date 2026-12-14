@@ -1,0 +1,388 @@
+{
+ "case_id": "case_547",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_547",
+  "delivery_1852",
+  "delivery_1853",
+  "delivery_1854",
+  "delivery_1855",
+  "outcome-report_3893",
+  "outcome-report_3895",
+  "outcome-report_3897",
+  "outcome-report_3899",
+  "scope_1010",
+  "scope_1011",
+  "scope_1012",
+  "secondary-report_1921",
+  "secondary-report_1922",
+  "secondary-report_1923",
+  "secondary-report_1924"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 2250,
+    "prompt_tokens": 6395,
+    "total_tokens": 8645,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2094,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2043
+   },
+   "latency_s": 10.347,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nThe request: \"Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n\nObjective: net_value, higher is better. But \"most efficient\" suggests per dollar of spend. Hmm. \"most efficient qualified delivery for net contribution\" — efficiency = net value per dollar of spend.\n\nBudget: $155. Scopes: scope_1010 has max_spend 0 (cap 0), so cannot fund anything there. scope_1011 cap 155. scope_1012 ineligible.\n\nCandidates:\n- ad_123/scope_1010: cap 0 → not fundable (pair_cap 0)\n- ad_124/scope_1010: cap 0 → not fundable\n- ad_123/scope_1011: net 3694.72, spend 673.28, 104 outcomes\n- ad_124/scope_1011: net 8062.72, spend 673.28, 208 outcomes\n\n\"Most efficient\" = net value per dollar of spend. Let me compute efficiency but I'm told not to recompute? Well I need to compare. Let's think.\n\nad_123/scope_1011: 3694.72 / 673.28 = 5.488 per dollar\nad_124/scope_1011: 8062.72 / 673.28 = 11.975 per dollar\n\nSo ad_124 wins on both absolute net value and efficiency. Baseline already funds ad_124 at $155. So baseline stays.\n\nWait but question says \"Explain which breakdown matters.\" And \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\" This could be hinting that the breakdown by delivery/scope matters. The question asks which breakdown matters — region/device/placement. scope_1011 is desktop. scope_1010 mobile has cap 0.\n\nActually the request asks \"Where would the next spend be backed by the most efficient qualified delivery.\" The efficiency is net per dollar. ad_124 in scope_1011 is best. Baseline funds ad_124 scope_1011 at $155. So allocation = same as baseline. Baseline deviation not required.\n\nBut wait—should we compute value? The objective is net_value and outcome_value_usd = 42. The primary is alrea"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 652,
+    "prompt_tokens": 8841,
+    "total_tokens": 9493,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 258,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 8576,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 8576,
+    "prompt_cache_miss_tokens": 265
+   },
+   "latency_s": 3.239,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_124 wins on both net value and net value per dollar (11.98 vs 5.49). Fund ad_124/scope_1011 at $155. Same as baseline.\n\nThe \"breakdown that matters\" is the inclusion of returns — net value per dollar of spend (not gross orders/gross revenue), and the desktop placement scope_1011. Also note scope_1010 has cap 0 so no new spend there; scope_1012 ineligible.\n\nSubmit. No comparisons, no creative.\n\nEvidence refs: compute_value results? source_id must be an ID that appeared. The formula/result. I can cite the pairs. Let me add evidence_refs for the scope caps maybe, and the outcome.\n\nLet me build evidence_refs: \n- {\"source_id\":\"ad_124\",\"detail\":\"Net value $8,062.72 from 208 retained orders at $42 each, or $11.98 per dollar of spend.\"} — but ad_124 is an ad id that appears.\n- {\"source_id\":\"ad_123\",\"detail\":\"...\"}\n- scope_1011 cap 155.\n\nLet me include scope_1011 cap and scope_1010 cap 0.\n\nRationale 30-45 words."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1011",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1011",
+    "outcomes": 208,
+    "net_value_usd": 8062.72,
+    "net_value_per_dollar": 11.98,
+    "status": "confirmed",
+    "formula": "208 x (42 - 0) - 673.28",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1011",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1011",
+    "outcomes": 104,
+    "net_value_usd": 3694.72,
+    "net_value_per_dollar": 5.49,
+    "status": "confirmed",
+    "formula": "104 x (42 - 0) - 673.28",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1011",
+      "allocation_usd": 155.0
+     }
+    ],
+    "baseline_deviation": "",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_124",
+      "detail": "Net value $8,062.72 from 208 retained Coastal orders at $42 each, $11.98 net per dollar of spend."
+     },
+     {
+      "source_id": "ad_123",
+      "detail": "Net value $3,694.72 from 104 retained orders, only $5.49 net per dollar of spend in the same scope."
+     },
+     {
+      "source_id": "scope_1011",
+      "detail": "New York desktop scope carries the $155 spend cap that bounds the next booking."
+     },
+     {
+      "source_id": "scope_1010",
+      "detail": "New York mobile scope has a $0 cap, so no new spend can be booked there."
+     }
+    ],
+    "rationale": "Fund ad_124 in New York desktop (scope_1011) at the full $155 cap: $8,062.72 net value from 208 retained orders, $11.98 per dollar spent, well above ad_123's $5.49. What matters is net contribution per dollar after returns, not gross orders. Mobile scope_1010 is capped at $0, so nothing books there."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_547",
+  "delivery_1852",
+  "delivery_1853",
+  "delivery_1854",
+  "delivery_1855",
+  "outcome-report_3893",
+  "outcome-report_3895",
+  "outcome-report_3897",
+  "outcome-report_3899",
+  "scope_1010",
+  "scope_1011",
+  "scope_1012",
+  "secondary-report_1921",
+  "secondary-report_1922",
+  "secondary-report_1923",
+  "secondary-report_1924"
+ ],
+ "computed_primary": {
+  "ad_124|scope_1011": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 8062.72,
+   "status": "confirmed"
+  },
+  "ad_123|scope_1011": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3694.72,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1010"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 6718.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.77,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1010"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4030.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3694.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 8062.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_124",
+    "detail": "Net value $8,062.72 from 208 retained Coastal orders at $42 each, $11.98 net per dollar of spend."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Net value $3,694.72 from 104 retained orders, only $5.49 net per dollar of spend in the same scope."
+   },
+   {
+    "source_id": "scope_1011",
+    "detail": "New York desktop scope carries the $155 spend cap that bounds the next booking."
+   },
+   {
+    "source_id": "scope_1010",
+    "detail": "New York mobile scope has a $0 cap, so no new spend can be booked there."
+   },
+   {
+    "source_id": "case_547",
+    "detail": "$155 budget with evidence cut off on Jun 20; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "delivery_1855",
+    "detail": "ad_124 delivery in New York on Jun 2: $673.28 spend, 50209 impressions."
+   },
+   {
+    "source_id": "outcome-report_3899",
+    "detail": "ad_124 in New York: 208 retained_eligible_coastal_collection_order from $673.28 spend (reported Jun 10)."
+   },
+   {
+    "source_id": "secondary-report_1924",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 16 of 320 (5%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3893",
+    "detail": "ad_123 in New York: 176 retained_eligible_coastal_collection_order from $673.28 spend (reported Jun 10)."
+   },
+   {
+    "source_id": "secondary-report_1921",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 51 of 884 (5.77%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3895",
+    "detail": "ad_124 in New York: 112 retained_eligible_coastal_collection_order from $673.28 spend (reported Jun 10)."
+   },
+   {
+    "source_id": "secondary-report_1922",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 24 of 544 (4.41%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3897",
+    "detail": "ad_123 in New York: 104 retained_eligible_coastal_collection_order from $673.28 spend (reported Jun 10)."
+   },
+   {
+    "source_id": "secondary-report_1923",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 40 of 695 (5.76%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_124 in New York desktop (scope_1011) at the full $155 cap: $8,062.72 net value from 208 retained orders, $11.98 per dollar spent, well above ad_123's $5.49. What matters is net contribution per dollar after returns, not gross orders. Mobile scope_1010 is capped at $0, so nothing books there.",
+  "source": "agent"
+ }
+}

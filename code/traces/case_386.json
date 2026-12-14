@@ -1,0 +1,2022 @@
+{
+ "case_id": "case_386",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_562",
+  "ad-limit_563",
+  "ad-limit_564",
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "campaign_23",
+  "case_386",
+  "delivery_2424",
+  "delivery_2425",
+  "outcome-report_5084",
+  "outcome-report_5086",
+  "scope_1419",
+  "scope_1420",
+  "secondary-report_2435",
+  "secondary-report_2436"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 2031,
+    "prompt_tokens": 6507,
+    "total_tokens": 8538,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1863,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2155
+   },
+   "latency_s": 8.027,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "I'll start by pulling the limit records and the creatives for the ads in play.",
+   "reasoning": "Let me parse the request. The client has $140 left. How many dollars can go into next week's budget to support first completed assigned test-mode checkouts, and how would you test the second variant later?\n\nKey details: shared cap covers ad_107 and ad_108 together. Shared cap published/effective 2026-10-14 was $148. Shared cap published/effective 2026-10-20 is $140. Hmm, so the shared cap is $140 effective 2026-10-20. The budget is $140.\n\nWait, \"The shared cap covers ad_107 and ad_108 together.\" So a single shared cap of $140 (as of 2026-10-20). Baseline plan allocates $80 to ad_107 and $60 to ad_108 = $140 total, which equals the shared cap. But candidates each have pair_cap: ad_107 $80, ad_108 $60, sum $140. So baseline fits both pair caps and shared cap $140 and budget $140.\n\nBut wait — is the shared cap $140 or $148? The live_limit for ad_107 is ad-limit_562 max 80 (current signed spend clearance). ad_108 live ad-limit_563 max 60. These are individual pair caps. The shared cap is a separate scope-level/limit that covers both together: $140 effective 2026-10-20. The $148 was the earlier one. So current shared cap is $140. Budget $140. Baseline $140 total = within shared cap.\n\nNow the question asks \"How many dollars can go into next week's budget\" — hmm. Actually this is a bit ambiguous. Let me think.\n\nThe request: \"How many dollars can go into next week's budget to support first completed assigned test-mode checkouts, and how would you test the second variant later?\"\n\nWait \"next week's budget\" — there's an upcoming limit ad-limit_564 effective 2026-10-25 max 140 which is \"Next allocation window after the current booking closes.\" So the current booking is up to the $140 shared cap. Hmm.\n\nLet me re-read: \"The shared cap published and effective on 2026-10-14 was $148. The shared cap published and effective on 2026-10-20 is $140.\" So the cap in force today (as_of 2026-10-21) is $140. The question seems to be testing whether we use $148 or $140. We use $140.\n\nActually"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 7998,
+    "prompt_tokens": 21121,
+    "total_tokens": 29119,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 7154,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 8448,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 8448,
+    "prompt_cache_miss_tokens": 12673
+   },
+   "latency_s": 33.386,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The picture is clear. Budget and in-force shared cap both equal $140 (the $148 from 2026-10-14 is superseded by the $140 effective 2026-10-20), and the two pair caps ($80 + $60) sum exactly to it. ad_177 is ad_107's video/CTA with an added \"test mode before checkout\" line — the natural second variant. Submitting.",
+   "reasoning": "Now let me reason about the whole thing.\n\nBudget: $140. Shared cap covers ad_107 and ad_108 together: in-force $140 (effective 2026-10-20). The $148 (2026-10-14) is superseded. Pair caps: ad_107 $80, ad_108 $60 = $140 total. So rollout allocation = ad_107 $80 + ad_108 $60 = $140, which equals both budget and shared cap. Good.\n\n\"How many dollars can go into next week's budget\" — next week's budget would be the upcoming ad-limit_564 effective 2026-10-25 = $140, which is the next allocation window after current booking closes. But wait, the client has $140 left. The question: \"How many dollars can go into next week's budget to support first completed assigned test-mode checkouts\". Hmm.\n\nActually I think the request is asking: given the shared cap that covers both ads together is $140 (not $148), and total budget $140, how much can go into the budget/current rollout = $140. The allocation splits by pair caps: $80 + $60.\n\nBut wait — is there tension? The shared cap of $140 means combined new spend across ad_107 and ad_108 ≤ $140. Pair caps sum to $140. Budget $140. So full allocation $140 uses everything. Good, consistent.\n\nNow the \"how would you test the second variant later?\" and \"recommend a comparison if it addresses the question\" about \"should test mode be shown before the first payment interaction?\"\n\nThe draft creative question is about creative: showing test mode before the first payment interaction. The test is awaiting approval. So we propose an A/B test.\n\nNow which two variants? The ad_177/ad_178 copy begins \"Open the assigned Payment Link in test mode before starting checkout.\" — this addresses \"test mode before the first payment interaction.\" So the second variant could be ad_177 (the modified copy that adds test-mode-before instruction) vs ad_107 (current winner). But ad_177 is not in candidates and shares same media as ad_107. ad_177 differs from ad_107 only by the added first line in copy. So the \"second variant\" = ad_177 (test-mode-before copy), tested ag"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-21",
+    "limits": [
+     {
+      "limit_id": "ad-limit_561",
+      "scope_id": "scope_1419",
+      "ad_id": "ad_107",
+      "max_spend_usd": 92.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-14",
+      "reported_on": "2026-10-14",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_562",
+      "scope_id": "scope_1419",
+      "ad_id": "ad_107",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-20",
+      "reported_on": "2026-10-20",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_564",
+      "scope_id": "scope_1419",
+      "ad_id": "ad_107",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-25",
+      "reported_on": "2026-10-21",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_563",
+      "scope_id": "scope_1420",
+      "ad_id": "ad_108",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-20",
+      "reported_on": "2026-10-20",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result": {
+    "ad_id": "ad_107",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+      "kind": "video",
+      "duration_s": 46.315,
+      "summary": "The video features a man in a black t-shirt and 'ORIGINAL' cap speaking directly to camera, with a series of short captions appearing on screen throughout. The captions narrate a workflow for creating and sharing payment links using a dashboard, with inserted screen recordings of a payment link builder, checkout page, and analytics dashboard. The video ends with the Stripe logo on a white background.",
+      "captions_or_sound_labels": [
+       "TESTING",
+       "CONSULTING",
+       "BUSINESS,",
+       "SOMETHING",
+       "I USE",
+       "LINKS",
+       "TAKES",
+       "CREATE",
+       "PAID",
+       "FEATURE",
+       "LINKS",
+       "SIGNATURE,",
+       "BIOS.",
+       "WHATEVER",
+       "THEY",
+       "WALLETS,",
+       "EVEN",
+       "METHODS.",
+       "DASHBOARD",
+       "TIME.",
+       "THE",
+       "BUILT",
+       "JUST",
+       "I PROCESSED",
+       "COUNTRIES.",
+       "FOR",
+       "MULTIPLE",
+       "NEEDS"
+      ],
+      "notable_details": [
+       "A single black word caption appears overlaid at nearly every second of the video, forming a fragmented sentence.",
+       "The speaker wears an 'ORIGINAL' brand cap and clear glasses.",
+       "Screen recordings of Stripe payment link creation, checkout, and dashboard are interleaved with the speaker.",
+       "The checkout page shows many payment methods including Card, AU BECS Direct Debit, WeChat, and Alipay.",
+       "A green 'Pay with link' button is visible in the checkout demo.",
+       "The video ends with a white screen and the purple 'stripe' logo at 46 seconds.",
+       "The dashboard shows monetary values like A$498.00 and A$479.97."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A man wearing a black 'ORIGINAL' cap and clear glasses speaks to the camera in a room with a white shelf and red boxes in the background. The caption 'TESTING' is overlaid on his chest.",
+        "on_screen_text": [
+         "TESTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same man speaking to camera, close-up. The caption 'CONSULTING' is overlaid.",
+        "on_screen_text": [
+         "CONSULTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.09,
+        "at": "00:03.1",
+        "shows": "Same man speaking to camera. The caption 'BUSINESS,' is overlaid.",
+        "on_screen_text": [
+         "BUSINESS,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Same man speaking to camera. The caption 'SOMETHING' is overlaid.",
+        "on_screen_text": [
+         "SOMETHING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A split screen: the top half shows a web page with a payment link creation form, and the bottom half shows the man speaking to camera. The caption 'I USE' is overlaid.",
+        "on_screen_text": [
+         "I USE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.15,
+        "at": "00:07.2",
+        "shows": "A screen recording of a Stripe payment link creation page titled 'Create a payment link' with 'Select type' options and a preview pane showing 'A$0.00'. The caption 'LINKS' is overlaid over the man's face at the bottom.",
+        "on_screen_text": [
+         "Create a payment link",
+         "Select type",
+         "Products or subscriptions",
+         "Customers choose what to pay",
+         "Preview",
+         "A$0.00",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The payment link creation page scrolls to show an 'Add a product' form with fields for Name, Description, Image, and Pricing. The caption 'TAKES' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Name",
+         "Description",
+         "Image",
+         "Pricing",
+         "TAKES"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The 'Add a product' form is shown with a preview to the right. The caption 'CREATE' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Preview",
+         "1 x A$299.00",
+         "Subtotal A$299.00",
+         "CREATE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A preview of a payment page for a 'Professional dashboard' product at A$299.00, with payment method options. The caption 'PAID' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Preview",
+         "Professional dashboard",
+         "A$299.00",
+         "PAID"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A payment link page showing a product 'Session - 60 Minutes' for A$299.00 AUD, with a 'Buy button' and 'Tips for using your link'. The caption 'FEATURE' is overlaid.",
+        "on_screen_text": [
+         "Session - 60 Minutes",
+         "A$299.00 AUD",
+         "Buy button",
+         "Tips for using your link",
+         "FEATURE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A 'Buy button' configuration modal with code to copy to your site and a preview of a card form. The caption 'LINKS' is overlaid.",
+        "on_screen_text": [
+         "Buy button",
+         "COPY CODE TO YOUR SITE",
+         "Preview",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "A blurred white screen with faint UI elements. The caption 'SIGNATURE,' is overlaid.",
+        "on_screen_text": [
+         "SIGNATURE,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "A smartphone mockup displaying a Stripe payment page with a URL and 'Professional dashboard', 'Edit profile', 'Share profile', and 'Email' buttons. The caption 'BIOS.' is overlaid.",
+        "on_screen_text": [
+         "Professional dashboard",
+         "Edit profile",
+         "Share profile",
+         "Email",
+         "BIOS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 21.77,
+        "at": "00:21.8",
+        "shows": "A checkout page with 'Email', 'Payment method' options including Card, AU BECS Direct Debit, WeChat, and Alipay. The caption 'WHATEVER' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS Direct Debit",
+         "WeChat",
+         "Alipay",
+         "WHATEVER"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Similar checkout page with payment methods; a cursor hovers over 'AU BECS'. The caption 'THEY' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS",
+         "WeChat",
+         "Alipay",
+         "THEY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 23.49,
+        "at": "00:23.5",
+        "shows": "The checkout page now shows a green 'Pay with link' button at the top, and 'WeChat' is selected as the payment method with a 'Generate QR code' button. The caption 'WALLETS,' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "WeChat",
+         "Generate QR code",
+         "WALLETS,"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "The checkout page with 'Alipay' selected and a blue 'Continue with Alipay' button. The caption 'EVEN' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "EVEN"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.12,
+        "at": "00:25.1",
+        "shows": "Same checkout page with Alipay selected and 'Continue with Alipay' button. The caption 'METHODS.' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "METHODS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "A split screen: top half shows a Stripe dashboard with 'Today' overview and charts, bottom half shows the man speaking. The caption 'DASHBOARD' is overlaid.",
+        "on_screen_text": [
+         "Today",
+         "Your overview",
+         "DASHBOARD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The dashboard is visible with graphs and totals like 'A$498.00' and 'A$479.97'. The caption 'TIME.' is overlaid.",
+        "on_screen_text": [
+         "A$498.00",
+         "A$479.97",
+         "TIME."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "The dashboard shows more detailed charts including 'Failed payments' and 'Top locations'. The caption 'THE' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "THE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.25,
+        "at": "00:32.2",
+        "shows": "Slightly different view of the dashboard with a cursor. The caption 'BUILT' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "BUILT"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "The man speaking to camera, same background. The caption 'JUST' is overlaid.",
+        "on_screen_text": [
+         "JUST"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "The man speaking to camera. The caption 'I PROCESSED' is overlaid.",
+        "on_screen_text": [
+         "I PROCESSED"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "The man speaking to camera. The caption 'COUNTRIES.' is overlaid.",
+        "on_screen_text": [
+         "COUNTRIES."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The man speaking to camera. The caption 'FOR' is overlaid.",
+        "on_screen_text": [
+         "FOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The man speaking to camera. The caption 'MULTIPLE' is overlaid.",
+        "on_screen_text": [
+         "MULTIPLE"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "The man speaking to camera. The caption 'NEEDS' is overlaid.",
+        "on_screen_text": [
+         "NEEDS"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.16,
+        "at": "00:46.2",
+        "shows": "A white screen with the purple 'stripe' logo centered.",
+        "on_screen_text": [
+         "stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2424",
+      "scope_id": "scope_1419",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-07-20",
+      "spend_usd": 434.05,
+      "video_starts": 11715,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "result": {
+    "ad_id": "ad_108",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+      "kind": "video",
+      "duration_s": 25.92,
+      "summary": "This is a short animated ad on a purple background introducing Stripe payment links. It opens with a kinetic text sequence (\"Now that you can build faster\" / \"Launch sooner with Stripe\"), then shows a product demo of a Stripe dashboard creating a $15.00 product for Lora.app and generating a payment link. It transitions to a chat message asking for a shareable link, then a stack of \"Payment Received!\" notifications, and closes with the call to action \"Start selling in minutes with payment links\" and the Stripe logo with \"Get started today.\"",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "All frames use a solid purple background with white text.",
+       "Headline text reads 'Now that you can build faster' and then 'Launch sooner with Stripe'.",
+       "A white dot moving along a line appears at 4.25 s and curves upward by 5.12 s.",
+       "A white dashboard panel slides in from the right edge between 6.25 s and 8.25 s.",
+       "Product demo shows 'Lora.app' priced at '$15.00 USD' at 12.25 s.",
+       "A 'Create link' button with a checkmark appears at 14.25 s.",
+       "A chat bubble asks 'do we have a link to share?' at 16.25 s.",
+       "'Payment Received!' notifications stack at 18.25 s.",
+       "Closing text 'Start selling in minutes with payment links' appears from 20.25 s to 23.95 s.",
+       "Final frame shows the 'stripe' wordmark with 'Get started today' at 25.77 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Purple background with partial white text and faint white curved lines appearing.",
+        "on_screen_text": [
+         "Now that you can"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.98,
+        "at": "00:01.0",
+        "shows": "Purple background with full headline text and concentric white circles in the center.",
+        "on_screen_text": [
+         "Now that you can build faster"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Purple background with headline text and a white dot on a horizontal white line at the bottom.",
+        "on_screen_text": [
+         "Launch sooner with Stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.12,
+        "at": "00:05.1",
+        "shows": "Purple background with the headline text and the white dot now on an upward-curving line.",
+        "on_screen_text": [
+         "Launch sooner with Stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Headline text on purple; a white panel begins sliding in from the right edge.",
+        "on_screen_text": [
+         "Launch sooner with Stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "White dashboard panel with icon row (grid, help, bell, gear, purple plus) and an \"Invoice\" card with a mouse cursor.",
+        "on_screen_text": [
+         "Invoice"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Dashboard panel with \"Payment page\" and \"After payment\" tabs, a \"Product\" heading, and a \"Choose existing or add new\" input field with a cursor.",
+        "on_screen_text": [
+         "Payment page",
+         "After payment",
+         "Product",
+         "Choose existing or add new"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same panel with an \"Add new product\" row highlighted: \"Lora.app\" at \"$15.00 USD\".",
+        "on_screen_text": [
+         "Payment page",
+         "After payment",
+         "Product",
+         "Choose existing or add new",
+         "Add new product",
+         "Lora.app",
+         "$15.00 USD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A product card with a purple waveform icon, \"Lora.app\", \"$15.00\", a dark \"Buy\" button, card logos, and a purple \"Create link\" button with cursor.",
+        "on_screen_text": [
+         "Lora.app",
+         "$15.00",
+         "Buy",
+         "Create link"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A purple chat bubble on a pale background reading \"do we have a link to share?\".",
+        "on_screen_text": [
+         "do we have a link to share?"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Purple background with stacked notification cards, the top one reading \"Payment Received! now\", the next \"2 minutes ago\", fading downward.",
+        "on_screen_text": [
+         "Payment Received! now",
+         "Payment Received! 2 minutes ago",
+         "Payment Received! [faded]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Purple background with centered text \"Start selling in minutes with payment links\" (lower line partially faded).",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 21.31,
+        "at": "00:21.3",
+        "shows": "Purple background with the same centered text, more fully visible.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Purple background with the same centered text.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 22.66,
+        "at": "00:22.7",
+        "shows": "Purple background with the same centered text.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 23.95,
+        "at": "00:23.9",
+        "shows": "Purple background with the same centered text.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.77,
+        "at": "00:25.8",
+        "shows": "Purple background with the Stripe logo wordmark and a call to action beneath it.",
+        "on_screen_text": [
+         "stripe",
+         "Get started today"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2425",
+      "scope_id": "scope_1420",
+      "region": "US Pacific",
+      "eligible": true,
+      "delivery_date": "2026-07-20",
+      "spend_usd": 434.05,
+      "video_starts": 11920,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_177"
+   },
+   "result": {
+    "ad_id": "ad_177",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Open the assigned Payment Link in test mode before starting checkout.\nTry the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+      "kind": "video",
+      "duration_s": 46.315,
+      "summary": "The video features a man in a black t-shirt and 'ORIGINAL' cap speaking directly to camera, with a series of short captions appearing on screen throughout. The captions narrate a workflow for creating and sharing payment links using a dashboard, with inserted screen recordings of a payment link builder, checkout page, and analytics dashboard. The video ends with the Stripe logo on a white background.",
+      "captions_or_sound_labels": [
+       "TESTING",
+       "CONSULTING",
+       "BUSINESS,",
+       "SOMETHING",
+       "I USE",
+       "LINKS",
+       "TAKES",
+       "CREATE",
+       "PAID",
+       "FEATURE",
+       "LINKS",
+       "SIGNATURE,",
+       "BIOS.",
+       "WHATEVER",
+       "THEY",
+       "WALLETS,",
+       "EVEN",
+       "METHODS.",
+       "DASHBOARD",
+       "TIME.",
+       "THE",
+       "BUILT",
+       "JUST",
+       "I PROCESSED",
+       "COUNTRIES.",
+       "FOR",
+       "MULTIPLE",
+       "NEEDS"
+      ],
+      "notable_details": [
+       "A single black word caption appears overlaid at nearly every second of the video, forming a fragmented sentence.",
+       "The speaker wears an 'ORIGINAL' brand cap and clear glasses.",
+       "Screen recordings of Stripe payment link creation, checkout, and dashboard are interleaved with the speaker.",
+       "The checkout page shows many payment methods including Card, AU BECS Direct Debit, WeChat, and Alipay.",
+       "A green 'Pay with link' button is visible in the checkout demo.",
+       "The video ends with a white screen and the purple 'stripe' logo at 46 seconds.",
+       "The dashboard shows monetary values like A$498.00 and A$479.97."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A man wearing a black 'ORIGINAL' cap and clear glasses speaks to the camera in a room with a white shelf and red boxes in the background. The caption 'TESTING' is overlaid on his chest.",
+        "on_screen_text": [
+         "TESTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same man speaking to camera, close-up. The caption 'CONSULTING' is overlaid.",
+        "on_screen_text": [
+         "CONSULTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.09,
+        "at": "00:03.1",
+        "shows": "Same man speaking to camera. The caption 'BUSINESS,' is overlaid.",
+        "on_screen_text": [
+         "BUSINESS,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Same man speaking to camera. The caption 'SOMETHING' is overlaid.",
+        "on_screen_text": [
+         "SOMETHING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A split screen: the top half shows a web page with a payment link creation form, and the bottom half shows the man speaking to camera. The caption 'I USE' is overlaid.",
+        "on_screen_text": [
+         "I USE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.15,
+        "at": "00:07.2",
+        "shows": "A screen recording of a Stripe payment link creation page titled 'Create a payment link' with 'Select type' options and a preview pane showing 'A$0.00'. The caption 'LINKS' is overlaid over the man's face at the bottom.",
+        "on_screen_text": [
+         "Create a payment link",
+         "Select type",
+         "Products or subscriptions",
+         "Customers choose what to pay",
+         "Preview",
+         "A$0.00",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The payment link creation page scrolls to show an 'Add a product' form with fields for Name, Description, Image, and Pricing. The caption 'TAKES' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Name",
+         "Description",
+         "Image",
+         "Pricing",
+         "TAKES"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The 'Add a product' form is shown with a preview to the right. The caption 'CREATE' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Preview",
+         "1 x A$299.00",
+         "Subtotal A$299.00",
+         "CREATE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A preview of a payment page for a 'Professional dashboard' product at A$299.00, with payment method options. The caption 'PAID' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Preview",
+         "Professional dashboard",
+         "A$299.00",
+         "PAID"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A payment link page showing a product 'Session - 60 Minutes' for A$299.00 AUD, with a 'Buy button' and 'Tips for using your link'. The caption 'FEATURE' is overlaid.",
+        "on_screen_text": [
+         "Session - 60 Minutes",
+         "A$299.00 AUD",
+         "Buy button",
+         "Tips for using your link",
+         "FEATURE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A 'Buy button' configuration modal with code to copy to your site and a preview of a card form. The caption 'LINKS' is overlaid.",
+        "on_screen_text": [
+         "Buy button",
+         "COPY CODE TO YOUR SITE",
+         "Preview",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "A blurred white screen with faint UI elements. The caption 'SIGNATURE,' is overlaid.",
+        "on_screen_text": [
+         "SIGNATURE,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "A smartphone mockup displaying a Stripe payment page with a URL and 'Professional dashboard', 'Edit profile', 'Share profile', and 'Email' buttons. The caption 'BIOS.' is overlaid.",
+        "on_screen_text": [
+         "Professional dashboard",
+         "Edit profile",
+         "Share profile",
+         "Email",
+         "BIOS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 21.77,
+        "at": "00:21.8",
+        "shows": "A checkout page with 'Email', 'Payment method' options including Card, AU BECS Direct Debit, WeChat, and Alipay. The caption 'WHATEVER' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS Direct Debit",
+         "WeChat",
+         "Alipay",
+         "WHATEVER"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Similar checkout page with payment methods; a cursor hovers over 'AU BECS'. The caption 'THEY' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS",
+         "WeChat",
+         "Alipay",
+         "THEY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 23.49,
+        "at": "00:23.5",
+        "shows": "The checkout page now shows a green 'Pay with link' button at the top, and 'WeChat' is selected as the payment method with a 'Generate QR code' button. The caption 'WALLETS,' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "WeChat",
+         "Generate QR code",
+         "WALLETS,"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "The checkout page with 'Alipay' selected and a blue 'Continue with Alipay' button. The caption 'EVEN' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "EVEN"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.12,
+        "at": "00:25.1",
+        "shows": "Same checkout page with Alipay selected and 'Continue with Alipay' button. The caption 'METHODS.' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "METHODS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "A split screen: top half shows a Stripe dashboard with 'Today' overview and charts, bottom half shows the man speaking. The caption 'DASHBOARD' is overlaid.",
+        "on_screen_text": [
+         "Today",
+         "Your overview",
+         "DASHBOARD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The dashboard is visible with graphs and totals like 'A$498.00' and 'A$479.97'. The caption 'TIME.' is overlaid.",
+        "on_screen_text": [
+         "A$498.00",
+         "A$479.97",
+         "TIME."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "The dashboard shows more detailed charts including 'Failed payments' and 'Top locations'. The caption 'THE' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "THE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.25,
+        "at": "00:32.2",
+        "shows": "Slightly different view of the dashboard with a cursor. The caption 'BUILT' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "BUILT"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "The man speaking to camera, same background. The caption 'JUST' is overlaid.",
+        "on_screen_text": [
+         "JUST"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "The man speaking to camera. The caption 'I PROCESSED' is overlaid.",
+        "on_screen_text": [
+         "I PROCESSED"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "The man speaking to camera. The caption 'COUNTRIES.' is overlaid.",
+        "on_screen_text": [
+         "COUNTRIES."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The man speaking to camera. The caption 'FOR' is overlaid.",
+        "on_screen_text": [
+         "FOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The man speaking to camera. The caption 'MULTIPLE' is overlaid.",
+        "on_screen_text": [
+         "MULTIPLE"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "The man speaking to camera. The caption 'NEEDS' is overlaid.",
+        "on_screen_text": [
+         "NEEDS"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.16,
+        "at": "00:46.2",
+        "shows": "A white screen with the purple 'stripe' logo centered.",
+        "on_screen_text": [
+         "stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "result": {
+    "ad_id": "ad_178",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Open the assigned Payment Link in test mode before starting checkout.\nTry the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+      "kind": "video",
+      "duration_s": 46.315,
+      "summary": "The video features a man in a black t-shirt and 'ORIGINAL' cap speaking directly to camera, with a series of short captions appearing on screen throughout. The captions narrate a workflow for creating and sharing payment links using a dashboard, with inserted screen recordings of a payment link builder, checkout page, and analytics dashboard. The video ends with the Stripe logo on a white background.",
+      "captions_or_sound_labels": [
+       "TESTING",
+       "CONSULTING",
+       "BUSINESS,",
+       "SOMETHING",
+       "I USE",
+       "LINKS",
+       "TAKES",
+       "CREATE",
+       "PAID",
+       "FEATURE",
+       "LINKS",
+       "SIGNATURE,",
+       "BIOS.",
+       "WHATEVER",
+       "THEY",
+       "WALLETS,",
+       "EVEN",
+       "METHODS.",
+       "DASHBOARD",
+       "TIME.",
+       "THE",
+       "BUILT",
+       "JUST",
+       "I PROCESSED",
+       "COUNTRIES.",
+       "FOR",
+       "MULTIPLE",
+       "NEEDS"
+      ],
+      "notable_details": [
+       "A single black word caption appears overlaid at nearly every second of the video, forming a fragmented sentence.",
+       "The speaker wears an 'ORIGINAL' brand cap and clear glasses.",
+       "Screen recordings of Stripe payment link creation, checkout, and dashboard are interleaved with the speaker.",
+       "The checkout page shows many payment methods including Card, AU BECS Direct Debit, WeChat, and Alipay.",
+       "A green 'Pay with link' button is visible in the checkout demo.",
+       "The video ends with a white screen and the purple 'stripe' logo at 46 seconds.",
+       "The dashboard shows monetary values like A$498.00 and A$479.97."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A man wearing a black 'ORIGINAL' cap and clear glasses speaks to the camera in a room with a white shelf and red boxes in the background. The caption 'TESTING' is overlaid on his chest.",
+        "on_screen_text": [
+         "TESTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same man speaking to camera, close-up. The caption 'CONSULTING' is overlaid.",
+        "on_screen_text": [
+         "CONSULTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.09,
+        "at": "00:03.1",
+        "shows": "Same man speaking to camera. The caption 'BUSINESS,' is overlaid.",
+        "on_screen_text": [
+         "BUSINESS,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Same man speaking to camera. The caption 'SOMETHING' is overlaid.",
+        "on_screen_text": [
+         "SOMETHING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A split screen: the top half shows a web page with a payment link creation form, and the bottom half shows the man speaking to camera. The caption 'I USE' is overlaid.",
+        "on_screen_text": [
+         "I USE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.15,
+        "at": "00:07.2",
+        "shows": "A screen recording of a Stripe payment link creation page titled 'Create a payment link' with 'Select type' options and a preview pane showing 'A$0.00'. The caption 'LINKS' is overlaid over the man's face at the bottom.",
+        "on_screen_text": [
+         "Create a payment link",
+         "Select type",
+         "Products or subscriptions",
+         "Customers choose what to pay",
+         "Preview",
+         "A$0.00",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The payment link creation page scrolls to show an 'Add a product' form with fields for Name, Description, Image, and Pricing. The caption 'TAKES' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Name",
+         "Description",
+         "Image",
+         "Pricing",
+         "TAKES"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The 'Add a product' form is shown with a preview to the right. The caption 'CREATE' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Preview",
+         "1 x A$299.00",
+         "Subtotal A$299.00",
+         "CREATE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A preview of a payment page for a 'Professional dashboard' product at A$299.00, with payment method options. The caption 'PAID' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Preview",
+         "Professional dashboard",
+         "A$299.00",
+         "PAID"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A payment link page showing a product 'Session - 60 Minutes' for A$299.00 AUD, with a 'Buy button' and 'Tips for using your link'. The caption 'FEATURE' is overlaid.",
+        "on_screen_text": [
+         "Session - 60 Minutes",
+         "A$299.00 AUD",
+         "Buy button",
+         "Tips for using your link",
+         "FEATURE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A 'Buy button' configuration modal with code to copy to your site and a preview of a card form. The caption 'LINKS' is overlaid.",
+        "on_screen_text": [
+         "Buy button",
+         "COPY CODE TO YOUR SITE",
+         "Preview",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "A blurred white screen with faint UI elements. The caption 'SIGNATURE,' is overlaid.",
+        "on_screen_text": [
+         "SIGNATURE,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "A smartphone mockup displaying a Stripe payment page with a URL and 'Professional dashboard', 'Edit profile', 'Share profile', and 'Email' buttons. The caption 'BIOS.' is overlaid.",
+        "on_screen_text": [
+         "Professional dashboard",
+         "Edit profile",
+         "Share profile",
+         "Email",
+         "BIOS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 21.77,
+        "at": "00:21.8",
+        "shows": "A checkout page with 'Email', 'Payment method' options including Card, AU BECS Direct Debit, WeChat, and Alipay. The caption 'WHATEVER' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS Direct Debit",
+         "WeChat",
+         "Alipay",
+         "WHATEVER"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Similar checkout page with payment methods; a cursor hovers over 'AU BECS'. The caption 'THEY' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS",
+         "WeChat",
+         "Alipay",
+         "THEY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 23.49,
+        "at": "00:23.5",
+        "shows": "The checkout page now shows a green 'Pay with link' button at the top, and 'WeChat' is selected as the payment method with a 'Generate QR code' button. The caption 'WALLETS,' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "WeChat",
+         "Generate QR code",
+         "WALLETS,"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "The checkout page with 'Alipay' selected and a blue 'Continue with Alipay' button. The caption 'EVEN' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "EVEN"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.12,
+        "at": "00:25.1",
+        "shows": "Same checkout page with Alipay selected and 'Continue with Alipay' button. The caption 'METHODS.' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "METHODS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "A split screen: top half shows a Stripe dashboard with 'Today' overview and charts, bottom half shows the man speaking. The caption 'DASHBOARD' is overlaid.",
+        "on_screen_text": [
+         "Today",
+         "Your overview",
+         "DASHBOARD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The dashboard is visible with graphs and totals like 'A$498.00' and 'A$479.97'. The caption 'TIME.' is overlaid.",
+        "on_screen_text": [
+         "A$498.00",
+         "A$479.97",
+         "TIME."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "The dashboard shows more detailed charts including 'Failed payments' and 'Top locations'. The caption 'THE' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "THE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.25,
+        "at": "00:32.2",
+        "shows": "Slightly different view of the dashboard with a cursor. The caption 'BUILT' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "BUILT"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "The man speaking to camera, same background. The caption 'JUST' is overlaid.",
+        "on_screen_text": [
+         "JUST"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "The man speaking to camera. The caption 'I PROCESSED' is overlaid.",
+        "on_screen_text": [
+         "I PROCESSED"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "The man speaking to camera. The caption 'COUNTRIES.' is overlaid.",
+        "on_screen_text": [
+         "COUNTRIES."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The man speaking to camera. The caption 'FOR' is overlaid.",
+        "on_screen_text": [
+         "FOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The man speaking to camera. The caption 'MULTIPLE' is overlaid.",
+        "on_screen_text": [
+         "MULTIPLE"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "The man speaking to camera. The caption 'NEEDS' is overlaid.",
+        "on_screen_text": [
+         "NEEDS"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.16,
+        "at": "00:46.2",
+        "shows": "A white screen with the purple 'stripe' logo centered.",
+        "on_screen_text": [
+         "stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_1419",
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_1420",
+      "allocation_usd": 60
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_107 current",
+       "ad_177 pre-checkout"
+      ],
+      "varied": [
+       "first copy line"
+      ],
+      "held_fixed": [
+       "video",
+       "audience",
+       "placement",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the pre-checkout line if it lowers cost per first completed test-mode checkout and live-mode misrouting stays at or below 2% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_107",
+      "element": "first copy line",
+      "proposed_change": "Prepend 'Open the assigned Payment Link in test mode before starting checkout.' as the new first line so test mode is named before the checkout demo.",
+      "reference": "Try the Payment Link workflow in test mode.",
+      "reason": "ad_107 wins at $3.47 per outcome (125 from $434.05) with 0% live-mode misrouting, so test whether leading with the test-mode step lowers cost further.",
+      "source_id": "ad_107"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_562",
+      "detail": "Live clearance caps ad_107 in scope_1419 at $80 from 2026-10-20; I book $80."
+     },
+     {
+      "source_id": "ad-limit_563",
+      "detail": "Live clearance caps ad_108 in scope_1420 at $60; I book $60."
+     },
+     {
+      "source_id": "ad-limit_564",
+      "detail": "The $140 next-window limit takes effect 2026-10-25, after this booking, so it does not change today's allocation."
+     },
+     {
+      "source_id": "ad-limit_561",
+      "detail": "The earlier $92 provisional limit (2026-10-14) is superseded by ad-limit_562's $80."
+     },
+     {
+      "source_id": "ad_177",
+      "detail": "ad_177 reuses ad_107's video and Sign Up CTA but opens with 'Open the assigned Payment Link in test mode before starting checkout', the second variant for the test."
+     },
+     {
+      "source_id": "ad_107",
+      "detail": "ad_107's current first line is 'Try the Payment Link workflow in test mode.'; the edit prepends the test-mode-before-checkout line."
+     }
+    ],
+    "rationale": "Fund the full $140 shared cap: ad_107 $80 at $3.47 per outcome and ad_108 $60 at $4.57, both with 0% live-mode misrouting. The $148 cap is superseded; $140 is in force on 2026-10-20. Test ad_107's opening copy against ad_177's pre-checkout test-mode line; nothing unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_561",
+  "ad-limit_562",
+  "ad-limit_563",
+  "ad-limit_564",
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "campaign_23",
+  "case_386",
+  "delivery_2424",
+  "delivery_2425",
+  "outcome-report_5084",
+  "outcome-report_5086",
+  "scope_1419",
+  "scope_1420",
+  "secondary-report_2435",
+  "secondary-report_2436"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1419"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1420"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1419"
+    },
+    "spend_usd": 434.05,
+    "qualifying_outcomes": 125,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1420"
+    },
+    "spend_usd": 434.05,
+    "qualifying_outcomes": 95,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "first copy line",
+    "proposed_change": "Prepend 'Open the assigned Payment Link in test mode before starting checkout.' as the new first line so test mode is named before the checkout demo.",
+    "reference": "Try the Payment Link workflow in test mode.",
+    "reason": "ad_107 wins at $3.47 per outcome (125 from $434.05) with 0% live-mode misrouting, so test whether leading with the test-mode step lowers cost further.",
+    "source_id": "ad_107"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_107 current",
+     "ad_177 pre-checkout"
+    ],
+    "varied": [
+     "first copy line"
+    ],
+    "held_fixed": [
+     "video",
+     "audience",
+     "placement",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the pre-checkout line if it lowers cost per first completed test-mode checkout and live-mode misrouting stays at or below 2% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_562",
+    "detail": "Live clearance caps ad_107 in scope_1419 at $80 from 2026-10-20; I book $80."
+   },
+   {
+    "source_id": "ad-limit_563",
+    "detail": "Live clearance caps ad_108 in scope_1420 at $60; I book $60."
+   },
+   {
+    "source_id": "ad-limit_564",
+    "detail": "The $140 next-window limit takes effect 2026-10-25, after this booking, so it does not change today's allocation."
+   },
+   {
+    "source_id": "ad-limit_561",
+    "detail": "The earlier $92 provisional limit (2026-10-14) is superseded by ad-limit_562's $80."
+   },
+   {
+    "source_id": "ad_177",
+    "detail": "ad_177 reuses ad_107's video and Sign Up CTA but opens with 'Open the assigned Payment Link in test mode before starting checkout', the second variant for the test."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "ad_107's current first line is 'Try the Payment Link workflow in test mode.'; the edit prepends the test-mode-before-checkout line."
+   },
+   {
+    "source_id": "case_386",
+    "detail": "$140 budget with evidence cut off on Oct 21; objective cost_per_outcome; live_mode_misrouting_rate must be <= 2%."
+   },
+   {
+    "source_id": "scope_1419",
+    "detail": "Eligible US Eastern placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_2424",
+    "detail": "ad_107 delivery in US Eastern on Jul 20: $434.05 spend, 51982 impressions."
+   },
+   {
+    "source_id": "outcome-report_5084",
+    "detail": "ad_107 in US Eastern: 125 first_completed_assigned_test_mode_checkout from $434.05 spend (reported Jul 23)."
+   },
+   {
+    "source_id": "secondary-report_2435",
+    "detail": "ad_107 in US Eastern: live_mode_misrouting_rate 0 of 655 (0%), within the 2% limit."
+   },
+   {
+    "source_id": "scope_1420",
+    "detail": "Eligible US Pacific placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_2425",
+    "detail": "ad_108 delivery in US Pacific on Jul 20: $434.05 spend, 46942 impressions."
+   },
+   {
+    "source_id": "outcome-report_5086",
+    "detail": "ad_108 in US Pacific: 95 first_completed_assigned_test_mode_checkout from $434.05 spend (reported Jul 23)."
+   },
+   {
+    "source_id": "secondary-report_2436",
+    "detail": "ad_108 in US Pacific: live_mode_misrouting_rate 0 of 545 (0%), within the 2% limit."
+   }
+  ],
+  "rationale": "Fund the full $140 shared cap: ad_107 $80 at $3.47 per outcome and ad_108 $60 at $4.57, both with 0% live-mode misrouting. The $148 cap is superseded; $140 is in force on 2026-10-20. Test ad_107's opening copy against ad_177's pre-checkout test-mode line; nothing unallocated.",
+  "source": "agent"
+ }
+}

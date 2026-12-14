@@ -1,0 +1,636 @@
+{
+ "case_id": "case_600",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_610",
+  "ad-limit_611",
+  "ad-limit_612",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_600",
+  "delivery_2456",
+  "delivery_2457",
+  "delivery_2458",
+  "outcome-report_5148",
+  "outcome-report_5150",
+  "outcome-report_5152",
+  "scope_1445",
+  "scope_1446",
+  "secondary-report_2467",
+  "secondary-report_2468",
+  "secondary-report_2469"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 573,
+    "prompt_tokens": 6538,
+    "total_tokens": 7111,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 486,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2186
+   },
+   "latency_s": 3.77,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $140, two eligible markets. Candidates: ad_164 (fails secondary, not fundable), ad_63 ($3.03, cap $50), ad_64 ($4.20, cap $80). Baseline funds ad_63 $50 + ad_64 $80 = $130, $10 unallocated.\n\nRequest: \"How should we split $140 across the two approved markets for eligible attributed first app opens?\" Also asks about proposed creative comparison — should it affect today's spend? Test awaiting approval, draft creative question. Give current rollout allocation and recommend a comparison if it addresses the question.\n\nSo no completed comparisons. Need to propose a test. But test is awaiting approval. The question addresses \"would explaining the first session more plainly improve verified opens?\" This is a creative change to the current winner ad_63? Let me think.\n\nFunding: ad_63 $50 (cap), ad_64 $80 (cap). $10 unallocated. That's the baseline, keep it. The question asks split across two markets — same as baseline.\n\nShould the proposed creative comparison affect today's spend? No — it's awaiting approval, and results not in. So keep baseline.\n\nNow propose a test: explain the first session more plainly. Base on the funded ad we keep, ad_63 in scope_1445 ($3.03 winner in area A). Actually ad_63 is the lower cost per outcome ($3.03 vs $4.20) — the winner. Draft creative change: explain first session more plainly.\n\nNeed get_creative on ad_63 to base the edit and get copy reference. Let me fetch creative for ad_63 (and maybe ad_64). Also the ad_164/ad_63 are in same scope. Let me get creative.\n\nAlso need to check limits? get_limits maybe. The limit records used: ad-limit_610, ad-limit_611. Already in candidates. Probably fine but I might fetch to cite. Let me call get_creative for ad_63 and ad_64, and get_limits.\n\nActually request mentions creative comparison. Need a proposed test with two arm names, varied one thing, held_fixed, decision_rule, and estimated cost via plan_test if test prices given. No test prices given in request. So no estimated_cost.\n\nL"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2191,
+    "prompt_tokens": 9146,
+    "total_tokens": 11337,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1512,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7040,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7040,
+    "prompt_cache_miss_tokens": 2106
+   },
+   "latency_s": 7.8,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now decide. Baseline: ad_63 $50 (cap), ad_64 $80 (cap). Budget $140, unallocated $10. This matches the request: split across two markets. Keep baseline.\n\nNow the creative comparison proposal. Question: \"would explaining the first session more plainly improve verified opens?\" The test would be a creative change to ad_63 (winner, funded). Base edit on ad_63's copy: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\" Propose change to explain first session more plainly.\n\nSo creative recommendation for ad_63: element \"first sentence of the copy\" or \"ad copy\", proposed change: replace with a plain-language explanation of what happens in the first session. reference: quote current line word for word: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\" source_id ad_63.\n\nProposed test: two arms: \"Current copy\" vs \"Plain first-session copy\". varied: [\"first-session copy\"]. held_fixed: [\"audience\",\"placement\",\"offer\",\"cta\",\"spend per arm\"]. decision_rule: \"Switch if the plain-language first-session copy lowers cost per eligible attributed first app open and install_eligibility_rejection_rate stays at or below 5% after both arms settle.\"\n\nNo test prices → no estimated_cost. But should I use plan_test? The request gives no test prices. Still, plan_test could compute cost against rollout allocation. But without per-arm cost, can't. The request doesn't give test prices, so skip estimated cost fields. plan_test requires per_arm_cost. No price given. Skip.\n\nShould the proposed comparison affect today's spend? No. State in rationale/finding? The comparisons proposed entry has decision_rule. I'll note in rationale that test is awaiting approval and unproven, so today's spend stays on confirmed winner.\n\nNow the funding. ad_164 fails secondary (9.57% > 5%), not fundable. ad_63 and ad_64 fundable. ad_63 cap $50, ad_64 cap $80. Total $130. $10 unallocated.\n\nWait—s"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result": {
+    "ad_id": "ad_63",
+    "brand": "DraftKings",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_14",
+    "ad_copy": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+      "kind": "image",
+      "summary": "A dark, textured promotional graphic with an orange banner reading 'INTRODUCING' above a large 'BATTLE ROYALE' title with a crown icon. Small responsible-gambling text and DraftKings branding sit at the bottom.",
+      "on_screen_text": [
+       "INTRODUCING",
+       "BATTLE",
+       "ROYALE",
+       "GAMBLING PROBLEM? CALL 1-800-GAMBLER",
+       "or 877-8-HOPENY/text HOPENY (467369)",
+       "(NY). Help is available for problem gambling.",
+       "Call (888) 789-7777 or visit ccpg.org (CT).",
+       "18+ in most eligible states, but age varies by jurisdiction.",
+       "Check state availability at draftkings.com/sportsbook.",
+       "DRAFT",
+       "KINGS",
+       "Official Daily Fantasy Partner of the NFL"
+      ],
+      "products": [
+       {
+        "name": "promotional graphic for a 'Battle Royale' promotion",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "not a physical scene; a dark textured background resembling scales",
+      "brand_elements": [
+       "DraftKings logo with 'DRAFT KINGS' text",
+       "NFL shield logo",
+       "orange crown icon",
+       "orange and white colour scheme"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout: orange 'INTRODUCING' band at the top, large 'BATTLE ROYALE' wordmark with crown in the centre, small legal text and partner logos at the bottom, all over a dark scale-textured background.",
+      "notable_details": [
+       "'BATTLE ROYALE' in bold white italic capitals",
+       "orange crown above the wordmark",
+       "orange corner brackets around the title",
+       "two small logos at bottom right (DraftKings and NFL)",
+       "multi-line responsible-gambling fine print at the bottom",
+       "background texture resembles dark overlapping scales"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2456",
+      "scope_id": "scope_1445",
+      "region": "designated area A",
+      "eligible": true,
+      "delivery_date": "2026-09-04",
+      "spend_usd": 983.58,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result": {
+    "ad_id": "ad_64",
+    "brand": "DraftKings",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_14",
+    "ad_copy": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/draftkings/football-season-app-1321092556798997.jpg",
+      "kind": "image",
+      "summary": "A vertical ad for DraftKings Fantasy Sports, centered on a large '$50,000' headline over a dark football-field background. To the right, a small screenshot shows a winning lineup with player names and fantasy points.",
+      "on_screen_text": [
+       "DRAFT KINGS",
+       "OFFICIAL DAILY FANTASY PARTNER OF THE NFL",
+       "THIS PLAYER WON",
+       "$50,000",
+       "WITH ONE $3 LINEUP",
+       "Could your lineup be next?",
+       "Play for BIG weekly prizes.",
+       "Winning lineup for NFL Play Action contest",
+       "WINNING LINEUP!",
+       "NFL $100K Play-Action Contest",
+       "RANK",
+       "ENTRY",
+       "WINNING",
+       "1",
+       "$3",
+       "$50,000",
+       "PLAYER",
+       "FPTS",
+       "1",
+       "L. Jackson",
+       "29.74",
+       "2",
+       "A. Brown",
+       "22.70",
+       "3",
+       "D. Swift",
+       "17.30",
+       "4",
+       "N. Chubb",
+       "35.30",
+       "5",
+       "D. Adams",
+       "16.52",
+       "6",
+       "D. Montgomery",
+       "16.40",
+       "7",
+       "K. Murray",
+       "22.50",
+       "8",
+       "M. Andrews",
+       "23.30",
+       "FANTASY POINTS 243.64",
+       "GAMBLING PROBLEM? CALL 1-800-GAMBLER or",
+       "877-8-HOPENY/HOPENY (467369) NY. Help is available for",
+       "problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).",
+       "18+ in most eligible states, but age varies by jurisdiction. Eligibility restrictions apply. Void where prohibited.",
+       "*Precise won in an NFL Classic contest on 10/11/20. The average net winnings for NFL Classic contests in 2020 was $5.27. Average reflects all entries that won a prize in any tier (total winnings of $3.07M). Entry fee $3.",
+       "Winnings data includes all entries that won a prize in any tier (total winnings of $3.07M). Entry fee $3.",
+       "Results are not indicative of future performance. See draftkings.com/sportsbook for details on",
+       "average results."
+      ],
+      "products": [
+       {
+        "name": "DraftKings Fantasy Sports app lineup screen",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "A dark, stylized American football field with yard lines and numbers, with a floating app screenshot on the right",
+      "brand_elements": [
+       "DraftKings logo (crown icon with green and orange lettering)",
+       "NFL shield logo",
+       "NFL",
+       "DraftKings",
+       "dark green/black background",
+       "orange and white text"
+      ],
+      "call_to_action": "Play for BIG weekly prizes.",
+      "offer_or_price": "$50,000 prize shown with a '$3 lineup' entry",
+      "composition": "Vertical layout: headline text in the upper-left over a darkened field; a tilted phone-style app screenshot sits at the upper-right with a 'WINNING LINEUP!' badge; fine print occupies the bottom third.",
+      "notable_details": [
+       "Large white '$50,000' figure dominates the upper left",
+       "Headline reads 'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP'",
+       "App screenshot lists eight players with fantasy points",
+       "Fantasy points total shown as 243.64",
+       "App screenshot header says 'NFL $100K Play-Action Contest'",
+       "First ranked entry shows a $3 entry and $50,000 winnings",
+       "Detailed legal and responsible-gambling fine print at the bottom"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2457",
+      "scope_id": "scope_1446",
+      "region": "designated area B",
+      "eligible": true,
+      "delivery_date": "2026-09-04",
+      "spend_usd": 983.58,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-15",
+    "limits": [
+     {
+      "limit_id": "ad-limit_609",
+      "scope_id": "scope_1445",
+      "ad_id": "ad_63",
+      "max_spend_usd": 65.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-08",
+      "reported_on": "2026-09-08",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_610",
+      "scope_id": "scope_1445",
+      "ad_id": "ad_63",
+      "max_spend_usd": 50.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-14",
+      "reported_on": "2026-09-14",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_612",
+      "scope_id": "scope_1445",
+      "ad_id": "ad_63",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-18",
+      "reported_on": "2026-09-15",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_611",
+      "scope_id": "scope_1446",
+      "ad_id": "ad_64",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-14",
+      "reported_on": "2026-09-14",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1445",
+      "allocation_usd": 50.0
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1446",
+      "allocation_usd": 80.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current Battle Royale copy",
+       "Plain first-session copy"
+      ],
+      "varied": [
+       "first-session copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "cta",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch ad_63 to the plain first-session copy if it lowers cost per eligible attributed first app open and install_eligibility_rejection_rate stays at or below 5% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "element": "ad copy",
+      "proposed_change": "Replace the copy with a plain-language line explaining what the first app session involves and what a new user does, keeping the Install Now CTA.",
+      "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+      "reason": "ad_63 is the funded winner at $3.03 per open, but its copy asks a question rather than explaining the first session plainly.",
+      "source_id": "ad_63"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_63",
+      "detail": "Funded winner copy asks 'Want to see how Battle Royale works?' rather than explaining the first session plainly."
+     },
+     {
+      "source_id": "ad_64",
+      "detail": "Area B ad copy leads with download and 'see what the first session looks like' at $4.20 per open."
+     },
+     {
+      "source_id": "secondary-report_2469",
+      "detail": "ad_164 rejection rate 9.57% exceeds the 5% limit, so it is excluded."
+     },
+     {
+      "source_id": "ad-limit_610",
+      "detail": "Signed clearance caps ad_63 at $50 in scope_1445."
+     },
+     {
+      "source_id": "ad-limit_611",
+      "detail": "Signed clearance caps ad_64 at $80 in scope_1446."
+     }
+    ],
+    "rationale": "Fund ad_63 at its $50 cap in area A: $3.03 per open, 2.8% rejection. Fund ad_64 at its $80 cap in area B: $4.20 per open, 2.65% rejection. ad_164 fails at 9.57%, so $10 stays unallocated. The unproven first-session test, awaiting approval, does not change today's spend."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_609",
+  "ad-limit_610",
+  "ad-limit_611",
+  "ad-limit_612",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_600",
+  "delivery_2456",
+  "delivery_2457",
+  "delivery_2458",
+  "outcome-report_5148",
+  "outcome-report_5150",
+  "outcome-report_5152",
+  "scope_1445",
+  "scope_1446",
+  "secondary-report_2467",
+  "secondary-report_2468",
+  "secondary-report_2469"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "allocation_usd": 50.0
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "allocation_usd": 80.0
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 429,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.57,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 325,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.03,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.8,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 234,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.65,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "ad copy",
+    "proposed_change": "Replace the copy with a plain-language line explaining what the first app session involves and what a new user does, keeping the Install Now CTA.",
+    "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "reason": "ad_63 is the funded winner at $3.03 per open, but its copy asks a question rather than explaining the first session plainly.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Battle Royale copy",
+     "Plain first-session copy"
+    ],
+    "varied": [
+     "first-session copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "cta",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch ad_63 to the plain first-session copy if it lowers cost per eligible attributed first app open and install_eligibility_rejection_rate stays at or below 5% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_63",
+    "detail": "Funded winner copy asks 'Want to see how Battle Royale works?' rather than explaining the first session plainly."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Area B ad copy leads with download and 'see what the first session looks like' at $4.20 per open."
+   },
+   {
+    "source_id": "secondary-report_2469",
+    "detail": "ad_164 rejection rate 9.57% exceeds the 5% limit, so it is excluded."
+   },
+   {
+    "source_id": "ad-limit_610",
+    "detail": "Signed clearance caps ad_63 at $50 in scope_1445."
+   },
+   {
+    "source_id": "ad-limit_611",
+    "detail": "Signed clearance caps ad_64 at $80 in scope_1446."
+   },
+   {
+    "source_id": "case_600",
+    "detail": "$140 budget with evidence cut off on Sep 15; objective cost_per_outcome; install_eligibility_rejection_rate must be <= 5%."
+   },
+   {
+    "source_id": "scope_1445",
+    "detail": "Eligible designated area A placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_2456",
+    "detail": "ad_63 delivery in designated area A on Sep 4: $983.58 spend, 85020 impressions."
+   },
+   {
+    "source_id": "outcome-report_5148",
+    "detail": "ad_63 in designated area A: 325 eligible_attributed_first_app_open from $983.58 spend (reported Sep 7)."
+   },
+   {
+    "source_id": "secondary-report_2467",
+    "detail": "ad_63 in designated area A: install_eligibility_rejection_rate 21 of 749 (2.8%), within the 5% limit."
+   },
+   {
+    "source_id": "scope_1446",
+    "detail": "Eligible designated area B placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_2457",
+    "detail": "ad_64 delivery in designated area B on Sep 4: $983.58 spend, 93910 impressions."
+   },
+   {
+    "source_id": "outcome-report_5150",
+    "detail": "ad_64 in designated area B: 234 eligible_attributed_first_app_open from $983.58 spend (reported Sep 7)."
+   },
+   {
+    "source_id": "secondary-report_2468",
+    "detail": "ad_64 in designated area B: install_eligibility_rejection_rate 18 of 678 (2.65%), within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_5152",
+    "detail": "ad_164 in designated area A: 429 eligible_attributed_first_app_open from $983.58 spend (reported Sep 7)."
+   }
+  ],
+  "rationale": "Fund ad_63 at its $50 cap in area A: $3.03 per open, 2.8% rejection. Fund ad_64 at its $80 cap in area B: $4.20 per open, 2.65% rejection. ad_164 fails at 9.57%, so $10 stays unallocated. The unproven first-session test, awaiting approval, does not change today's spend.",
+  "source": "agent"
+ }
+}

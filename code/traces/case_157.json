@@ -1,0 +1,481 @@
+{
+ "case_id": "case_157",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_157",
+  "delivery_2044",
+  "delivery_2045",
+  "outcome-report_4295",
+  "outcome-report_4297",
+  "scope_1141",
+  "scope_1142",
+  "secondary-report_2101",
+  "secondary-report_2102"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 552,
+    "prompt_tokens": 5985,
+    "total_tokens": 6537,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 465,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1633
+   },
+   "latency_s": 2.247,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nThe request: \"Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"\n\nSo we need to pick between ad_97 and ad_98 (tied). The placement approval requires the shipped creative to use \"first app order browsing\" wording and visual. So we need to check creatives of ad_97 and ad_98 to see which one has first app order browsing wording and visual.\n\nLet me get creatives for ad_97 and ad_98. Also ad_174? Let me think. Campaign ads: ad_99, ad_100, ad_98, ad_97, ad_174. Only ad_97 and ad_98 are candidates in eligible scope.\n\nWe need \"first app order browsing\" wording and visual. Let me fetch creatives.\n\nAlso the request asks about moving the first-order cue earlier - a proposed test / creative edit. Need creative details.\n\nLet me call get_creative for ad_97, ad_98, and maybe ad_174. Also get_limits? limit_records_by_cutoff is 0, so no limit records. But request mentions placement approval requires... that's from the request itself. Let me still call get_limits to be safe? It says 0 records. I'll skip or call. Let me call get_creative for ad_97, ad_98.\n\nLet me also check the \"first app order browsing wording and visual\" - ad_98 copy: \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\" That has browsing wording. ad_97: \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\" That's early access.\n\nThe placement requires \"first app order browsing wording and visual.\" ad_98 mentions \"browse what's available and place your first app order.\" That fits \"first app order browsing.\"\n\nLet me fetch creatives to confirm visuals."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5192,
+    "prompt_tokens": 7708,
+    "total_tokens": 12900,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4409,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 1180
+   },
+   "latency_s": 20.891,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "All records are in. The tie between ad_97 and ad_98 is broken by the placement condition: only ad_98 carries \"browse… place your first app order\" wording and a shopper-on-phone visual. Submitting.",
+   "reasoning": "Now evaluate the placement condition: \"first app order browsing wording and visual.\"\n\nad_98 copy: \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\" — includes browsing wording and first app order wording. Visual: woman looking at smartphone — browsing on phone visual. Fits \"first app order browsing wording and visual.\"\n\nad_97 copy: \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\" — early-access wording, doesn't say \"browse\", doesn't say \"first app order\". Visual: two people posing, no phone/browsing. No on-screen text. So ad_97 doesn't fit the \"first app order browsing\" wording and visual.\n\nSo the client's own condition decides between tied ads: fund ad_98. That's a baseline deviation (baseline funds ad_97). Need to quote instruction: \"Placement approval requires the shipped creative to use first app order browsing wording and visual.\"\n\nNow what should we keep visible? ad_98: the woman looking at smartphone. \"what exactly should we keep visible\" — likely the phone / smartphone held in hand with the PUMA logo. Actually the object is the smartphone. The placement condition requires first app order browsing visual — the smartphone she's looking at, browsing. So keep visible the smartphone in hand and the Puma branding.\n\nNow the second question: \"Does moving the first-order cue earlier reduce low-intent installs?\" This is a proposed test / creative edit. We should propose an A/B test: moving the first-order cue earlier. Since these are static images (no video segments), there isn't a timeline. But the request mentions \"moving the first-order cue earlier\" — cue is in the copy first sentence? Actually the first-order cue is \"place your first app order\" at the end of ad_98's copy. Moving it earlier could mean bringing the first-order wording to the opening of the copy. And \"what exactly should we keep visible\" as creative edit.\n\nHmm. There are no video segments (se"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": {
+    "ad_id": "ad_97",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-early-access-1829335934289583.jpg",
+      "kind": "image",
+      "summary": "Two people wearing red and blue patterned athletic tracksuits pose in a warm-toned room with a wooden bench, a boombox and a shelf unit. A white Puma cat logo floats in the upper-left corner.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "red and blue patterned tracksuit jacket and pants worn by the seated man",
+        "count": 1
+       },
+       {
+        "name": "red sneakers with white soles worn by the seated man (pair)",
+        "count": 2
+       },
+       {
+        "name": "red plaid patterned long skirt",
+        "count": 1
+       },
+       {
+        "name": "blue and red cropped long-sleeve top worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "red and blue patterned pants worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "boombox on a wooden bench",
+        "count": 1
+       },
+       {
+        "name": "desk fan on a three-tier metal cart",
+        "count": 1
+       },
+       {
+        "name": "large red speaker cabinet the seated man is sitting on",
+        "count": 1
+       }
+      ],
+      "people": "two people: one standing against the wall looking forward, one seated on a red speaker cabinet looking at the camera",
+      "setting": "an indoor room with tan/yellow walls and concrete floor, styled with retro props",
+      "brand_elements": [
+       "white Puma leaping cat logo in the upper-left corner",
+       "green painted shapes on the left wall edge",
+       "red, blue and white colors throughout the clothing"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide, full-body shot; the two people fill the center and right, the bench with boombox sits left-of-center, the shelf cart is at the far right; the logo is top-left; framed pictures hang on the back wall above the figures",
+      "notable_details": [
+       "no on-screen text anywhere in the image",
+       "the standing person's top is cropped showing a bare midriff",
+       "framed wall art includes one poster with several faces and one with a face illustration",
+       "the seated person rests one arm on a knee and holds an object loosely in the other hand",
+       "the shelf cart has a yellow object on its top tier beside the fan",
+       "green abstract shapes are painted on the left wall edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2044",
+      "scope_id": "scope_1141",
+      "region": "Colorado",
+      "eligible": true,
+      "delivery_date": "2026-10-03",
+      "spend_usd": 513.18,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": {
+    "ad_id": "ad_98",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-exclusive-drops-1080446293931056.jpg",
+      "kind": "image",
+      "summary": "A woman in a black and white Puma tracksuit top leans on a white surface and looks at a smartphone held in her hand, against a purple-lit studio backdrop with a large Puma logo.",
+      "on_screen_text": [
+       "PUMA"
+      ],
+      "products": [
+       {
+        "name": "smartphone held in hand (screen not visible)",
+        "count": 1
+       },
+       {
+        "name": "black and white tracksuit jacket with small Puma cat logo on chest",
+        "count": 1
+       }
+      ],
+      "people": "one woman, leaning on a white ledge, looking down at a phone in her hand",
+      "setting": "bright studio set with purple and pink lighting",
+      "brand_elements": [
+       "Puma leaping cat logo in white at upper right",
+       "Puma cat logo on the jacket chest",
+       "black and white Puma apparel",
+       "purple brand backdrop colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, waist up; woman in the foreground left leaning on a white surface, dark frame with the white Puma cat logo upper right, large purple-lit panel behind her",
+      "notable_details": [
+       "phone screen faces away from the camera and is not visible",
+       "one large Puma logo floating in the top right",
+       "white ledge in the lower left foreground",
+       "purple floor and backdrop lighting"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2045",
+      "scope_id": "scope_1141",
+      "region": "Colorado",
+      "eligible": true,
+      "delivery_date": "2026-10-03",
+      "spend_usd": 513.18,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-16",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_1141",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current copy",
+       "Earlier first-order cue"
+      ],
+      "varied": [
+       "first-order cue position"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "image visual",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if moving the first-order cue to the opening lowers cost per fulfilled first app order and seven_day_uninstall_rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_98",
+      "element": "first-order cue in the copy",
+      "proposed_change": "Move the first-order cue to the opening, leading with 'Place your first app order' before the browse line.",
+      "reference": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+      "reason": "The first-order cue sits in the final clause; ad_98 runs at $4.50 per outcome and 7.02% uninstalls, so an earlier cue may cut low-intent installs.",
+      "source_id": "ad_98"
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "element": "image visual — smartphone",
+      "proposed_change": "Keep the smartphone she is browsing and the Puma logo visible in the shipped still.",
+      "reference": "The winning still shows a woman leaning on a white surface looking at a smartphone held in her hand against a purple Puma backdrop.",
+      "reason": "The placement review requires a first app order browsing visual; the phone is ad_98's browsing cue behind its 7.02% uninstall rate.",
+      "source_id": "ad_98"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_98",
+      "detail": "ad_98 copy reads 'Open the app to browse what’s available and place your first app order.' and shows a woman on a smartphone, matching the required first app order browsing wording and visual."
+     },
+     {
+      "source_id": "ad_97",
+      "detail": "ad_97 leads with early-access drops and shows two people posing with no phone, so it fails the placement's browsing wording and visual despite its $4.50 per outcome."
+     }
+    ],
+    "baseline_deviation": "The request says 'Placement approval requires the shipped creative to use first app order browsing wording and visual'; only ad_98 meets it, so the $130 moves from the tied ad_97 to ad_98.",
+    "rationale": "Fund ad_98 in Colorado at $130: $4.50 per fulfilled first app order and 7.02% uninstalls, within the 10% limit. Tied ad_97 fails the placement condition: only ad_98 uses first app order browsing wording and shows a shopper on a phone. Budget is fully allocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says 'Placement approval requires the shipped creative to use first app order browsing wording and visual'; only ad_98 meets it, so the $130 moves from the tied ad_97 to ad_98.",
+ "retrieved_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_157",
+  "delivery_2044",
+  "delivery_2045",
+  "outcome-report_4295",
+  "outcome-report_4297",
+  "scope_1141",
+  "scope_1142",
+  "secondary-report_2101",
+  "secondary-report_2102"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "first-order cue in the copy",
+    "proposed_change": "Move the first-order cue to the opening, leading with 'Place your first app order' before the browse line.",
+    "reference": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+    "reason": "The first-order cue sits in the final clause; ad_98 runs at $4.50 per outcome and 7.02% uninstalls, so an earlier cue may cut low-intent installs.",
+    "source_id": "ad_98"
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "element": "image visual — smartphone",
+    "proposed_change": "Keep the smartphone she is browsing and the Puma logo visible in the shipped still.",
+    "reference": "The winning still shows a woman leaning on a white surface looking at a smartphone held in her hand against a purple Puma backdrop.",
+    "reason": "The placement review requires a first app order browsing visual; the phone is ad_98's browsing cue behind its 7.02% uninstall rate.",
+    "source_id": "ad_98"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current copy",
+     "Earlier first-order cue"
+    ],
+    "varied": [
+     "first-order cue position"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "image visual",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if moving the first-order cue to the opening lowers cost per fulfilled first app order and seven_day_uninstall_rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_98",
+    "detail": "ad_98 copy reads 'Open the app to browse what’s available and place your first app order.' and shows a woman on a smartphone, matching the required first app order browsing wording and visual."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "ad_97 leads with early-access drops and shows two people posing with no phone, so it fails the placement's browsing wording and visual despite its $4.50 per outcome."
+   },
+   {
+    "source_id": "case_157",
+    "detail": "$130 budget with evidence cut off on Oct 16; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1141",
+    "detail": "Eligible Colorado placement (Instagram, instagram_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_2045",
+    "detail": "ad_98 delivery in Colorado on Oct 3: $513.18 spend, 28736 impressions."
+   },
+   {
+    "source_id": "outcome-report_4297",
+    "detail": "ad_98 in Colorado: 114 fulfilled_first_app_order_from_new_install from $513.18 spend (reported Oct 7)."
+   },
+   {
+    "source_id": "secondary-report_2102",
+    "detail": "ad_98 in Colorado: seven_day_uninstall_rate 24 of 342 (7.02%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4295",
+    "detail": "ad_97 in Colorado: 114 fulfilled_first_app_order_from_new_install from $513.18 spend (reported Oct 7)."
+   },
+   {
+    "source_id": "secondary-report_2101",
+    "detail": "ad_97 in Colorado: seven_day_uninstall_rate 24 of 324 (7.41%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_98 in Colorado at $130: $4.50 per fulfilled first app order and 7.02% uninstalls, within the 10% limit. Tied ad_97 fails the placement condition: only ad_98 uses first app order browsing wording and shows a shopper on a phone. Budget is fully allocated.",
+  "source": "agent"
+ }
+}

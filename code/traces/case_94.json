@@ -1,0 +1,227 @@
+{
+ "case_id": "case_94",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_94",
+  "delivery_1371",
+  "delivery_1373",
+  "outcome-report_2887",
+  "outcome-report_2891",
+  "scope_689",
+  "scope_690",
+  "scope_691",
+  "scope_692",
+  "secondary-report_1440",
+  "secondary-report_1442"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1008,
+    "prompt_tokens": 6246,
+    "total_tokens": 7254,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 638,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1894
+   },
+   "latency_s": 4.485,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request: \"Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters.\"\n\nNo mention of tests, no creative edit request? Let me check: The question asks about efficient qualified delivery. Budget $150. Decision deadline 2026-05-24. Objective cost_per_outcome.\n\nWe need to fund efficiently. Baseline funds ad_71 in scope_692 with $150. Both candidates fundable. ad_71 has $7.04 per outcome, cheaper than ad_72's $12.32. Budget is $150, so we can only fund one pair at cap $150. Baseline already funds ad_71 with $150. That's optimal.\n\n\"Explain which breakdown matters\" - we explain in rationale that region/placement (desktop web) ... hmm. Actually the eligible scopes: scope_690 (Parbhani desktop) and scope_692 (Nashik desktop). The breakdown that matters: region (Nashik vs Parbhani) — Nashik delivers cheaper. Or device breakdown (mobile eligible=0). Interesting: the mobile scopes (scope_689, scope_691) are ineligible; only desktop web scopes eligible. So the breakdown that matters is placement/device: desktop web eligible, mobile ineligible. But between eligible, Nashik has lower cost per outcome.\n\nWe don't need tools much. No completed comparisons, no get_ab_test. No creative request—the question doesn't ask for creative. Actually \"Explain which breakdown matters\" isn't a creative edit. No test proposal.\n\nShould I call get_limits? limit_records_by_cutoff is 0, so no. live_limit null.\n\nLet me just submit with baseline allocation. Budget $150, fund ad_71 scope_692 $150. unallocated 0.\n\nWait, could we split? Total budget $150 and each pair cap $150, scope caps $150 each. But the goal is most efficient. ad_71 at $7.04 is best; fund full $150. Baseline deviation: not needed since same as baseline.\n\nRationale 30-45 words.\n\nLet me submit. Allocations identical to baseline so no baseline_deviation needed.\n\nevidence_refs: need to add records relied on. The funded pair's scope, del"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_692",
+      "allocation_usd": 150.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2891",
+      "detail": "ad_71 in Nashik: 70 verified in-store purchases from $492.75, $7.04 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1442",
+      "detail": "ad_71 invalid campaign code rate 7.84% (60 of 765), inside the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_2887",
+      "detail": "ad_72 in Parbhani: 40 outcomes from $492.75, $12.32 per outcome, 75% costlier."
+     },
+     {
+      "source_id": "scope_692",
+      "detail": "Nashik desktop web scope eligible with a $150 cap."
+     },
+     {
+      "source_id": "scope_690",
+      "detail": "Parbhani desktop web scope eligible but the ad is $12.32 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_71 in Nashik at $150: $7.04 per verified in-store purchase and 7.84% invalid code rate, inside the 10% limit. The region/placement breakdown matters: only desktop web scopes qualify, and Nashik beats Parbhani's $12.32. Nothing else is supportable within the $150 budget."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_94",
+  "delivery_1371",
+  "delivery_1373",
+  "outcome-report_2887",
+  "outcome-report_2891",
+  "scope_689",
+  "scope_690",
+  "scope_691",
+  "scope_692",
+  "secondary-report_1440",
+  "secondary-report_1442"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_690"
+    },
+    "spend_usd": 492.75,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "spend_usd": 492.75,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2891",
+    "detail": "ad_71 in Nashik: 70 verified in-store purchases from $492.75, $7.04 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1442",
+    "detail": "ad_71 invalid campaign code rate 7.84% (60 of 765), inside the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2887",
+    "detail": "ad_72 in Parbhani: 40 outcomes from $492.75, $12.32 per outcome, 75% costlier."
+   },
+   {
+    "source_id": "scope_692",
+    "detail": "Nashik desktop web scope eligible with a $150 cap."
+   },
+   {
+    "source_id": "scope_690",
+    "detail": "Parbhani desktop web scope eligible but the ad is $12.32 per outcome."
+   },
+   {
+    "source_id": "case_94",
+    "detail": "$150 budget with evidence cut off on May 22; objective cost_per_outcome; invalid_campaign_code_rate must be <= 10%."
+   },
+   {
+    "source_id": "delivery_1373",
+    "detail": "ad_71 delivery in Nashik on Mar 8: $492.75 spend, 123024 impressions."
+   },
+   {
+    "source_id": "secondary-report_1440",
+    "detail": "ad_72 in Parbhani: invalid_campaign_code_rate 35 of 430 (8.14%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_71 in Nashik at $150: $7.04 per verified in-store purchase and 7.84% invalid code rate, inside the 10% limit. The region/placement breakdown matters: only desktop web scopes qualify, and Nashik beats Parbhani's $12.32. Nothing else is supportable within the $150 budget.",
+  "source": "agent"
+ }
+}

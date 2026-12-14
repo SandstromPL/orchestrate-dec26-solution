@@ -1,0 +1,278 @@
+{
+ "case_id": "case_139",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_85",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_139",
+  "delivery_901",
+  "delivery_902",
+  "outcome-report_1831",
+  "outcome-report_1832",
+  "scope_386",
+  "secondary-report_970",
+  "secondary-report_971"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 529,
+    "prompt_tokens": 6039,
+    "total_tokens": 6568,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 506,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1687
+   },
+   "latency_s": 2.707,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze the request.\n\nBudget $160. Only one fundable pair: ad_42, cap $80. ad_41 pending until 2026-03-28, after deadline 2026-03-27, so not fundable today.\n\nThe question: \"Can we commit the last $160 today?\" Require at least 9 confirmed outcomes before funding an unproven option. ad_41 is pending, not fundable.\n\nSo fund ad_42 at $80 (its cap). Remainder unallocated $80 because ad_41's primary pending until Mar 28, after deadline. Also \"require at least 9 confirmed outcomes before funding an unproven option\" — ad_41 has no confirmed outcomes, so not funded.\n\nBaseline already funds ad_42 at $80. So no deviation needed.\n\nWait, but request mentions \"Can we commit the last $160 today?\" Budget is 160. We can only support 80. So the answer: no, only $80 supportable today; ad_41 settles Mar 28 after deadline.\n\nDo we need any tools? No completed comparisons. The request doesn't ask for A/B test analysis or a new test... Let me re-read. \"The client needs retained Fold8 switcher orders and wants a plan before the booking deadline.\" No test requested. No creative edit requested. So comparisons [] and creative_recommendations [].\n\nBut let me check limits — there's a limit record. ad_42 live_limit ad-limit_85 max 80. That's reflected. Let me check get_limits to be safe, and the creative maybe. Actually the rules say read limit records whenever the request mentions terms, cap, etc. The request mentions cap implicitly? Let me call get_limits to check for contribution terms. Objective is cost_per_outcome, not net value, so contribution not needed. But let me check limits anyway briefly.\n\nAlso should I verify ad_41 pending? Already in candidates. \n\nLet me just call get_limits for completeness since caps matter.\n\nActually, funding follows baseline. Let me check limits to ensure no hidden condition forcing creative restriction. I'll call get_limits.\n\nLet me also consider whether the question \"commit the last $160\" changes anything. Budget is $160 total for this booking (separat"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 409,
+    "prompt_tokens": 6700,
+    "total_tokens": 7109,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 41,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 172
+   },
+   "latency_s": 1.652,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only ad_42 fundable. Fund $80. ad_41 pending until Mar 28, after Mar 27 deadline, and has no confirmed outcomes (<9), so not fundable.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-24",
+    "limits": [
+     {
+      "limit_id": "ad-limit_85",
+      "scope_id": "scope_386",
+      "ad_id": "ad_42",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-23",
+      "reported_on": "2026-03-23",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_386",
+      "allocation_usd": 80.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_85",
+      "detail": "Live approved ceiling of $80 caps ad_42's booking in scope_386."
+     },
+     {
+      "source_id": "outcome-report_1831",
+      "detail": "ad_42 has 11 confirmed retained Fold8 switcher orders at $6.62 each."
+     },
+     {
+      "source_id": "secondary-report_971",
+      "detail": "ad_42 eligible_fold8_return_rate is 7.41%, within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_1832",
+      "detail": "ad_41 primary result is pending until 2026-03-28, after the 2026-03-27 deadline."
+     }
+    ],
+    "rationale": "Fund ad_42 in California at its $80 cap: $6.62 per retained order (11 outcomes) and 7.41% return rate, inside the 10% limit. The other $80 cannot be committed: ad_41 has only a pending primary settling Mar 28, after the Mar 27 deadline, with no confirmed outcomes. Nothing else qualifies."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_85",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_139",
+  "delivery_901",
+  "delivery_902",
+  "outcome-report_1831",
+  "outcome-report_1832",
+  "scope_386",
+  "secondary-report_970",
+  "secondary-report_971"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "allocation_usd": 80.0
+   }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "spend_usd": 72.82,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "spend_usd": 72.82,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_85",
+    "detail": "Live approved ceiling of $80 caps ad_42's booking in scope_386."
+   },
+   {
+    "source_id": "outcome-report_1831",
+    "detail": "ad_42 has 11 confirmed retained Fold8 switcher orders at $6.62 each."
+   },
+   {
+    "source_id": "secondary-report_971",
+    "detail": "ad_42 eligible_fold8_return_rate is 7.41%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1832",
+    "detail": "ad_41 primary result is pending until 2026-03-28, after the 2026-03-27 deadline."
+   },
+   {
+    "source_id": "case_139",
+    "detail": "$160 budget with evidence cut off on Mar 24; objective cost_per_outcome; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_386",
+    "detail": "Eligible California placement (Instagram, instagram_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_902",
+    "detail": "ad_42 delivery in California on Mar 13: $72.82 spend, 7598 impressions."
+   },
+   {
+    "source_id": "secondary-report_970",
+    "detail": "ad_41 in California: eligible_fold8_return_rate 2 of 28 (7.14%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_42 in California at its $80 cap: $6.62 per retained order (11 outcomes) and 7.41% return rate, inside the 10% limit. The other $80 cannot be committed: ad_41 has only a pending primary settling Mar 28, after the Mar 27 deadline, with no confirmed outcomes. Nothing else qualifies.",
+  "source": "agent"
+ }
+}

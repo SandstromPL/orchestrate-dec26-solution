@@ -1,0 +1,1400 @@
+{
+ "case_id": "case_41",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_41",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "arm_01",
+  "arm_02",
+  "campaign_04",
+  "case_41",
+  "delivery_543",
+  "delivery_544",
+  "outcome-report_1142",
+  "outcome-report_1144",
+  "scope_140",
+  "scope_141",
+  "secondary-report_633",
+  "secondary-report_634"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 459,
+    "prompt_tokens": 6137,
+    "total_tokens": 6596,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 222,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1785
+   },
+   "latency_s": 2.05,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request asks: account team credits a single creative edit for improvement in confirmed free-gift claims. What can we claim and where could we repeat it?\n\nWe need to look at the A/B test ab-test_41 with arms arm_01, arm_02. Also creative of ad_147 vs ad_21 (same copy? ad_147 has added first line \"Find a participating Secret Santa poster to start your gift claim.\" while ad_21 is the baseline \"What if you could send...\"). Let me get the test and creatives.\n\nBudget 135, baseline funds ad_147 $135. That's likely the winner. Need to analyze test, propose new test, recommend creative edit.\n\nLet me fetch get_ab_test(\"ab-test_41\"), get_creative for ad_147, ad_21, maybe ad_18, ad_19, ad_22, ad_23. Also get_peer_ads? Request mentions \"where could we repeat it\" — maybe peer benchmark. Also get limits? No limit records. Let me fetch relevant."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 7619,
+    "prompt_tokens": 16742,
+    "total_tokens": 24361,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6749,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 10214
+   },
+   "latency_s": 32.986,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now understand. The test ab-test_41 compares ad_21 (control, original copy) vs ad_147 (treatment, added opening line). Varied element: opening line to the copy. But question: \"account team credits a single creative edit for improvement in confirmed free-gift claims. What can we claim and where could we repeat it?\"\n\nThe change is copy opening line, not creative video. Both arms share the same media asset. So the improvement (cost per outcome 8.64 -> 3.80, outcomes 77 -> 175) is from copy opening line, not video. Also the test isolates one element (opening copy line) with media/offer/audience/placement fixed. So we can claim a single copy edit, not a video edit.\n\nWait: \"creative edit\" might be interpreted as copy change. Yes the changed element is \"Added an opening line to the existing ad copy.\" So one element changed. We can claim it isolates the copy opening line.\n\nWhere could we repeat it? Scope_141 West Midlands is not eligible (eligible 0), so cannot fund. So only Greater London scope_140. Could repeat the opening line across other ads (ad_22, ad_23, etc.) but ad_23 in ineligible scope. However request asks where could we repeat it — perhaps propose a test in West Midlands? But scope_141 ineligible. Hmm. Cannot fund ineligible scope.\n\nFunding: budget 135, baseline funds ad_147 $135 in scope_140. That's the winner (cost per outcome 3.80). Keep baseline.\n\nBut is the request asking to fund one ad? The question seems analytical, but we must decide allocations. Baseline = ad_147 $135. Keep it.\n\nNeed propose a test? The request asks \"where could we repeat it?\" This asks to propose a test/design where to repeat the copy edit. Actually \"where could we repeat it\" = which placements/markets. Only eligible scope is Greater London. West Midlands is ineligible. So repeat within Greater London across other ads? Hmm.\n\nLet's think. Proposed test: test the winning opening line against the current ad in a new audience/placement? But only scope_140 eligible. Could propose testing t"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_41"
+   },
+   "result": {
+    "comparison_id": "ab-test_41",
+    "reported_on": "2026-12-02",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_543"
+      ],
+      "ad_id": "ad_21",
+      "scope_ids": [
+       "scope_140"
+      ],
+      "regions": [
+       "Greater London"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Adults near participating Secret Santa posters”. Cadbury ran this ad in Greater London on 2026-11-23.",
+      "changed_element": "This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-23.",
+      "spend_usd": 665.35,
+      "qualifying_outcomes": 77,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.64,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "rejected_eligible_area_claim_rate",
+       "unit": "percent",
+       "value": 7.27,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       56,
+       770
+      ],
+      "report_ids": [
+       "outcome-report_1142",
+       "secondary-report_633"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_544"
+      ],
+      "ad_id": "ad_147",
+      "scope_ids": [
+       "scope_140"
+      ],
+      "regions": [
+       "Greater London"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Adults near participating Secret Santa posters”. Cadbury ran this ad in Greater London on 2026-11-23.",
+      "changed_element": "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “Learn More”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-23.",
+      "spend_usd": 665.35,
+      "qualifying_outcomes": 175,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.8,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "rejected_eligible_area_claim_rate",
+       "unit": "percent",
+       "value": 6.86,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       49,
+       714
+      ],
+      "report_ids": [
+       "outcome-report_1144",
+       "secondary-report_634"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_147"
+   },
+   "result": {
+    "ad_id": "ad_147",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "Find a participating Secret Santa poster to start your gift claim.\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_544",
+      "scope_id": "scope_140",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-23",
+      "spend_usd": 665.35,
+      "video_starts": 6468,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": {
+    "ad_id": "ad_21",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_543",
+      "scope_id": "scope_140",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-23",
+      "spend_usd": 665.35,
+      "video_starts": 5054,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_18"
+   },
+   "result": {
+    "ad_id": "ad_18",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "Spot a Cadbury Secret Santa poster, scan the code, and check if you can send a free chocolate gift. Gifts are available while stocks last.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_19"
+   },
+   "result": {
+    "ad_id": "ad_19",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "Know someone who could use a little Christmas surprise? Send them a free Cadbury bar in secret through a participating poster, while gifts last.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_22"
+   },
+   "result": {
+    "ad_id": "ad_22",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video shows a purple Cadbury Secret Santa Postal Service kiosk with a Santa illustration on top. A man in a purple vest appears inside the kiosk holding signs that read 'Send a free gift secretly' and later 'Look out for posters where you live', smiling and turning. The video ends on a close-up of the kiosk's purple front panel bearing the Cadbury Secret Santa logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The kiosk open shot with the logo panel appears at 0.54 s and again from 14.25 s to the end.",
+       "A man first appears inside the kiosk at 2.25 s holding a sign reading 'Send a free gift secretly'.",
+       "The second sign 'Look out for posters where you live' first appears at 8.25 s.",
+       "Small legal text along the bottom states 'UK 18+. Ends 20/12/2024' and a maximum of 1 free 180g Cadbury Secret Santa bar gift per household.",
+       "No phone or app screen is shown in any frame; no spoken captions or sound labels are visible."
+      ],
+      "timeline": [
+       {
+        "t": 0.54,
+        "at": "00:00.5",
+        "shows": "A purple kiosk with a lit doorway; the header board reads 'Cadbury Secret Santa Postal Service' with a Santa illustration, and the large purple back panel shows the Cadbury Secret Santa logo. Small legal print runs along the bottom edge.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service",
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "UK 18+. Ends 20/12/2024. Daily nomination cap applies. Scan QR code. Max 1 free 180g Cadbury Secret Santa bar gift per household. Full terms and conditions for full T&Cs + privacy notice"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A man in a purple shirt and grey vest stands in the kiosk holding a purple square sign reading 'Send a free gift secretly'. Shelves with purple boxes and a Christmas tree are visible behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service",
+         "Send a free gift secretly"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.47,
+        "at": "00:04.5",
+        "shows": "The same man holds the 'Send a free gift secretly' sign facing the camera, standing in front of the stocked shelves and tree.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service",
+         "Send a free gift secretly"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The man turns to his right, lowering the sign out of view, showing his side profile inside the kiosk with the shelves and tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The man faces the camera holding a new purple sign reading 'Look out for posters where you live'.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service",
+         "Look out for posters where you live"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The man continues holding the 'Look out for posters where you live' sign, facing forward in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service",
+         "Look out for posters where you live"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "The man smiles, hands at his sides, with the sign no longer held up; shelves and Christmas tree fill the background.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The empty kiosk again, with the purple front panel showing the large Cadbury Secret Santa logo, string lights on the sides, and the header board above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service",
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "UK 18+. Ends 20/12/2024. Daily nomination cap applies. Scan QR code. Max 1 free 180g Cadbury Secret Santa bar gift per household. Full terms and conditions for full T&Cs + privacy notice"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final near-identical shot of the empty purple kiosk with the Cadbury Secret Santa logo on the front panel and lit edges.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "Postal Service",
+         "Cadbury",
+         "Secret",
+         "Santa",
+         "UK 18+. Ends 20/12/2024. Daily nomination cap applies. Scan QR code. Max 1 free 180g Cadbury Secret Santa bar gift per household. Full terms and conditions for full T&Cs + privacy notice"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": {
+    "ad_id": "ad_23",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "The video is a static purple card with falling white dot snow, a headline asking viewers to send a free gift secretly, and the Cadbury Secret Santa logo. A Santa face gradually slides in from the right between 0.6 s and 2.6 s and ends centered, holding a finger to his lips in a shushing gesture, with an instruction to search 'Cadbury Secret Santa'.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "No chocolate product is shown anywhere; only the Cadbury Secret Santa logo.",
+       "Santa illustration begins entering from the right at 2.6 s.",
+       "Santa reaches center and shushing pose by 6.25 s.",
+       "Legal disclaimer text at the bottom is very small but readable at t=0.58 s.",
+       "Call to action is 'Search Cadbury Secret Santa'.",
+       "Frames at t=0.58 and t=0.60 are nearly identical, differing only in dot positions."
+      ],
+      "timeline": [
+       {
+        "t": 0.58,
+        "at": "00:00.6",
+        "shows": "Purple background with white dots, dashed border, headline at top, Cadbury Secret Santa logo at bottom with search prompt and small legal text.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 0.6,
+        "at": "00:00.6",
+        "shows": "Same purple card with headline and logo; only the white dots shift slightly. No Santa yet.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.6,
+        "at": "00:02.6",
+        "shows": "Santa face with red hat and white beard entering from the right edge, partly cropped.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "Santa face further in from the right, still partly cropped, smile visible.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Santa face more visible on the right side, still partially off-frame.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Santa face centered above the logo, eyes closed, smiling, a red-gloved finger held up near his mouth (shushing).",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 7.0,
+        "at": "00:07",
+        "shows": "Same centered Santa with finger up, smiling, above the Cadbury Secret Santa logo.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Centered Santa face with red glove at mouth, purple background with white dots.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: same centered Santa with finger up, headline, logo, and legal text on purple card.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_545",
+      "scope_id": "scope_141",
+      "region": "West Midlands",
+      "eligible": false,
+      "delivery_date": "2026-11-23",
+      "spend_usd": 565.53,
+      "video_starts": 6440,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_147",
+      "scope_id": "scope_140",
+      "allocation_usd": 135.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_41",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "copy opening line"
+      ],
+      "held_fixed": [
+       "media asset",
+       "audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm"
+      ],
+      "finding": "The treatment added one opening line to the copy and held media, offer, CTA, audience and placement fixed. It cut cost per confirmed gift claim from $8.64 (77 claims on $665.35) to $3.80 (175 claims on $665.35), and rejected eligible-area claim rate moved from 7.27% to 6.86%, both inside the 8% limit. This single-element test supports crediting the copy opening, not a video change."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Opening-line copy",
+       "Current copy"
+      ],
+      "varied": [
+       "copy opening line"
+      ],
+      "held_fixed": [
+       "media asset",
+       "audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Repeat the opening line on the 15-second creative if it lowers cost per confirmed gift claim versus current copy and rejected eligible-area claims stay at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_22",
+      "element": "copy opening line",
+      "proposed_change": "Add the opening line 'Find a participating Secret Santa poster to start your gift claim.' above the existing body copy on the 15-second kiosk video.",
+      "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+      "reason": "The same added opening line cut cost per confirmed claim from $8.64 to $3.80 (175 versus 77 claims on $665.35), with rejected eligible-area claims at 6.86%, inside the 8% limit.",
+      "source_id": "ad_22"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_41",
+      "detail": "Treatment ad_147 cut cost per confirmed claim to $3.80 (175 claims) versus ad_21's $8.64 (77 claims) on $665.35 each, with reject rates of 6.86% and 7.27%."
+     },
+     {
+      "source_id": "ad_147",
+      "detail": "ad_147 adds the opening line 'Find a participating Secret Santa poster to start your gift claim.' on the shared 6-second kiosk video."
+     },
+     {
+      "source_id": "ad_21",
+      "detail": "ad_21 uses the same 6-second kiosk video with the earlier rhetorical opening line and no action-first line."
+     },
+     {
+      "source_id": "ad_22",
+      "detail": "ad_22 carries the same body copy on a 15-second kiosk video but lacks the winning opening line."
+     },
+     {
+      "source_id": "scope_141",
+      "detail": "scope_141 West Midlands is marked ineligible (eligible 0), so the line cannot be booked there today."
+     }
+    ],
+    "rationale": "Fund ad_147 at $135: $3.80 per confirmed claim (175 on $665.35) and 6.86% rejects, inside 8%. The test fixed media, audience and placement, so credit only the added copy line. West Midlands is ineligible; repeat the line on London's 15-second creative."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_41",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "arm_01",
+  "arm_02",
+  "campaign_04",
+  "case_41",
+  "delivery_543",
+  "delivery_544",
+  "delivery_545",
+  "outcome-report_1142",
+  "outcome-report_1144",
+  "scope_140",
+  "scope_141",
+  "secondary-report_633",
+  "secondary-report_634"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 175,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.86,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 7.27,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_22",
+    "element": "copy opening line",
+    "proposed_change": "Add the opening line 'Find a participating Secret Santa poster to start your gift claim.' above the existing body copy on the 15-second kiosk video.",
+    "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "reason": "The same added opening line cut cost per confirmed claim from $8.64 to $3.80 (175 versus 77 claims on $665.35), with rejected eligible-area claims at 6.86%, inside the 8% limit.",
+    "source_id": "ad_22"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_41",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "copy opening line"
+    ],
+    "held_fixed": [
+     "media asset",
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm"
+    ],
+    "finding": "The treatment added one opening line to the copy and held media, offer, CTA, audience and placement fixed. It cut cost per confirmed gift claim from $8.64 (77 claims on $665.35) to $3.80 (175 claims on $665.35), and rejected eligible-area claim rate moved from 7.27% to 6.86%, both inside the 8% limit. This single-element test supports crediting the copy opening, not a video change."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening-line copy",
+     "Current copy"
+    ],
+    "varied": [
+     "copy opening line"
+    ],
+    "held_fixed": [
+     "media asset",
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Repeat the opening line on the 15-second creative if it lowers cost per confirmed gift claim versus current copy and rejected eligible-area claims stay at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_41",
+    "detail": "Treatment ad_147 cut cost per confirmed claim to $3.80 (175 claims) versus ad_21's $8.64 (77 claims) on $665.35 each, with reject rates of 6.86% and 7.27%."
+   },
+   {
+    "source_id": "ad_147",
+    "detail": "ad_147 adds the opening line 'Find a participating Secret Santa poster to start your gift claim.' on the shared 6-second kiosk video."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "ad_21 uses the same 6-second kiosk video with the earlier rhetorical opening line and no action-first line."
+   },
+   {
+    "source_id": "ad_22",
+    "detail": "ad_22 carries the same body copy on a 15-second kiosk video but lacks the winning opening line."
+   },
+   {
+    "source_id": "scope_141",
+    "detail": "scope_141 West Midlands is marked ineligible (eligible 0), so the line cannot be booked there today."
+   },
+   {
+    "source_id": "case_41",
+    "detail": "$135 budget with evidence cut off on Dec 12; objective cost_per_outcome; rejected_eligible_area_claim_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_140",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_544",
+    "detail": "ad_147 delivery in Greater London on Nov 23: $665.35 spend, 54681 impressions."
+   },
+   {
+    "source_id": "outcome-report_1144",
+    "detail": "ad_147 in Greater London: 175 confirmed_eligible_gift_claim from $665.35 spend (reported Nov 26)."
+   },
+   {
+    "source_id": "secondary-report_634",
+    "detail": "ad_147 in Greater London: rejected_eligible_area_claim_rate 49 of 714 (6.86%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1142",
+    "detail": "ad_21 in Greater London: 77 confirmed_eligible_gift_claim from $665.35 spend (reported Nov 26)."
+   },
+   {
+    "source_id": "secondary-report_633",
+    "detail": "ad_21 in Greater London: rejected_eligible_area_claim_rate 56 of 770 (7.27%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_147 at $135: $3.80 per confirmed claim (175 on $665.35) and 6.86% rejects, inside 8%. The test fixed media, audience and placement, so credit only the added copy line. West Midlands is ineligible; repeat the line on London's 15-second creative.",
+  "source": "agent"
+ }
+}

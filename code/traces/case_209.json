@@ -1,0 +1,209 @@
+{
+ "case_id": "case_209",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_209",
+  "delivery_961",
+  "delivery_962",
+  "outcome-report_1966",
+  "outcome-report_1968",
+  "scope_425",
+  "scope_426",
+  "secondary-report_2506",
+  "secondary-report_2508"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 981,
+    "prompt_tokens": 6074,
+    "total_tokens": 7055,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 667,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1722
+   },
+   "latency_s": 4.269,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. The secondary metric is target_company_share_of_booked_demos >= 80%.\n\nad_54 fails secondary (77.5%). ad_55 passes (82.5%). So fund ad_55 at $130 (pair cap 130, scope cap 130). Budget 130. That matches baseline.\n\nLet me check the numbers: ad_54 primary 2.84, ad_55 primary 3.73. ad_54 is cheaper but fails secondary. So ad_55 is fundable.\n\nThe request mentions \"after checking whether the audited bookings reached the intended buyers\" - the secondary metric is the audit rate. So fund ad_55.\n\nIs there anything requiring creative recommendation? The request doesn't ask for creative edit. \"Reserve the ad that buys...\" No A/B test. completed_comparisons empty. So comparisons [].\n\nWait, but let me consider whether the question asks about creative. No. So creative_recommendations [].\n\nLet me verify: no test mentioned. No proposal. So comparisons [].\n\nThe question: \"The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings.\" These are definitions of the secondary metric. It's already computed: 82.5% for ad_55 (99/120). Good.\n\nSo allocation: ad_55, scope_425, $130.\n\nDo I need to fetch anything? Let me check limits - limit_records_by_cutoff is 0. live_limit null. Candidates' pair cap 130. No constraints on creative. Probably no need to call tools. But maybe check get_creative? Not needed since no creative claim. The request says \"Count one attended demo per eligible company\" - that's about the outcome definition.\n\nActually, should I double check the secondary counts [99, 120] = 82.5%. Yes matches. ad_54 [93,120]=77.5%.\n\nEverything is in the candidates. I can submit directly. Bas"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_425",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_2506",
+      "detail": "ad_54 audited rate 77.5% (93 of 120) falls below the 80% limit, so it is not fundable."
+     },
+     {
+      "source_id": "secondary-report_2508",
+      "detail": "ad_55 audited rate 82.5% (99 of 120) clears the 80% limit."
+     }
+    ],
+    "rationale": "Reserve the full $130 on ad_55 in the Northeast at $3.73 per attended demo (114 from $425.46), with audited bookings 82.5% within the 80% limit. Ad_54 is cheaper at $2.84 but fails the audit at 77.5%, so I hold it back. A higher audited rate on ad_54 would change the pick."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_209",
+  "delivery_961",
+  "delivery_962",
+  "outcome-report_1966",
+  "outcome-report_1968",
+  "scope_425",
+  "scope_426",
+  "secondary-report_2506",
+  "secondary-report_2508"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "unit": "percent",
+     "value": 77.5,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "unit": "percent",
+     "value": 82.5,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_2506",
+    "detail": "ad_54 audited rate 77.5% (93 of 120) falls below the 80% limit, so it is not fundable."
+   },
+   {
+    "source_id": "secondary-report_2508",
+    "detail": "ad_55 audited rate 82.5% (99 of 120) clears the 80% limit."
+   },
+   {
+    "source_id": "case_209",
+    "detail": "$130 budget with evidence cut off on Jan 15; objective cost_per_outcome; target_company_share_of_booked_demos must be >= 80%."
+   },
+   {
+    "source_id": "scope_425",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_962",
+    "detail": "ad_55 delivery in Northeast on Jan 3: $425.46 spend, 30080 impressions."
+   },
+   {
+    "source_id": "outcome-report_1968",
+    "detail": "ad_55 in Northeast: 114 attended_qualified_token_spend_demo from $425.46 spend (reported Jan 9)."
+   },
+   {
+    "source_id": "outcome-report_1966",
+    "detail": "ad_54 in Northeast: 150 attended_qualified_token_spend_demo from $425.46 spend (reported Jan 9)."
+   }
+  ],
+  "rationale": "Reserve the full $130 on ad_55 in the Northeast at $3.73 per attended demo (114 from $425.46), with audited bookings 82.5% within the 80% limit. Ad_54 is cheaper at $2.84 but fails the audit at 77.5%, so I hold it back. A higher audited rate on ad_54 would change the pick.",
+  "source": "agent"
+ }
+}

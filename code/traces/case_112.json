@@ -1,0 +1,612 @@
+{
+ "case_id": "case_112",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_112",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_112",
+  "delivery_640",
+  "delivery_641",
+  "outcome-report_1336",
+  "outcome-report_1338",
+  "scope_204",
+  "scope_205",
+  "secondary-report_734",
+  "secondary-report_735"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 395,
+    "prompt_tokens": 6518,
+    "total_tokens": 6913,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 273,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2166
+   },
+   "latency_s": 1.924,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The client says the account team credits \"a single creative edit\" for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it?\n\nSo there's a completed A/B test ab-test_112 with arms arm_01, arm_02. We need to analyze it. We need get_ab_test to see what changed, whether it isolates one element.\n\nWe also need to decide funding. Baseline funds ad_172 in scope_204 at $120. Budget $120, scope cap $120, pair cap $120.\n\nLet me get the A/B test, creative for the ads involved, limits, etc.\n\nLet me call get_ab_test and get_creative for ad_172 and ad_85, and get_limits.\n\nThe request asks: \"What can we claim and where could we repeat it?\" This is asking for analysis of the A/B test and possibly a new test/edit? \"where could we repeat it\" — perhaps propose testing in another scope? But scope_205 is ineligible (eligible 0). Hmm.\n\nActually the request also asks about creative edit — \"The account team credits a single creative edit for the improvement.\" We need to check if the test isolates a single element. Then creative_recommendations maybe.\n\nLet me fetch tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4309,
+    "prompt_tokens": 8554,
+    "total_tokens": 12863,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3505,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 1642
+   },
+   "latency_s": 18.389,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The A/B test changed TWO things: added an opening line to the copy AND changed CTA from \"Shop Now\" to \"Learn More\". So the test does NOT isolate one element. We cannot credit a single creative edit. We must say so.\n\nArm A (control ad_85): $7.71 per outcome, 112 outcomes from $863.12, secondary 9.09% within 10% limit.\nArm B (treatment ad_172): $3.85 per outcome, 224 outcomes, secondary 8.85% within limit.\n\nBoth settle. Improvement roughly halved cost per outcome.\n\nBut since two things changed simultaneously (opening line + CTA), we can't attribute to a single edit. \"What can we claim and where could we repeat it?\" \n\nSo finding: treatment lowered cost per outcome from $7.71 to $3.85, both within limit. But two elements changed at once — opening line and CTA — so a single edit can't be credited.\n\nNow \"where could we repeat it?\" The improvement occurred in Hyderabad scope_204. Other scope scope_205 (Pune) is ineligible. So we can't repeat there. Hmm, maybe the \"where\" is about proposing a new test that isolates the one element. The request asks \"where could we repeat it?\" Perhaps propose a test to isolate the element (opening line vs CTA) in Hyderabad.\n\nActually the request: \"The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it?\"\n\nWe should: analyze the test, conclude no single element can be credited because two changed. Then propose a clean test that varies only one element (the opening line) on the winning ad (ad_172), holding CTA fixed, to isolate. And a creative recommendation.\n\nBut wait — \"where could we repeat it\" might mean geographic scope. Only scope_204 is eligible. scope_205 is ineligible (eligible 0). So we cannot repeat in Pune. We can say only Hyderabad is eligible.\n\nLet me think about funding. Budget $120. Baseline funds ad_172 at $120 in scope_204. Objective cost_per_outcome lower is better. ad_172 is best at $3.85, fundable, secondary within limit"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_112"
+   },
+   "result": {
+    "comparison_id": "ab-test_112",
+    "reported_on": "2026-08-03",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_640"
+      ],
+      "ad_id": "ad_85",
+      "scope_ids": [
+       "scope_204"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “New Flipkart app shoppers checking PIN-code delivery”. Flipkart ran this ad in Hyderabad on 2026-07-25.",
+      "changed_element": "This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart control ran on Google display in Hyderabad on 2026-07-25.",
+      "spend_usd": 863.12,
+      "qualifying_outcomes": 112,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.71,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 9.09,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       55,
+       605
+      ],
+      "report_ids": [
+       "outcome-report_1336",
+       "secondary-report_734"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_641"
+      ],
+      "ad_id": "ad_172",
+      "scope_ids": [
+       "scope_204"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Arm B received a randomized share of “New Flipkart app shoppers checking PIN-code delivery”. Flipkart ran this ad in Hyderabad on 2026-07-25.",
+      "changed_element": "This is the Flipkart treatment in Hyderabad. The caption opens with “Check delivery for your PIN code before browsing the first-order offer.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart treatment ran on Google display in Hyderabad on 2026-07-25.",
+      "spend_usd": 863.12,
+      "qualifying_outcomes": 224,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.85,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 8.85,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       80,
+       904
+      ],
+      "report_ids": [
+       "outcome-report_1338",
+       "secondary-report_735"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-20",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_172"
+   },
+   "result": {
+    "ad_id": "ad_172",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "Check delivery for your PIN code before browsing the first-order offer.\nNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_641",
+      "scope_id": "scope_204",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-07-25",
+      "spend_usd": 863.12,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_640",
+      "scope_id": "scope_204",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-07-25",
+      "spend_usd": 863.12,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_172",
+      "scope_id": "scope_204",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_112",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line",
+       "cta"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "media asset",
+       "body copy",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "finding": "Treatment ad_172 delivered a first paid delivered eligible app order at $3.85 versus $7.71 for control ad_85 (224 vs 112 outcomes from $863.12 each), and both met the 10% delivery-failure limit at 8.85% and 9.09%. Both arms settled, so the improvement is real. But the test changed two things at once - it added an opening line and switched the CTA from Shop Now to Learn More - so no single creative edit can be credited."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_172 with opening line",
+       "ad_172 without opening line"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "cta",
+       "media asset",
+       "spend per arm"
+      ],
+      "decision_rule": "Repeat the opening line only if keeping it lowers cost per first paid delivered eligible app order and the delivery-failure rate stays at or below 10% once both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_172",
+      "element": "opening line",
+      "proposed_change": "Test the funded ad with this opening line removed and the Learn More CTA held fixed, against the current version, to isolate the opening line's effect.",
+      "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+      "reason": "The winning version cut cost per outcome to $3.85 from $7.71, but it changed the opening line and the CTA together, so the line alone is unproven.",
+      "source_id": "ad_172"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_112",
+      "detail": "Treatment cost $3.85 per outcome (224 outcomes) vs $7.71 (112) for control, but added an opening line and changed the CTA together."
+     },
+     {
+      "source_id": "ad_172",
+      "detail": "Treatment ad copy opens with the PIN-code line and uses the Learn More CTA; delivery failure 8.85% within 10%."
+     },
+     {
+      "source_id": "ad_85",
+      "detail": "Control ad copy has no opening line and uses Shop Now; delivery failure 9.09% within 10%."
+     },
+     {
+      "source_id": "scope_205",
+      "detail": "Pune scope is not eligible, so the edit cannot be repeated there today."
+     }
+    ],
+    "rationale": "Fund ad_172 at $120 in Hyderabad: $3.85 per first paid delivered eligible app order on 224 outcomes, delivery failure 8.85% inside 10%. Pune scope_205 is ineligible, and the lift mixes an opening line with a CTA switch, so a clean test must isolate the opening line before we repeat it."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_112",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_112",
+  "delivery_640",
+  "delivery_641",
+  "outcome-report_1336",
+  "outcome-report_1338",
+  "scope_204",
+  "scope_205",
+  "secondary-report_734",
+  "secondary-report_735"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_172",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_172",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "spend_usd": 863.12,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 8.85,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "spend_usd": 863.12,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_172",
+    "element": "opening line",
+    "proposed_change": "Test the funded ad with this opening line removed and the Learn More CTA held fixed, against the current version, to isolate the opening line's effect.",
+    "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+    "reason": "The winning version cut cost per outcome to $3.85 from $7.71, but it changed the opening line and the CTA together, so the line alone is unproven.",
+    "source_id": "ad_172"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_112",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "cta"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "media asset",
+     "body copy",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "finding": "Treatment ad_172 delivered a first paid delivered eligible app order at $3.85 versus $7.71 for control ad_85 (224 vs 112 outcomes from $863.12 each), and both met the 10% delivery-failure limit at 8.85% and 9.09%. Both arms settled, so the improvement is real. But the test changed two things at once - it added an opening line and switched the CTA from Shop Now to Learn More - so no single creative edit can be credited."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_172 with opening line",
+     "ad_172 without opening line"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "cta",
+     "media asset",
+     "spend per arm"
+    ],
+    "decision_rule": "Repeat the opening line only if keeping it lowers cost per first paid delivered eligible app order and the delivery-failure rate stays at or below 10% once both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_112",
+    "detail": "Treatment cost $3.85 per outcome (224 outcomes) vs $7.71 (112) for control, but added an opening line and changed the CTA together."
+   },
+   {
+    "source_id": "ad_172",
+    "detail": "Treatment ad copy opens with the PIN-code line and uses the Learn More CTA; delivery failure 8.85% within 10%."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Control ad copy has no opening line and uses Shop Now; delivery failure 9.09% within 10%."
+   },
+   {
+    "source_id": "scope_205",
+    "detail": "Pune scope is not eligible, so the edit cannot be repeated there today."
+   },
+   {
+    "source_id": "case_112",
+    "detail": "$120 budget with evidence cut off on Nov 20; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_204",
+    "detail": "Eligible Hyderabad placement (Google Ads, google_display); scope cap $120."
+   },
+   {
+    "source_id": "delivery_641",
+    "detail": "ad_172 delivery in Hyderabad on Jul 25: $863.12 spend, 135908 impressions."
+   },
+   {
+    "source_id": "outcome-report_1338",
+    "detail": "ad_172 in Hyderabad: 224 first_paid_delivered_eligible_app_order from $863.12 spend (reported Jul 30)."
+   },
+   {
+    "source_id": "secondary-report_735",
+    "detail": "ad_172 in Hyderabad: first_order_delivery_failure_rate 80 of 904 (8.85%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1336",
+    "detail": "ad_85 in Hyderabad: 112 first_paid_delivered_eligible_app_order from $863.12 spend (reported Jul 30)."
+   },
+   {
+    "source_id": "secondary-report_734",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 55 of 605 (9.09%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_172 at $120 in Hyderabad: $3.85 per first paid delivered eligible app order on 224 outcomes, delivery failure 8.85% inside 10%. Pune scope_205 is ineligible, and the lift mixes an opening line with a CTA switch, so a clean test must isolate the opening line before we repeat it.",
+  "source": "agent"
+ }
+}

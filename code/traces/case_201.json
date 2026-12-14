@@ -1,0 +1,353 @@
+{
+ "case_id": "case_201",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_208",
+  "ad-limit_209",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_201",
+  "delivery_1476",
+  "delivery_1477",
+  "delivery_1478",
+  "outcome-report_3105",
+  "outcome-report_3107",
+  "outcome-report_3109",
+  "scope_760",
+  "scope_761",
+  "secondary-report_1545",
+  "secondary-report_1546",
+  "secondary-report_1547"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1553,
+    "prompt_tokens": 6481,
+    "total_tokens": 8034,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1530,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2129
+   },
+   "latency_s": 6.706,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The client asks: \"Which version should we fund, where, and how much?\" Account note: use available room in each approved market where delivery-level results support it.\n\nBudget is $160. Scopes: scope_760 (California, $80 cap), scope_761 (Texas, $35 cap). Note there's a conflict: brief says total budget $620 but request says budget_usd 160. Use the request's budget 160.\n\nCandidates:\n- ad_41 in scope_760: spend 1242.56, 224 outcomes, $5.55/outcome, secondary 7.06% confirmed, meets limit. pair_cap 80.\n- ad_42 in scope_760: 128 outcomes, $9.71/outcome, secondary 6.25%, meets limit. pair_cap 80.\n- ad_42 in scope_761: 80 outcomes, $16.50/outcome, secondary 7.25%, meets limit. pair_cap 35.\n\nBaseline: ad_41 scope_760 $80, ad_42 scope_761 $35, unallocated $45.\n\nBut account note: \"Use the available room in each approved market where the delivery-level results support it.\" So scope_760 has cap $80 shared by ad_41 and ad_42. We want to fill each market's scope cap. Scope_760 cap $80, scope_761 cap $35. Budget $160.\n\nWait — scope_760 max_spend $80, scope_761 max_spend $35. So total room = 80+35 = 115. Budget is 160, so we can't even fill budget. But baseline only allocates $80 + $35 = 115 and unallocated $45 (160-115).\n\nHmm but the question asks which version to fund, where and how much. The baseline funds ad_41 in scope_760 ($80) and ad_42 in scope_761 ($35). But that leaves ad_42 in scope_760 unfunded. Should we fund it?\n\nThe scope cap is shared by all ads in that scope. scope_760 cap = $80. If ad_41 takes $80, nothing left for ad_42 in scope_760. So within scope_760 we can't fund both fully.\n\nThe objective is cost_per_outcome (lower better). ad_41 has $5.55, ad_42 has $9.71 in scope_760. So ad_41 is better. Fund ad_41 for the full $80 in scope_760.\n\nFor scope_761, only ad_42 available, fund $35.\n\nBut the \"account note\" says use available room in each approved market where delivery-level results support it. Both markets support. So baseline seems corre"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 937,
+    "prompt_tokens": 8272,
+    "total_tokens": 9209,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 538,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7936,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7936,
+    "prompt_cache_miss_tokens": 336
+   },
+   "latency_s": 3.539,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No special contribution terms. So compute_value not needed (outcome_value_usd null, no contribution from question/limits).\n\nNow the baseline is correct. Let me think about whether I should fund ad_42 in scope_760 as well. Scope cap $80 shared. ad_41 uses $80, so no room. Fine.\n\nActually wait — could I allocate across both ads sharing $80? The objective lower cost per outcome. Fund the best: ad_41 uses full cap effectively. Allocating to ad_42 in scope_760 would only make sense if ad_41 couldn't absorb it. But scope cap is $80 total; ad_41 at $80 is fine.\n\nSo allocations:\n- ad_41, scope_760, $80\n- ad_42, scope_761, $35\n\nunallocated $45.\n\nNow evidence_refs: I need source_ids. The candidates reference outcome-report_3105, secondary-report_1545 (ad_41 scope_760); outcome-report_3109, secondary-report_1547 (ad_42 scope_761). The scope/live limits auto-added. Add limits? ad-limit_208 and ad-limit_209 used. Actually code auto-adds funded pairs' scopes, deliveries, live limits. I can add limit records and the reports I relied on.\n\nLet me add:\n- outcome-report_3105: ad_41 cost $5.55 per outcome (224 from $1,242.56).\n- secondary-report_1545: ad_41 return rate 7.06%.\n- outcome-report_3109: ad_42 Texas $16.50 per outcome (80 from $1,320.16).\n- secondary-report_1547: ad_42 Texas return 7.25%.\n\nAlso maybe ad_42 scope_760 excluded: outcome-report_3107, but that's not funded. Could mention in rationale. I'll add the pair I didn't fund? Not necessary. Anyway.\n\nRationale 30-45 words.\n\nLet me write rationale: \"Fund ad_41 in California at $80: $5.55 per retained order (224 from $1,242.56) and 7.06% returns, cheapest and inside the 10% limit. Fund ad_42 in Texas at $35: $16.50 per order, 7.25% returns. $45 stays unallocated because both market caps are full.\"\n\nThat's about 45 words. Good.\n\nBaseline deviation: none, so omit.\n\ncomparisons [] and creative_recommendations [].\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-25",
+    "limits": [
+     {
+      "limit_id": "ad-limit_208",
+      "scope_id": "scope_760",
+      "ad_id": "ad_41",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-24",
+      "reported_on": "2026-03-24",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_209",
+      "scope_id": "scope_760",
+      "ad_id": "ad_42",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-24",
+      "reported_on": "2026-03-24",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_760",
+      "allocation_usd": 80.0
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_761",
+      "allocation_usd": 35.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3105",
+      "detail": "ad_41 in California: $5.55 per retained order, 224 outcomes from $1,242.56."
+     },
+     {
+      "source_id": "secondary-report_1545",
+      "detail": "ad_41 California return rate 7.06%, inside the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_3109",
+      "detail": "ad_42 in Texas: $16.50 per retained order, 80 outcomes from $1,320.16."
+     },
+     {
+      "source_id": "secondary-report_1547",
+      "detail": "ad_42 Texas return rate 7.25%, inside the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_208",
+      "detail": "ad_41 placement approval caps California spend at $80."
+     }
+    ],
+    "rationale": "Fund ad_41 in California at $80: $5.55 per retained order (224 from $1,242.56) and 7.06% returns, the cheapest version and inside the 10% limit. Fund ad_42 in Texas at $35: $16.50 per order, 7.25% returns. $45 stays unallocated because both approved market caps are full."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_208",
+  "ad-limit_209",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_201",
+  "delivery_1476",
+  "delivery_1477",
+  "delivery_1478",
+  "outcome-report_3105",
+  "outcome-report_3107",
+  "outcome-report_3109",
+  "scope_760",
+  "scope_761",
+  "secondary-report_1545",
+  "secondary-report_1546",
+  "secondary-report_1547"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 45.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "spend_usd": 1320.16,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 16.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3105",
+    "detail": "ad_41 in California: $5.55 per retained order, 224 outcomes from $1,242.56."
+   },
+   {
+    "source_id": "secondary-report_1545",
+    "detail": "ad_41 California return rate 7.06%, inside the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3109",
+    "detail": "ad_42 in Texas: $16.50 per retained order, 80 outcomes from $1,320.16."
+   },
+   {
+    "source_id": "secondary-report_1547",
+    "detail": "ad_42 Texas return rate 7.25%, inside the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_208",
+    "detail": "ad_41 placement approval caps California spend at $80."
+   },
+   {
+    "source_id": "case_201",
+    "detail": "$160 budget with evidence cut off on Mar 25; objective cost_per_outcome; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_760",
+    "detail": "Eligible California placement (Instagram, instagram_feed); scope cap $80."
+   },
+   {
+    "source_id": "delivery_1476",
+    "detail": "ad_41 delivery in California on Mar 11: $1,242.56 spend, 82882 impressions."
+   },
+   {
+    "source_id": "scope_761",
+    "detail": "Eligible Texas placement (Instagram, instagram_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1478",
+    "detail": "ad_42 delivery in Texas on Mar 11: $1,320.16 spend, 89092 impressions."
+   },
+   {
+    "source_id": "outcome-report_3107",
+    "detail": "ad_42 in California: 128 retained_eligible_fold8_switcher_order from $1,242.56 spend (reported Mar 19)."
+   },
+   {
+    "source_id": "secondary-report_1546",
+    "detail": "ad_42 in California: eligible_fold8_return_rate 64 of 1024 (6.25%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_41 in California at $80: $5.55 per retained order (224 from $1,242.56) and 7.06% returns, the cheapest version and inside the 10% limit. Fund ad_42 in Texas at $35: $16.50 per order, 7.25% returns. $45 stays unallocated because both approved market caps are full.",
+  "source": "agent"
+ }
+}

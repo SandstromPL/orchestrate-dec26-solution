@@ -1,0 +1,1283 @@
+{
+ "case_id": "case_592",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_52",
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_592",
+  "delivery_792",
+  "delivery_793",
+  "delivery_794",
+  "outcome-report_1583",
+  "outcome-report_1585",
+  "outcome-report_1587",
+  "scope_315",
+  "scope_316",
+  "secondary-report_861",
+  "secondary-report_862",
+  "secondary-report_863"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 576,
+    "prompt_tokens": 6403,
+    "total_tokens": 6979,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 442,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2051
+   },
+   "latency_s": 2.975,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_peer_ads"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. Client wants: recommend an A/B test of a clearer booking cue. Fund approved rollout placements in Greater London and West Midlands up to applicable caps using mature evidence. Assess a separate test slot in Greater London using balance after rollout allocations. Test needs at least $28 media per arm.\n\nBudget is 204 USD (case budget), while brief says total 810 but testing allowance up to 420. We use the case budget 204.\n\nBaseline: ad_75 scope_315 $69, ad_76 scope_316 $78 = 147. Unallocated 57.\n\nRollout allocations: fund ad_75 ($69) and ad_76 in West Midlands ($78). That's baseline. Then balance = 204 - 147 = 57.\n\nTest slot in Greater London: needs at least $28 per arm, two arms = $56 plus fees. Assess with plan_test. Need per_arm_cost, arms=2, rollout_allocated_usd=147, one_time_fees.\n\nLet me get creative on relevant ads, limits, and completed comparisons (none). The request asks to recommend an A/B test of a \"clearer booking cue\". Creative recommendation needed. Which ad? ad_76 has \"Book Now\" CTA. ad_75 has \"Learn More\". The winner in West Midlands is ad_76 (Book Now) actually lower cost? ad_75 is London at 4.52, ad_76 WM at 6.50. Hmm.\n\n\"clearer booking cue\" — we want creative edit. Base on ad we keep funding: ad_75 or ad_76. The request wants a clearer booking cue. Let's look at creatives.\n\nLet me call tools: get_creative for ad_75, ad_76, ad_80, ad_168, ad_169, ad_79 maybe. get_limits. get_peer_ads maybe peers (ad_77, ad_78) since request mentions? Not explicitly, but \"another brand\" no. Peer ads linked. Could be useful benchmark. Let's check creatives and limits.\n\nLet me fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1910,
+    "prompt_tokens": 11531,
+    "total_tokens": 13441,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1712,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 4619
+   },
+   "latency_s": 9.021,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "No completed comparisons. Let me check ad_168, ad_169, ad_79 perhaps for the clearer booking cue test. Actually the request: \"Recommend an A/B test of a clearer booking cue.\" and \"Assess a separate test slot in Greater London using the balance after those rollout allocations.\"\n\nSo rollout: ad_75 scope_315 $69, ad_76 scope_316 $78 = $147. Balance = 204-147 = 57. Wait, but case budget is 204. Brief says total budget 810, testing allowance 420. But the request says budget 204. Use 204.\n\nThe test slot needs at least $28 media per arm = $56 for two arms. Balance $57, so plus fees may not fit. Need plan_test with per_arm=28, arms=2, rollout_allocated=147, fees. What fees? Unknown. Let me consider plan_test with one_time_fees maybe 0. If fees >1, doesn't fit. Let me call plan_test to see. But I need to specify rollout allocation. Could use rollout 147 and per_arm 28, arms 2. Estimated cost = 56 + fees. Available = 204-147 = 57. So fits only if fees <=1.\n\nHmm, but maybe I should consider that the request says \"Use the mature evidence to fund the approved rollout placements ... up to their applicable caps.\" ad_75 cap in London is ad-limit_52 = $69. ad_76 WM cap = 78. So rollout = 147. Balance 57.\n\nTest slot in Greater London. But scope_315 cap is 103, shared by all ads. ad_75 already allocates 69, ad_76 London fails. Remaining scope capacity = 103-69 = 34. Hmm! The test slot in Greater London — would the test be a new ad in scope_315? The test arms need $28 each = $56 total. But scope_315 has only $34 room under cap after ad_75's $69? Wait, scope cap 103 shared. ad_75 $69 leaves $34. A test in Greater London scope_315 needs $56, exceeding remaining scope cap of $34.\n\nBut the test cost \"is not part of the allocation and does not reduce unallocated_budget_usd.\" However plan_test checks fit against \"money left after your rollout.\" The scope cap concern? Hmm, test is separate; plan_test doesn't know scope caps. The request says \"Assess a separate test slot in Greater London usin"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 1043,
+    "prompt_tokens": 14646,
+    "total_tokens": 15689,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 858,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 13440,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 13440,
+    "prompt_cache_miss_tokens": 1206
+   },
+   "latency_s": 13.534,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "Test fits budget: $56 vs $57. Good.\n\nNow fits_deadline. Request gives decision deadline 2026-04-26, \"before the next dealer appointment release.\" Need run_days, settle_days. But we don't know. The question says \"whether the budget and any stated review date support it.\" A stated review date: decision deadline Apr 26. Let me test whether with some run/settle it fits. But I need to pick. Perhaps I should just use plan_test with start_date 2026-04-22, run_days 2, settle_days 2, result_needed_by 2026-04-26. That gives settle date Apr 26 maybe fits. But do I have evidence for run/settle durations? Not really. Hmm.\n\nActually the tool computes whether result settles in time. The \"stated review date\" might be the decision deadline 2026-04-26. But the test has both arms and settle. Realistically a 3-day no-show window plus run time won't settle by Apr 26. \n\nLet me think about what's expected. The request: \"Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it.\"\n\nSo I need to report total budget supports it ($56 ≤ $57) and whether review date supports it. The \"stated review date\" is decision_deadline 2026-04-26. If we need results settled by then, test likely can't. But we don't know run_days/settle_days. Maybe there's a limit reason with review date? Only two limit records, none about review date.\n\nActually the secondary metric window is dealer_no_show_rate; peer's no-show uses 3-day window. So settle might require 3 days after run. Start Apr 22, run 1 day (Apr 22-23), settle 3 days -> Apr 26. Borderline fits. Hmm.\n\nLet me just call plan_test with start 2026-04-22, run_days 2, settle_days 2, result_needed_by 2026-04-26. That would settle Apr 26 = fits. But is that defensible? I'd rather be honest: without stated run/settle, I can present the budget fits and not"
+  },
+  {
+   "turn": 4,
+   "usage": {
+    "completion_tokens": 2072,
+    "prompt_tokens": 15787,
+    "total_tokens": 17859,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1409,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 15616,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 15616,
+    "prompt_cache_miss_tokens": 171
+   },
+   "latency_s": 9.923,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "So fits_budget true, fits_deadline false (settles Apr 28, after Apr 26).\n\nNow finalize allocations: ad_75 scope_315 $69, ad_76 scope_316 $78. Unallocated = 204-147 = 57 (test cost not deducted).\n\nBaseline deviation: my allocations equal baseline (69 and 78). So no deviation needed. Good.\n\nNow completed comparisons: none. So no analyzed entries. Proposed test entry: status proposed, comparison_id null, arms two short names e.g. [\"Current Learn More ad\", \"Clearer booking cue ad\"] — short names. varied: [\"booking cue\"] or [\"CTA and copy cue\"]. held_fixed: [\"image\",\"audience\",\"placement\",\"spend per arm\"]. decision_rule one sentence.\n\nEstimated cost 56, available 57, fits_budget true, fits_deadline false.\n\nCreative recommendation: ad_75, element \"booking cue / call to action\", proposed change to lead with a clear \"Book your test drive\" cue and Book Now CTA, reference the current copy line verbatim: \"Get a closer look at the van before you book a test drive.\" source_id ad_75. reason with number: ad_75 is the funded London ad at $4.52 per test drive and 16% no-show; a clearer booking cue could convert the same attention into booked drives. Hmm reason should have a number. Could reference ad_76 \"Book Now\" achieved 3.47 per outcome in London (30 from $104) but failed no-show 20.69%. Actually the clearer booking cue (Book Now) in London produced lower cost per outcome 3.47 but higher no-show. Interesting nuance: clearer booking cue may increase bookings but also no-shows. So the test should watch no-show.\n\nFor reason: \"The current line buries booking behind 'Get a closer look'; ad_76's direct 'Book Now' cut cost per outcome to $3.47 in London, so a clearer cue is worth testing while holding no-shows at or below 18%.\" That references ad_76.\n\nBut creative_recommendation should be based on ad we keep funding (ad_75). Proposed change to ad_75's cue. Good.\n\nElement: \"call to action and booking copy\". I'll name \"booking cue\". reference quote exact current line: \"Get a closer look a"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-04-22",
+    "limits": [
+     {
+      "limit_id": "ad-limit_51",
+      "scope_id": "scope_315",
+      "ad_id": "ad_75",
+      "max_spend_usd": 95.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-17",
+      "reported_on": "2026-04-17",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_52",
+      "scope_id": "scope_315",
+      "ad_id": "ad_75",
+      "max_spend_usd": 69.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-21",
+      "reported_on": "2026-04-21",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": {
+    "ad_id": "ad_75",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "kind": "image",
+      "summary": "A studio-style image of a white Renault Kangoo van shown against a plain light grey gradient background, with the model name in text at the top left and a large logo at the bottom right.",
+      "on_screen_text": [
+       "RENAULT",
+       "KANGOO VAN",
+       "KANGOO VAN"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain studio-style gradient background, light grey",
+      "brand_elements": [
+       "RENAULT wordmark",
+       "Renault diamond logo on the grille",
+       "large white Renault diamond logo bottom right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up three-quarter front view of the van centred in the frame; headline text 'RENAULT KANGOO VAN' sits top left; large logo at lower right; plain gradient backdrop behind and below the vehicle.",
+      "notable_details": [
+       "single van shown",
+       "front license plate area reads KANGOO VAN",
+       "black lower bumper and wheel arch trim",
+       "roof antenna visible",
+       "large outlined diamond logo at bottom right"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_792",
+      "scope_id": "scope_315",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-04-11",
+      "spend_usd": 104.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": {
+    "ad_id": "ad_76",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+    "cta": "Book Now",
+    "media": [
+     {
+      "path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+      "kind": "image",
+      "summary": "A white Renault Kangoo E-Tech Electric van is parked on a paved surface in front of a blue building and a green wall, with the Renault diamond logo shown below the vehicle against a dark foreground.",
+      "on_screen_text": [
+       "RENAULT KANGOO",
+       "E-TECH ELECTRIC"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo E-Tech Electric van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "outdoors on a paved driveway or lot beside a blue-clad building and a green wall, clear sky above",
+      "brand_elements": [
+       "RENAULT wordmark in the headline",
+       "Renault diamond logo in white",
+       "Renault nameplate on the van's front"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "The van is shown from a front three-quarter angle in the middle of the frame. Headline text sits upper-left over the sky. A large white Renault diamond logo sits lower-right over a dark foreground. Buildings are behind the van.",
+      "notable_details": [
+       "one van shown",
+       "large white Renault diamond logo on dark background",
+       "blue building with a striped awning on the right",
+       "plain green wall on the left",
+       "low camera angle looking slightly up at the van"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_794",
+      "scope_id": "scope_315",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-04-11",
+      "spend_usd": 104.0,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_793",
+      "scope_id": "scope_316",
+      "region": "West Midlands",
+      "eligible": true,
+      "delivery_date": "2026-04-11",
+      "spend_usd": 104.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_80"
+   },
+   "result": {
+    "ad_id": "ad_80",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "book a test drive at a retailer near you Renault Kangoo E-Tech electric",
+    "cta": "Book Now",
+    "media": [
+     {
+      "path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+      "kind": "image",
+      "summary": "A white Renault Kangoo E-Tech Electric van is parked on a paved surface in front of a blue building and a green wall, with the Renault diamond logo shown below the vehicle against a dark foreground.",
+      "on_screen_text": [
+       "RENAULT KANGOO",
+       "E-TECH ELECTRIC"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo E-Tech Electric van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "outdoors on a paved driveway or lot beside a blue-clad building and a green wall, clear sky above",
+      "brand_elements": [
+       "RENAULT wordmark in the headline",
+       "Renault diamond logo in white",
+       "Renault nameplate on the van's front"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "The van is shown from a front three-quarter angle in the middle of the frame. Headline text sits upper-left over the sky. A large white Renault diamond logo sits lower-right over a dark foreground. Buildings are behind the van.",
+      "notable_details": [
+       "one van shown",
+       "large white Renault diamond logo on dark background",
+       "blue building with a striped awning on the right",
+       "plain green wall on the left",
+       "low camera angle looking slightly up at the van"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_77",
+      "brand": "Ford Pro UK",
+      "ad_copy": "Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.",
+      "cta": "Book Now",
+      "media": [
+       {
+        "path": "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+        "kind": "image",
+        "summary": "A vertical Ford ad showing an orange Ranger plug-in hybrid pickup parked on a wet road in a mountainous landscape, with large blue text inviting a 72-hour test drive below.",
+        "on_screen_text": [
+         "2026",
+         "Pickup of the Year",
+         "4x4 Magazine",
+         "WHAT CAR?",
+         "VAN OF THE YEAR",
+         "2026",
+         "Ford Ranger",
+         "DO MORE. BOOK",
+         "A 72HR TEST DRIVE.",
+         "FORD RANGER®",
+         "PLUG-IN HYBRID",
+         "Colour coded door handles not UK specification.",
+         "READY SET Ford"
+        ],
+        "products": [
+         {
+          "name": "orange Ford Ranger pickup truck",
+          "count": 1
+         }
+        ],
+        "people": "none",
+        "setting": "A wet, reflective road or paved area in front of green mountains under a cloudy sky",
+        "brand_elements": [
+         "Ford (logo and wordmark)",
+         "Ford Ranger nameplate",
+         "What Car? award badge",
+         "4x4 Magazine award badge",
+         "Ford blue used in the headline text"
+        ],
+        "call_to_action": "DO MORE. BOOK A 72HR TEST DRIVE.",
+        "offer_or_price": null,
+        "composition": "The truck sits in the upper-middle of the frame on the wet road with mountains behind. Large blue headline text fills the middle band, and the Ford Ranger plug-in hybrid descriptor and Ford logo sit at the bottom on a black background.",
+        "notable_details": [
+         "the truck is orange with black wheels and black trim",
+         "the wet ground shows a reflection of the truck",
+         "two award badges appear on the left side of the image",
+         "small disclaimer text sits under 'PLUG-IN HYBRID'",
+         "'READY SET Ford' lockup appears at the bottom right"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_730",
+         "scope_id": "scope_267",
+         "delivery_date": "2026-04-16",
+         "impressions": 47616,
+         "clicks": 1010,
+         "interactions": 1460,
+         "video_starts": null,
+         "spend_usd": 516.1,
+         "ad_id": "ad_77"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_267",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "Greater London",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1062",
+          "event": "attended_ranger_test_drive",
+          "stage": "outcome",
+          "count": 50,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "An eligible buyer attended a booked Ranger test drive."
+         },
+         {
+          "report_id": "outcome-report_1061",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 360,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_592",
+          "metric": "test_drive_no_show_rate",
+          "numerator": 40,
+          "denominator": 210,
+          "window_days": 3,
+          "reported_on": "2026-04-20",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_731",
+         "scope_id": "scope_268",
+         "delivery_date": "2026-04-15",
+         "impressions": 34794,
+         "clicks": 830,
+         "interactions": 1145,
+         "video_starts": null,
+         "spend_usd": 441.55,
+         "ad_id": "ad_77"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_268",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "West Midlands",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1064",
+          "event": "attended_ranger_test_drive",
+          "stage": "outcome",
+          "count": 30,
+          "reported_on": "2026-04-18",
+          "settles_on": null,
+          "measurement_definition": "An eligible buyer attended a booked Ranger test drive."
+         },
+         {
+          "report_id": "outcome-report_1063",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 210,
+          "reported_on": "2026-04-18",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_593",
+          "metric": "test_drive_no_show_rate",
+          "numerator": 0,
+          "denominator": 105,
+          "window_days": 3,
+          "reported_on": "2026-04-19",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_78",
+      "brand": "Ford Pro UK",
+      "ad_copy": "The E-Transit Custom is the ultimate electrified workhorse. Eligible for the £5,000 Gov Plug-in Van Grant. Find out more today",
+      "cta": "Learn More",
+      "media": [
+       {
+        "path": "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+        "kind": "image",
+        "summary": "The image shows a white Ford van with its rear doors open at dusk, with two people loading or unloading boxes. Below the photo is a black text panel with a large blue headline and Ford branding.",
+        "on_screen_text": [
+         "CLOCK IN, FULLY CHARGED",
+         "Discover more today",
+         "ALL-ELECTRIC FORD E-TRANSIT® CUSTOM™",
+         "READY SET Ford"
+        ],
+        "products": [
+         {
+          "name": "white all-electric Ford E-Transit Custom van",
+          "count": 1
+         },
+         {
+          "name": "boxes in the van cargo area",
+          "count": "unclear"
+         }
+        ],
+        "people": "2 people standing at the back of the van, handing a box to each other",
+        "setting": "a city street at dusk, beside a building, with the van parked at the curb",
+        "brand_elements": [
+         "Ford oval logo in 'READY SET Ford'",
+         "Ford wordmark in 'READY SET Ford'",
+         "Ford logo on the van rear"
+        ],
+        "call_to_action": "Discover more today",
+        "offer_or_price": null,
+        "composition": "photo in the top about two-thirds of the image with text on a black panel below; the van's open rear doors and the two people are centered; the headline is large blue text at the top of the dark panel, with smaller white text below",
+        "notable_details": [
+         "rear doors of the van are open",
+         "two people handling a box",
+         "red tail light is on",
+         "headline is in large blue uppercase letters"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_732",
+         "scope_id": "scope_269",
+         "delivery_date": "2026-04-13",
+         "impressions": 8709,
+         "clicks": 102,
+         "interactions": 154,
+         "video_starts": null,
+         "spend_usd": 77.0,
+         "ad_id": "ad_78"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_269",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "Greater London",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1065",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 59,
+          "reported_on": "2026-04-16",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1066",
+          "event": "qualified_e_transit_enquiry",
+          "stage": "outcome",
+          "count": 6,
+          "reported_on": "2026-04-16",
+          "settles_on": null,
+          "measurement_definition": "A company submitted an eligible E-Transit quote enquiry."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_594",
+          "metric": "invalid_enquiry_rate",
+          "numerator": 4,
+          "denominator": 21,
+          "window_days": 3,
+          "reported_on": "2026-04-17",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_733",
+         "scope_id": "scope_270",
+         "delivery_date": "2026-04-16",
+         "impressions": 38112,
+         "clicks": 1024,
+         "interactions": 1472,
+         "video_starts": null,
+         "spend_usd": 566.08,
+         "ad_id": "ad_78"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_270",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "West Midlands",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1067",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 376,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1068",
+          "event": "qualified_e_transit_enquiry",
+          "stage": "outcome",
+          "count": 144,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "A company submitted an eligible E-Transit quote enquiry."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_595",
+          "metric": "invalid_enquiry_rate",
+          "numerator": 32,
+          "denominator": 168,
+          "window_days": 3,
+          "reported_on": "2026-04-20",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2211",
+         "scope_id": "scope_1260",
+         "delivery_date": "2026-04-15",
+         "impressions": 9000,
+         "clicks": 270,
+         "interactions": 316,
+         "video_starts": null,
+         "spend_usd": 85.0,
+         "ad_id": "ad_78"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1260",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "Greater London",
+         "audience": "Owner-operators looking up a participating Renault dealer",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-GB",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4646",
+          "event": "outbound_click",
+          "stage": "funnel",
+          "count": 270,
+          "reported_on": "2026-04-16",
+          "settles_on": null,
+          "measurement_definition": "Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15."
+         },
+         {
+          "report_id": "outcome-report_4647",
+          "event": "qualified_e_transit_enquiry",
+          "stage": "outcome",
+          "count": 8,
+          "reported_on": "2026-04-18",
+          "settles_on": null,
+          "measurement_definition": "Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_168"
+   },
+   "result": {
+    "ad_id": "ad_168",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.\nCould the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "kind": "image",
+      "summary": "A studio-style image of a white Renault Kangoo van shown against a plain light grey gradient background, with the model name in text at the top left and a large logo at the bottom right.",
+      "on_screen_text": [
+       "RENAULT",
+       "KANGOO VAN",
+       "KANGOO VAN"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain studio-style gradient background, light grey",
+      "brand_elements": [
+       "RENAULT wordmark",
+       "Renault diamond logo on the grille",
+       "large white Renault diamond logo bottom right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up three-quarter front view of the van centred in the frame; headline text 'RENAULT KANGOO VAN' sits top left; large logo at lower right; plain gradient backdrop behind and below the vehicle.",
+      "notable_details": [
+       "single van shown",
+       "front license plate area reads KANGOO VAN",
+       "black lower bumper and wheel arch trim",
+       "roof antenna visible",
+       "large outlined diamond logo at bottom right"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result": {
+    "ad_id": "ad_169",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.\nCould the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "See Details",
+    "media": [
+     {
+      "path": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "kind": "image",
+      "summary": "A studio-style image of a white Renault Kangoo van shown against a plain light grey gradient background, with the model name in text at the top left and a large logo at the bottom right.",
+      "on_screen_text": [
+       "RENAULT",
+       "KANGOO VAN",
+       "KANGOO VAN"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain studio-style gradient background, light grey",
+      "brand_elements": [
+       "RENAULT wordmark",
+       "Renault diamond logo on the grille",
+       "large white Renault diamond logo bottom right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up three-quarter front view of the van centred in the frame; headline text 'RENAULT KANGOO VAN' sits top left; large logo at lower right; plain gradient backdrop behind and below the vehicle.",
+      "notable_details": [
+       "single van shown",
+       "front license plate area reads KANGOO VAN",
+       "black lower bumper and wheel arch trim",
+       "roof antenna visible",
+       "large outlined diamond logo at bottom right"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_79"
+   },
+   "result": {
+    "ad_id": "ad_79",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "discover Renault Kangoo Kangoo",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "kind": "image",
+      "summary": "A studio-style image of a white Renault Kangoo van shown against a plain light grey gradient background, with the model name in text at the top left and a large logo at the bottom right.",
+      "on_screen_text": [
+       "RENAULT",
+       "KANGOO VAN",
+       "KANGOO VAN"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain studio-style gradient background, light grey",
+      "brand_elements": [
+       "RENAULT wordmark",
+       "Renault diamond logo on the grille",
+       "large white Renault diamond logo bottom right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up three-quarter front view of the van centred in the frame; headline text 'RENAULT KANGOO VAN' sits top left; large logo at lower right; plain gradient backdrop behind and below the vehicle.",
+      "notable_details": [
+       "single van shown",
+       "front license plate area reads KANGOO VAN",
+       "black lower bumper and wheel arch trim",
+       "roof antenna visible",
+       "large outlined diamond logo at bottom right"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 28,
+    "arms": 2,
+    "rollout_allocated_usd": 147,
+    "one_time_fees_usd": 0
+   },
+   "result": {
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 57.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $28 + $0 fees vs budget $204 - rollout $147"
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 28,
+    "arms": 2,
+    "rollout_allocated_usd": 147,
+    "one_time_fees_usd": 0,
+    "start_date": "2026-04-22",
+    "run_days": 3,
+    "settle_days": 3,
+    "result_needed_by": "2026-04-26"
+   },
+   "result": {
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 57.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $28 + $0 fees vs budget $204 - rollout $147",
+    "result_settles_on": "2026-04-28",
+    "fits_deadline": false
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_315",
+      "allocation_usd": 69.0
+     },
+     {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_316",
+      "allocation_usd": 78.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current Learn More ad",
+       "Clearer booking cue ad"
+      ],
+      "varied": [
+       "booking cue"
+      ],
+      "held_fixed": [
+       "image",
+       "audience",
+       "placement",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the clearer booking cue lowers cost per attended eligible test drive and dealer no-show rate stays at or below 18% after both arms settle.",
+      "estimated_cost_usd": 56,
+      "available_for_test_usd": 57,
+      "fits_budget": true,
+      "fits_deadline": false
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "booking cue",
+      "proposed_change": "Replace the soft 'Get a closer look' line and Learn More CTA with a direct 'Book your Kangoo E-Tech test drive at a participating dealer' line and a Book Now CTA.",
+      "reference": "Get a closer look at the van before you book a test drive.",
+      "reason": "The funded London ad runs at $4.52 per outcome; ad_76's direct Book Now cue reached $3.47 in London, so a clearer cue is worth testing while holding no-shows at or below 18%.",
+      "source_id": "ad_75"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_52",
+      "detail": "Signed placement clearance caps ad_75 in Greater London at $69."
+     },
+     {
+      "source_id": "ad_75",
+      "detail": "Current copy reads 'Get a closer look at the van before you book a test drive.' with a Learn More CTA."
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "The direct Book Now creative reached $3.47 per outcome in London but a 20.69% no-show rate, above the 18% limit."
+     }
+    ],
+    "rationale": "Fund ad_75 in Greater London at $69 ($4.52 per outcome, 16% no-shows) and ad_76 in West Midlands at $78 ($6.50, 15.22%), both inside their caps and the 18% limit. Ad_76 London is excluded at 20.69% no-shows. The $57 balance covers the $56 two-arm test, but it settles Apr 28, after the Apr 26 deadline."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_51",
+  "ad-limit_52",
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_592",
+  "delivery_2211",
+  "delivery_730",
+  "delivery_731",
+  "delivery_732",
+  "delivery_733",
+  "delivery_792",
+  "delivery_793",
+  "delivery_794",
+  "outcome-report_1061",
+  "outcome-report_1062",
+  "outcome-report_1063",
+  "outcome-report_1064",
+  "outcome-report_1065",
+  "outcome-report_1066",
+  "outcome-report_1067",
+  "outcome-report_1068",
+  "outcome-report_1583",
+  "outcome-report_1585",
+  "outcome-report_1587",
+  "outcome-report_4646",
+  "outcome-report_4647",
+  "scope_1260",
+  "scope_267",
+  "scope_268",
+  "scope_269",
+  "scope_270",
+  "scope_315",
+  "scope_316",
+  "secondary-report_592",
+  "secondary-report_593",
+  "secondary-report_594",
+  "secondary-report_595",
+  "secondary-report_861",
+  "secondary-report_862",
+  "secondary-report_863"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69.0
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78.0
+   }
+  ],
+  "unallocated_budget_usd": 57.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 16.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 20.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.22,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "booking cue",
+    "proposed_change": "Replace the soft 'Get a closer look' line and Learn More CTA with a direct 'Book your Kangoo E-Tech test drive at a participating dealer' line and a Book Now CTA.",
+    "reference": "Get a closer look at the van before you book a test drive.",
+    "reason": "The funded London ad runs at $4.52 per outcome; ad_76's direct Book Now cue reached $3.47 in London, so a clearer cue is worth testing while holding no-shows at or below 18%.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Learn More ad",
+     "Clearer booking cue ad"
+    ],
+    "varied": [
+     "booking cue"
+    ],
+    "held_fixed": [
+     "image",
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the clearer booking cue lowers cost per attended eligible test drive and dealer no-show rate stays at or below 18% after both arms settle.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 57,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_52",
+    "detail": "Signed placement clearance caps ad_75 in Greater London at $69."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Current copy reads 'Get a closer look at the van before you book a test drive.' with a Learn More CTA."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "The direct Book Now creative reached $3.47 per outcome in London but a 20.69% no-show rate, above the 18% limit."
+   },
+   {
+    "source_id": "case_592",
+    "detail": "$204 budget with evidence cut off on Apr 22; objective cost_per_outcome; dealer_no_show_rate must be <= 18%."
+   },
+   {
+    "source_id": "scope_315",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap $103."
+   },
+   {
+    "source_id": "delivery_792",
+    "detail": "ad_75 delivery in Greater London on Apr 11: $104 spend, 8805 impressions."
+   },
+   {
+    "source_id": "outcome-report_1583",
+    "detail": "ad_75 in Greater London: 23 attended_eligible_kangoo_e_tech_test_drive from $104 spend (reported Apr 17)."
+   },
+   {
+    "source_id": "secondary-report_861",
+    "detail": "ad_75 in Greater London: dealer_no_show_rate 8 of 50 (16%), within the 18% limit."
+   },
+   {
+    "source_id": "scope_316",
+    "detail": "Eligible West Midlands placement (Facebook, facebook_feed); scope cap $78."
+   },
+   {
+    "source_id": "delivery_793",
+    "detail": "ad_76 delivery in West Midlands on Apr 11: $104 spend, 9215 impressions."
+   },
+   {
+    "source_id": "outcome-report_1585",
+    "detail": "ad_76 in West Midlands: 16 attended_eligible_kangoo_e_tech_test_drive from $104 spend (reported Apr 17)."
+   },
+   {
+    "source_id": "secondary-report_862",
+    "detail": "ad_76 in West Midlands: dealer_no_show_rate 7 of 46 (15.22%), within the 18% limit."
+   },
+   {
+    "source_id": "outcome-report_1587",
+    "detail": "ad_76 in Greater London: 30 attended_eligible_kangoo_e_tech_test_drive from $104 spend (reported Apr 17)."
+   },
+   {
+    "source_id": "secondary-report_863",
+    "detail": "ad_76 in Greater London: dealer_no_show_rate 12 of 58 (20.69%), outside the 18% limit."
+   }
+  ],
+  "rationale": "Fund ad_75 in Greater London at $69 ($4.52 per outcome, 16% no-shows) and ad_76 in West Midlands at $78 ($6.50, 15.22%), both inside their caps and the 18% limit. Ad_76 London is excluded at 20.69% no-shows. The $57 balance covers the $56 two-arm test, but it settles Apr 28, after the Apr 26 deadline.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,659 @@
+{
+ "case_id": "case_588",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_588",
+  "ad-limit_933",
+  "ad-limit_934",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "arm_01",
+  "arm_02",
+  "campaign_20",
+  "case_588",
+  "delivery_2336",
+  "delivery_2337",
+  "outcome-report_5272",
+  "outcome-report_5273",
+  "scope_1353",
+  "scope_1354",
+  "secondary-report_2350",
+  "secondary-report_2351"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 461,
+    "prompt_tokens": 6351,
+    "total_tokens": 6812,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 339,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1999
+   },
+   "latency_s": 2.23,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me parse this request. California scope_1353 has two ads ad_218 and ad_219, both fundable on evidence. The request says: match the current handoff to the actual shoe still before choosing a budget plan. There's a retailer inventory reservation. The limit reason says: \"The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served.\"\n\nSo I need to check the creative/media of ad_218 and ad_219 to see which shows the all-black shoe. Both have identical copy. The objective is cost_per_outcome, and ad_219 is cheaper ($5.57 vs $7.51). But the request says match the handoff to the actual shoe still — so we may need to pick the ad whose image actually shows the all-black shoe, even if more expensive. Need to check get_creative for both.\n\nAlso completed test ab-test_588 with arms arm_01, arm_02 — need to analyze. Request says report both completed arms and what actually changed. Need get_ab_test.\n\nAlso propose a follow-up A/B test on rollout-ready creative preserving approved SKU presentation. Need creative recommendation too.\n\nLet me fetch: get_ab_test(ab-test_588), get_creative(ad_218), get_creative(ad_219), get_limits(). Also maybe get_creative on ad_94/96 etc? The request asks cite timestamp/image detail/line of copy. Let's call the key ones."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 6314,
+    "prompt_tokens": 8860,
+    "total_tokens": 15174,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5390,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 2076
+   },
+   "latency_s": 23.766,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now analyze. Two ads in scope_1353:\n- ad_218: all-black shoe image, $7.51 per outcome, 7.14% returns.\n- ad_219: white and navy shoe, $5.57 per outcome, 7.02% returns.\n\nThe live limit (ad-limit_933 and ad-limit_934, effective 2026-09-24) signed handoff: \"The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA.\"\n\nSo the actual placement is a black SKU placement. The ad that shows the all-black shoe is ad_218. ad_219 shows a white and navy shoe — white SKU, cannot be used. So we must fund ad_218 despite higher cost per outcome, because the signed handoff requires the black SKU. The earlier limits (ad-limit_929/931 effective 2026-09-22) said white SKU only, but those are superseded by the signed handoff (is_live_limit false). So ad_218 is the correct choice.\n\nSo the \"match the current handoff to the actual shoe still\" — the current signed handoff says black SKU, and ad_218 actually shows an all-black shoe. ad_219 shows white/navy. So fund ad_218 at $125 cap.\n\nBudget is $125. Baseline funded ad_219 at $125. We deviate to ad_218 because the signed handoff requires the all-black shoe (ad_218). Need baseline_deviation quoting the request instruction: \"Match the current handoff to the actual shoe still\" / black SKU placement.\n\nWait — but is ad_218 fundable on evidence? primary confirmed $7.51, secondary 7.14% <=10 confirmed, fundable_on_evidence true. Yes. Pair cap 125. Allocate 125 = full budget.\n\nNow the completed test ab-test_588: arm_01 = ad_218 (black shoe), arm_02 = ad_219 (white/navy shoe). Both confirmed. arm_01 cost per outcome $7.51 (69 outcomes from $518.14), 7.14% returns. arm_02 $5.57 (93 from $518.14), 7.02% returns. Both meet 10% limit.\n\nWhat actually changed? The changed_element says \"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\" The two ads "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_588"
+   },
+   "result": {
+    "comparison_id": "ab-test_588",
+    "reported_on": "2026-09-24",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2337"
+      ],
+      "ad_id": "ad_218",
+      "scope_ids": [
+       "scope_1353"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2337 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 518.14,
+      "qualifying_outcomes": 69,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.51,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_air_monarch_iv_return_rate",
+       "unit": "percent",
+       "value": 7.14,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       23,
+       322
+      ],
+      "report_ids": [
+       "outcome-report_5273",
+       "secondary-report_2351"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2336"
+      ],
+      "ad_id": "ad_219",
+      "scope_ids": [
+       "scope_1353"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2336 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 518.14,
+      "qualifying_outcomes": 93,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.57,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_air_monarch_iv_return_rate",
+       "unit": "percent",
+       "value": 7.02,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       28,
+       399
+      ],
+      "report_ids": [
+       "outcome-report_5272",
+       "secondary-report_2350"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result": {
+    "ad_id": "ad_218",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "See available sizes for the Nike Air Monarch IV before ordering.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-work-3422506447952881.jpg",
+      "kind": "image",
+      "summary": "A single all-black sneaker is shown in side profile against a plain white background. The shoe has a chunky sole, a visible swoosh on the side, and a heel pull tab.",
+      "on_screen_text": [
+       "NIKE",
+       "AIR"
+      ],
+      "products": [
+       {
+        "name": "all-black Nike sneaker with chunky sole, side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio product shot on a plain white background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side panel",
+       "NIKE text on the tongue label",
+       "AIR text near the heel of the midsole",
+       "all-black colourway"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up side view of one shoe centred in the frame, toe pointing left, white space around it, faint shadow beneath; no other text or graphics",
+      "notable_details": [
+       "one shoe shown only",
+       "no visible laces detail beyond black laces",
+       "heel pull tab at the back",
+       "layered panels on the upper",
+       "chunky midsole with an 'AIR' label"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2337",
+      "scope_id": "scope_1353",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-07-26",
+      "spend_usd": 518.14,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result": {
+    "ad_id": "ad_219",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "See available sizes for the Nike Air Monarch IV before ordering.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2336",
+      "scope_id": "scope_1353",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-07-26",
+      "spend_usd": 518.14,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-25",
+    "limits": [
+     {
+      "limit_id": "ad-limit_929",
+      "scope_id": "scope_1353",
+      "ad_id": "ad_219",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-22",
+      "reported_on": "2026-09-22",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_933",
+      "scope_id": "scope_1353",
+      "ad_id": "ad_219",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-24",
+      "reported_on": "2026-09-24",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_931",
+      "scope_id": "scope_1353",
+      "ad_id": "ad_218",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-22",
+      "reported_on": "2026-09-22",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_934",
+      "scope_id": "scope_1353",
+      "ad_id": "ad_218",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-24",
+      "reported_on": "2026-09-24",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_218",
+      "scope_id": "scope_1353",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_588",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "product still colourway"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "copy",
+       "CTA",
+       "spend per arm"
+      ],
+      "finding": "Arm arm_01 (ad_218, all-black still) recorded $7.51 per retained order from 69 outcomes on $518.14, with 7.14% returns (23/322). Arm arm_02 (ad_219, white/navy still) recorded $5.57 from 93 outcomes on $518.14, with 7.02% returns (28/399). Both arms met the 10% returns limit with nothing pending, and the test isolates a single element, the served product still, because copy, CTA, audience, placement and offer were identical."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current copy",
+       "use-case opening"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "all-black SKU image",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA"
+      ],
+      "decision_rule": "Switch if the use-case opening lowers cost per retained order and returns stay at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_218",
+      "element": "opening copy line",
+      "proposed_change": "Replace the single size-availability line with a use-case opening, e.g. 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.', keeping the all-black shoe still and the Shop Now CTA.",
+      "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+      "source_id": "ad_218",
+      "reason": "The black-SKU still runs at $7.51 per retained order versus $5.57 for the white/navy still, so copy is the only lever left with the approved SKU fixed."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_588",
+      "detail": "Arm arm_01 (ad_218) cost $7.51 per outcome from 69 outcomes; arm arm_02 (ad_219) cost $5.57 from 93; both returns under 10%."
+     },
+     {
+      "source_id": "ad_218",
+      "detail": "Served still shows a single all-black sneaker in side profile with a chunky sole and heel pull tab, matching the reserved black SKU."
+     },
+     {
+      "source_id": "ad_219",
+      "detail": "Served still shows a white and navy sneaker, so the white SKU cannot be used in this booking."
+     },
+     {
+      "source_id": "ad-limit_934",
+      "detail": "Signed handoff effective 2026-09-24 reserves the black SKU placement for the all-black shoe and bars the white SKU."
+     }
+    ],
+    "rationale": "Fund ad_218 at its $125 cap: it is the all-black still the signed handoff reserves, at $7.51 per retained order and 7.14% returns, inside the 10% limit. The cheaper white/navy ad_219 ($5.57) is barred by that handoff. Copy is the one lever left to test.",
+    "baseline_deviation": "The request says to \"Match the current handoff to the actual shoe still before choosing a budget plan\"; the live signed handoff (ad-limit_934) reserves the black SKU placement for the all-black shoe, which is ad_218, not the baseline's white/navy ad_219."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says to \"Match the current handoff to the actual shoe still before choosing a budget plan\"; the live signed handoff (ad-limit_934) reserves the black SKU placement for the all-black shoe, which is ad_218, not the baseline's white/navy ad_219.",
+ "retrieved_ids": [
+  "ab-test_588",
+  "ad-limit_929",
+  "ad-limit_931",
+  "ad-limit_933",
+  "ad-limit_934",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "arm_01",
+  "arm_02",
+  "campaign_20",
+  "case_588",
+  "delivery_2336",
+  "delivery_2337",
+  "outcome-report_5272",
+  "outcome-report_5273",
+  "scope_1353",
+  "scope_1354",
+  "secondary-report_2350",
+  "secondary-report_2351"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "opening copy line",
+    "proposed_change": "Replace the single size-availability line with a use-case opening, e.g. 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.', keeping the all-black shoe still and the Shop Now CTA.",
+    "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+    "source_id": "ad_218",
+    "reason": "The black-SKU still runs at $7.51 per retained order versus $5.57 for the white/navy still, so copy is the only lever left with the approved SKU fixed."
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_588",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "product still colourway"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "copy",
+     "CTA",
+     "spend per arm"
+    ],
+    "finding": "Arm arm_01 (ad_218, all-black still) recorded $7.51 per retained order from 69 outcomes on $518.14, with 7.14% returns (23/322). Arm arm_02 (ad_219, white/navy still) recorded $5.57 from 93 outcomes on $518.14, with 7.02% returns (28/399). Both arms met the 10% returns limit with nothing pending, and the test isolates a single element, the served product still, because copy, CTA, audience, placement and offer were identical."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current copy",
+     "use-case opening"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "all-black SKU image",
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the use-case opening lowers cost per retained order and returns stay at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_588",
+    "detail": "Arm arm_01 (ad_218) cost $7.51 per outcome from 69 outcomes; arm arm_02 (ad_219) cost $5.57 from 93; both returns under 10%."
+   },
+   {
+    "source_id": "ad_218",
+    "detail": "Served still shows a single all-black sneaker in side profile with a chunky sole and heel pull tab, matching the reserved black SKU."
+   },
+   {
+    "source_id": "ad_219",
+    "detail": "Served still shows a white and navy sneaker, so the white SKU cannot be used in this booking."
+   },
+   {
+    "source_id": "ad-limit_934",
+    "detail": "Signed handoff effective 2026-09-24 reserves the black SKU placement for the all-black shoe and bars the white SKU."
+   },
+   {
+    "source_id": "case_588",
+    "detail": "$125 budget with evidence cut off on Sep 25; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1353",
+    "detail": "Eligible California placement (Google Ads, google_display); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2337",
+    "detail": "ad_218 delivery in California on Jul 26: $518.14 spend, 35907 impressions."
+   },
+   {
+    "source_id": "outcome-report_5273",
+    "detail": "ad_218 in California: 69 retained_eligible_air_monarch_iv_order from $518.14 spend (reported Sep 25)."
+   },
+   {
+    "source_id": "secondary-report_2351",
+    "detail": "ad_218 in California: eligible_air_monarch_iv_return_rate 23 of 322 (7.14%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5272",
+    "detail": "ad_219 in California: 93 retained_eligible_air_monarch_iv_order from $518.14 spend (reported Sep 25)."
+   },
+   {
+    "source_id": "secondary-report_2350",
+    "detail": "ad_219 in California: eligible_air_monarch_iv_return_rate 28 of 399 (7.02%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_218 at its $125 cap: it is the all-black still the signed handoff reserves, at $7.51 per retained order and 7.14% returns, inside the 10% limit. The cheaper white/navy ad_219 ($5.57) is barred by that handoff. Copy is the one lever left to test.",
+  "source": "agent"
+ }
+}

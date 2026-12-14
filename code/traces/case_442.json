@@ -1,0 +1,349 @@
+{
+ "case_id": "case_442",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_19",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_442",
+  "delivery_759",
+  "delivery_760",
+  "delivery_761",
+  "outcome-report_1517",
+  "outcome-report_1519",
+  "outcome-report_1521",
+  "scope_293",
+  "scope_294",
+  "secondary-report_828",
+  "secondary-report_829",
+  "secondary-report_830"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 2980,
+    "prompt_tokens": 6617,
+    "total_tokens": 9597,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2957,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2265
+   },
+   "latency_s": 13.064,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. The client wants to maximize expected first fulfilled app orders with $120 available. Three fixed booking options:\n\n1. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 uninstalls.\n2. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 uninstall.\n3. Two-market bundle: spend $42 on Seattle ad_13 for 10 orders, $58 on Boston ad_12 for 7 orders. 1 uninstall from 12 Seattle installs, 1 from 18 Boston installs.\n\nBudget $120. Buy each option at most once. Bundle overlaps both standalone buys.\n\nApply 10% secondary limit using combined projected uninstall and install counts. There's also a 12% uninstall cap in every funded market.\n\nWait — there's a subtlety. The question asks to maximize expected first fulfilled orders. The three options:\n- Standalone Seattle: 12 orders, spends $60\n- Standalone Boston: 8 orders, spends $60\n- Bundle: 10 + 7 = 17 orders, spends $42 + $58 = $100\n\nWe can only choose one option because bundle overlaps both standalone buys. \"Buy each option at most once.\" So options are mutually exclusive? Bundle overlaps both standalone buys — meaning can't pick bundle plus standalone.\n\nOptions:\n- Seattle alone: 12 orders, $60\n- Boston alone: 8 orders, $60\n- Bundle: 17 orders, $100\n\nMaximize orders: bundle gives 17 orders with $100, remaining $20 unallocated. That's the winner.\n\nBut wait, we need to check the secondary limit constraints. 10% secondary limit using combined projected uninstall and install counts.\n\nBundle: Seattle 1 uninstall / 12 installs = 8.33%; Boston 1 uninstall / 18 installs = 5.56%. Combined: 2 uninstalls / 30 installs = 6.67%. Within 10%. Also 12% cap per market: Seattle 8.33% < 12%, Boston 5.56% < 12%. Good.\n\nSeattle alone: 3 uninstalls / 20 installs = 15%. That exceeds 10% secondary limit AND 12% market cap. So Seattle standalone fails secondary!\n\nBoston alone: 1/20 = 5%. Within limits.\n\nSo let me check each option against second"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2273,
+    "prompt_tokens": 9834,
+    "total_tokens": 12107,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1810,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9472,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9472,
+    "prompt_cache_miss_tokens": 362
+   },
+   "latency_s": 7.345,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed ad_13's live limit is $62. ad-limit_18 is provisional, but is_live_limit false and there's a newer one. The live limit is ad-limit_19 at $62. Good.\n\nNow let me finalize the plan.\n\nAllocations: bundle = ad_13 scope_293 $42, ad_12 scope_294 $58. Total $100. Unallocated $20.\n\nThe Seattle standalone fails secondary (15% > 10% and >12%). Boston standalone passes but only 8 orders. Bundle gives 17 orders and passes all limits (6.67% combined, 8.33% Seattle, 5.56% Boston).\n\nLet me write the rationale (30-45 words) stating planned counts and which option to book.\n\nRationale: \"Book the two-market bundle: $42 on ad_13 Seattle for 10 orders and $58 on ad_12 Boston for 7, 17 orders on $100 with $20 unallocated. Combined uninstalls 2 of 30 installs (6.67%), Seattle 8.33%, Boston 5.56%, all inside 10% and 12%. Seattle standalone's 15% uninstall (3 of 20) breaks both limits; Boston alone yields only 8 orders.\"\n\nThat's around 55 words. Need 30-45. Let me trim.\n\n\"Book the two-market bundle: $42 on ad_13 Seattle for 10 orders, $58 on ad_12 Boston for 7, 17 orders on $100, $20 unallocated. Combined 2 uninstalls of 30 installs (6.67%), Seattle 8.33%, Boston 5.56%, inside 10% and 12%. Seattle standalone fails at 15%; Boston alone returns only 8 orders.\"\n\nCount words: Book(1) the(2) two-market(3) bundle(4) $42(5) on(6) ad_13(7) Seattle(8) for(9) 10(10) orders(11) $58(12) on(13) ad_12(14) Boston(15) for(16) 7(17) 17(18) orders(19) on(20) $100(21) $20(22) unallocated(23) Combined(24) 2(25) uninstalls(26) of(27) 30(28) installs(29) 6.67%(30) Seattle(31) 8.33%(32) Boston(33) 5.56%(34) inside(35) 10%(36) and(37) 12%(38) Seattle(39) standalone(40) fails(41) at(42) 15%(43) Boston(44) alone(45) returns(46) only(47) 8(48) orders(49). 49 words. A bit over. Trim to ~44.\n\n\"Book the two-market bundle: $42 on ad_13 Seattle for 10 orders, $58 on ad_12 Boston for 7, 17 orders on $100 with $20 unallocated. Combined 2 uninstalls of 30 installs is 6.67%; Seattle 8.33%, Boston 5.56%, inside every "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-02",
+    "limits": [
+     {
+      "limit_id": "ad-limit_18",
+      "scope_id": "scope_293",
+      "ad_id": "ad_13",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-28",
+      "reported_on": "2026-05-28",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_19",
+      "scope_id": "scope_293",
+      "ad_id": "ad_13",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-01",
+      "reported_on": "2026-06-01",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_293",
+      "allocation_usd": 42.0
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_294",
+      "allocation_usd": 58.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_19",
+      "detail": "Live signed placement clearance caps ad_13 in Seattle at $62, above the $42 bundle booking."
+     },
+     {
+      "source_id": "outcome-report_1517",
+      "detail": "ad_13 Seattle confirmed 23 qualifying orders on $105 spend, evidence that supports funding it."
+     },
+     {
+      "source_id": "outcome-report_1519",
+      "detail": "ad_12 Boston confirmed 18 qualifying orders on $105 spend, evidence that supports funding it."
+     }
+    ],
+    "rationale": "Book the two-market bundle: $42 for 10 Seattle orders on ad_13, $58 for 7 Boston orders on ad_12, 17 orders on $100, $20 unallocated. Combined 6.67% uninstalls (2 of 30), Seattle 8.33%, Boston 5.56%, all inside limits. Seattle standalone's 15% fails; Boston alone gives 8.",
+    "baseline_deviation": "The request fixes the bundle amounts: \"The bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7 ... The booking options and projected counts are fixed and cannot be prorated.\" This lowers Seattle ad_13 from the baseline $62 to the bundle's $42 and total spend to $100."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request fixes the bundle amounts: \"The bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7 ... The booking options and projected counts are fixed and cannot be prorated.\" This lowers Seattle ad_13 from the baseline $62 to the bundle's $42 and total spend to $100.",
+ "retrieved_ids": [
+  "ad-limit_18",
+  "ad-limit_19",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_442",
+  "delivery_759",
+  "delivery_760",
+  "delivery_761",
+  "outcome-report_1517",
+  "outcome-report_1519",
+  "outcome-report_1521",
+  "scope_293",
+  "scope_294",
+  "secondary-report_828",
+  "secondary-report_829",
+  "secondary-report_830"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "allocation_usd": 42.0
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_294"
+    },
+    "allocation_usd": 58.0
+   }
+  ],
+  "unallocated_budget_usd": 20.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 30,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 12.07,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_294"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_19",
+    "detail": "Live signed placement clearance caps ad_13 in Seattle at $62, above the $42 bundle booking."
+   },
+   {
+    "source_id": "outcome-report_1517",
+    "detail": "ad_13 Seattle confirmed 23 qualifying orders on $105 spend, evidence that supports funding it."
+   },
+   {
+    "source_id": "outcome-report_1519",
+    "detail": "ad_12 Boston confirmed 18 qualifying orders on $105 spend, evidence that supports funding it."
+   },
+   {
+    "source_id": "case_442",
+    "detail": "$120 budget with evidence cut off on Jun 2; objective max_confirmed_outcomes; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_293",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $80."
+   },
+   {
+    "source_id": "delivery_759",
+    "detail": "ad_13 delivery in Seattle on May 22: $105 spend, 5795 impressions."
+   },
+   {
+    "source_id": "secondary-report_828",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 4 of 50 (8%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_294",
+    "detail": "Eligible Boston placement (Facebook, facebook_feed); scope cap $64."
+   },
+   {
+    "source_id": "delivery_760",
+    "detail": "ad_12 delivery in Boston on May 22: $105 spend, 6205 impressions."
+   },
+   {
+    "source_id": "secondary-report_829",
+    "detail": "ad_12 in Boston: seven_day_uninstall_rate 4 of 48 (8.33%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1521",
+    "detail": "ad_12 in Seattle: 30 first_fulfilled_attributed_app_order from $105 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_830",
+    "detail": "ad_12 in Seattle: seven_day_uninstall_rate 7 of 58 (12.07%), outside the 10% limit."
+   }
+  ],
+  "rationale": "Book the two-market bundle: $42 for 10 Seattle orders on ad_13, $58 for 7 Boston orders on ad_12, 17 orders on $100, $20 unallocated. Combined 6.67% uninstalls (2 of 30), Seattle 8.33%, Boston 5.56%, all inside limits. Seattle standalone's 15% fails; Boston alone gives 8.",
+  "source": "agent"
+ }
+}

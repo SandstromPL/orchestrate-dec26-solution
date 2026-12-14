@@ -1,0 +1,583 @@
+{
+ "case_id": "case_482",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_113",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_482",
+  "delivery_1187",
+  "delivery_1188",
+  "outcome-report_2482",
+  "outcome-report_2484",
+  "scope_574",
+  "scope_575",
+  "secondary-report_1256",
+  "secondary-report_1257"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 579,
+    "prompt_tokens": 6230,
+    "total_tokens": 6809,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 456,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1878
+   },
+   "latency_s": 2.498,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. Let me look at the tools I need.\n\nRequest: whether to revise next creative after disappointing launch. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\n\nSo key: ad_102 has 0 qualifying outcomes. The account note says recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. The candidates show ad_102 qualifying_outcomes: 0. But is that a \"settled count\"? primary status unavailable. Hmm.\n\nLet me think. The question is about creative revision. Budget $135. Objective cost_per_outcome, secondary paid_pickup_cancellation_rate <= 8%.\n\nad_101 is fundable: $11.25 per outcome, 5.94% cancellation, cap $67 (pair cap and scope cap 135). scope_574 max 135.\n\nBaseline funds ad_101 at $67. Budget 135, unallocated 68.\n\nad_102 in scope_574 is not fundable (primary unavailable, 0 outcomes).\n\nSo what to commit now: fund ad_101 at $67? That's baseline. But the request asks about revision and test.\n\nThe account note: \"Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.\" Need to determine if ad_102's cohort has settled count of zero. The candidates show qualifying_outcomes 0 but that's \"unavailable\" primary. We need to check if the cohort has settled. Let me get delivery for ad_102 delivery_1187 to see funnel / settle status. Also get creative for ad_101 and ad_102.\n\nLet me also get limits.\n\nLet me fetch the needed records: get_creative for ad_101 and ad_102, get_delivery for delivery_1187 and delivery_1188, get_limits, maybe get_ab_test (no completed comparisons). No comparison listed.\n\nLet me start."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5898,
+    "prompt_tokens": 8686,
+    "total_tokens": 14584,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5307,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 1902
+   },
+   "latency_s": 24.836,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the key question: ad_102's cohort - is the settled count zero? The outcome report_2484 shows 0, reported_on 2026-07-21, \"Final unique qualifying outcomes after reconciliation\", settles_on null. That looks settled at 0. The funnel shows 324 orders placed but 0 fulfilled paid featured drink orders. So yes, the current cohort has a settled count of zero.\n\nWait — but consider: featured_drink_order_placed 324, fulfilled_paid = 0. So none fulfilled. That's a real zero. The measurement is final after reconciliation, reported 2026-07-21 before cutoff. So settled count is zero. Therefore the account note's condition is met → recommend a follow-up creative test for ad_102.\n\nBut ad_102 has 0 qualifying outcomes → primary unavailable → cannot fund ad_102. Fund ad_101 at $67 (baseline).\n\nActually let me reconsider \"settled count of zero\". The primary status is \"unavailable\". Hmm. But delivery shows outcome count 0 with settles_on null (already settled). So the count is settled at zero. The account note condition is met.\n\nSo the plan:\n- Allocations: ad_101 scope_574 $67 (baseline). Budget 135, cap for ad_101 pair is $67. ad_102 not fundable. So $68 unallocated.\n\nWait, should we allocate more to ad_101? Cap is $67, so no. Unallocated $68.\n\nNow the creative revision: \"whether to revise the next creative after a disappointing launch.\" ad_102 launched with 0 fulfilled outcomes. We should recommend a creative edit + follow-up test for ad_102.\n\nCreative recommendation: base edit on ad we keep funding or the ad the request names. The request names ad_102 for follow-up test. ad_102 is the disappointing one. The account note says recommend follow-up creative test for ad_102. The rule says \"Base the edit on the ad you keep funding (or the ad the request names); test a change to the current winner rather than redesigning the loser.\" Hmm, contradiction: \"test a change to the current winner rather than redesigning the loser.\" But the request explicitly names ad_102 for the follow-up test."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": {
+    "ad_id": "ad_101",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+      "kind": "image",
+      "summary": "An ad image for Chagee showing two tiramisu matcha latte drinks in clear cups, with handwritten-style labels pointing to the layers of each drink.",
+      "on_screen_text": [
+       "CHAGEE",
+       "① tea ramisu Matcha Latte",
+       "(earthy, creamy, smooth)",
+       "tiramisu base",
+       "1",
+       "CHAGEE",
+       "2",
+       "CHAGEE",
+       "Matcha tea base",
+       "lilky cap",
+       "② tea ramisu Matcha Latte with Cap",
+       "(layered, creamy, indulgent)"
+      ],
+      "products": [
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup (open lid)",
+        "count": 1
+       },
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup with a lid",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio product shot against a plain light background; the drinks sit on a dark surface inside a framed photo area",
+      "brand_elements": [
+       "CHAGEE logo (red circle with white tree/figures)",
+       "CHAGEE wordmark",
+       "'CHAGEE' printed on both cups"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Centered layout: logo at top, drink name above a framed photo showing the two cups side by side, and a second drink name below; handwritten annotations point to the layers on the cups.",
+      "notable_details": [
+       "two drinks shown side by side",
+       "left cup has a domed clear lid",
+       "right cup has a flat dark lid",
+       "labels '1' and '2' mark the two cups",
+       "handwritten annotations point to 'tiramisu base', 'Matcha tea base' and 'lilky cap'",
+       "small blue flower decorations at the corners",
+       "text is in a handwritten script style"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1188",
+      "scope_id": "scope_574",
+      "region": "Los Angeles",
+      "eligible": true,
+      "delivery_date": "2026-07-07",
+      "spend_usd": 540.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "kind": "image",
+      "summary": "An ad for a Chagee tiramisu milk tea with cap, shown as a large polaroid-style photo of the drink with a smaller inset photo of the tea's marbled surface, surrounded by handwritten annotations. The Chagee logo sits at the top.",
+      "on_screen_text": [
+       "CHAGEE",
+       "layered, creamy, indulgent",
+       "silky cap & cocoa dusting",
+       "CHAGEE",
+       "tiramisu base",
+       "Da Hong Pao tea",
+       "tearamisu Da Hong Pao",
+       "Milk tea with Cap"
+      ],
+      "products": [
+       {
+        "name": "iced milk tea in a clear cup with a dark cocoa-dusted cap, Chagee logo on cup",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "graphic ad layout on a light textured background; the drink photo is set against a dark background",
+      "brand_elements": [
+       "CHAGEE logo (red circular icon with white tree motif) at top",
+       "CHAGEE wordmark in black capitals",
+       "CHAGEE white lettering on the cup"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Top-centered logo above a large tilted white-framed photo of the cup on the left; a smaller white-framed close-up of the marbled tea on the right; handwritten-style annotations with arrows point to parts of the drink; product name in large script at the bottom.",
+      "notable_details": [
+       "one cup shown",
+       "drink has a distinct dark top layer described as cocoa dusting",
+       "cup bears the Chagee logo",
+       "separate inset shows marbled orange-brown tea texture",
+       "handwritten arrows label 'layered, creamy, indulgent' and 'silky cap & cocoa dusting'",
+       "bottom title spells 'tearamisu'"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1187",
+      "scope_id": "scope_574",
+      "region": "Los Angeles",
+      "eligible": true,
+      "delivery_date": "2026-07-07",
+      "spend_usd": 454.72,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1189",
+      "scope_id": "scope_575",
+      "region": "Orange County",
+      "eligible": false,
+      "delivery_date": "2026-06-28",
+      "spend_usd": 227.36,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1187"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1187",
+     "scope_id": "scope_574",
+     "delivery_date": "2026-07-07",
+     "impressions": 28926,
+     "clicks": 616,
+     "interactions": 783,
+     "video_starts": null,
+     "spend_usd": 454.72,
+     "ad_id": "ad_102"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_574",
+     "case_id": "case_482",
+     "eligible": 1,
+     "country": "US",
+     "region": "Los Angeles",
+     "audience": "Nearby tea shoppers who checked the pickup menu",
+     "platform": "Google Ads",
+     "channel": "google_display",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2487",
+      "event": "dashboard_display_count",
+      "stage": "funnel",
+      "count": 0,
+      "reported_on": "2026-07-22",
+      "settles_on": null,
+      "measurement_definition": "Dashboard placeholder. The signed qualifying outcome report controls the decision."
+     },
+     {
+      "report_id": "outcome-report_2480",
+      "event": "featured_drink_order_placed",
+      "stage": "funnel",
+      "count": 324,
+      "reported_on": "2026-07-12",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2484",
+      "event": "fulfilled_paid_featured_tiramisu_drink_order",
+      "stage": "outcome",
+      "count": 0,
+      "reported_on": "2026-07-21",
+      "settles_on": null,
+      "measurement_definition": "Final unique qualifying outcomes after reconciliation."
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1256",
+      "metric": "paid_pickup_cancellation_rate",
+      "numerator": 18,
+      "denominator": 324,
+      "window_days": 3,
+      "reported_on": "2026-07-14",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-22",
+    "limits": [
+     {
+      "limit_id": "ad-limit_113",
+      "scope_id": "scope_574",
+      "ad_id": "ad_101",
+      "max_spend_usd": 67.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-21",
+      "reported_on": "2026-07-21",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_574",
+      "allocation_usd": 67.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current ad_102 image",
+       "Two-drink image"
+      ],
+      "varied": [
+       "product shown"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the two-drink image if it lowers cost per fulfilled order versus the current ad_102 creative and paid pickup cancellations stay at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "image product shot",
+      "proposed_change": "Show both the Da Hong Pao and matcha tiramisu drinks side by side with clear labels, replacing the single Da Hong Pao cup.",
+      "reference": "The ad shows one Da Hong Pao cup.",
+      "reason": "The single-cup creative drew 0 fulfilled paid orders, while ad_101's two-drink image delivered 48 at $11.25 each.",
+      "source_id": "ad_102"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_102",
+      "detail": "ad_102 shows a single Da Hong Pao cup and a misspelled 'tearamisu' title, tied to 0 fulfilled orders."
+     },
+     {
+      "source_id": "delivery_1187",
+      "detail": "delivery_1187 logged 324 featured-drink orders placed but 0 fulfilled paid tiramisu orders."
+     },
+     {
+      "source_id": "outcome-report_2484",
+      "detail": "outcome-report_2484 settles ad_102 at 0 fulfilled paid tiramisu orders."
+     },
+     {
+      "source_id": "ad_101",
+      "detail": "ad_101's two-drink image pairs with 48 fulfilled orders at $11.25 each."
+     }
+    ],
+    "rationale": "Commit $67 to ad_101 in Los Angeles: $11.25 per fulfilled order and 5.94% pickup cancellations, inside the 8% limit; its $67 pair cap leaves $68 unallocated. ad_102 stays unfunded at 0 settled fulfilled orders, so a follow-up creative test shows both drinks side by side."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_113",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_482",
+  "delivery_1187",
+  "delivery_1188",
+  "delivery_1189",
+  "outcome-report_2480",
+  "outcome-report_2482",
+  "outcome-report_2484",
+  "outcome-report_2487",
+  "scope_574",
+  "scope_575",
+  "secondary-report_1256",
+  "secondary-report_1257"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67.0
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 540.0,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.94,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 454.72,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "image product shot",
+    "proposed_change": "Show both the Da Hong Pao and matcha tiramisu drinks side by side with clear labels, replacing the single Da Hong Pao cup.",
+    "reference": "The ad shows one Da Hong Pao cup.",
+    "reason": "The single-cup creative drew 0 fulfilled paid orders, while ad_101's two-drink image delivered 48 at $11.25 each.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_102 image",
+     "Two-drink image"
+    ],
+    "varied": [
+     "product shown"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the two-drink image if it lowers cost per fulfilled order versus the current ad_102 creative and paid pickup cancellations stay at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_102",
+    "detail": "ad_102 shows a single Da Hong Pao cup and a misspelled 'tearamisu' title, tied to 0 fulfilled orders."
+   },
+   {
+    "source_id": "delivery_1187",
+    "detail": "delivery_1187 logged 324 featured-drink orders placed but 0 fulfilled paid tiramisu orders."
+   },
+   {
+    "source_id": "outcome-report_2484",
+    "detail": "outcome-report_2484 settles ad_102 at 0 fulfilled paid tiramisu orders."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "ad_101's two-drink image pairs with 48 fulfilled orders at $11.25 each."
+   },
+   {
+    "source_id": "case_482",
+    "detail": "$135 budget with evidence cut off on Jul 22; objective cost_per_outcome; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_574",
+    "detail": "Eligible Los Angeles placement (Google Ads, google_display); scope cap $135."
+   },
+   {
+    "source_id": "ad-limit_113",
+    "detail": "Live limit for ad_101 in Los Angeles: $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1188",
+    "detail": "ad_101 delivery in Los Angeles on Jul 7: $540 spend, 43700 impressions."
+   },
+   {
+    "source_id": "outcome-report_2482",
+    "detail": "ad_101 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order from $540 spend (reported Jul 14)."
+   },
+   {
+    "source_id": "secondary-report_1257",
+    "detail": "ad_101 in Los Angeles: paid_pickup_cancellation_rate 18 of 303 (5.94%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1256",
+    "detail": "ad_102 in Los Angeles: paid_pickup_cancellation_rate 18 of 324 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Commit $67 to ad_101 in Los Angeles: $11.25 per fulfilled order and 5.94% pickup cancellations, inside the 8% limit; its $67 pair cap leaves $68 unallocated. ad_102 stays unfunded at 0 settled fulfilled orders, so a follow-up creative test shows both drinks side by side.",
+  "source": "agent"
+ }
+}

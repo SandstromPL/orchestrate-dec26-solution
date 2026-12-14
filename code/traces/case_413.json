@@ -1,0 +1,321 @@
+{
+ "case_id": "case_413",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_413",
+  "delivery_2241",
+  "delivery_2242",
+  "delivery_2244",
+  "outcome-report_4709",
+  "outcome-report_4711",
+  "scope_1283",
+  "scope_1284",
+  "scope_1285",
+  "secondary-report_2269",
+  "secondary-report_2270"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 549,
+    "prompt_tokens": 6189,
+    "total_tokens": 6738,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 490,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1837
+   },
+   "latency_s": 2.643,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The client asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2244 as the reference extract for this review.\"\n\nSo I need to look at delivery_2244 as reference extract. Also need to check whether a past campaign report gives usable benchmark. This involves getting delivery_2244, maybe peer ads? No peer_ad_ids is empty. Completed comparisons is empty.\n\nBudget is 160 in request (case budget_usd = 160). The brief says total budget 620 but request says budget_usd 160. Use request budget.\n\nScopes: only scope_1284 eligible. Two ads: ad_127 ($4.66, 198 outcomes, secondary 8.11% meets) and ad_128 ($5.7, 162 outcomes, secondary 7.81% meets). Both fundable. Cap: scope_1284 max_spend 160 shared by all ads in scope. So total allocation across both ads ≤ 160. Budget 160.\n\nBaseline funds ad_127 $160. Question asks \"where should we spend for retained orders containing a featured Creme Bar?\" — the objective is cost_per_outcome lower better. ad_127 is cheaper ($4.66). So baseline seems right. But we need to check delivery_2244 to see the past campaign report benchmark. Let me get delivery_2244.\n\nLet me call get_delivery(\"delivery_2244\"). Also maybe get_ab_test? No comparison id. completed_comparisons empty. But there may be a completed comparison? The request mentions \"past campaign report\", not an A/B test. Let me check delivery_2244.\n\nAlso limit records = 0? It says limit_records_by_cutoff: 0 but get_limits might return something? Let me call get_limits too, and get_creative for ads maybe needed for benchmark/creative recommendation? The request doesn't ask for creative edit. It asks about benchmark and where to spend. Maybe no creative recommendation needed. But \"does it give us a usable benchmark\" — need to analyze delivery_2244 (probably a peer or past campaign delivery). Let me look.\n\nLet me call get_delivery(2"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1269,
+    "prompt_tokens": 7155,
+    "total_tokens": 8424,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 932,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 499
+   },
+   "latency_s": 5.764,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "delivery_2244 is in scope_1283 which is ineligible (eligible: 0). It's a past delivery of ad_127 in an ineligible scope. It has only funnel events (landing page sessions, engaged sessions), no qualifying outcome (retained order with featured creme bar), no secondary metrics. So it is NOT a usable benchmark on the campaign's goal: it lacks the qualifying outcome and secondary metric, and the scope is ineligible, and measurement window is a partial export. So answer: not usable.\n\nLet me think: The question asks \"Does it give us a usable benchmark for this client?\" The delivery_2244 is a past campaign report. It's the same ad (ad_127) but different scope (scope_1283 ineligible, same region/audience but... actually same region/audience/platform/device/os/language/age as scope_1284; the difference is eligibility). But it only reports funnel events, not retained orders with featured creme bar. So it cannot benchmark cost per retained order. Also the final day is a partial export, no outcome or secondary reported. So not usable.\n\nNow where to spend: scope_1284 only eligible. Both ads fundable. ad_127 best cost per outcome $4.66 vs ad_128 $5.70. Scope cap 160 = budget 160. So fund ad_127 160? But should we split? The baseline funds ad_127 $160. Since ad_127 dominates on primary and both meet secondary, fund ad_127 the full 160. That matches baseline. No deviation.\n\nWait but request asks \"where should we spend\" - could be asking to fund ad_127. The baseline is already ad_127 $160. So keep baseline.\n\nBut should we consider that the pair cap for scope_1284 is 160 shared. So total 160. Fine.\n\nNow, the \"past campaign report\" benchmark question: I should include evidence_refs for delivery_2244. No comparisons (completed_comparisons empty). Request doesn't ask for a new test. Actually question: \"Does it give us a usable benchmark\" and \"where should we spend\". No proposal for A/B test. So comparisons = [].\n\nCreative recommendations: none asked.\n\nLet me double check: is there any ne"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2244"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2244",
+     "scope_id": "scope_1283",
+     "delivery_date": "2026-04-07",
+     "impressions": 70308,
+     "clicks": 1332,
+     "interactions": 2889,
+     "video_starts": 10377,
+     "spend_usd": 872.28,
+     "ad_id": "ad_127"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1283",
+     "case_id": "case_413",
+     "eligible": 0,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Chocolate shoppers comparing Salted Caramel and Affogato",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4715",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 225,
+      "reported_on": "2026-04-08",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-04-01 through 2026-04-07."
+     },
+     {
+      "report_id": "outcome-report_4716",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 6822,
+      "reported_on": "2026-04-08",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-09",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_1284",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2244",
+      "detail": "Past delivery 2244 in ineligible scope_1283 reports 6,822 landing sessions and 225 engaged sessions, a partial final-day export with no retained-order outcome and no substitution rate, so it cannot benchmark cost per retained Creme Bar order."
+     },
+     {
+      "source_id": "ad_128",
+      "detail": "ad_128 costs $5.70 per retained order (162 outcomes) versus ad_127's $4.66, so it loses on the primary metric."
+     }
+    ],
+    "rationale": "Fund ad_127 at $160 in scope_1284: $4.66 per retained Creme Bar order and 8.11% substitution, inside the 10% limit. ad_128 is $5.70 and cannot beat it within the shared $160 scope cap. Delivery_2244 only shows funnel events and lacks the qualifying outcome, so it is not a usable benchmark."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_413",
+  "delivery_2241",
+  "delivery_2242",
+  "delivery_2244",
+  "outcome-report_4709",
+  "outcome-report_4711",
+  "outcome-report_4715",
+  "outcome-report_4716",
+  "scope_1283",
+  "scope_1284",
+  "scope_1285",
+  "secondary-report_2269",
+  "secondary-report_2270"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.66,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 8.11,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.7,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.81,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2244",
+    "detail": "Past delivery 2244 in ineligible scope_1283 reports 6,822 landing sessions and 225 engaged sessions, a partial final-day export with no retained-order outcome and no substitution rate, so it cannot benchmark cost per retained Creme Bar order."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "ad_128 costs $5.70 per retained order (162 outcomes) versus ad_127's $4.66, so it loses on the primary metric."
+   },
+   {
+    "source_id": "case_413",
+    "detail": "$160 budget with evidence cut off on May 9; objective cost_per_outcome; featured_bar_substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1284",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_2241",
+    "detail": "ad_127 delivery in Northeast on Apr 28: $923.49 spend, 74835 impressions."
+   },
+   {
+    "source_id": "outcome-report_4709",
+    "detail": "ad_127 in Northeast: 198 retained_order_with_featured_creme_bar from $923.49 spend (reported May 3)."
+   },
+   {
+    "source_id": "secondary-report_2269",
+    "detail": "ad_127 in Northeast: featured_bar_substitution_rate 27 of 333 (8.11%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4711",
+    "detail": "ad_128 in Northeast: 162 retained_order_with_featured_creme_bar from $923.49 spend (reported May 3)."
+   },
+   {
+    "source_id": "secondary-report_2270",
+    "detail": "ad_128 in Northeast: featured_bar_substitution_rate 35 of 448 (7.81%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_127 at $160 in scope_1284: $4.66 per retained Creme Bar order and 8.11% substitution, inside the 10% limit. ad_128 is $5.70 and cannot beat it within the shared $160 scope cap. Delivery_2244 only shows funnel events and lacks the qualifying outcome, so it is not a usable benchmark.",
+  "source": "agent"
+ }
+}

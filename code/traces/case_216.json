@@ -1,0 +1,1067 @@
+{
+ "case_id": "case_216",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_216",
+  "ad-limit_783",
+  "ad-limit_784",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "arm_01",
+  "arm_02",
+  "campaign_09",
+  "case_216",
+  "delivery_2083",
+  "delivery_2084",
+  "outcome-report_5222",
+  "outcome-report_5223",
+  "scope_1169",
+  "scope_1170",
+  "secondary-report_2134",
+  "secondary-report_2135"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 187,
+    "prompt_tokens": 6414,
+    "total_tokens": 6601,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 65,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2062
+   },
+   "latency_s": 1.02,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. I need to look at the completed comparison ab-test_216, get the creative for ad_194 and ad_195 (the two edits shown to switchers), check limits, and check the brief for placement.\n\nLet me start by fetching the A/B test, creatives, and limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 12000,
+    "prompt_tokens": 11941,
+    "total_tokens": 23941,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 12000,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 5413
+   },
+   "latency_s": 51.09,
+   "cached": false,
+   "finish_reason": "length",
+   "tools": [],
+   "text": "",
+   "reasoning": "Let me understand the situation.\n\nThe two ads ad_194 and ad_195 have identical copy and the same media file (fold8-quick-share...). But the \"changed presentation\" - the difference is which segment window was reported / served window. Let me look:\n\nad_194 (delivery_2084): segments reported are 00:07.8–00:09.1, 00:09.1–00:10.8, 00:10.8–00:12. So the served window starts around 7.8s? Actually the segments are the \"footage that actually played in this placement.\" ad_194's delivered segments are the later portion (7.8-12.0). The live limit says \"The 'Samsung presents' introduction must be visible in the served window\" and \"Apply the limit to the footage that actually played in this placement.\"\n\nad_195 (delivery_2083): segments reported are 00:00–00:01.7, 00:01.7–00:03.7, 00:03.7–00:05.2. This is the opening (teaser slot), including the \"Samsung presents\" introduction at 0.25-0.92s. So ad_195 actually played the cast-led opening with the Samsung presents intro.\n\nSo the changed element is the footage/window that played: ad_195 played the opening (0-5.2s), ad_194 played the later footage (7.8-12s). Wait but that's a bit odd. Both are the same video file, but delivered different segments as the \"served window.\"\n\nThe live limit for both: \"This renewal is for the cast-led opening in the teaser slot. The 'Samsung presents' introduction must be visible in the served window.\"\n\nSo the currently approved cue requires the Samsung presents introduction visible in the served window. ad_195's served window includes 00:00–00:05.2, which includes Samsung presents at 0.25-0.92s. ad_194's served window is 7.8-12.0, which does NOT include the Samsung presents intro. So only ad_195 satisfies the signed condition for this renewal.\n\nWait — but candidates both fundable on evidence. But the live limit reason has a condition the creative must meet: \"The 'Samsung presents' introduction must be visible in the served window.\" This is a signed condition. ad_194's served window (7.8-12) does not conta"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 970,
+    "prompt_tokens": 23960,
+    "total_tokens": 24930,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 7,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 23808,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 23808,
+    "prompt_cache_miss_tokens": 152
+   },
+   "latency_s": 2.798,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me finalize and submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_216"
+   },
+   "result": {
+    "comparison_id": "ab-test_216",
+    "reported_on": "2026-03-25",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2084"
+      ],
+      "ad_id": "ad_194",
+      "scope_ids": [
+       "scope_1169"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2084 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 775.44,
+      "qualifying_outcomes": 69,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 11.24,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_fold8_return_rate",
+       "unit": "percent",
+       "value": 7.46,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       40,
+       536
+      ],
+      "report_ids": [
+       "outcome-report_5223",
+       "secondary-report_2135"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2083"
+      ],
+      "ad_id": "ad_195",
+      "scope_ids": [
+       "scope_1169"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2083 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 775.44,
+      "qualifying_outcomes": 93,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.34,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_fold8_return_rate",
+       "unit": "percent",
+       "value": 6.56,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       28,
+       427
+      ],
+      "report_ids": [
+       "outcome-report_5222",
+       "secondary-report_2134"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result": {
+    "ad_id": "ad_194",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Explore what you can do on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens with a Samsung 'presents' title over a woman sitting on a blue couch holding a phone, then cuts to a man in a green shirt talking to her. After a brief close-up of a third person, it shows the folding phone being held and a Quick Share transfer screen, then returns to the man now shirtless, and ends on a black frame with the Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Samsung 'presents' title overlay appears from 0.25 s to 0.92 s",
+       "Product (phone) first clearly appears on the couch at 0.25 s",
+       "Foldable phone shown open with 12:45 on the lock/home screen at 8.47 s",
+       "Quick Share tap shown on the phone at 9.97 s",
+       "Legal disclaimer about Quick Share and AirDrop appears at the bottom from 8.47 s to 9.97 s",
+       "The man appears shirtless at 11.39 s and 12.25 s",
+       "Closing Samsung logo on black appears at 14.25 s and 14.87 s"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Woman with long curly hair in a yellow top and jeans sitting on a blue couch holding a light-colored phone; another person's arm holding a phone is in the foreground; Samsung title across the middle.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same couch scene, woman looking down at her phone, foregound hand holding a phone; Samsung presents title still visible.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.92,
+        "at": "00:00.9",
+        "shows": "Nearly identical couch scene with the woman and the foreground phone; title overlay still on screen.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of a man with dark hair in a green button-up shirt over a white tee, mouth open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The same man smiling and looking to the side, hand raised near his chest.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Wider shot of the woman on the blue couch next to the man in the green shirt, who is speaking; she holds a small white phone.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.82,
+        "at": "00:04.8",
+        "shows": "Similar two-person couch shot; woman looks toward the man, who gestures while talking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of a woman with brown hair looking intently forward, with a blurred arm/hand in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.47,
+        "at": "00:08.5",
+        "shows": "Hands holding an open foldable phone showing a lavender home screen with the time 12:45; a woman's face is blurred behind it; small legal text at the bottom.",
+        "on_screen_text": [
+         "12:45",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.97,
+        "at": "00:09.0",
+        "shows": "Overhead view of a finger tapping a Quick Share pop-up on the phone screen; 'Quick Share' title text at top and legal text at the bottom.",
+        "on_screen_text": [
+         "Quick Share",
+         "Good afternoon",
+         "22°",
+         "Search",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.39,
+        "at": "00:11.4",
+        "shows": "The man from earlier, now shirtless with a thin chain necklace, sitting on the blue couch and looking off to the side.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same shirtless man on the couch, mouth open as if talking or reacting.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2084",
+      "scope_id": "scope_1169",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-06",
+      "spend_usd": 775.44,
+      "video_starts": 14918,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_519",
+        "start_s": 7.8,
+        "end_s": 9.147,
+        "window": "00:07.8–00:09.1",
+        "playbacks_at_start": 14918,
+        "playbacks_at_end": 11785,
+        "retained_pct": 79.0,
+        "cta_clicks": 54,
+        "cta_clicks_per_100_playbacks": 0.36,
+        "reported_on": "2026-03-25",
+        "frames_at": [
+         "00:08.5"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_520",
+        "start_s": 9.147,
+        "end_s": 10.789,
+        "window": "00:09.1–00:10.8",
+        "playbacks_at_start": 11785,
+        "playbacks_at_end": 9249,
+        "retained_pct": 78.48,
+        "cta_clicks": 91,
+        "cta_clicks_per_100_playbacks": 0.77,
+        "reported_on": "2026-03-25",
+        "frames_at": [
+         "00:09.0"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_521",
+        "start_s": 10.789,
+        "end_s": 12.0,
+        "window": "00:10.8–00:12",
+        "playbacks_at_start": 9249,
+        "playbacks_at_end": 8204,
+        "retained_pct": 88.7,
+        "cta_clicks": 73,
+        "cta_clicks_per_100_playbacks": 0.79,
+        "reported_on": "2026-03-25",
+        "frames_at": [
+         "00:11.4"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result": {
+    "ad_id": "ad_195",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Explore what you can do on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens with a Samsung 'presents' title over a woman sitting on a blue couch holding a phone, then cuts to a man in a green shirt talking to her. After a brief close-up of a third person, it shows the folding phone being held and a Quick Share transfer screen, then returns to the man now shirtless, and ends on a black frame with the Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Samsung 'presents' title overlay appears from 0.25 s to 0.92 s",
+       "Product (phone) first clearly appears on the couch at 0.25 s",
+       "Foldable phone shown open with 12:45 on the lock/home screen at 8.47 s",
+       "Quick Share tap shown on the phone at 9.97 s",
+       "Legal disclaimer about Quick Share and AirDrop appears at the bottom from 8.47 s to 9.97 s",
+       "The man appears shirtless at 11.39 s and 12.25 s",
+       "Closing Samsung logo on black appears at 14.25 s and 14.87 s"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Woman with long curly hair in a yellow top and jeans sitting on a blue couch holding a light-colored phone; another person's arm holding a phone is in the foreground; Samsung title across the middle.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same couch scene, woman looking down at her phone, foregound hand holding a phone; Samsung presents title still visible.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.92,
+        "at": "00:00.9",
+        "shows": "Nearly identical couch scene with the woman and the foreground phone; title overlay still on screen.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of a man with dark hair in a green button-up shirt over a white tee, mouth open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The same man smiling and looking to the side, hand raised near his chest.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Wider shot of the woman on the blue couch next to the man in the green shirt, who is speaking; she holds a small white phone.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.82,
+        "at": "00:04.8",
+        "shows": "Similar two-person couch shot; woman looks toward the man, who gestures while talking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of a woman with brown hair looking intently forward, with a blurred arm/hand in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.47,
+        "at": "00:08.5",
+        "shows": "Hands holding an open foldable phone showing a lavender home screen with the time 12:45; a woman's face is blurred behind it; small legal text at the bottom.",
+        "on_screen_text": [
+         "12:45",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.97,
+        "at": "00:09.0",
+        "shows": "Overhead view of a finger tapping a Quick Share pop-up on the phone screen; 'Quick Share' title text at top and legal text at the bottom.",
+        "on_screen_text": [
+         "Quick Share",
+         "Good afternoon",
+         "22°",
+         "Search",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.39,
+        "at": "00:11.4",
+        "shows": "The man from earlier, now shirtless with a thin chain necklace, sitting on the blue couch and looking off to the side.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same shirtless man on the couch, mouth open as if talking or reacting.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2083",
+      "scope_id": "scope_1169",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-06",
+      "spend_usd": 775.44,
+      "video_starts": 11879,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_522",
+        "start_s": 0.0,
+        "end_s": 1.667,
+        "window": "00:00–00:01.7",
+        "playbacks_at_start": 11879,
+        "playbacks_at_end": 9384,
+        "retained_pct": 79.0,
+        "cta_clicks": 47,
+        "cta_clicks_per_100_playbacks": 0.4,
+        "reported_on": "2026-03-25",
+        "frames_at": [
+         "00:00.2",
+         "00:00.8",
+         "00:00.9"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_523",
+        "start_s": 1.667,
+        "end_s": 3.7,
+        "window": "00:01.7–00:03.7",
+        "playbacks_at_start": 9384,
+        "playbacks_at_end": 7364,
+        "retained_pct": 78.47,
+        "cta_clicks": 78,
+        "cta_clicks_per_100_playbacks": 0.83,
+        "reported_on": "2026-03-25",
+        "frames_at": [
+         "00:02.2",
+         "00:02.7"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_524",
+        "start_s": 3.7,
+        "end_s": 5.2,
+        "window": "00:03.7–00:05.2",
+        "playbacks_at_start": 7364,
+        "playbacks_at_end": 6533,
+        "retained_pct": 88.72,
+        "cta_clicks": 62,
+        "cta_clicks_per_100_playbacks": 0.84,
+        "reported_on": "2026-03-25",
+        "frames_at": [
+         "00:04.5",
+         "00:04.8"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-26",
+    "limits": [
+     {
+      "limit_id": "ad-limit_779",
+      "scope_id": "scope_1169",
+      "ad_id": "ad_195",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-23",
+      "reported_on": "2026-03-23",
+      "reason": "Preliminary slot spec superseded by the signed handoff. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_783",
+      "scope_id": "scope_1169",
+      "ad_id": "ad_195",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-25",
+      "reported_on": "2026-03-25",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_781",
+      "scope_id": "scope_1169",
+      "ad_id": "ad_194",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-23",
+      "reported_on": "2026-03-23",
+      "reason": "Preliminary slot spec superseded by the signed handoff. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_784",
+      "scope_id": "scope_1169",
+      "ad_id": "ad_194",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-25",
+      "reported_on": "2026-03-25",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_195",
+      "scope_id": "scope_1169",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_216",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "served footage window"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "copy",
+       "CTA"
+      ],
+      "finding": "Arm_02 (ad_195) delivered 93 retained switcher orders from $775.44 at $8.34 each versus arm_01 (ad_194) at $11.24 (69 from $775.44); both cleared the 10% return limit at 6.56% and 7.46%, both confirmed with nothing pending. The 25.8% lower cost is usable at ad_195's booked level, since the arms swapped the entire served window: ad_195's cast-led opening 00:00–00:05.2 against ad_194's later Quick Share/shirtless-man footage 00:07.8–00:12. That bundles several visual changes (opening, the Samsung presents cue, the Quick Share demo), so the test does not isolate a single element."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Couch-first opening"
+      ],
+      "varied": [
+       "opening shot order"
+      ],
+      "held_fixed": [
+       "Samsung presents cue",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "copy",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the couch-first opening lowers cost per retained Fold8 switcher order and eligible_fold8_return_rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_195",
+      "element": "video opening",
+      "proposed_change": "Recut the opening to lead with the two-person couch conversation now at 00:03.7–00:05.2, immediately after the 'Samsung presents' title, keeping the cue visible.",
+      "reference": "00:03.7–00:05.2",
+      "reason": "That segment draws the most CTA clicks (0.84 per 100 playbacks) and 88.72% retention of the winner's opening.",
+      "source_id": "video-segment_524"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_216",
+      "detail": "Completed test: ad_194 $11.24 per outcome (69 from $775.44, 7.46% returns) vs ad_195 $8.34 (93 from $775.44, 6.56% returns)."
+     },
+     {
+      "source_id": "video-segment_522",
+      "detail": "ad_195 opening segment 00:00–00:01.7 carries the 'Samsung presents' title and the cast on the couch."
+     },
+     {
+      "source_id": "video-segment_524",
+      "detail": "ad_195 segment 00:03.7–00:05.2 has 0.84 CTA clicks per 100 playbacks and 88.72% retention, the strongest CTA moment."
+     },
+     {
+      "source_id": "video-segment_519",
+      "detail": "ad_194 served window 00:07.8–00:09.1 has only 0.36 CTA clicks per 100 playbacks and no 'Samsung presents' intro."
+     },
+     {
+      "source_id": "ad-limit_783",
+      "detail": "Signed handoff requires the 'Samsung presents' intro visible in the served window for the cast-led teaser opening."
+     }
+    ],
+    "rationale": "Fund ad_195 in California at $160: $8.34 per retained switcher order, 6.56% returns inside the 10% limit. ad_194 is out at $11.24 and its served window lacks the required 'Samsung presents' intro. Nothing is held back; a cheaper compliant edit would change the plan."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_216",
+  "ad-limit_779",
+  "ad-limit_781",
+  "ad-limit_783",
+  "ad-limit_784",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "arm_01",
+  "arm_02",
+  "campaign_09",
+  "case_216",
+  "delivery_2083",
+  "delivery_2084",
+  "outcome-report_5222",
+  "outcome-report_5223",
+  "scope_1169",
+  "scope_1170",
+  "secondary-report_2134",
+  "secondary-report_2135",
+  "video-segment_519",
+  "video-segment_520",
+  "video-segment_521",
+  "video-segment_522",
+  "video-segment_523",
+  "video-segment_524"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.46,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.34,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 6.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video opening",
+    "proposed_change": "Recut the opening to lead with the two-person couch conversation now at 00:03.7–00:05.2, immediately after the 'Samsung presents' title, keeping the cue visible.",
+    "reference": "00:03.7–00:05.2",
+    "reason": "That segment draws the most CTA clicks (0.84 per 100 playbacks) and 88.72% retention of the winner's opening.",
+    "source_id": "video-segment_524"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_216",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "served footage window"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "copy",
+     "CTA"
+    ],
+    "finding": "Arm_02 (ad_195) delivered 93 retained switcher orders from $775.44 at $8.34 each versus arm_01 (ad_194) at $11.24 (69 from $775.44); both cleared the 10% return limit at 6.56% and 7.46%, both confirmed with nothing pending. The 25.8% lower cost is usable at ad_195's booked level, since the arms swapped the entire served window: ad_195's cast-led opening 00:00–00:05.2 against ad_194's later Quick Share/shirtless-man footage 00:07.8–00:12. That bundles several visual changes (opening, the Samsung presents cue, the Quick Share demo), so the test does not isolate a single element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Couch-first opening"
+    ],
+    "varied": [
+     "opening shot order"
+    ],
+    "held_fixed": [
+     "Samsung presents cue",
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "copy",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the couch-first opening lowers cost per retained Fold8 switcher order and eligible_fold8_return_rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_216",
+    "detail": "Completed test: ad_194 $11.24 per outcome (69 from $775.44, 7.46% returns) vs ad_195 $8.34 (93 from $775.44, 6.56% returns)."
+   },
+   {
+    "source_id": "video-segment_522",
+    "detail": "ad_195 opening segment 00:00–00:01.7 carries the 'Samsung presents' title and the cast on the couch."
+   },
+   {
+    "source_id": "video-segment_524",
+    "detail": "ad_195 segment 00:03.7–00:05.2 has 0.84 CTA clicks per 100 playbacks and 88.72% retention, the strongest CTA moment."
+   },
+   {
+    "source_id": "video-segment_519",
+    "detail": "ad_194 served window 00:07.8–00:09.1 has only 0.36 CTA clicks per 100 playbacks and no 'Samsung presents' intro."
+   },
+   {
+    "source_id": "ad-limit_783",
+    "detail": "Signed handoff requires the 'Samsung presents' intro visible in the served window for the cast-led teaser opening."
+   },
+   {
+    "source_id": "case_216",
+    "detail": "$160 budget with evidence cut off on Mar 26; objective cost_per_outcome; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1169",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_2083",
+    "detail": "ad_195 delivery in California on Mar 6: $775.44 spend, 51646 impressions."
+   },
+   {
+    "source_id": "outcome-report_5222",
+    "detail": "ad_195 in California: 93 retained_eligible_fold8_switcher_order from $775.44 spend (reported Mar 26)."
+   },
+   {
+    "source_id": "secondary-report_2134",
+    "detail": "ad_195 in California: eligible_fold8_return_rate 28 of 427 (6.56%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5223",
+    "detail": "ad_194 in California: 69 retained_eligible_fold8_switcher_order from $775.44 spend (reported Mar 26)."
+   },
+   {
+    "source_id": "secondary-report_2135",
+    "detail": "ad_194 in California: eligible_fold8_return_rate 40 of 536 (7.46%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_195 in California at $160: $8.34 per retained switcher order, 6.56% returns inside the 10% limit. ad_194 is out at $11.24 and its served window lacks the required 'Samsung presents' intro. Nothing is held back; a cheaper compliant edit would change the plan.",
+  "source": "agent"
+ }
+}

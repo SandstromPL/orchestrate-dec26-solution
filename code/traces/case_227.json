@@ -1,0 +1,264 @@
+{
+ "case_id": "case_227",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_92",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_227",
+  "delivery_975",
+  "delivery_976",
+  "outcome-report_1999",
+  "outcome-report_2000",
+  "scope_435",
+  "secondary-report_1044",
+  "secondary-report_1045"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 445,
+    "prompt_tokens": 5902,
+    "total_tokens": 6347,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 422,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1550
+   },
+   "latency_s": 2.406,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: commit last $155? Budget 155. Candidates: ad_123 pending, not fundable. ad_124 fundable, net value 409.79, 12 outcomes, cap 77. Require at least 10 confirmed outcomes before funding an unproven option — ad_124 has 12, meets.\n\nSo only ad_124 fundable. Allocation 77 (cap). ad_123 pending until 2026-06-21, after deadline 2026-06-20, cannot fund.\n\nBudget 155 but only 77 supportable. Rest unallocated.\n\nQuestion asks about \"commit the last $155 today\" — but only 77 supportable. So allocate 77.\n\nRequest mentions net contribution from retained Coastal Collection orders. Objective net_value. contribution per outcome? outcome_value_usd 42. The primary already computed net_value 409.79. Do I need compute_value? The candidate's primary value is already 409.79, status confirmed. So use as is.\n\nDo I need any tools? Request doesn't mention A/B test, no completed comparisons. Creative edit not asked. Let me check limits? Request doesn't mention terms. But limit_records_by_cutoff = 1, and live_limit already shown. Could still fetch limits to be safe? The rules say read get_limits when request mentions terms, contribution, cap, stock, pricing. It mentions net contribution, returns, stock allocation. Let me fetch get_limits and maybe get_creative for ad_124 to check (no creative claim needed). Actually no creative recommendation required. But let me check limits to be thorough since there are contribution terms possibly.\n\nLet me call get_limits. Also maybe get_creative not needed. Let me just fetch limits.\n\nActually the candidate already gives primary net value. But limit reason could contain contribution terms for compute_value. Let me check get_limits.\n\nLet me call get_limits and get_creative(ad_124) together? Only need limits. I'll do limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 843,
+    "prompt_tokens": 6479,
+    "total_tokens": 7322,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 564,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 207
+   },
+   "latency_s": 3.126,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms beyond outcome value 42. The primary net_value already computed = 409.79. Good.\n\nSo allocate ad_124 77. Unallocated 78. ad_123 pending until 2026-06-21 (after deadline). \n\nDo I need compute_value? The candidate primary is already net_value 409.79 confirmed. No need.\n\nBaseline plan same (ad_124 77). So no baseline_deviation needed.\n\nComparisons: none completed, none requested. So [].\n\nCreative recommendations: none requested. [].\n\nEvidence refs: need to add limit record ad-limit_92 used for cap? Code auto adds funded pairs' scopes, deliveries, limits. So maybe not needed. But add the limit record detail. Also add ad_123 pending evidence? The outcome report for ad_123? I can add outcome-report_2000 detail pending until 2026-06-21. Actually let me add evidence refs: ad-limit_92 (cap $77), and ad_123 pending report.\n\nLet me write rationale 30-45 words.\n\nFund ad_124 at $77 in New York: $409.79 net value from 12 outcomes, 5.83% return rate within 8%. ad_123's result is pending until Jun 21, after the Jun 20 deadline, so $78 stays unallocated.\n\nWord count ~ let's count: Fund(1) ad_124(2) at(3) $77(4) in(5) New(6) York(7) $409.79(8) net(9) value(10) from(11) 12(12) outcomes(13) 5.83%(14) return(15) rate(16) within(17) 8%(18) ad_123's(19) result(20) is(21) pending(22) until(23) Jun(24) 21(25) after(26) the(27) Jun(28) 20(29) deadline(30) so(31) $78(32) stays(33) unallocated(34). Good.\n\nEvidence refs: \n- ad-limit_92: \"Approved ceiling of $77 caps ad_124's new booking.\"\n- outcome-report_2000: \"ad_123's primary result is pending until 2026-06-21, after the Jun 20 deadline.\" Wait outcome-report_2000 is ad_123's report. Yes.\n- outcome-report_1999: ad_124's 12 outcomes and $409.79 net value? Code auto adds outcome reports of compared pairs. But could add.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_92",
+      "scope_id": "scope_435",
+      "ad_id": "ad_124",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-16",
+      "reported_on": "2026-06-16",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_435",
+      "allocation_usd": 77.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_92",
+      "detail": "Approved ceiling of $77 caps ad_124's new booking."
+     },
+     {
+      "source_id": "outcome-report_2000",
+      "detail": "ad_123's primary result is pending until 2026-06-21, after the Jun 20 deadline."
+     }
+    ],
+    "rationale": "Fund ad_124 at $77 in New York: $409.79 net value from 12 outcomes, 5.83% return rate within 8%. ad_123's result is pending until Jun 21, after the Jun 20 deadline, so the remaining $78 cannot be supported today and stays unallocated.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_92",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_227",
+  "delivery_975",
+  "delivery_976",
+  "outcome-report_1999",
+  "outcome-report_2000",
+  "scope_435",
+  "secondary-report_1044",
+  "secondary-report_1045"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 409.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_92",
+    "detail": "Approved ceiling of $77 caps ad_124's new booking."
+   },
+   {
+    "source_id": "outcome-report_2000",
+    "detail": "ad_123's primary result is pending until 2026-06-21, after the Jun 20 deadline."
+   },
+   {
+    "source_id": "case_227",
+    "detail": "$155 budget with evidence cut off on Jun 17; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_435",
+    "detail": "Eligible New York placement (Instagram, instagram_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_976",
+    "detail": "ad_124 delivery in New York on Jun 6: $94.21 spend, 7759 impressions."
+   },
+   {
+    "source_id": "outcome-report_1999",
+    "detail": "ad_124 in New York: 12 retained_eligible_coastal_collection_order from $94.21 spend (reported Jun 14)."
+   },
+   {
+    "source_id": "secondary-report_1045",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 6 of 103 (5.83%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1044",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 6 of 108 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_124 at $77 in New York: $409.79 net value from 12 outcomes, 5.83% return rate within 8%. ad_123's result is pending until Jun 21, after the Jun 20 deadline, so the remaining $78 cannot be supported today and stays unallocated.",
+  "source": "agent"
+ }
+}

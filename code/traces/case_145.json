@@ -1,0 +1,330 @@
+{
+ "case_id": "case_145",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_749",
+  "ad-limit_751",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_145",
+  "delivery_906",
+  "delivery_907",
+  "outcome-report_1843",
+  "outcome-report_1844",
+  "scope_389",
+  "scope_390",
+  "secondary-report_975",
+  "secondary-report_976"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 621,
+    "prompt_tokens": 6209,
+    "total_tokens": 6830,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 383,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1857
+   },
+   "latency_s": 2.251,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Two candidates ad_92 and ad_93 in scope_389, both with primary unavailable but we need to compute_value from signed contribution terms and reservation price projection.\n\nRequest says: project whole qualifying outcomes = floor(reservation × historical outcomes / historical spend). Use signed contribution per qualifying order before incentives, subtract per-order incentive, then subtract reservation price from total contribution.\n\nSo net value = (contribution_per_outcome - incentive) × floor(reservation × outcomes / spend) - reservation.\n\nFor ad_92: contribution $28, incentive $2, outcomes 221, spend 1480.87, reservation 125.\nProjected outcomes = floor(125 × 221 / 1480.87) = floor(27625/1480.87) = floor(18.656...) = 18.\nNet value = (28 - 2) × 18 - 125 = 26×18 - 125 = 468 - 125 = 343.\n\nFor ad_93: contribution $18, incentive $2, outcomes 289, spend 1480.87, reservation 125.\nProjected = floor(125×289/1480.87) = floor(36125/1480.87) = floor(24.394) = 24.\nNet value = (18-2)×24 - 125 = 16×24 - 125 = 384 - 125 = 259.\n\nBoth positive. At most one, full-budget alternatives, pick higher net value: ad_92 at $343 vs ad_93 at $259.\n\nLet me use compute_value to confirm and make it the primary metric. Both secondary confirmed within limit (7.14% and 7.0% ≤ 10%).\n\nLet me call compute_value for both. Also need reservation_usd=125.\n\nLet me call compute_value."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 705,
+    "prompt_tokens": 7058,
+    "total_tokens": 7763,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 218,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 274
+   },
+   "latency_s": 2.863,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both positive. ad_92 net value $343 > ad_93 $259. So fund ad_92 at $125. Full budget.\n\nAt most one reservation, $125 = full budget. Allocate $125 to ad_92 in scope_389.\n\nNo completed comparisons. No test proposal requested. Creative edit? Request asks which ad should fill it, not a creative edit. So creative_recommendations [].\n\nBaseline was empty; now differs because we compute net value positive. baseline_deviation: quote instruction \"Compare the signed per-order contribution... project whole qualifying outcomes...\" Actually the request explicitly asks to compute net value, and baseline said no confirmed result. Since primary now computed as projected, deviation quote the instruction.\n\nLet me build rationale 30-45 words.\n\nEvidence refs: limit records ad-limit_749 and ad-limit_751, outcome reports? Code auto-adds outcome/secondary reports of compared pairs. Add limit records and maybe candidates. I'll add ad-limit_749 and ad-limit_751 details.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_92",
+    "scope_id": "scope_389",
+    "contribution_per_outcome_usd": 28,
+    "incentive_per_outcome_usd": 2,
+    "reservation_usd": 125
+   },
+   "result": {
+    "ad_id": "ad_92",
+    "scope_id": "scope_389",
+    "projected_outcomes": 18,
+    "net_value_usd": 343,
+    "net_value_per_dollar": 2.74,
+    "status": "projected",
+    "formula": "floor(125 x 221 / 1480.87) = 18 outcomes; 18 x (28 - 2) - 125",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_93",
+    "scope_id": "scope_389",
+    "contribution_per_outcome_usd": 18,
+    "incentive_per_outcome_usd": 2,
+    "reservation_usd": 125
+   },
+   "result": {
+    "ad_id": "ad_93",
+    "scope_id": "scope_389",
+    "projected_outcomes": 24,
+    "net_value_usd": 259,
+    "net_value_per_dollar": 2.07,
+    "status": "projected",
+    "formula": "floor(125 x 289 / 1480.87) = 24 outcomes; 24 x (18 - 2) - 125",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_389",
+      "allocation_usd": 125
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_749",
+      "detail": "Signed contribution of $28.00 per qualifying order before the per-order incentive for the $125 ad_92 booking."
+     },
+     {
+      "source_id": "ad-limit_751",
+      "detail": "Signed contribution of $18.00 per qualifying order before the per-order incentive for the $125 ad_93 booking."
+     },
+     {
+      "source_id": "outcome-report_1844",
+      "detail": "ad_92 recorded 221 qualifying outcomes on $1480.87 historical spend."
+     },
+     {
+      "source_id": "outcome-report_1843",
+      "detail": "ad_93 recorded 289 qualifying outcomes on $1480.87 historical spend."
+     },
+     {
+      "source_id": "secondary-report_975",
+      "detail": "ad_92 return rate 7.14% confirmed, within the 10% limit."
+     },
+     {
+      "source_id": "secondary-report_976",
+      "detail": "ad_93 return rate 7.0% confirmed, within the 10% limit."
+     }
+    ],
+    "rationale": "Fund ad_92 at the full $125 California block: 18 projected retained orders at $26 net contribution each, minus $125 reservation leaves $343 net value. ad_93 is positive too but lower at $259. Both secondary rates clear 10%; only one reservation is booked.",
+    "baseline_deviation": "\"Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it ... project whole qualifying outcomes ... subtract the reservation price from total contribution.\" Computing signed contribution turns both reservations net-value positive, so one is funded instead of the empty baseline."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "\"Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it ... project whole qualifying outcomes ... subtract the reservation price from total contribution.\" Computing signed contribution turns both reservations net-value positive, so one is funded instead of the empty baseline.",
+ "retrieved_ids": [
+  "ad-limit_749",
+  "ad-limit_751",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_145",
+  "delivery_906",
+  "delivery_907",
+  "outcome-report_1843",
+  "outcome-report_1844",
+  "scope_389",
+  "scope_390",
+  "secondary-report_975",
+  "secondary-report_976"
+ ],
+ "computed_primary": {
+  "ad_92|scope_389": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 343,
+   "status": "projected"
+  },
+  "ad_93|scope_389": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 259,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 343,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 289,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 259,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_749",
+    "detail": "Signed contribution of $28.00 per qualifying order before the per-order incentive for the $125 ad_92 booking."
+   },
+   {
+    "source_id": "ad-limit_751",
+    "detail": "Signed contribution of $18.00 per qualifying order before the per-order incentive for the $125 ad_93 booking."
+   },
+   {
+    "source_id": "outcome-report_1844",
+    "detail": "ad_92 recorded 221 qualifying outcomes on $1480.87 historical spend."
+   },
+   {
+    "source_id": "outcome-report_1843",
+    "detail": "ad_93 recorded 289 qualifying outcomes on $1480.87 historical spend."
+   },
+   {
+    "source_id": "secondary-report_975",
+    "detail": "ad_92 return rate 7.14% confirmed, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_976",
+    "detail": "ad_93 return rate 7.0% confirmed, within the 10% limit."
+   },
+   {
+    "source_id": "case_145",
+    "detail": "$125 budget with evidence cut off on Sep 25; objective net_value; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_389",
+    "detail": "Eligible California placement (Google Ads, google_display); scope cap $125."
+   },
+   {
+    "source_id": "delivery_906",
+    "detail": "ad_92 delivery in California on May 14: $1,480.87 spend, 122039 impressions."
+   }
+  ],
+  "rationale": "Fund ad_92 at the full $125 California block: 18 projected retained orders at $26 net contribution each, minus $125 reservation leaves $343 net value. ad_93 is positive too but lower at $259. Both secondary rates clear 10%; only one reservation is booked.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,309 @@
+{
+ "case_id": "case_296",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_296",
+  "delivery_2402",
+  "delivery_2403",
+  "outcome-report_5040",
+  "outcome-report_5042",
+  "scope_1402",
+  "secondary-report_2413",
+  "secondary-report_2414"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 499,
+    "prompt_tokens": 5798,
+    "total_tokens": 6297,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 292,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1446
+   },
+   "latency_s": 2.268,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request wants to maximize contribution from retained eligible units, one more $155 block. Which product should lead? Contribution terms: $18 per qualifying unit for ad_123, $25 for ad_124. Use compute_value.\n\nCandidates both have primary net_value unavailable but we can compute via compute_value. Let me call get_limits and compute_value for both. Also check secondary — both confirmed within limit. So both fundable on secondary; primary computed via compute_value.\n\nLet me compute value for both. But there's only one scope with cap 155 and budget 155, so only one pair can be funded (or split). The question: which product should lead? Compute net value per pair.\n\ncompute_value: net value for one funded pair from per-outcome contribution terms. With reservation_usd projects whole outcomes = floor(reservation x historical outcomes / historical spend). Reservation = 155. So for ad_123: floor(155 * 240 / 1090.08) = floor(34.13) = 34 units. Value = 34 * 18 = 612? Wait contribution per outcome $18. Actually compute_value returns net value. Let me just call.\n\nad_124: floor(155 * 192 / 1090.08) = floor(27.29) = 27. * 25 = 675. So ad_124 leads.\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 883,
+    "prompt_tokens": 6555,
+    "total_tokens": 7438,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 410,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 283
+   },
+   "latency_s": 3.672,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both compute. ad_124 higher net value $520 vs $457, and higher per dollar. But question: \"Which product should lead?\" — one more $155 block. So fund one pair: ad_124 at $155.\n\nWait, but candidates' fundable_on_evidence is false because primary unavailable. But compute_value makes it the primary metric (\"Its result becomes that pair's primary metric\"). Secondary confirmed within limit. So fundable.\n\nLet me check get_creative for ad_124? The request doesn't ask for a creative edit. It says \"Which product should lead?\" No creative change requested. Completed comparisons empty. No creative recommendation needed.\n\nActually should I double check — the secondary for ad_124 is 4.17%, within 8%. Good.\n\nBudget is 155, one block. Fund ad_124 scope_1402 $155. Baseline is empty, so baseline_deviation required: quote instruction \"run one more $155 block ... which product should lead? Calculate value using signed contribution.\"\n\nNeed rationale and evidence_refs. Add compute_value? evidence_refs: source_id... For computed value, cite the outcome reports? Let me include outcome-report_5042, outcome-report_5040, secondary-report_2414. Actually code automatically adds outcome and secondary reports of compared pairs. Hmm \"Code automatically adds the request, the outcome and secondary reports of every compared pair.\" So maybe don't need. But I can add limit records? none. I'll add the reports anyway? Could duplicate but fine. Let me keep minimal but add detail.\n\nLet me include evidence_refs for the two outcome reports and secondary reports with the contribution terms.\n\nActually source_ids should be things I relied on. compute_value used contribution terms from question, and outcomes. I'll cite outcome-report_5042 and outcome-report_5040 and secondary-report_2414, secondary-report_2413.\n\nCreative recommendation: none requested. Use [].\n\nComparisons: none. Use [].\n\nLet me write."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1402",
+    "contribution_per_outcome_usd": 18,
+    "reservation_usd": 155
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1402",
+    "projected_outcomes": 34,
+    "net_value_usd": 457.0,
+    "net_value_per_dollar": 2.95,
+    "status": "projected",
+    "formula": "floor(155 x 240 / 1090.08) = 34 outcomes; 34 x (18 - 0) - 155",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1402",
+    "contribution_per_outcome_usd": 25,
+    "reservation_usd": 155
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1402",
+    "projected_outcomes": 27,
+    "net_value_usd": 520.0,
+    "net_value_per_dollar": 3.35,
+    "status": "projected",
+    "formula": "floor(155 x 192 / 1090.08) = 27 outcomes; 27 x (25 - 0) - 155",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-17",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1402",
+      "allocation_usd": 155.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5042",
+      "detail": "ad_124 booked 192 qualifying Coastal Collection orders on $1090.08 spend; at $25 per unit the $155 block projects 27 units and $520 net value."
+     },
+     {
+      "source_id": "outcome-report_5040",
+      "detail": "ad_123 booked 240 qualifying orders on $1090.08 spend; at $18 per unit the $155 block projects 34 units and $457 net value."
+     },
+     {
+      "source_id": "secondary-report_2414",
+      "detail": "ad_124 Coastal Collection return rate is 4.17%, within the 8% limit."
+     },
+     {
+      "source_id": "secondary-report_2413",
+      "detail": "ad_123 Coastal Collection return rate is 5.13%, within the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_124 at the full $155 block: $25 per retained unit projects 27 units and $520 net value, with a 4.17% return rate inside the 8% limit. ad_123 also qualifies but yields only $457 at $18 per unit. Both are capped by the single $155 scope, so nothing else can be added.",
+    "baseline_deviation": "The request asks to run one more $155 block and use the signed contribution per unit to decide which product leads ($18 for ad_123, $25 for ad_124); ad_124 has the higher net value, so the block is booked to ad_124 rather than left unallocated.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request asks to run one more $155 block and use the signed contribution per unit to decide which product leads ($18 for ad_123, $25 for ad_124); ad_124 has the higher net value, so the block is booked to ad_124 rather than left unallocated.",
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_296",
+  "delivery_2402",
+  "delivery_2403",
+  "outcome-report_5040",
+  "outcome-report_5042",
+  "scope_1402",
+  "secondary-report_2413",
+  "secondary-report_2414"
+ ],
+ "computed_primary": {
+  "ad_123|scope_1402": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 457.0,
+   "status": "projected"
+  },
+  "ad_124|scope_1402": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 520.0,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "spend_usd": 1090.08,
+    "qualifying_outcomes": 240,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 457.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.13,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "spend_usd": 1090.08,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 520.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.17,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_5042",
+    "detail": "ad_124 booked 192 qualifying Coastal Collection orders on $1090.08 spend; at $25 per unit the $155 block projects 27 units and $520 net value."
+   },
+   {
+    "source_id": "outcome-report_5040",
+    "detail": "ad_123 booked 240 qualifying orders on $1090.08 spend; at $18 per unit the $155 block projects 34 units and $457 net value."
+   },
+   {
+    "source_id": "secondary-report_2414",
+    "detail": "ad_124 Coastal Collection return rate is 4.17%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2413",
+    "detail": "ad_123 Coastal Collection return rate is 5.13%, within the 8% limit."
+   },
+   {
+    "source_id": "case_296",
+    "detail": "$155 budget with evidence cut off on Jun 17; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1402",
+    "detail": "Eligible New York placement (Instagram, instagram_stories); scope cap $155."
+   },
+   {
+    "source_id": "delivery_2403",
+    "detail": "ad_124 delivery in New York on Jun 5: $1,090.08 spend, 71044 impressions."
+   }
+  ],
+  "rationale": "Fund ad_124 at the full $155 block: $25 per retained unit projects 27 units and $520 net value, with a 4.17% return rate inside the 8% limit. ad_123 also qualifies but yields only $457 at $18 per unit. Both are capped by the single $155 scope, so nothing else can be added.",
+  "source": "agent"
+ }
+}

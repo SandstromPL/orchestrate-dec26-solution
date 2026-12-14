@@ -1,0 +1,669 @@
+{
+ "case_id": "case_212",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_216",
+  "ad-limit_217",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_212",
+  "delivery_1496",
+  "delivery_1497",
+  "delivery_1498",
+  "outcome-report_3147",
+  "outcome-report_3149",
+  "outcome-report_3151",
+  "scope_772",
+  "scope_773",
+  "secondary-report_1565",
+  "secondary-report_1566",
+  "secondary-report_1567"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 3355,
+    "prompt_tokens": 6339,
+    "total_tokens": 9694,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3268,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1987
+   },
+   "latency_s": 15.268,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the case. The request: latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where delivery-level results support it. Use paid, fulfilled orders for Coastal Collection product after returns.\n\nObjective: net_value (higher is better). Budget $155. Secondary: return rate <= 8%.\n\nCandidates:\n- ad_123 scope_772 (NY): net value $6158.24, 176 outcomes, return 6.25%, cap $77, fundable.\n- ad_124 scope_772 (NY): net value $3386.24, 110 outcomes, return 5.56%, cap $77, fundable.\n- ad_124 scope_773 (MA): net value $1923.13, 77 outcomes, return 4.55%, cap $35, fundable.\n\nScopes: scope_772 cap $77, scope_773 cap $35. Both share scope caps across ads. Total budget $155.\n\nBaseline: ad_123 in NY $77, ad_124 in MA $35 = $112, leaving $43.\n\nThe account note: \"Use the available room in each approved market where the delivery-level results support it.\" This means fill each market's scope cap. scope_772 (NY) has cap $77 shared between ad_123 and ad_124. If we fund ad_123 at $77, no room left in NY. But the note says use available room in each market. NY's room is $77 total (scope cap). So that's fully used by ad_123 at $77. MA room is $35, used by ad_124.\n\nWait, but baseline only funds ad_123 in NY $77 and ad_124 in MA $35. That leaves budget $43 unallocated. So baseline already uses full room in each market? scope_772 cap is $77, fully allocated to ad_123. scope_773 cap $35, fully allocated to ad_124.\n\nHmm, so what changes? The question asks \"which version should we fund, where, and how much?\" and the note says use available room in each approved market where delivery results support it.\n\nBut we need to decide which creative version (ad_123 vs ad_124 vs ad_125/ad_126 which aren't delivered). Actually ad_123 and ad_124 are delivered candidates.\n\nThe \"latest performance deck credits one creative for net contr"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 464,
+    "prompt_tokens": 11914,
+    "total_tokens": 12378,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 310,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9600,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9600,
+    "prompt_cache_miss_tokens": 2314
+   },
+   "latency_s": 2.473,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms in limits, just placement approvals. The $42 contribution comes from outcome_value_usd in the request. Let me call compute_value for the two funded pairs to set primary. Actually the candidate net values already match. But rule says call it. Let me call for ad_123/scope_772 and ad_124/scope_773.\n\nAlso consider whether MA ad_124 needs funding. Yes per account note.\n\nLet me also reconsider: does the request want a single creative? \"credits one creative\" - ad_123 is the credited version. But the account note says use available room in each market. So fund ad_123 in NY ($77) and ad_124 in MA ($35). Baseline matches.\n\nWait — but is ad_124 in MA \"the one creative\"? It's a different creative. Hmm. Let me reconsider the tension. The question: \"Which version should we fund, where, and how much?\" Then account note gives additional instruction to use available room in each market where results support it.\n\nI think the intended answer is: fund ad_123 (the winning image creative) in NY at $77, and fill MA with ad_124 at $35 per the account note. That equals baseline.\n\nAlternatively, the intent could be that only ad_123 is the winner and we should fund only ad_123. But ad_123 isn't delivered in MA. The account note explicitly favors using MA room. I'll go with baseline.\n\nLet me call compute_value for both."
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 983,
+    "prompt_tokens": 12574,
+    "total_tokens": 13557,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 582,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 12288,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 12288,
+    "prompt_cache_miss_tokens": 286
+   },
+   "latency_s": 4.346,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. Now let me also consider ad_124 in scope_772 (NY). It's fundable but NY cap shared. ad_123 dominates on net value and net value per dollar ($4.99 vs ad_124 NY 3386.24/1233.76=2.74). So ad_123 fills NY.\n\nFinal allocations: ad_123 scope_772 $77, ad_124 scope_773 $35. Total $112, unallocated $43.\n\nBudget $155. Fine.\n\nNo completed comparisons, no proposed test request. comparisons = []. Creative recommendations: none requested (no edit/new creative asked). The request asks \"which version should we fund\" — not a creative edit. So empty.\n\nActually wait, should I provide a creative recommendation? The rules: \"Add one whenever the request asks for a creative edit, an opening, a timestamp, an image detail, a copy line or a new creative, and whenever your proposed test changes a creative element.\" The request does not. So [].\n\nLet me write evidence_refs: comparisons none. I'll add limit records used (ad-limit_217, ad-limit_216), maybe creative ads quoted? I'm not quoting copy really. I'll add limit records and maybe the creative records if I reference \"one creative\". Let me keep refs to limit records and maybe the ads whose media I described. Actually I should cite the ads I relied on for the version identification. But creative not really used for decision (decision on metrics). I'll add limits.\n\nAlso the request mentions \"latest performance deck credits one creative\" — the deck itself isn't a record I have. I'll cite delivered ads.\n\nEvidence refs:\n- ad-limit_217: NY placement cap $77 for ad_123.\n- ad-limit_216: NY placement cap $77 for ad_124 (shared scope).\n\nActually do I use ad-limit_216? It's for ad_124 NY which I'm not funding. But it shows the NY scope dynamic. I'll include both since they define caps.\n\nRationale 30-45 words.\n\nLet me note: baseline equals my plan, so no baseline_deviation needed.\n\nLet me write rationale: \"Fund ad_123 in New York at its $77 cap: $6,158.24 net value from 176 orders at $4.99 per dollar, returns 6.25% within 8%. Fill Massachuset"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-18",
+    "limits": [
+     {
+      "limit_id": "ad-limit_216",
+      "scope_id": "scope_772",
+      "ad_id": "ad_124",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-17",
+      "reported_on": "2026-06-17",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_217",
+      "scope_id": "scope_772",
+      "ad_id": "ad_123",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-17",
+      "reported_on": "2026-06-17",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "kind": "image",
+      "summary": "A two-panel ad for Bose Sport Open Earbuds. The top panel shows a young man wearing a dark blue open-ear earbud while lifting the collar of his navy jacket; the bottom panel is a close-up of the earbud hooked over his ear.",
+      "on_screen_text": [
+       "Flex a cool hue",
+       "BOSE",
+       "Sport Open Earbuds"
+      ],
+      "products": [
+       {
+        "name": "blue open-ear earbud hooked over the ear",
+        "count": 1
+       }
+      ],
+      "people": "one young man, shown from the chest up lifting his jacket collar in the top panel and in close-up ear view in the bottom panel",
+      "setting": "studio against a light blue background",
+      "brand_elements": [
+       "BOSE wordmark in white on the divider line",
+       "BOSE lettering on the earbud",
+       "dark blue product colour matching the jacket"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "split layout with a white divider line; top half is a closer portrait with the headline over the jacket, bottom half is a tight close-up of the ear with the product line to the right",
+      "notable_details": [
+       "only one earbud is clearly visible in each panel",
+       "headline sits over the jacket at chest level",
+       "product name is right-aligned above the ear close-up",
+       "small dark earring visible in the bottom panel",
+       "man wears a green t-shirt under the navy jacket"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1497",
+      "scope_id": "scope_772",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-03",
+      "spend_usd": 1233.76,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+    "cta": "Check availability",
+    "media": [
+     {
+      "path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+      "kind": "video",
+      "duration_s": 13.141,
+      "summary": "A product still on a blue background shows a pair of light-blue Bose over-ear headphones with other matching Coastal accessories and the text COASTAL. The ad then cuts to a woman in a denim outfit wearing the headphones and moving dynamically, with the text Soak up epic sound and then QuietComfort. It closes with close-ups of the headphones on a folded denim jacket and on the model with the Bose logo across the frame.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Product first appears at 0.25 s as a group still with the words COASTAL and LIMITED-EDITION COLLECTION",
+       "The model first appears at 2.25 s wearing the headphones",
+       "The line 'Soak up epic sound' appears at 3.62 s and 4.25 s",
+       "The product name 'QuietComfort' appears at 6.25 s",
+       "The headphones are shown draped over a folded denim garment at 8.25 s",
+       "The Bose wordmark overlays the closing model shots from 10.25 s to 12.99 s",
+       "No phone or app is visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Product still on a blue surface: light-blue over-ear headphones standing upright at right, a stack of earbud cases and buds at left, with Bose logo top right and collection title centered at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.85,
+        "at": "00:00.8",
+        "shows": "Same product still as previous frame, with light-blue headphones and stacked earbud cases on blue background and title text at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A young woman with long blonde hair wears the white-and-light-blue headphones over her head, gripping the collar of her denim jacket with both hands against a plain blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.62,
+        "at": "00:03.6",
+        "shows": "The woman in the denim jacket raises her arms above her head, jacket open over a bare midriff, head tilted back while wearing the headphones; Bose logo top right and slogan text at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Similar pose to the previous frame: woman with arms up and head tilted, wearing the headphones, denim jacket open; Bose logo top right and slogan at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the woman holding her denim collar up, looking toward camera with the headphones on; Bose logo top right and product name at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "QuietComfort"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Product still: the light-blue headphones hang over a folded denim garment on a pale surface against a lavender-blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Profile close-up of the woman wearing the headphones, hair blowing across her face, denim jacket collar prominent; Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Similar profile close-up of the woman in the headphones with hair blowing, denim jacket in view, and Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.99,
+        "at": "00:12.0",
+        "shows": "Final profile close-up of the woman wearing the headphones with windblown hair and the Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1496",
+      "scope_id": "scope_772",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-03",
+      "spend_usd": 1233.76,
+      "video_starts": 29183,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1498",
+      "scope_id": "scope_773",
+      "region": "Massachusetts",
+      "eligible": true,
+      "delivery_date": "2026-06-03",
+      "spend_usd": 1310.87,
+      "video_starts": 28589,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_772",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_772",
+    "outcomes": 176,
+    "net_value_usd": 6158.24,
+    "net_value_per_dollar": 4.99,
+    "status": "confirmed",
+    "formula": "176 x (42 - 0) - 1233.76",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_773",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_773",
+    "outcomes": 77,
+    "net_value_usd": 1923.13,
+    "net_value_per_dollar": 1.47,
+    "status": "confirmed",
+    "formula": "77 x (42 - 0) - 1310.87",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_772",
+      "allocation_usd": 77.0
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_773",
+      "allocation_usd": 35.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_217",
+      "detail": "Placement approval sets the ad_123 New York cap at $77."
+     },
+     {
+      "source_id": "ad-limit_216",
+      "detail": "Placement approval sets the ad_124 New York cap at $77 within the shared scope_772 cap."
+     },
+     {
+      "source_id": "outcome-report_3149",
+      "detail": "ad_123 in New York: 176 retained orders, $6,158.24 net value."
+     },
+     {
+      "source_id": "outcome-report_3151",
+      "detail": "ad_124 in Massachusetts: 77 retained orders, $1,923.13 net value."
+     }
+    ],
+    "rationale": "Fund ad_123 in New York at its $77 cap: $6,158.24 net value from 176 retained orders, $4.99 per dollar, returns 6.25% within 8%. Fill Massachusetts with ad_124 at $35: $1,923.13 net value, 4.55% returns. The $43 left cannot be placed, as both scope caps are full."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_216",
+  "ad-limit_217",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_212",
+  "delivery_1496",
+  "delivery_1497",
+  "delivery_1498",
+  "outcome-report_3147",
+  "outcome-report_3149",
+  "outcome-report_3151",
+  "scope_772",
+  "scope_773",
+  "secondary-report_1565",
+  "secondary-report_1566",
+  "secondary-report_1567"
+ ],
+ "computed_primary": {
+  "ad_123|scope_772": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 6158.24,
+   "status": "confirmed"
+  },
+  "ad_124|scope_773": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 1923.13,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77.0
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 6158.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3386.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "spend_usd": 1310.87,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1923.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_217",
+    "detail": "Placement approval sets the ad_123 New York cap at $77."
+   },
+   {
+    "source_id": "ad-limit_216",
+    "detail": "Placement approval sets the ad_124 New York cap at $77 within the shared scope_772 cap."
+   },
+   {
+    "source_id": "outcome-report_3149",
+    "detail": "ad_123 in New York: 176 retained orders, $6,158.24 net value."
+   },
+   {
+    "source_id": "outcome-report_3151",
+    "detail": "ad_124 in Massachusetts: 77 retained orders, $1,923.13 net value."
+   },
+   {
+    "source_id": "case_212",
+    "detail": "$155 budget with evidence cut off on Jun 18; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_772",
+    "detail": "Eligible New York placement (Facebook, facebook_feed); scope cap $77."
+   },
+   {
+    "source_id": "delivery_1497",
+    "detail": "ad_123 delivery in New York on Jun 3: $1,233.76 spend, 85315 impressions."
+   },
+   {
+    "source_id": "secondary-report_1566",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 66 of 1056 (6.25%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_773",
+    "detail": "Eligible Massachusetts placement (Facebook, facebook_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1498",
+    "detail": "ad_124 delivery in Massachusetts on Jun 3: $1,310.87 spend, 96425 impressions."
+   },
+   {
+    "source_id": "secondary-report_1567",
+    "detail": "ad_124 in Massachusetts: coastal_collection_return_rate 33 of 726 (4.55%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3147",
+    "detail": "ad_124 in New York: 110 retained_eligible_coastal_collection_order from $1,233.76 spend (reported Jun 11)."
+   },
+   {
+    "source_id": "secondary-report_1565",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 42 of 756 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_123 in New York at its $77 cap: $6,158.24 net value from 176 retained orders, $4.99 per dollar, returns 6.25% within 8%. Fill Massachusetts with ad_124 at $35: $1,923.13 net value, 4.55% returns. The $43 left cannot be placed, as both scope caps are full.",
+  "source": "agent"
+ }
+}

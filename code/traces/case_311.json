@@ -1,0 +1,227 @@
+{
+ "case_id": "case_311",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_102",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_311",
+  "delivery_1054",
+  "delivery_1055",
+  "outcome-report_2182",
+  "outcome-report_2183",
+  "scope_486",
+  "secondary-report_1123",
+  "secondary-report_1124"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 781,
+    "prompt_tokens": 5914,
+    "total_tokens": 6695,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 359,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1562
+   },
+   "latency_s": 3.324,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Only ad_132 is fundable on evidence: confirmed, 10 outcomes ≥ 8, secondary 8.14% ≤ 10%, pair cap $60. Budget $120. Scope cap $120.\n\nad_131 pending until 2026-08-29, after decision deadline 2026-08-28, and primary pending — can't fund.\n\nSo allocate $60 to ad_132. Remaining $60 unallocated because ad_131 pending.\n\nRequest mentions \"Require at least 8 confirmed outcomes\" — ad_132 has 10, ok.\n\nNo completed comparisons. No creative edit requested, no test requested? The question: \"Can we commit the last $120 today?\" No proposal/test asked. So comparisons [], creative_recommendations [].\n\nBaseline matches: $60 to ad_132, $60 unallocated. So no baseline_deviation needed.\n\nLet me check limits maybe. limit_records_by_cutoff = 1, the live limit is ad-limit_102 already shown. Should I call get_limits? Could confirm nothing else. Not necessary but might be wise. The live limit reason is shown already. I'll just submit.\n\nActually let me double check scope: scope max_spend 120, ad_132 pair cap 60 due to ad-limit_102. So max 60.\n\nEvidence refs: need to add ad ad_132? Code adds funded pairs' scopes, deliveries, live limits, and outcome/secondary reports. I should cite the ad_131 pending (outcome report + pending date) to explain holding back. Add evidence_refs: ad_131 why not fundable; limit ad-limit_102.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_486",
+      "allocation_usd": 60.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2182",
+      "detail": "ad_132 has 10 confirmed outcomes from $104.70, $10.47 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1124",
+      "detail": "ad_132 first_sandbox_publish_failure_rate is 8.14%, within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_102",
+      "detail": "ad_132 live ceiling is $60 for this delivery line."
+     },
+     {
+      "source_id": "outcome-report_2183",
+      "detail": "ad_131 primary result is pending until 2026-08-29, after the Aug 28 deadline, so it cannot be funded today."
+     },
+     {
+      "source_id": "ad_131",
+      "detail": "ad_131 secondary is 7.28% but its cost per outcome is not yet confirmed."
+     }
+    ],
+    "rationale": "Fund ad_132 in Texas at $60: $10.47 per verified first sandbox campaign (10 outcomes) and 8.14% failure rate, inside the 10% limit; its live ceiling caps it at $60. ad_131 is held back because its cost per outcome settles Aug 29, after the Aug 28 deadline. That leaves $60 unallocated; confirmation of ad_131 before the deadline would free it."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_102",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_311",
+  "delivery_1054",
+  "delivery_1055",
+  "outcome-report_2182",
+  "outcome-report_2183",
+  "scope_486",
+  "secondary-report_1123",
+  "secondary-report_1124"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_486"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_486"
+    },
+    "spend_usd": 104.7,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.28,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_486"
+    },
+    "spend_usd": 104.7,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2182",
+    "detail": "ad_132 has 10 confirmed outcomes from $104.70, $10.47 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1124",
+    "detail": "ad_132 first_sandbox_publish_failure_rate is 8.14%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_102",
+    "detail": "ad_132 live ceiling is $60 for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2183",
+    "detail": "ad_131 primary result is pending until 2026-08-29, after the Aug 28 deadline, so it cannot be funded today."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "ad_131 secondary is 7.28% but its cost per outcome is not yet confirmed."
+   },
+   {
+    "source_id": "case_311",
+    "detail": "$120 budget with evidence cut off on Aug 25; objective cost_per_outcome; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_486",
+    "detail": "Eligible Texas placement (LinkedIn, linkedin_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1055",
+    "detail": "ad_132 delivery in Texas on Aug 14: $104.70 spend, 8023 impressions."
+   },
+   {
+    "source_id": "secondary-report_1123",
+    "detail": "ad_131 in Texas: first_sandbox_publish_failure_rate 11 of 151 (7.28%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_132 in Texas at $60: $10.47 per verified first sandbox campaign (10 outcomes) and 8.14% failure rate, inside the 10% limit; its live ceiling caps it at $60. ad_131 is held back because its cost per outcome settles Aug 29, after the Aug 28 deadline. That leaves $60 unallocated; confirmation of ad_131 before the deadline would free it.",
+  "source": "agent"
+ }
+}

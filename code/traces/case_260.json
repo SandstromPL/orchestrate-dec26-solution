@@ -1,0 +1,390 @@
+{
+ "case_id": "case_260",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_98",
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "campaign_10",
+  "case_260",
+  "delivery_1010",
+  "delivery_1011",
+  "outcome-report_2081",
+  "outcome-report_2082",
+  "scope_457",
+  "scope_458",
+  "secondary-report_1079",
+  "secondary-report_1080"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 459,
+    "prompt_tokens": 6116,
+    "total_tokens": 6575,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 372,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1764
+   },
+   "latency_s": 2.221,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. ad_46 primary pending until 2026-08-23, after deadline. So not fundable. ad_47 fundable, cap $60, scope cap $120, budget $120. Baseline funds ad_47 at $60.\n\nQuestion asks about revising next creative after disappointing launch, and what to commit now, what should happen to the test. Account note: recommend follow-up creative test for ad_46 only if current cohort has a settled count of zero. ad_46 is pending — not settled zero. So we should not recommend follow-up test for ad_46. Actually \"settled count of zero\" - ad_46 qualifying_outcomes is null (pending), not zero. So condition not met → no test for ad_46.\n\nBut the request also asks \"what should happen to the test?\" Hmm. There's no completed comparison. Let me check get_limits and maybe get_creative for ad_46 to craft creative recommendation? The request asks \"whether to revise the next creative after a disappointing launch.\" That's a creative edit question. But account note gates the follow-up test on settled zero count for ad_46, which isn't met.\n\nLet me think what to commit: fund ad_47 at $60 (baseline). What about creative recommendation? The request asks whether to revise next creative. We base edit on the ad we keep funding (ad_47) rather than loser. But ad_46 is the disappointing launch... Hmm.\n\nActually let me fetch get_creative for ad_46 and ad_47, and get_limits, and get_ab_test? completed_comparisons is empty {}. So no completed test. The request mentions \"the test\" — could be a proposed test. Let me fetch creative and limits.\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1598,
+    "prompt_tokens": 7615,
+    "total_tokens": 9213,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1281,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 1087
+   },
+   "latency_s": 7.295,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now let me think. ad_46 pending until 2026-08-23. Cohort count not settled zero. So no follow-up test for ad_46 per account note.\n\nWhat can we commit now? ad_47 at $60 cap. Baseline. Budget $120, unallocated $60.\n\nThe question asks \"what should happen to the test?\" There's no completed comparison. But we could propose a test. However the account note gates recommending a follow-up creative test for ad_46 only if current cohort has settled count zero. ad_46 is pending, not zero. So condition not met → no proposed test for ad_46.\n\nBut what about creative revision? The request asks \"whether to revise the next creative after a disappointing launch.\" ad_46 was the disappointing launch (pending, $160.35 spend). Should we recommend a creative edit? The rule: base edit on the ad you keep funding (ad_47) or the ad the request names. The request names ad_46 (account note). Hmm.\n\nActually the request asks whether to revise the next creative. Given ad_46's result is unsettled (pending until Aug 23), we can't say the launch was disappointing yet. And the account note explicitly gates the test on settled zero. Since not settled, we shouldn't recommend the test.\n\nBut should we still propose creative edit? Let me consider. The instruction: \"Add one whenever the request asks for a creative edit, an opening, a timestamp, an image detail, a copy line or a new creative, and whenever your proposed test changes a creative element.\" The request asks \"whether to revise the next creative.\" That's asking for a creative revision analysis. But the account note gates it.\n\nHmm, \"whether to revise the next creative after a disappointing launch\" — the client asks whether to revise. Our answer: can't decide, ad_46's count is pending until Aug 23, so no follow-up test now. So we don't recommend a creative edit because the data is pending.\n\nBut maybe we could recommend a creative edit for ad_47 (the funded winner) — element. But is there a motivation? The request names ad_46 for the test condition. I"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-19",
+    "limits": [
+     {
+      "limit_id": "ad-limit_98",
+      "scope_id": "scope_457",
+      "ad_id": "ad_47",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-18",
+      "reported_on": "2026-08-18",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": {
+    "ad_id": "ad_46",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "kind": "image",
+      "summary": "A person from behind is adjusting a door on a large, beige, server-rack-like unit in a data-center aisle. The scene is a close-up showing the person's hands on the door and stacked equipment behind.",
+      "on_screen_text": [
+       "BEING"
+      ],
+      "products": [
+       {
+        "name": "beige server-rack-style equipment unit with a door",
+        "count": 1
+       }
+      ],
+      "people": "one person, seen from behind and in profile, touching and opening a door on the equipment",
+      "setting": "a data center aisle with rows of tall equipment racks",
+      "brand_elements": [
+       "BEING (text on a vertical strip on the unit)"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, slightly angled from the left rear; the person occupies the left foreground, the beige unit fills the right, and stacked dark racks recede into the background",
+      "notable_details": [
+       "person has long reddish-brown braids with a black headband",
+       "small green earring visible",
+       "both hands are on the beige door",
+       "unit has a ridged beige surface and a vertical handle strip with text",
+       "dark equipment racks with circular openings are behind the person"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1010",
+      "scope_id": "scope_457",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-08-06",
+      "spend_usd": 160.35,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1012",
+      "scope_id": "scope_458",
+      "region": "West Coast",
+      "eligible": false,
+      "delivery_date": "2026-07-28",
+      "spend_usd": 80.16,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": {
+    "ad_id": "ad_47",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-roi-1124811817134233.jpg",
+      "kind": "image",
+      "summary": "A view down an aisle of server racks in a data center, with rows of tall dark cabinets on the left and a perforated floor extending toward a far door.",
+      "on_screen_text": [],
+      "products": [],
+      "people": "none",
+      "setting": "a data center server room aisle with perforated floor tiles and ceiling lights",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide one-point perspective down a server aisle; tall dark racks with tan panels fill the left side in the foreground, the aisle and far door recede to the right of center; bright ceiling lights run overhead",
+      "notable_details": [
+       "rows of tall dark server cabinets with tan panels along the left",
+       "perforated white floor tiles",
+       "overhead fluorescent strip lights in rows",
+       "a dark doorway at the far end of the aisle",
+       "no visible text or logos"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1011",
+      "scope_id": "scope_457",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-08-06",
+      "spend_usd": 190.41,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_457",
+      "allocation_usd": 60.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_46",
+      "detail": "ad_46 spent $160.35 in scope_457 with its primary result pending until 2026-08-23, so its cohort is not a settled count of zero."
+     },
+     {
+      "source_id": "ad-limit_98",
+      "detail": "ad_47's approved ceiling is $60, capped by ad-limit_98 effective 2026-08-18."
+     }
+    ],
+    "rationale": "Commit $60 to ad_47 in Northeast: $5.29 per outcome (36 from $190.41) and 5.31% failed deliveries, inside the 8% limit and under its $60 cap. ad_46's result is pending until Aug 23, not a settled zero, so no follow-up creative test or edit is supportable now. $60 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_98",
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "campaign_10",
+  "case_260",
+  "delivery_1010",
+  "delivery_1011",
+  "delivery_1012",
+  "outcome-report_2081",
+  "outcome-report_2082",
+  "scope_457",
+  "scope_458",
+  "secondary-report_1079",
+  "secondary-report_1080"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 160.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 190.41,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.31,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_46",
+    "detail": "ad_46 spent $160.35 in scope_457 with its primary result pending until 2026-08-23, so its cohort is not a settled count of zero."
+   },
+   {
+    "source_id": "ad-limit_98",
+    "detail": "ad_47's approved ceiling is $60, capped by ad-limit_98 effective 2026-08-18."
+   },
+   {
+    "source_id": "case_260",
+    "detail": "$120 budget with evidence cut off on Aug 19; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_457",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1011",
+    "detail": "ad_47 delivery in Northeast on Aug 6: $190.41 spend, 15498 impressions."
+   },
+   {
+    "source_id": "outcome-report_2081",
+    "detail": "ad_47 in Northeast: 36 unique_confirmed_ai_factory_guide_download from $190.41 spend (reported Aug 11)."
+   },
+   {
+    "source_id": "secondary-report_1080",
+    "detail": "ad_47 in Northeast: failed_guide_delivery_rate 12 of 226 (5.31%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2082",
+    "detail": "ad_46 in Northeast: unique_confirmed_ai_factory_guide_download still pending at the cutoff; settles Aug 23."
+   },
+   {
+    "source_id": "secondary-report_1079",
+    "detail": "ad_46 in Northeast: failed_guide_delivery_rate 16 of 290 (5.52%), within the 8% limit."
+   }
+  ],
+  "rationale": "Commit $60 to ad_47 in Northeast: $5.29 per outcome (36 from $190.41) and 5.31% failed deliveries, inside the 8% limit and under its $60 cap. ad_46's result is pending until Aug 23, not a settled zero, so no follow-up creative test or edit is supportable now. $60 stays unallocated.",
+  "source": "agent"
+ }
+}

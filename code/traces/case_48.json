@@ -1,0 +1,661 @@
+{
+ "case_id": "case_48",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_48",
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "arm_01",
+  "arm_02",
+  "campaign_12",
+  "case_48",
+  "delivery_593",
+  "delivery_594",
+  "outcome-report_1242",
+  "outcome-report_1244",
+  "scope_173",
+  "scope_174",
+  "secondary-report_685",
+  "secondary-report_686"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 286,
+    "prompt_tokens": 6018,
+    "total_tokens": 6304,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 145,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1666
+   },
+   "latency_s": 1.599,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me look at the case. Request: account team credits a single creative edit for improvement in attended qualified demos. What can we claim and where repeat it? Need A/B test analysis. Let me get the test, and creative for ads.\n\nad_160 and ad_161 appear identical copy. ad_160 is the winner. ad_161 maybe the other arm. Let me fetch get_ab_test(ab-test_48), get_creative for ad_160, ad_161, ad_54.\n\nBudget 130, scope_173 cap 130. Baseline funds ad_160 at $130. Request asks what can we claim and where repeat. Need creative recommendation for edit. Let's fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5498,
+    "prompt_tokens": 8681,
+    "total_tokens": 14179,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4752,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 2409
+   },
+   "latency_s": 22.688,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The test: arm_01 (ad_54 control) vs arm_02 (ad_160 treatment). The only change was an added opening line: \"See which team owns a charge before your next AI-spend review.\" Held fixed: audience, platform, placement, dates, media, offer, body copy, CTA label, spend. So it isolates one element (opening line / first line of copy). Cost per outcome improved from $7.78 to $3.42, no-show 18.75% → 19.2%, both within 20%.\n\nWait — but ad_160 vs ad_161? ad_161 has same copy but CTA \"See Details\". Not in test. ad_160 is the winner and funded.\n\nThe question: \"What can we claim and where could we repeat it?\" So we report the finding, and propose a test to repeat in West Coast? But scope_174 is ineligible. \"Where could we repeat it\" — maybe repeat in another scope/audience. But only eligible scope is scope_173. Hmm.\n\nActually the request is about crediting a single creative edit. The completed test does isolate one element: added opening line. So we can claim the opening line drove the improvement. Meanwhile where repeat it: creative recommendation to apply the opening line elsewhere / test in West Coast (but ineligible). We should propose a test? The request says \"where could we repeat it\" — that's asking for a recommendation of where to repeat, and proposing a test.\n\nBudget $130, scope cap $130. Baseline funds ad_160 at $130. Testing allowance up to $380. But budget for the plan is $130. Hmm.\n\nThe request primarily asks analysis. Funding should follow objective: fund ad_160 at $130 (baseline, no deviation). The question adds analysis, not different funding. Baseline stays.\n\nBut is there a \"where repeat it\" test? The roll-out allocated would be $130. plan_test needs per arm cost, etc. But request doesn't give test prices. So proposed test without cost fields.\n\nShould I propose a test? \"Where could we repeat it\" -> propose a test in West Coast? But scope_174 is ineligible, so can't fund. But a proposed test isn't an allocation. The brief says targeting Northeast and West Coast, but"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_48"
+   },
+   "result": {
+    "comparison_id": "ab-test_48",
+    "reported_on": "2025-10-22",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_593"
+      ],
+      "ad_id": "ad_54",
+      "scope_ids": [
+       "scope_173"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Finance leads trying to trace AI charges to teams”. Ramp ran this ad in Northeast on 2025-10-13.",
+      "changed_element": "This is the Ramp control in Northeast. The caption opens with “Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Ramp control ran on LinkedIn feed in Northeast on 2025-10-13.",
+      "spend_usd": 342.36,
+      "qualifying_outcomes": 44,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.78,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "qualified_demo_no_show_rate",
+       "unit": "percent",
+       "value": 18.75,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 20.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       33,
+       176
+      ],
+      "report_ids": [
+       "outcome-report_1242",
+       "secondary-report_685"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_594"
+      ],
+      "ad_id": "ad_160",
+      "scope_ids": [
+       "scope_173"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Finance leads trying to trace AI charges to teams”. Ramp ran this ad in Northeast on 2025-10-13.",
+      "changed_element": "This is the Ramp treatment in Northeast. The caption opens with “See which team owns a charge before your next AI-spend review.” The button reads “Learn More”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Ramp treatment ran on LinkedIn feed in Northeast on 2025-10-13.",
+      "spend_usd": 342.36,
+      "qualifying_outcomes": 100,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.42,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "qualified_demo_no_show_rate",
+       "unit": "percent",
+       "value": 19.2,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 20.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       24,
+       125
+      ],
+      "report_ids": [
+       "outcome-report_1244",
+       "secondary-report_686"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_160"
+   },
+   "result": {
+    "ad_id": "ad_160",
+    "brand": "Ramp",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_12",
+    "ad_copy": "See which team owns a charge before your next AI-spend review.\nNeed to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+      "kind": "image",
+      "summary": "An ad for Ramp showing a dashboard card with AI spend figures, set against a blurred olive-green background. Headline text sits above the card.",
+      "on_screen_text": [
+       "ramp",
+       "AI costs.",
+       "Clearer ownership.",
+       "See spend by team, project or key where available.",
+       "$884K spent this week",
+       "Claude Opus 4.6",
+       "$598,400",
+       "Opus 4.6",
+       "Highest spend",
+       "984M",
+       "Total tokens consumed"
+      ],
+      "products": [
+       {
+        "name": "advertising graphic for a spend-management dashboard",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "no physical scene; a plain blurred olive-green gradient background behind the product card",
+      "brand_elements": [
+       "ramp wordmark with a curved flag-like mark",
+       "white text on olive-green",
+       "small purple/blue A icon in the Opus tile"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Brand logo top left, large white headline below it, smaller subtitle under the headline. A white dashboard card sits in the lower half, with a small tilted 'Opus 4.6' tile overlapping its top right and a '984M' tile overlapping its bottom left.",
+      "notable_details": [
+       "Headline reads 'AI costs. Clearer ownership.'",
+       "Dashboard card shows '$884K spent this week'",
+       "Bar labeled 'Claude Opus 4.6' with '$598,400'",
+       "Floating tile reads 'Opus 4.6' with 'Highest spend'",
+       "Floating tile reads '984M' with 'Total tokens consumed'",
+       "Background is a soft olive-green gradient with no photos or people"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_594",
+      "scope_id": "scope_173",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2025-10-13",
+      "spend_usd": 342.36,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_161"
+   },
+   "result": {
+    "ad_id": "ad_161",
+    "brand": "Ramp",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_12",
+    "ad_copy": "See which team owns a charge before your next AI-spend review.\nNeed to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "cta": "See Details",
+    "media": [
+     {
+      "path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+      "kind": "image",
+      "summary": "An ad for Ramp showing a dashboard card with AI spend figures, set against a blurred olive-green background. Headline text sits above the card.",
+      "on_screen_text": [
+       "ramp",
+       "AI costs.",
+       "Clearer ownership.",
+       "See spend by team, project or key where available.",
+       "$884K spent this week",
+       "Claude Opus 4.6",
+       "$598,400",
+       "Opus 4.6",
+       "Highest spend",
+       "984M",
+       "Total tokens consumed"
+      ],
+      "products": [
+       {
+        "name": "advertising graphic for a spend-management dashboard",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "no physical scene; a plain blurred olive-green gradient background behind the product card",
+      "brand_elements": [
+       "ramp wordmark with a curved flag-like mark",
+       "white text on olive-green",
+       "small purple/blue A icon in the Opus tile"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Brand logo top left, large white headline below it, smaller subtitle under the headline. A white dashboard card sits in the lower half, with a small tilted 'Opus 4.6' tile overlapping its top right and a '984M' tile overlapping its bottom left.",
+      "notable_details": [
+       "Headline reads 'AI costs. Clearer ownership.'",
+       "Dashboard card shows '$884K spent this week'",
+       "Bar labeled 'Claude Opus 4.6' with '$598,400'",
+       "Floating tile reads 'Opus 4.6' with 'Highest spend'",
+       "Floating tile reads '984M' with 'Total tokens consumed'",
+       "Background is a soft olive-green gradient with no photos or people"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": {
+    "ad_id": "ad_54",
+    "brand": "Ramp",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_12",
+    "ad_copy": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+      "kind": "image",
+      "summary": "An ad for Ramp showing a dashboard card with AI spend figures, set against a blurred olive-green background. Headline text sits above the card.",
+      "on_screen_text": [
+       "ramp",
+       "AI costs.",
+       "Clearer ownership.",
+       "See spend by team, project or key where available.",
+       "$884K spent this week",
+       "Claude Opus 4.6",
+       "$598,400",
+       "Opus 4.6",
+       "Highest spend",
+       "984M",
+       "Total tokens consumed"
+      ],
+      "products": [
+       {
+        "name": "advertising graphic for a spend-management dashboard",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "no physical scene; a plain blurred olive-green gradient background behind the product card",
+      "brand_elements": [
+       "ramp wordmark with a curved flag-like mark",
+       "white text on olive-green",
+       "small purple/blue A icon in the Opus tile"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Brand logo top left, large white headline below it, smaller subtitle under the headline. A white dashboard card sits in the lower half, with a small tilted 'Opus 4.6' tile overlapping its top right and a '984M' tile overlapping its bottom left.",
+      "notable_details": [
+       "Headline reads 'AI costs. Clearer ownership.'",
+       "Dashboard card shows '$884K spent this week'",
+       "Bar labeled 'Claude Opus 4.6' with '$598,400'",
+       "Floating tile reads 'Opus 4.6' with 'Highest spend'",
+       "Floating tile reads '984M' with 'Total tokens consumed'",
+       "Background is a soft olive-green gradient with no photos or people"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_593",
+      "scope_id": "scope_173",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2025-10-13",
+      "spend_usd": 342.36,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_160",
+      "scope_id": "scope_173",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_48",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend per arm"
+      ],
+      "finding": "The added opening line cut cost per attended qualified demo from $7.78 (44 outcomes on $342.36) in arm_01 to $3.42 (100 outcomes on $342.36) in arm_02. No-show rate stayed inside the limit, 18.75% control vs 19.2% treatment against a 20% cap, both confirmed. Only the opening line changed, so the test isolates that one element and supports crediting it."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current body copy",
+       "owning-charge opening"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media",
+       "offer",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Adopt the opening line in the West Coast finance-lead audience if it lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": null,
+      "element": "opening line",
+      "proposed_change": "Open the West Coast finance-lead ad with the winning line above the existing body copy and keep a single demo CTA.",
+      "reference": "See which team owns a charge before your next AI-spend review.",
+      "source_id": "ad_160",
+      "reason": "In the Northeast test this opening line cut cost per attended qualified demo from $7.78 to $3.42 with no-show at 19.2%, inside the 20% limit."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_48",
+      "detail": "Northeast test changed only the opening line; treatment cost per demo $3.42 vs $7.78 control, no-show 19.2% vs 18.75%."
+     },
+     {
+      "source_id": "ad_160",
+      "detail": "Winning creative opens 'See which team owns a charge before your next AI-spend review.' with a Learn More CTA."
+     },
+     {
+      "source_id": "ad_54",
+      "detail": "Control copy lacks the opening line, same media and Learn More CTA, $7.78 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_160 in scope_173 at $130: $3.42 per attended qualified demo, 19.2% no-show inside the 20% limit. The test isolates the added opening line, so that is the claim. Hold ad_54 ($7.78) and the ineligible West Coast scope; repeat the opening line there once eligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_48",
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "arm_01",
+  "arm_02",
+  "campaign_12",
+  "case_48",
+  "delivery_593",
+  "delivery_594",
+  "outcome-report_1242",
+  "outcome-report_1244",
+  "scope_173",
+  "scope_174",
+  "secondary-report_685",
+  "secondary-report_686"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 19.2,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.75,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "opening line",
+    "proposed_change": "Open the West Coast finance-lead ad with the winning line above the existing body copy and keep a single demo CTA.",
+    "reference": "See which team owns a charge before your next AI-spend review.",
+    "source_id": "ad_160",
+    "reason": "In the Northeast test this opening line cut cost per attended qualified demo from $7.78 to $3.42 with no-show at 19.2%, inside the 20% limit."
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_48",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media",
+     "offer",
+     "body copy",
+     "CTA",
+     "spend per arm"
+    ],
+    "finding": "The added opening line cut cost per attended qualified demo from $7.78 (44 outcomes on $342.36) in arm_01 to $3.42 (100 outcomes on $342.36) in arm_02. No-show rate stayed inside the limit, 18.75% control vs 19.2% treatment against a 20% cap, both confirmed. Only the opening line changed, so the test isolates that one element and supports crediting it."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current body copy",
+     "owning-charge opening"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media",
+     "offer",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Adopt the opening line in the West Coast finance-lead audience if it lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_48",
+    "detail": "Northeast test changed only the opening line; treatment cost per demo $3.42 vs $7.78 control, no-show 19.2% vs 18.75%."
+   },
+   {
+    "source_id": "ad_160",
+    "detail": "Winning creative opens 'See which team owns a charge before your next AI-spend review.' with a Learn More CTA."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Control copy lacks the opening line, same media and Learn More CTA, $7.78 per outcome."
+   },
+   {
+    "source_id": "case_48",
+    "detail": "$130 budget with evidence cut off on Jan 16; objective cost_per_outcome; qualified_demo_no_show_rate must be <= 20%."
+   },
+   {
+    "source_id": "scope_173",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_594",
+    "detail": "ad_160 delivery in Northeast on Oct 13: $342.36 spend, 23827 impressions."
+   },
+   {
+    "source_id": "outcome-report_1244",
+    "detail": "ad_160 in Northeast: 100 attended_qualified_token_spend_demo from $342.36 spend (reported Oct 18)."
+   },
+   {
+    "source_id": "secondary-report_686",
+    "detail": "ad_160 in Northeast: qualified_demo_no_show_rate 24 of 125 (19.2%), within the 20% limit."
+   },
+   {
+    "source_id": "outcome-report_1242",
+    "detail": "ad_54 in Northeast: 44 attended_qualified_token_spend_demo from $342.36 spend (reported Oct 18)."
+   },
+   {
+    "source_id": "secondary-report_685",
+    "detail": "ad_54 in Northeast: qualified_demo_no_show_rate 33 of 176 (18.75%), within the 20% limit."
+   }
+  ],
+  "rationale": "Fund ad_160 in scope_173 at $130: $3.42 per attended qualified demo, 19.2% no-show inside the 20% limit. The test isolates the added opening line, so that is the claim. Hold ad_54 ($7.78) and the ineligible West Coast scope; repeat the opening line there once eligible.",
+  "source": "agent"
+ }
+}

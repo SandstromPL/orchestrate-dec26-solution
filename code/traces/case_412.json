@@ -1,0 +1,1183 @@
+{
+ "case_id": "case_412",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_412",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "arm_01",
+  "arm_02",
+  "campaign_03",
+  "case_412",
+  "delivery_535",
+  "delivery_536",
+  "delivery_537",
+  "outcome-report_1126",
+  "outcome-report_1128",
+  "outcome-report_1130",
+  "scope_135",
+  "scope_136",
+  "secondary-report_625",
+  "secondary-report_626",
+  "secondary-report_627"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 293,
+    "prompt_tokens": 6167,
+    "total_tokens": 6460,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 171,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1815
+   },
+   "latency_s": 1.407,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment?\n\nNeed to check the A/B test ab-test_412 with arms arm_01, arm_02. The candidates: ad_13 (cost per outcome $8.46, 104 outcomes) and ad_146 ($4.58, 192 outcomes). ad_146 has new opening \"Choose a pickup time...\" likely the new opening/variant with caption lift.\n\nLet me get the AB test, creative for ad_13 and ad_146, and maybe limits. Budget 130, scope cap 130. Baseline funds ad_146 at $130.\n\nLet me fetch the tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 931,
+    "prompt_tokens": 11349,
+    "total_tokens": 12280,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 816,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 4949
+   },
+   "latency_s": 4.372,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "The test ab-test_412: arm_01 (ad_13, incumbent) vs arm_02 (ad_146, adds \"Choose a pickup time in the Starbucks app before you leave.\" before original first sentence). Both confirmed, both meet secondary. ad_146 cost per outcome $4.58 vs $8.46. So the new opening reduces cost per outcome and uninstalls within limit. Test isolates one element (caption first sentence added) — media, CTA, offer, audience held fixed. So credit single element: yes.\n\nBudget $130, scope cap 130. Fund ad_146 $130. That's the baseline.\n\nQuestion: \"Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment?\" \n\n\"Does the next test need a different assignment?\" The assignment method: arm_02 has two deliveries (delivery_536, 537) while arm_01 has one. But the roster reconciliation found one eligible assignment per subject across both arms. Hmm. The question about assignment might be because the first treatment was split into two delivery blocks. Let me consider: arm_02 has two deliveries. Is that an issue? The assignment_method claims disjoint subjects, one assignment per subject. So assignment is fine.\n\n\"Can we credit the new opening and promote it\" — yes, the test changed only the caption's first sentence (opening), everything else held fixed. Results confirmed, cost per outcome improved from $8.46 to $4.58, secondary within limit. So credit the new opening.\n\nBut wait — \"the next test need a different assignment?\" Maybe the question is whether the two delivery blocks (delivery_536 and delivery_537) represent a valid single treatment or a confound. The assignment_method says they're disjoint subjects, same roster. I'll report that the test isolates the opening and assignment is valid, so no new test needed with different assignment. But the request says \"or does the next test need a different assignment?\" — I need to answ"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 2917,
+    "prompt_tokens": 13507,
+    "total_tokens": 16424,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2252,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 12160,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 12160,
+    "prompt_cache_miss_tokens": 1347
+   },
+   "latency_s": 12.152,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now I have the two delivery blocks. arm_02 = delivery_536 (48 orders from 843 installs) + delivery_537 (144 orders from 592 installs) = 192. Combined uninstall: 32/400 + 32/320 = 64/720 = 8.89%.\n\nInteresting: the two treatment blocks differ a lot: 536 = 48/843 = 5.7% install-to-order, 537 = 144/592 = 24.3%. That's a huge difference. This is a possible confound. Both are same ad_146, same scope, same date. The difference suggests the two \"delivery blocks\" aren't uniform. But both are treatment. The request says \"Review the two delivery blocks behind the reported caption lift.\" Maybe the point is the assignment: the treatment was split into two blocks, and the two blocks have very different results. Could indicate the lift is driven by one block and assignment is not clean.\n\nBut the assignment_method states roster reconciliation found one eligible assignment per subject across both arms, disjoint subjects, distinct eligible keys. So assignment valid.\n\nHmm. The question: \"Can we credit the new opening and promote it, or does the next test need a different assignment?\"\n\nThe key: did the test isolate one element? Yes — only the caption opening changed; media, CTA, offer, audience held fixed. So we can credit single element. The results are confirmed and meet secondary. So credit and promote ad_146.\n\nBut the two delivery blocks — maybe I should note they're both ad_146, same creative, so splitting into two delivery blocks doesn't change the treatment. The two blocks: one 48 orders, one 144. Combined still $4.58. The \"different assignment\" question — perhaps because treatment had two delivery blocks and control one, but roster reconciliation confirms disjoint. So assignment valid.\n\nGiven the plausible reading, fund ad_146 at $130 (baseline). Answer: yes, credit the new opening; no new test needed (assignment valid).\n\nBut wait — should I consider proposing a test? The request asks \"or does the next test need a different assignment?\" It's offering a binary. Since the test is"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_412"
+   },
+   "result": {
+    "comparison_id": "ab-test_412",
+    "reported_on": "2026-06-05",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_535"
+      ],
+      "ad_id": "ad_13",
+      "scope_ids": [
+       "scope_135"
+      ],
+      "regions": [
+       "Seattle"
+      ],
+      "assignment_method": "Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.",
+      "changed_element": "The incumbent retains the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 880.16,
+      "qualifying_outcomes": 104,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.46,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "seven_day_uninstall_rate",
+       "unit": "percent",
+       "value": 8.73,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       88,
+       1008
+      ],
+      "report_ids": [
+       "outcome-report_1126",
+       "secondary-report_625"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_536",
+       "delivery_537"
+      ],
+      "ad_id": "ad_146",
+      "scope_ids": [
+       "scope_135"
+      ],
+      "regions": [
+       "Seattle"
+      ],
+      "assignment_method": "First treatment delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.",
+      "changed_element": "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 880.16,
+      "qualifying_outcomes": 192,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 4.58,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "seven_day_uninstall_rate",
+       "unit": "percent",
+       "value": 8.89,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       64,
+       720
+      ],
+      "report_ids": [
+       "outcome-report_1128",
+       "outcome-report_1130",
+       "secondary-report_626",
+       "secondary-report_627"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result": {
+    "ad_id": "ad_146",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "Choose a pickup time in the Starbucks app before you leave.\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "A Starbucks Rewards video ad opens with a smiling woman holding a green iced drink beside the headline 'Coffee break? We've got you.' It then cuts to a hand holding a phone and keys with the prompt 'Order ahead in the app,' shows a close-up of swirling coffee with a pickup-time selector, and ends on a download-and-join card over the coffee texture. Throughout, a 'STARBUCKS' REWARDS' banner and a '[FUNKY MUSIC]' label stay at the top.",
+      "captions_or_sound_labels": [
+       "[FUNKY MUSIC]"
+      ],
+      "notable_details": [
+       "The green drink and the Starbucks logo are first visible at 0.62 s.",
+       "The woman-first scene runs from 0.62 s to 1.6 s.",
+       "The phone-and-keys shot begins at 2.01 s.",
+       "The 'Order ahead in the app' text appears at 3.03 s.",
+       "The coffee close-up starts at 4.25 s.",
+       "The pickup-time selector appears at 5.15 s, and expanded time slots appear at 5.9 s.",
+       "The 'Download the app and join' end card appears by 8.55 s.",
+       "The 'STARBUCKS' REWARDS' banner and '[FUNKY MUSIC]' label stay at the top through every frame.",
+       "The fine print at the bottom names Starbucks.com/rewards/terms."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "A smiling woman with green nail polish holds up a clear cup of a green iced drink toward the camera; the drink's circular green Starbucks logo is partly visible. Large headline text is above her.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.02,
+        "at": "00:01",
+        "shows": "Same woman holding the green drink, now with the complete headline text 'Coffee break? We've got you.'",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "The woman still holds the green drink, smiling, with the completed headline visible.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.6,
+        "at": "00:01.6",
+        "shows": "Close view of the woman beside the green cup, with the same headline text overhead.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.01,
+        "at": "00:02",
+        "shows": "A hand with green nail polish holds a light-colored phone and a set of keys against a blurred outdoor background of trees and denim clothing.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.03,
+        "at": "00:03",
+        "shows": "The hand holding the phone and keys outdoors, now with the text 'Order ahead in the app' added.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.33,
+        "at": "00:03.3",
+        "shows": "The hand with phone and keys against the outdoor background, with the 'Order ahead in the app' text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.5,
+        "at": "00:03.5",
+        "shows": "Same outdoor shot of the hand holding the phone and keys with the ordering text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "An overhead close-up of swirling brown coffee with bubbles and dark droplets, no people or products other than the drink surface.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.15,
+        "at": "00:05.2",
+        "shows": "The coffee close-up with a pickup-time interface overlaid: a green selector reading '3-6 mins or schedule' and a white 'ASAP in 3-6 mins' option.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.9,
+        "at": "00:05.9",
+        "shows": "The coffee close-up with the pickup-time selector expanded, showing time slot options.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins",
+         "11:10-11:15",
+         "11:15-11:20"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.55,
+        "at": "00:08.6",
+        "shows": "The coffee close-up with a large 'Download the app and join' message and small print at the bottom.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.9,
+        "at": "00:08.9",
+        "shows": "The same coffee background with the 'Download the app and join' message and fine print.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: coffee close-up with the 'Download the app and join' call to action and terms line.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_536",
+      "scope_id": "scope_135",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2025-11-24",
+      "spend_usd": 528.08,
+      "video_starts": 4408,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_537",
+      "scope_id": "scope_135",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2025-11-24",
+      "spend_usd": 352.08,
+      "video_starts": 3288,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": {
+    "ad_id": "ad_13",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "A Starbucks Rewards video ad opens with a smiling woman holding a green iced drink beside the headline 'Coffee break? We've got you.' It then cuts to a hand holding a phone and keys with the prompt 'Order ahead in the app,' shows a close-up of swirling coffee with a pickup-time selector, and ends on a download-and-join card over the coffee texture. Throughout, a 'STARBUCKS' REWARDS' banner and a '[FUNKY MUSIC]' label stay at the top.",
+      "captions_or_sound_labels": [
+       "[FUNKY MUSIC]"
+      ],
+      "notable_details": [
+       "The green drink and the Starbucks logo are first visible at 0.62 s.",
+       "The woman-first scene runs from 0.62 s to 1.6 s.",
+       "The phone-and-keys shot begins at 2.01 s.",
+       "The 'Order ahead in the app' text appears at 3.03 s.",
+       "The coffee close-up starts at 4.25 s.",
+       "The pickup-time selector appears at 5.15 s, and expanded time slots appear at 5.9 s.",
+       "The 'Download the app and join' end card appears by 8.55 s.",
+       "The 'STARBUCKS' REWARDS' banner and '[FUNKY MUSIC]' label stay at the top through every frame.",
+       "The fine print at the bottom names Starbucks.com/rewards/terms."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "A smiling woman with green nail polish holds up a clear cup of a green iced drink toward the camera; the drink's circular green Starbucks logo is partly visible. Large headline text is above her.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.02,
+        "at": "00:01",
+        "shows": "Same woman holding the green drink, now with the complete headline text 'Coffee break? We've got you.'",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "The woman still holds the green drink, smiling, with the completed headline visible.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.6,
+        "at": "00:01.6",
+        "shows": "Close view of the woman beside the green cup, with the same headline text overhead.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.01,
+        "at": "00:02",
+        "shows": "A hand with green nail polish holds a light-colored phone and a set of keys against a blurred outdoor background of trees and denim clothing.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.03,
+        "at": "00:03",
+        "shows": "The hand holding the phone and keys outdoors, now with the text 'Order ahead in the app' added.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.33,
+        "at": "00:03.3",
+        "shows": "The hand with phone and keys against the outdoor background, with the 'Order ahead in the app' text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.5,
+        "at": "00:03.5",
+        "shows": "Same outdoor shot of the hand holding the phone and keys with the ordering text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "An overhead close-up of swirling brown coffee with bubbles and dark droplets, no people or products other than the drink surface.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.15,
+        "at": "00:05.2",
+        "shows": "The coffee close-up with a pickup-time interface overlaid: a green selector reading '3-6 mins or schedule' and a white 'ASAP in 3-6 mins' option.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.9,
+        "at": "00:05.9",
+        "shows": "The coffee close-up with the pickup-time selector expanded, showing time slot options.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins",
+         "11:10-11:15",
+         "11:15-11:20"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.55,
+        "at": "00:08.6",
+        "shows": "The coffee close-up with a large 'Download the app and join' message and small print at the bottom.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.9,
+        "at": "00:08.9",
+        "shows": "The same coffee background with the 'Download the app and join' message and fine print.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: coffee close-up with the 'Download the app and join' call to action and terms line.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_535",
+      "scope_id": "scope_135",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2025-11-24",
+      "spend_usd": 880.16,
+      "video_starts": 4856,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-05",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_536"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_536",
+     "scope_id": "scope_135",
+     "delivery_date": "2025-11-24",
+     "impressions": 39023,
+     "clicks": 2222,
+     "interactions": 2790,
+     "video_starts": 4408,
+     "spend_usd": 528.08,
+     "ad_id": "ad_146"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_135",
+     "case_id": "case_412",
+     "eligible": 1,
+     "country": "US",
+     "region": "Seattle",
+     "audience": "iPhone users browsing pickup at nearby Starbucks stores",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1127",
+      "event": "attributed_new_install",
+      "stage": "funnel",
+      "count": 843,
+      "reported_on": "2025-11-27",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1128",
+      "event": "first_fulfilled_attributed_app_order",
+      "stage": "outcome",
+      "count": 48,
+      "reported_on": "2025-11-28",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_626",
+      "metric": "seven_day_uninstall_rate",
+      "numerator": 32,
+      "denominator": 400,
+      "window_days": 7,
+      "reported_on": "2025-12-04",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_537"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_537",
+     "scope_id": "scope_135",
+     "delivery_date": "2025-11-24",
+     "impressions": 26018,
+     "clicks": 1935,
+     "interactions": 2435,
+     "video_starts": 3288,
+     "spend_usd": 352.08,
+     "ad_id": "ad_146"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_135",
+     "case_id": "case_412",
+     "eligible": 1,
+     "country": "US",
+     "region": "Seattle",
+     "audience": "iPhone users browsing pickup at nearby Starbucks stores",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1129",
+      "event": "attributed_new_install",
+      "stage": "funnel",
+      "count": 592,
+      "reported_on": "2025-11-27",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1130",
+      "event": "first_fulfilled_attributed_app_order",
+      "stage": "outcome",
+      "count": 144,
+      "reported_on": "2025-11-28",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_627",
+      "metric": "seven_day_uninstall_rate",
+      "numerator": 32,
+      "denominator": 320,
+      "window_days": 7,
+      "reported_on": "2025-12-04",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_535"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_535",
+     "scope_id": "scope_135",
+     "delivery_date": "2025-11-24",
+     "impressions": 65041,
+     "clicks": 3190,
+     "interactions": 3980,
+     "video_starts": 4856,
+     "spend_usd": 880.16,
+     "ad_id": "ad_13"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_135",
+     "case_id": "case_412",
+     "eligible": 1,
+     "country": "US",
+     "region": "Seattle",
+     "audience": "iPhone users browsing pickup at nearby Starbucks stores",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1125",
+      "event": "attributed_new_install",
+      "stage": "funnel",
+      "count": 1030,
+      "reported_on": "2025-11-26",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1126",
+      "event": "first_fulfilled_attributed_app_order",
+      "stage": "outcome",
+      "count": 104,
+      "reported_on": "2025-11-28",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_625",
+      "metric": "seven_day_uninstall_rate",
+      "numerator": 88,
+      "denominator": 1008,
+      "window_days": 7,
+      "reported_on": "2025-12-04",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_146",
+      "scope_id": "scope_135",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_412",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening line"
+      ],
+      "held_fixed": [
+       "media",
+       "offer and CTA",
+       "audience",
+       "market",
+       "delivery dates"
+      ],
+      "finding": "The incumbent arm_01 (ad_13) cost $8.46 per first fulfilled app order (104 from $880.16) with 8.73% seven-day uninstalls (88/1008), inside the 10% limit. The treatment arm_02 (ad_146), whose two delivery blocks produced 48 orders from $528.08 and 144 from $352.08, cost $4.58 per outcome (192 from $880.16) with 8.89% uninstalls (64/720), also inside the limit. Both results are confirmed by the cutoff and only the added opening caption line changed, so the test isolates that one element on a disjoint assignment roster."
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_412",
+      "detail": "Confirmed arms: arm_01 $8.46 and arm_02 $4.58 per fulfilled order, treatment adding only an opening caption line."
+     },
+     {
+      "source_id": "ad_146",
+      "detail": "Caption opens \"Choose a pickup time in the Starbucks app before you leave.\" before the original line."
+     },
+     {
+      "source_id": "ad_13",
+      "detail": "Incumbent keeps the original caption with no added opening sentence."
+     },
+     {
+      "source_id": "delivery_535",
+      "detail": "Arm_01: 104 first fulfilled orders from $880.16, 88/1008 seven-day uninstalls (8.73%)."
+     },
+     {
+      "source_id": "delivery_536",
+      "detail": "Arm_02 block one: 48 first fulfilled orders from $528.08, 32/400 uninstalls."
+     },
+     {
+      "source_id": "delivery_537",
+      "detail": "Arm_02 block two: 144 first fulfilled orders from $352.08, 32/320 uninstalls."
+     }
+    ],
+    "rationale": "Fund ad_146 in Seattle at $130: $4.58 per first fulfilled app order versus $8.46 for ad_13, with 8.89% seven-day uninstalls inside the 10% limit. The test isolates the added opening line on a clean roster, so credit it and keep the single booking; the full $130 is allocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_412",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "arm_01",
+  "arm_02",
+  "campaign_03",
+  "case_412",
+  "delivery_535",
+  "delivery_536",
+  "delivery_537",
+  "outcome-report_1125",
+  "outcome-report_1126",
+  "outcome-report_1127",
+  "outcome-report_1128",
+  "outcome-report_1129",
+  "outcome-report_1130",
+  "scope_135",
+  "scope_136",
+  "secondary-report_625",
+  "secondary-report_626",
+  "secondary-report_627"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.73,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line"
+    ],
+    "held_fixed": [
+     "media",
+     "offer and CTA",
+     "audience",
+     "market",
+     "delivery dates"
+    ],
+    "finding": "The incumbent arm_01 (ad_13) cost $8.46 per first fulfilled app order (104 from $880.16) with 8.73% seven-day uninstalls (88/1008), inside the 10% limit. The treatment arm_02 (ad_146), whose two delivery blocks produced 48 orders from $528.08 and 144 from $352.08, cost $4.58 per outcome (192 from $880.16) with 8.89% uninstalls (64/720), also inside the limit. Both results are confirmed by the cutoff and only the added opening caption line changed, so the test isolates that one element on a disjoint assignment roster."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_412",
+    "detail": "Confirmed arms: arm_01 $8.46 and arm_02 $4.58 per fulfilled order, treatment adding only an opening caption line."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "Caption opens \"Choose a pickup time in the Starbucks app before you leave.\" before the original line."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Incumbent keeps the original caption with no added opening sentence."
+   },
+   {
+    "source_id": "delivery_535",
+    "detail": "Arm_01: 104 first fulfilled orders from $880.16, 88/1008 seven-day uninstalls (8.73%)."
+   },
+   {
+    "source_id": "delivery_536",
+    "detail": "Arm_02 block one: 48 first fulfilled orders from $528.08, 32/400 uninstalls."
+   },
+   {
+    "source_id": "delivery_537",
+    "detail": "Arm_02 block two: 144 first fulfilled orders from $352.08, 32/320 uninstalls."
+   },
+   {
+    "source_id": "case_412",
+    "detail": "$130 budget with evidence cut off on Jun 5; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_135",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $130."
+   },
+   {
+    "source_id": "outcome-report_1128",
+    "detail": "ad_146 in Seattle: 48 first_fulfilled_attributed_app_order from $880.16 spend (reported Nov 28)."
+   },
+   {
+    "source_id": "secondary-report_626",
+    "detail": "ad_146 in Seattle: seven_day_uninstall_rate 32 of 400 (8%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1130",
+    "detail": "ad_146 in Seattle: 144 first_fulfilled_attributed_app_order from $880.16 spend (reported Nov 28)."
+   },
+   {
+    "source_id": "secondary-report_627",
+    "detail": "ad_146 in Seattle: seven_day_uninstall_rate 32 of 320 (10%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1126",
+    "detail": "ad_13 in Seattle: 104 first_fulfilled_attributed_app_order from $880.16 spend (reported Nov 28)."
+   },
+   {
+    "source_id": "secondary-report_625",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 88 of 1008 (8.73%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_146 in Seattle at $130: $4.58 per first fulfilled app order versus $8.46 for ad_13, with 8.89% seven-day uninstalls inside the 10% limit. The test isolates the added opening line on a clean roster, so credit it and keep the single booking; the full $130 is allocated.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,632 @@
+{
+ "case_id": "case_153",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_43",
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_153",
+  "delivery_783",
+  "delivery_784",
+  "delivery_785",
+  "outcome-report_1565",
+  "outcome-report_1567",
+  "outcome-report_1569",
+  "scope_309",
+  "scope_310",
+  "secondary-report_852",
+  "secondary-report_853",
+  "secondary-report_854"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 765,
+    "prompt_tokens": 6424,
+    "total_tokens": 7189,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 678,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2072
+   },
+   "latency_s": 3.669,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. Budget is $196 (not 770? The request says budget_usd 196). Question asks: fund approved rollout placements in Northeast and West Coast up to their applicable caps. Then assess a separate test slot in Northeast using the balance after those rollout allocations.\n\nBaseline: ad_54 scope_309 $80, ad_55 scope_310 $73. Total $153. Unallocated $43.\n\nTest: at least $24 media per arm + $12 one-time setup fee. Two arms → 2×$24 + $12 = $60. Balance $43 < $60, so it doesn't fit budget. Need plan_test.\n\nWait, but careful: the \"test slot in Northeast\" — the balance after rollout allocations is $196 - $153 = $43. Test needs $60 (2 arms × $24 + $12). So doesn't fit. Assess and report.\n\nBut wait — is the budget $196 or $770? Request's budget_usd is 196. Brief says total budget USD 770, testing allowance up to 380. But the request is the authority: budget_usd 196. Hmm. The brief is campaign brief. The plan checks use 196. Let me use 196.\n\nActually, the request explicitly says budget_usd 196 in the prepared case. Use that.\n\nLet me check terms. The question mentions \"mature evidence\", \"approved rollout placements\", \"applicable caps\". Let me get limits to see if there are contribution terms or conditions. Also \"Count one attended Token Spend Management demo per qualifying company\" - success event defined.\n\nAlso there might be limit reason about creative conditions. Let me fetch limits. Also get_creative for ad_54 and ad_55 maybe for the creative recommendation / test design.\n\nThe question asks to design a comparison testing whether a concrete cost-ownership example makes the offer clearer. So propose a test: arm A current ad (ad_54's copy) vs arm B with concrete cost-ownership example. This is a creative test. Need creative recommendation tied to same change.\n\nLet me fetch: get_limits, get_creative(ad_54), get_creative(ad_55), and maybe campaign ads. Also check completed_comparisons is empty {} so no analyzed comparisons. But the request says \"Use the matur"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 753,
+    "prompt_tokens": 8675,
+    "total_tokens": 9428,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 605,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 1507
+   },
+   "latency_s": 3.228,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "No completed comparisons. Now the rollout allocations: ad_54 in scope_309 up to cap $80 (pair cap 80, scope cap 98, live limit 80). ad_55 in scope_310 up to scope cap $73.\n\nWait, scope_309 cap is 98 but ad_54 pair cap is 80 due to live limit ad-limit_43 of $80. So $80.\n\nBut wait — could ad_55 in scope_309 be funded? Its secondary fails (23.33% > 20%), not fundable. So no.\n\nad_55 in scope_310: fundable, cap 73.\n\nRollout total = 80 + 73 = $153. Balance = 196 - 153 = $43.\n\nTest cost: 2 arms × $24 + $12 = $60. $43 < $60 → doesn't fit budget. fits_budget false.\n\nNow plan_test with rollout_allocated_usd=153, per_arm_cost=24, arms=2, one_time_fees=12. Result needed by 2026-01-17. Need start_date, run_days, settle_days. The request doesn't specify run duration. Hmm. \"whether the budget and any stated review date support it.\" The decision deadline is Jan 17, as_of Jan 13 = 4 days. But to evaluate fits_deadline we'd need run_days and settle_days. There's no explicit data. Perhaps I should just call plan_test with start_date and result_needed_by and reasonable... Actually maybe the review date refers to something. There's no review date mentioned except decision deadline. Let me just call plan_test with start_date 2026-01-13 and result_needed_by 2026-01-17. Without run_days/settle_days, fits_deadline may be null. Let me try including run_days and settle_days? We don't have data. I'll call without them; fits_deadline only computed if provided.\n\nActually the tool signature: run_days integer, settle_days integer both optional. result_needed_by optional. Let me call with start_date 2026-01-13, result_needed_by 2026-01-17. But without run_days and settle_days, can't compute a settle date. Hmm. Let me just pass what we have. Maybe the function returns available.\n\nLet me call plan_test.\n\nActually, I could reason: test cannot fit budget ($43 < $60), so it's moot. But we should report fits_deadline too when request gives a date. Let me call plan_test with start_date, run_days, settle_d"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 2500,
+    "prompt_tokens": 9503,
+    "total_tokens": 12003,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1815,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9344,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9344,
+    "prompt_cache_miss_tokens": 159
+   },
+   "latency_s": 10.985,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Test cost $60, available $43, shortfall $17, fits budget false.\n\nNow design the proposed comparison. Arm A: current ad_54 (control), arm B: concrete cost-ownership example. The change: add a concrete example of cost ownership (e.g., a specific team/project traced to a charge) in the copy/creative. Held fixed: audience, placement, offer, CTA, spend per arm, region.\n\nDecision rule: switch to the concrete-example arm if it lowers cost per attended qualified demo and no-show stays at or below 20% after both arms settle.\n\nCreative recommendation: based on ad_54 (the funded winner in Northeast, cost $4.08 per outcome, lowest). Actually ad_55 in West Coast is funded too but ad_54 is the Northeast rollout and the test is a separate slot in Northeast. The recommended edit should be to ad_54. Element: e.g., \"headline example\" / \"proof example\". Reference: quote current line word for word. The current copy: \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" The concrete cost-ownership example would be adding a specific example like a named team/project. Proposed change: add a concrete example line showing a specific charge traced to a team/project. Source_id: ad_54.\n\nFor image, reference detail: \"The winning still shows...\" Actually the creative recommendation is a copy change. Use copy quote.\n\nLet me set element \"copy example line\", reference the current line, source_id ad_54.\n\nNow comparisons: proposed entry. arms: [\"Current ad_54\", \"Concrete cost example\"]. varied: [\"cost-ownership example\"]. held_fixed: [\"audience\",\"placement\",\"offer\",\"copy length? no\"]. Held fixed: audience, placement, offer, CTA, spend per arm, region.\n\nDecision rule: \"Switch to the concrete cost-ownership example if it lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle.\"\n\nAdd estimated_cost_usd 60, available_for_test_usd 43, fits_budget false.\n\nfits_dead"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-13",
+    "limits": [
+     {
+      "limit_id": "ad-limit_42",
+      "scope_id": "scope_309",
+      "ad_id": "ad_54",
+      "max_spend_usd": 90.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-08",
+      "reported_on": "2026-01-08",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_43",
+      "scope_id": "scope_309",
+      "ad_id": "ad_54",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-12",
+      "reported_on": "2026-01-12",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result": {
+    "ad_id": "ad_54",
+    "brand": "Ramp",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_12",
+    "ad_copy": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+      "kind": "image",
+      "summary": "An ad for Ramp showing a dashboard card with AI spend figures, set against a blurred olive-green background. Headline text sits above the card.",
+      "on_screen_text": [
+       "ramp",
+       "AI costs.",
+       "Clearer ownership.",
+       "See spend by team, project or key where available.",
+       "$884K spent this week",
+       "Claude Opus 4.6",
+       "$598,400",
+       "Opus 4.6",
+       "Highest spend",
+       "984M",
+       "Total tokens consumed"
+      ],
+      "products": [
+       {
+        "name": "advertising graphic for a spend-management dashboard",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "no physical scene; a plain blurred olive-green gradient background behind the product card",
+      "brand_elements": [
+       "ramp wordmark with a curved flag-like mark",
+       "white text on olive-green",
+       "small purple/blue A icon in the Opus tile"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Brand logo top left, large white headline below it, smaller subtitle under the headline. A white dashboard card sits in the lower half, with a small tilted 'Opus 4.6' tile overlapping its top right and a '984M' tile overlapping its bottom left.",
+      "notable_details": [
+       "Headline reads 'AI costs. Clearer ownership.'",
+       "Dashboard card shows '$884K spent this week'",
+       "Bar labeled 'Claude Opus 4.6' with '$598,400'",
+       "Floating tile reads 'Opus 4.6' with 'Highest spend'",
+       "Floating tile reads '984M' with 'Total tokens consumed'",
+       "Background is a soft olive-green gradient with no photos or people"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_783",
+      "scope_id": "scope_309",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-01-02",
+      "spend_usd": 102.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result": {
+    "ad_id": "ad_55",
+    "brand": "Ramp",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_12",
+    "ad_copy": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+    "cta": "Request a demo",
+    "media": [
+     {
+      "path": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+      "kind": "image",
+      "summary": "A promotional graphic on an olive-green gradient background showing the Ramp logo and headline about AI spend, with a product UI panel tracking AI token spend by provider and model.",
+      "on_screen_text": [
+       "ramp",
+       "AI spend changed.",
+       "Know why.",
+       "Trace changes by provider and model.",
+       "Insights",
+       "AI token spend",
+       "Overview",
+       "Briefing",
+       "API keys",
+       "People",
+       "Total spend",
+       "$106K",
+       "↑ 2.5%",
+       "Price per million tokens",
+       "$9.51",
+       "↓ 2.5%",
+       "Cursor",
+       "$1,090",
+       "2.46B",
+       "Output tokens"
+      ],
+      "products": [
+       {
+        "name": "software dashboard showing AI token spend analytics",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "abstract gradient background behind a floating software interface panel",
+      "brand_elements": [
+       "ramp logo and wordmark in white",
+       "Cursor logo icon next to 'Cursor'",
+       "dark olive/green gradient brand colors"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up vertical layout: logo top-left, two-line headline and subheadline centered upper half, white dashboard card centered lower half with a smaller 'Cursor $1,090' bar card overlapping its top-right and a '2.46B Output tokens' card overlapping the right side",
+      "notable_details": [
+       "headline is split into 'AI spend changed.' and 'Know why.' on two lines",
+       "dashboard shows 'Total spend $106K' with a 2.5% badge",
+       "dashboard shows 'Price per million tokens $9.51' with a 2.5% badge",
+       "overlapping card shows 'Cursor $1,090' with a blue progress bar",
+       "floating card shows '2.46B Output tokens'",
+       "tabs listed: Overview, Briefing, API keys, People",
+       "background is a soft green gradient with no photographic elements"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_785",
+      "scope_id": "scope_309",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-01-02",
+      "spend_usd": 102.0,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_784",
+      "scope_id": "scope_310",
+      "region": "West Coast",
+      "eligible": true,
+      "delivery_date": "2026-01-02",
+      "spend_usd": 102.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 24,
+    "arms": 2,
+    "one_time_fees_usd": 12,
+    "rollout_allocated_usd": 153,
+    "start_date": "2026-01-13",
+    "result_needed_by": "2026-01-17"
+   },
+   "result": {
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 43.0,
+    "fits_budget": false,
+    "shortfall_usd": 17.0,
+    "formula": "2 arms x $24 + $12 fees vs budget $196 - rollout $153"
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_309",
+      "allocation_usd": 80.0
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_310",
+      "allocation_usd": 73.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current ownership ad",
+       "Concrete cost example"
+      ],
+      "varied": [
+       "cost-ownership example"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "cta",
+       "region",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the concrete cost-ownership example if it lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle.",
+      "estimated_cost_usd": 60,
+      "available_for_test_usd": 43,
+      "fits_budget": false
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "element": "headline example",
+      "proposed_change": "Add one concrete worked example naming a specific team and project whose AI charge Ramp traced, so the cost-ownership benefit is shown rather than described.",
+      "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+      "reason": "This is the funded Northeast ad at $4.08 per attended demo with a 17.31% no-show rate; a concrete example can lift clarity without touching the offer.",
+      "source_id": "ad_54"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_54",
+      "detail": "Northeast ad delivered 25 attended demos from $102, $4.08 per outcome, 17.31% no-show within the 20% limit."
+     },
+     {
+      "source_id": "ad-limit_43",
+      "detail": "Signed placement clearance caps ad_54 at $80 for the current rollout."
+     },
+     {
+      "source_id": "ad_55",
+      "detail": "West Coast ad delivered 20 attended demos from $102, $5.10 per outcome, 18.0% no-show within the limit."
+     },
+     {
+      "source_id": "ad_54",
+      "detail": "Current copy asks about ownership abstractly, motivating a concrete traced charge example."
+     }
+    ],
+    "rationale": "Fund ad_54 Northeast at $80 ($4.08 per attended demo, 17.31% no-show) and ad_55 West Coast at $73 ($5.10, 18.0%). The cheaper Northeast ad_55 fails the 20% no-show limit, so it stays out. The $43 balance is $17 short of the $60 two-arm test, so the concrete-example comparison waits for budget."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_42",
+  "ad-limit_43",
+  "ad_160",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "ad_56",
+  "ad_57",
+  "campaign_12",
+  "case_153",
+  "delivery_783",
+  "delivery_784",
+  "delivery_785",
+  "outcome-report_1565",
+  "outcome-report_1567",
+  "outcome-report_1569",
+  "scope_309",
+  "scope_310",
+  "secondary-report_852",
+  "secondary-report_853",
+  "secondary-report_854"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "allocation_usd": 73.0
+   }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 25,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.31,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 23.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "headline example",
+    "proposed_change": "Add one concrete worked example naming a specific team and project whose AI charge Ramp traced, so the cost-ownership benefit is shown rather than described.",
+    "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "reason": "This is the funded Northeast ad at $4.08 per attended demo with a 17.31% no-show rate; a concrete example can lift clarity without touching the offer.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ownership ad",
+     "Concrete cost example"
+    ],
+    "varied": [
+     "cost-ownership example"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "cta",
+     "region",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the concrete cost-ownership example if it lowers cost per attended qualified demo and the no-show rate stays at or below 20% after both arms settle.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 43,
+    "fits_budget": false
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_54",
+    "detail": "Northeast ad delivered 25 attended demos from $102, $4.08 per outcome, 17.31% no-show within the 20% limit."
+   },
+   {
+    "source_id": "ad-limit_43",
+    "detail": "Signed placement clearance caps ad_54 at $80 for the current rollout."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "West Coast ad delivered 20 attended demos from $102, $5.10 per outcome, 18.0% no-show within the limit."
+   },
+   {
+    "source_id": "case_153",
+    "detail": "$196 budget with evidence cut off on Jan 13; objective cost_per_outcome; qualified_demo_no_show_rate must be <= 20%."
+   },
+   {
+    "source_id": "scope_309",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $98."
+   },
+   {
+    "source_id": "delivery_783",
+    "detail": "ad_54 delivery in Northeast on Jan 2: $102 spend, 7730 impressions."
+   },
+   {
+    "source_id": "outcome-report_1565",
+    "detail": "ad_54 in Northeast: 25 attended_qualified_token_spend_demo from $102 spend (reported Jan 7)."
+   },
+   {
+    "source_id": "secondary-report_852",
+    "detail": "ad_54 in Northeast: qualified_demo_no_show_rate 9 of 52 (17.31%), within the 20% limit."
+   },
+   {
+    "source_id": "scope_310",
+    "detail": "Eligible West Coast placement (Facebook, facebook_feed); scope cap $73."
+   },
+   {
+    "source_id": "delivery_784",
+    "detail": "ad_55 delivery in West Coast on Jan 2: $102 spend, 8140 impressions."
+   },
+   {
+    "source_id": "outcome-report_1567",
+    "detail": "ad_55 in West Coast: 20 attended_qualified_token_spend_demo from $102 spend (reported Jan 7)."
+   },
+   {
+    "source_id": "secondary-report_853",
+    "detail": "ad_55 in West Coast: qualified_demo_no_show_rate 9 of 50 (18%), within the 20% limit."
+   },
+   {
+    "source_id": "outcome-report_1569",
+    "detail": "ad_55 in Northeast: 32 attended_qualified_token_spend_demo from $102 spend (reported Jan 7)."
+   },
+   {
+    "source_id": "secondary-report_854",
+    "detail": "ad_55 in Northeast: qualified_demo_no_show_rate 14 of 60 (23.33%), outside the 20% limit."
+   }
+  ],
+  "rationale": "Fund ad_54 Northeast at $80 ($4.08 per attended demo, 17.31% no-show) and ad_55 West Coast at $73 ($5.10, 18.0%). The cheaper Northeast ad_55 fails the 20% no-show limit, so it stays out. The $43 balance is $17 short of the $60 two-arm test, so the concrete-example comparison waits for budget.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "case_id": "case_151",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_151",
+  "delivery_914",
+  "delivery_915",
+  "outcome-report_1859",
+  "outcome-report_1861",
+  "scope_394",
+  "scope_395",
+  "secondary-report_983",
+  "secondary-report_984"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 484,
+    "prompt_tokens": 5895,
+    "total_tokens": 6379,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 197,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1543
+   },
+   "latency_s": 2.037,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $155, scope_394 max $155. ad_123 fails secondary (9% > 8%), not fundable. ad_124 fundable, net value $2,692.76 from 77 outcomes, 6% return rate. Baseline funds ad_124 at $155.\n\nNo completed comparisons, no creative request? The question asks which creative earns next $155 optimizing net contribution. No test proposed, no creative edit explicitly requested. Let me check whether any creative recommendation needed. Request doesn't ask for edit/test. So comparisons [], creative_recommendations [].\n\nBut should I check get_creative? Not needed unless making creative claims. The baseline seems fine. Let me just verify limits maybe. limit_records_by_cutoff: 0. No need.\n\nLet me submit.\n\nActually the question uses \"which creative earns the next $155\" — this is the funding decision. ad_124.\n\nI'll submit directly."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_394",
+      "allocation_usd": 155.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1861",
+      "detail": "ad_124 delivered $2,692.76 net value from 77 qualifying orders."
+     },
+     {
+      "source_id": "secondary-report_984",
+      "detail": "ad_124 return rate is 6.0%, within the 8% limit."
+     },
+     {
+      "source_id": "secondary-report_983",
+      "detail": "ad_123 return rate is 9.0%, above the 8% limit, so it is not fundable."
+     }
+    ],
+    "rationale": "Fund ad_124 in New York at $155: $2,692.76 net value from 77 retained orders and a 6.0% return rate, inside the 8% cap. ad_123 earns higher net value but its 9.0% return rate fails the limit, so it is held back. The full $155 budget is allocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_151",
+  "delivery_914",
+  "delivery_915",
+  "outcome-report_1859",
+  "outcome-report_1861",
+  "scope_394",
+  "scope_395",
+  "secondary-report_983",
+  "secondary-report_984"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4162.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 2692.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1861",
+    "detail": "ad_124 delivered $2,692.76 net value from 77 qualifying orders."
+   },
+   {
+    "source_id": "secondary-report_984",
+    "detail": "ad_124 return rate is 6.0%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_983",
+    "detail": "ad_123 return rate is 9.0%, above the 8% limit, so it is not fundable."
+   },
+   {
+    "source_id": "case_151",
+    "detail": "$155 budget with evidence cut off on Jun 21; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_394",
+    "detail": "Eligible New York placement (Instagram, instagram_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_915",
+    "detail": "ad_124 delivery in New York on Jun 7: $541.24 spend, 31673 impressions."
+   },
+   {
+    "source_id": "outcome-report_1859",
+    "detail": "ad_123 in New York: 112 retained_eligible_coastal_collection_order from $541.24 spend (reported Jun 15)."
+   }
+  ],
+  "rationale": "Fund ad_124 in New York at $155: $2,692.76 net value from 77 retained orders and a 6.0% return rate, inside the 8% cap. ad_123 earns higher net value but its 9.0% return rate fails the limit, so it is held back. The full $155 budget is allocated.",
+  "source": "agent"
+ }
+}

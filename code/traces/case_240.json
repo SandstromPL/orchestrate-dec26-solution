@@ -1,0 +1,331 @@
+{
+ "case_id": "case_240",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_240",
+  "delivery_2103",
+  "delivery_2104",
+  "delivery_2106",
+  "outcome-report_4418",
+  "outcome-report_4420",
+  "scope_1183",
+  "scope_1184",
+  "scope_1185",
+  "secondary-report_2152",
+  "secondary-report_2153"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 622,
+    "prompt_tokens": 6238,
+    "total_tokens": 6860,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 563,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1886
+   },
+   "latency_s": 2.947,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request.\n\nQuestion: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_2106 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"\n\nSo I need to:\n1. Look at delivery_2106 as reference extract — get_delivery.\n2. Determine if the past campaign report gives a usable benchmark (comparable goal, audience, window).\n3. Allocate budget for first submitted reviews.\n\nBudget $125. Scopes: only scope_1184 eligible with cap $125. ad_135 ($5.60/outcome, 76 outcomes, secondary 10.0% meets limit) and ad_136 ($7.09/outcome, 60 outcomes, secondary 9.8% meets limit). Both fundable. ad_135 is best objective, cap $125. Baseline funds ad_135 at $125.\n\nBoth ads in scope_1184, scope cap $125. So total $125 all to ad_135.\n\nBut wait — need to check get_limits? There are no limit records (0). But request mentions \"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\" No contribution terms. outcome_value null.\n\nLet me check delivery_2106. It's a \"past campaign report\" reference extract. Need to check if it's a usable benchmark — likely different goal/audience/window. Let me fetch.\n\nAlso might need get_creative for benchmark? The question asks about benchmark usability. Let me get delivery_2106.\n\nLet me call get_delivery(\"delivery_2106\") and get_limits() and get_peer_ads()? No peers. Let me get delivery and limits.\n\nActually request says \"Use delivery_2106 as the reference extract for this review.\" So look it up. The candidates show delivery_2103 for ad_135 and delivery_2104 for ad_136. delivery_2106 is a different past campaign delivery.\n\nLet me fetch get_delivery(2106), get_limits(), and maybe get_creative for ads 135 and 136 to compare. The request doesn't explicitly ask for creative "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1414,
+    "prompt_tokens": 7273,
+    "total_tokens": 8687,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1069,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 489
+   },
+   "latency_s": 6.575,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "delivery_2106 is scope_1183 (Northeast, but eligible=0 — ineligible scope), delivery date 2026-09-08, ad_135. It only has funnel events: landing_engaged_session 168, landing_page_session 3096. No qualifying outcome (first_submitted_review), no secondary metric. So the \"past campaign report looks stronger\" — probably because it shows engagement, but it doesn't measure the qualifying outcome (submitted reviews) and it's an ineligible scope. So not a usable benchmark: different (no review outcome measured, ineligible scope, funnel metrics only).\n\nActually scope_1183 is the same audience/region but eligible=0. It's the same ad_135. But it reports only funnel events (landing sessions, engaged sessions), not the qualifying outcome. And it's not eligible for funding. So cannot serve as benchmark for cost per review — no outcome data.\n\nWait, the question says \"looks stronger.\" Maybe the past report has a lower cost-per-something. But it lacks outcome. So it's not a usable benchmark because (a) it reports funnel events not the qualifying outcome (submitted reviews), (b) it's a partial export / final day incomplete, (c) different measurement window.\n\nActually, let me compare: delivery_2106 spend $401.96, 168 engaged sessions → $2.39 per engaged session. That's \"stronger\" than $5.60 per outcome. But engagement ≠ review. So not comparable. Goal differs (engagement vs review), measurement differs.\n\nSo answer: no usable benchmark; it only reports landing/engaged sessions, not first submitted reviews, so its apparent \"stronger\" number is a different metric. Spend on ad_135 in scope_1184.\n\nNow let me consider funding. Both ad_135 and ad_136 fundable in scope_1184, cap $125 shared. Baseline: ad_135 $125. Keep it — request adds nothing requiring change to allocation. The question asks \"where should we spend\" — default ranking by cost per outcome → ad_135 ($5.60) beats ad_136 ($7.09). Fund ad_135 at $125 (pair cap and scope cap both $125, budget $125).\n\nDo I need get_creative? Request"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2106"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2106",
+     "scope_id": "scope_1183",
+     "delivery_date": "2026-09-08",
+     "impressions": 25596,
+     "clicks": 508,
+     "interactions": 1100,
+     "video_starts": 5196,
+     "spend_usd": 401.96,
+     "ad_id": "ad_135"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1183",
+     "case_id": "case_240",
+     "eligible": 0,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Developers preparing their first tested agent change",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "desktop",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4424",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 168,
+      "reported_on": "2026-09-09",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-09-02 through 2026-09-08."
+     },
+     {
+      "report_id": "outcome-report_4425",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 3096,
+      "reported_on": "2026-09-09",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-10",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_1184",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2106",
+      "detail": "Reference extract: $401.96 spend, 3,096 landing sessions, 168 engaged sessions, no submitted-review outcome, scope_1183 ineligible."
+     },
+     {
+      "source_id": "outcome-report_4424",
+      "detail": "168 engaged sessions reported with a partial final day."
+     },
+     {
+      "source_id": "outcome-report_4425",
+      "detail": "3,096 landing sessions, session denominator only, final day incomplete."
+     }
+    ],
+    "rationale": "Fund ad_135 in scope_1184 at $125: $5.60 per submitted review (76 from $425.60) with 10.0% test-failure rate inside the 12% limit; ad_136 is $7.09. delivery_2106 is not a usable benchmark: it reports only 168 engaged sessions from 3,096 landing sessions, no review outcome, in ineligible scope_1183 with a partial final day."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_240",
+  "delivery_2103",
+  "delivery_2104",
+  "delivery_2106",
+  "outcome-report_4418",
+  "outcome-report_4420",
+  "outcome-report_4424",
+  "outcome-report_4425",
+  "scope_1183",
+  "scope_1184",
+  "scope_1185",
+  "secondary-report_2152",
+  "secondary-report_2153"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "spend_usd": 425.6,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "spend_usd": 425.6,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.8,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2106",
+    "detail": "Reference extract: $401.96 spend, 3,096 landing sessions, 168 engaged sessions, no submitted-review outcome, scope_1183 ineligible."
+   },
+   {
+    "source_id": "outcome-report_4424",
+    "detail": "168 engaged sessions reported with a partial final day."
+   },
+   {
+    "source_id": "outcome-report_4425",
+    "detail": "3,096 landing sessions, session denominator only, final day incomplete."
+   },
+   {
+    "source_id": "case_240",
+    "detail": "$125 budget with evidence cut off on Oct 10; objective cost_per_outcome; first_exercise_test_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1184",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2103",
+    "detail": "ad_135 delivery in Northeast on Sep 29: $425.60 spend, 29760 impressions."
+   },
+   {
+    "source_id": "outcome-report_4418",
+    "detail": "ad_135 in Northeast: 76 first_submitted_review_of_passing_agent_change from $425.60 spend (reported Oct 3)."
+   },
+   {
+    "source_id": "secondary-report_2152",
+    "detail": "ad_135 in Northeast: first_exercise_test_failure_rate 16 of 160 (10%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4420",
+    "detail": "ad_136 in Northeast: 60 first_submitted_review_of_passing_agent_change from $425.60 spend (reported Oct 3)."
+   },
+   {
+    "source_id": "secondary-report_2153",
+    "detail": "ad_136 in Northeast: first_exercise_test_failure_rate 20 of 204 (9.8%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_135 in scope_1184 at $125: $5.60 per submitted review (76 from $425.60) with 10.0% test-failure rate inside the 12% limit; ad_136 is $7.09. delivery_2106 is not a usable benchmark: it reports only 168 engaged sessions from 3,096 landing sessions, no review outcome, in ineligible scope_1183 with a partial final day.",
+  "source": "agent"
+ }
+}

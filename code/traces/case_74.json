@@ -1,0 +1,272 @@
+{
+ "case_id": "case_74",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_74",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_74",
+  "delivery_848",
+  "delivery_849",
+  "outcome-report_1706",
+  "outcome-report_1708",
+  "scope_352",
+  "secondary-report_917",
+  "secondary-report_918"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 803,
+    "prompt_tokens": 6025,
+    "total_tokens": 6828,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 780,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1673
+   },
+   "latency_s": 3.77,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. Budget $160. Candidates: ad_127 ($3.53 per outcome, 22 outcomes, 7.27% sub rate) and ad_128 ($5.97, 13 outcomes, 8.11%). Both fundable.\n\nThe question: \"Can we commit the last $160 today?\" wants retained orders containing a featured Creme Bar, require at least 11 confirmed outcomes before funding an unproven option.\n\nBoth have qualifying outcomes: ad_127 has 22, ad_128 has 13. Both >= 11, so both \"proven\" by that threshold.\n\nObjective: cost_per_outcome, lower is better. Baseline funds ad_127 with $160. ad_127 has $3.53 which is best.\n\nBut ad_128 has a pair_cap_usd of $80. ad_127's pair_cap is null (only scope cap). Scope max_spend_usd is null.\n\nBaseline: fund ad_127 $160.\n\nQuestion asks \"Can we commit the last $160 today?\" So should we commit full $160? ad_127 $3.53 best. Let me check limits, creative, etc.\n\nThere's only 1 limit record. Let me get limits and creative to check for any signed conditions. Also completed_comparisons is empty {} — no comparisons. But let me check if there are completed comparisons for these ads. The request doesn't mention a test. But rules say include analyzed entry for every completed comparison that bears on ads. completed_comparisons is empty, so none.\n\nWait, let me check. There might be a completed comparison. The data says completed_comparisons: {}. So none.\n\nLet me get limits to check terms, and creative. The request mentions creative? No, it asks for a plan. No creative edit requested. No test requested.\n\nActually the question: \"Can we commit the last $160 today?\" - straightforward. Fund ad_127 at $160. Since only $160 and best cost per outcome is ad_127 at $3.53.\n\nBut wait - the \"require at least 11 confirmed outcomes before funding an unproven option\". Both meet. ad_127 is best. So fund $160 in ad_127. That matches baseline.\n\nBut should we consider splitting? Objective is cost per outcome lower is better. ad_127 is cheaper. Fund all to ad_127. But ad_128 also fundable at $5.97 but higher cost. So ad_"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 790,
+    "prompt_tokens": 6960,
+    "total_tokens": 7750,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 454,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 176
+   },
+   "latency_s": 3.322,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only limit is ad_128's $80 cap. No signed terms. No creative/test requests.\n\nSo the plan: fund ad_127 at $160. Both are \"proven\" (>=11 outcomes). ad_127 has lowest cost per outcome $3.53, meets secondary 7.27% <= 10%.\n\nBaseline matches. So no baseline_deviation needed.\n\nWait, but the question: \"Require at least 11 confirmed outcomes before funding an unproven option.\" Both have >= 11. So both are proven. ad_127 is best. Fund $160 to ad_127.\n\nActually should I consider committing all $160 to ad_127? Yes, since it's the cheapest and there's budget. ad_127 fundable_on_evidence true. Allocation $160.\n\nLet me submit. evidence_refs: need reports? Code auto-adds outcome and secondary reports of compared pairs. I'll add limit record maybe. Actually only relied on candidates data. I'll add the limit record for ad_128's cap? I didn't rely on it for funding ad_127. Hmm. I could note it. Let me keep evidence minimal: cite the candidates' report ids maybe. Actually code auto-adds funded pair's scope, delivery, live limits. ad_127 live_limit null. \n\nLet me add evidence_refs for the two outcome reports to support numbers. Actually those are auto-added for compared pairs? \"the funded pairs' scopes, deliveries and live limits.\" Not reports. Hmm \"the outcome and secondary reports of every compared pair\" - compared pairs are those in comparisons. Not necessarily funded. Let me add evidence refs for the report ids to be safe.\n\nI'll add outcome-report_1708 and secondary-report_917 for ad_127.\n\nRationale: Fund ad_127 $160, $3.53 per outcome over 22, 7.27% substitution within 10%. ad_128 is $5.97 with 13 outcomes, capped at $80, more expensive, hold back. Both meet the 11-outcome floor.\n\nNo comparisons, no creative recs.\n\nBudget $160, allocation $160, unallocated 0."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-05",
+    "limits": [
+     {
+      "limit_id": "ad-limit_74",
+      "scope_id": "scope_352",
+      "ad_id": "ad_128",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-04",
+      "reported_on": "2026-05-04",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_352",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1708",
+      "detail": "ad_127 delivered 22 retained orders with a featured Creme Bar from $77.56, $3.53 per outcome."
+     },
+     {
+      "source_id": "secondary-report_917",
+      "detail": "ad_127 featured_bar_substitution_rate is 7.27%, within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_74",
+      "detail": "ad_128 carries an $80 approved ceiling on its delivery line."
+     }
+    ],
+    "rationale": "Fund ad_127 with the full $160: $3.53 per retained Creme Bar order over 22 confirmed outcomes and a 7.27% substitution rate inside the 10% limit. ad_128 is proven but costlier at $5.97 per outcome and capped at $80, so it stays out. Both clear the 11-outcome floor; a cheaper confirmed option would change the plan."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_74",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_74",
+  "delivery_848",
+  "delivery_849",
+  "outcome-report_1706",
+  "outcome-report_1708",
+  "scope_352",
+  "secondary-report_917",
+  "secondary-report_918"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "spend_usd": 77.56,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.53,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.27,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "spend_usd": 77.56,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 8.11,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1708",
+    "detail": "ad_127 delivered 22 retained orders with a featured Creme Bar from $77.56, $3.53 per outcome."
+   },
+   {
+    "source_id": "secondary-report_917",
+    "detail": "ad_127 featured_bar_substitution_rate is 7.27%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_74",
+    "detail": "ad_128 carries an $80 approved ceiling on its delivery line."
+   },
+   {
+    "source_id": "case_74",
+    "detail": "$160 budget with evidence cut off on May 5; objective cost_per_outcome; featured_bar_substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_352",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_848",
+    "detail": "ad_127 delivery in Northeast on Apr 24: $77.56 spend, 4281 impressions."
+   },
+   {
+    "source_id": "outcome-report_1706",
+    "detail": "ad_128 in Northeast: 13 retained_order_with_featured_creme_bar from $77.56 spend (reported Apr 29)."
+   },
+   {
+    "source_id": "secondary-report_918",
+    "detail": "ad_128 in Northeast: featured_bar_substitution_rate 6 of 74 (8.11%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_127 with the full $160: $3.53 per retained Creme Bar order over 22 confirmed outcomes and a 7.27% substitution rate inside the 10% limit. ad_128 is proven but costlier at $5.97 per outcome and capped at $80, so it stays out. Both clear the 11-outcome floor; a cheaper confirmed option would change the plan.",
+  "source": "agent"
+ }
+}

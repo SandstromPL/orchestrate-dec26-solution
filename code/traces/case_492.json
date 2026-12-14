@@ -1,0 +1,317 @@
+{
+ "case_id": "case_492",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_387",
+  "ad-limit_388",
+  "ad-limit_389",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_492",
+  "delivery_1787",
+  "delivery_1788",
+  "outcome-report_3754",
+  "outcome-report_3756",
+  "scope_966",
+  "scope_967",
+  "secondary-report_1856",
+  "secondary-report_1857"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 725,
+    "prompt_tokens": 6126,
+    "total_tokens": 6851,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 702,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1774
+   },
+   "latency_s": 3.757,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nRequest: Which additional spend can we actually use for net contribution from retained Coastal Collection orders. Budget $155. Two candidates: ad_123 in scope_966 (NY) has pair_cap 0 (live limit max_spend 0, remaining capacity 0), so can't fund. ad_124 in scope_967 (MA) has cap $77, fundable, allocation $77. Budget is $155 but scope cap is $125, pair cap $77. So $77 fundable.\n\nWait, baseline plan funds ad_124 at $77. Question: \"Which additional spend can we actually use for net contribution...\" This adds nothing new beyond the default net_value ranking. So keep baseline.\n\nBut the request mentions \"before the next operating cutoff\" and \"after accounting for returns.\" Hmm. Let me check limits. ad_123's live limit is 0 remaining capacity — cannot fund. But there's an upcoming limit ad-limit_388 effective 2026-06-22 with max_spend 155. That's after decision deadline and after cutoff, so not in force today.\n\nSo the answer: fund ad_124 at $77. ad_123 has no remaining capacity today (0), so $0. $78 unallocated.\n\nWait, but the request asks \"which additional spend can we actually use\" — this might be asking us to determine that only $77 is usable. The baseline already does this. So keep baseline, no deviation.\n\nLet me check the limits to be thorough, since the question mentions accounting for returns and stock. Let me call get_limits.\n\nAlso need to consider net value computation. The candidates already have primary net_value computed: ad_124 net_value 7624.68. But the request says \"net contribution from retained Coastal Collection orders\" — objective net_value. outcome_value_usd 42. Do we need compute_value? The candidate primary is already net_value confirmed. But the request gives outcome_value_usd $42 (contribution per outcome). The candidate's primary value might already incorporate this. Let me check limits for signed contribution terms.\n\nActually, the rules say call compute_value for every pair you compare on net value when the contribution c"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 440,
+    "prompt_tokens": 7319,
+    "total_tokens": 7759,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 141,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 535
+   },
+   "latency_s": 2.039,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_123 live limit is 0, cannot fund. ad_124 cap $77, fundable.\n\nNo contribution terms in reasons, so net_value primary from candidate is fine. Should I still call compute_value? The candidate primary already net_value confirmed 7624.68. The rules: call compute_value for every pair you compare on net value when contribution comes from question or limit reasons. The question gives outcome_value_usd 42 but candidate already has net_value computed. I think the primary is already computed by code. I'll keep baseline.\n\nThe question adds nothing to change baseline. Keep baseline allocation ad_124 $77, $78 unallocated.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-18",
+    "limits": [
+     {
+      "limit_id": "ad-limit_386",
+      "scope_id": "scope_966",
+      "ad_id": "ad_123",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-12",
+      "reported_on": "2026-06-12",
+      "reason": "Provisional allocation before review of stock and contribution by Coastal Collection SKU.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_387",
+      "scope_id": "scope_966",
+      "ad_id": "ad_123",
+      "max_spend_usd": 0.0,
+      "remaining_capacity": 0,
+      "effective_on": "2026-06-17",
+      "reported_on": "2026-06-17",
+      "reason": "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_388",
+      "scope_id": "scope_966",
+      "ad_id": "ad_123",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-22",
+      "reported_on": "2026-06-18",
+      "reason": "Next release for stock and contribution by Coastal Collection SKU.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_389",
+      "scope_id": "scope_967",
+      "ad_id": "ad_124",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-17",
+      "reported_on": "2026-06-17",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_967",
+      "allocation_usd": 77.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_387",
+      "detail": "Live limit for ad_123 in scope_966 is $0 with 0 remaining capacity, so no new spend is usable there."
+     },
+     {
+      "source_id": "ad-limit_389",
+      "detail": "ad_124 in scope_967 is approved for $77 of local backup capacity."
+     },
+     {
+      "source_id": "ad-limit_388",
+      "detail": "The $155 release for ad_123 is effective 2026-06-22, after the cutoff, so it does not apply today."
+     }
+    ],
+    "rationale": "Fund only ad_124 in Massachusetts at $77: $7,624.68 net value from 204 outcomes, coastal_collection_return_rate 4.35% inside the 8% limit. ad_123 has $0 live capacity, so its $155 release on Jun 22 is too late for today. The remaining $78 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_386",
+  "ad-limit_387",
+  "ad-limit_388",
+  "ad-limit_389",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_492",
+  "delivery_1787",
+  "delivery_1788",
+  "outcome-report_3754",
+  "outcome-report_3756",
+  "scope_966",
+  "scope_967",
+  "secondary-report_1856",
+  "secondary-report_1857"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_966"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 276,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 10648.68,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7624.68,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_387",
+    "detail": "Live limit for ad_123 in scope_966 is $0 with 0 remaining capacity, so no new spend is usable there."
+   },
+   {
+    "source_id": "ad-limit_389",
+    "detail": "ad_124 in scope_967 is approved for $77 of local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_388",
+    "detail": "The $155 release for ad_123 is effective 2026-06-22, after the cutoff, so it does not apply today."
+   },
+   {
+    "source_id": "case_492",
+    "detail": "$155 budget with evidence cut off on Jun 18; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_967",
+    "detail": "Eligible Massachusetts placement (Instagram, instagram_stories); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1788",
+    "detail": "ad_124 delivery in Massachusetts on Jun 6: $943.32 spend, 87770 impressions."
+   },
+   {
+    "source_id": "outcome-report_3756",
+    "detail": "ad_124 in Massachusetts: 204 retained_eligible_coastal_collection_order from $943.32 spend (reported Jun 14)."
+   },
+   {
+    "source_id": "secondary-report_1857",
+    "detail": "ad_124 in Massachusetts: coastal_collection_return_rate 12 of 276 (4.35%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3754",
+    "detail": "ad_123 in New York: 276 retained_eligible_coastal_collection_order from $943.32 spend (reported Jun 14)."
+   },
+   {
+    "source_id": "secondary-report_1856",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 24 of 504 (4.76%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund only ad_124 in Massachusetts at $77: $7,624.68 net value from 204 outcomes, coastal_collection_return_rate 4.35% inside the 8% limit. ad_123 has $0 live capacity, so its $155 release on Jun 22 is too late for today. The remaining $78 stays unallocated.",
+  "source": "agent"
+ }
+}

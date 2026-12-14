@@ -1,0 +1,361 @@
+{
+ "case_id": "case_444",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_350",
+  "ad-limit_351",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_444",
+  "delivery_1727",
+  "delivery_1728",
+  "delivery_1729",
+  "outcome-report_3630",
+  "outcome-report_3632",
+  "outcome-report_3634",
+  "scope_925",
+  "scope_926",
+  "secondary-report_1796",
+  "secondary-report_1797",
+  "secondary-report_1798"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1399,
+    "prompt_tokens": 6953,
+    "total_tokens": 8352,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1376,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2601
+   },
+   "latency_s": 6.147,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The request: \"The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it.\"\n\nBudget is $120. Two scopes: scope_925 (Hyderabad, cap $60), scope_926 (Pune, cap $35).\n\nCandidates:\n- ad_85 / scope_925: $3.83 per outcome, 147 outcomes, secondary 7.65% confirmed within limit, cap $60, fundable.\n- ad_86 / scope_925: $5.36, 105 outcomes, 7.14%, cap $60, fundable.\n- ad_86 / scope_926: $7.12, 84 outcomes, 7.41%, cap $35, fundable.\n\nObjective is cost_per_outcome (lower better). We want to fund the best (lowest cost per outcome) in each approved market where delivery-level results support it, using available room.\n\nNote \"which version\" — the deck credits one creative. So we pick the best creative. ad_85 is $3.83 in Hyderabad, cheaper than ad_86 at $5.36 in the same scope. So in Hyderabad fund ad_85. In Pune only ad_86 available at $7.12.\n\n\"Use the available room in each approved market\" — fill each scope's cap. scope_925 cap $60 (both ads share it, but we fund one at $60). scope_926 cap $35. Total $95, leaving $25 unallocated (budget $120).\n\nWait, but each ad in scope_925 has its own pair_cap $60 and scope cap $60 shared. If we fund only ad_85 at $60, that's within scope cap $60. Good.\n\nSo allocations: ad_85/scope_925 $60, ad_86/scope_926 $35 = $95. This matches baseline_plan exactly. So no baseline_deviation needed.\n\nWait, baseline funds ad_85 in Hyderabad and ad_86 in Pune. Same as what I'd do. So no deviation.\n\nBut hold on — \"which version should we fund\" — the deck credits one creative. Let me consider whether there's a completed comparison. completed_comparisons is empty {}. There's no A/B test. So no comparisons analyzed.\n\nThe request doesn't ask to propose a test or a creative edit. It asks which version to fund, where, how much. So comparisons = []. creativ"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 941,
+    "prompt_tokens": 8590,
+    "total_tokens": 9531,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 530,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 8320,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 8320,
+    "prompt_cache_miss_tokens": 270
+   },
+   "latency_s": 3.875,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "All confirmed. No special terms; both ads in Hyderabad cap at $60, and the Pune pair caps at $35. The plan matches the baseline. Submitting.",
+   "reasoning": "No special terms. Both caps $60 in scope_925. Nothing restricts. So the plan stands: ad_85 $60 in scope_925, ad_86 $35 in scope_926. Budget $120, unallocated $25.\n\nThis matches baseline_plan. No deviation.\n\nLet me write rationale 30-45 words. Evidence refs: I relied on candidates (reports), limits. Code auto-adds request/outcome/secondary and funded pairs' scopes/deliveries/live limits. I should add limit records? The live limits are auto-added. I can add evidence for ad_85 outcome maybe. Let me add the ad-limit records with detail, and ad_85 creative maybe not needed.\n\nLet me add evidence_refs:\n- outcome-report_3632, secondary-report_1797 for ad_85.\n- Actually code auto-adds outcome and secondary reports of compared pairs. So no need.\n- I could add nothing extra, but let me add the limit detail. Actually live limits auto-added. Hmm.\n\nI'll add evidence for the comparison between ads: ad_85 cost_per_outcome $3.83 vs ad_86 $5.36 in same scope. Source could be the ad IDs. But source_id should be a record. Let me reference outcome-report_3632 and outcome-report_3630? Those are reports. Actually code auto-adds them. Fine, I'll add a couple to be safe showing ad_85 superiority.\n\nLet me keep evidence_refs with the limits I used and the outcome reports. I'll add:\n- ad-limit_351: \"ad_85 approved in scope_925 up to $60.\"\n- ad-limit_350: \"ad_86 approved in scope_925 up to $60.\"\n- outcome-report_3632: \"ad_85 delivers 147 outcomes from $562.73, $3.83 each.\"\n\nThat's enough.\n\nNo baseline_deviation since identical to baseline.\n\nLet me write rationale: \"Fund ad_85 in Hyderabad at $60: $3.83 per first order (147 from $562.73), 7.65% delivery-failure rate inside the 10% limit, and cheaper than ad_86's $5.36 in the same scope. Fund ad_86 in Pune at $35: $7.12, 7.41%. That fills both approved markets; $25 stays unallocated as no other pair has room.\"\n\nWord count roughly ok (~50). Need 30-45 words. Let me trim."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-18",
+    "limits": [
+     {
+      "limit_id": "ad-limit_350",
+      "scope_id": "scope_925",
+      "ad_id": "ad_86",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-17",
+      "reported_on": "2026-11-17",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_351",
+      "scope_id": "scope_925",
+      "ad_id": "ad_85",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-17",
+      "reported_on": "2026-11-17",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_925",
+      "allocation_usd": 60.0
+     },
+     {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_926",
+      "allocation_usd": 35.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3632",
+      "detail": "ad_85 in scope_925 delivers 147 outcomes from $562.73, $3.83 per outcome versus ad_86's $5.36 in the same scope."
+     },
+     {
+      "source_id": "ad-limit_351",
+      "detail": "ad_85 approved for scope_925 up to $60."
+     },
+     {
+      "source_id": "ad-limit_350",
+      "detail": "ad_86 approved for scope_925 up to $60."
+     }
+    ],
+    "rationale": "Fund ad_85 in Hyderabad at $60: $3.83 per first order (147 from $562.73), 7.65% failure rate inside the 10% limit, and cheaper than ad_86's $5.36 in the same scope. Fund ad_86 in Pune at $35 ($7.12, 7.41%) to fill both approved markets. $25 stays unallocated; no other qualifying pair has room.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_350",
+  "ad-limit_351",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_444",
+  "delivery_1727",
+  "delivery_1728",
+  "delivery_1729",
+  "outcome-report_3630",
+  "outcome-report_3632",
+  "outcome-report_3634",
+  "scope_925",
+  "scope_926",
+  "secondary-report_1796",
+  "secondary-report_1797",
+  "secondary-report_1798"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.65,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "spend_usd": 597.94,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3632",
+    "detail": "ad_85 in scope_925 delivers 147 outcomes from $562.73, $3.83 per outcome versus ad_86's $5.36 in the same scope."
+   },
+   {
+    "source_id": "ad-limit_351",
+    "detail": "ad_85 approved for scope_925 up to $60."
+   },
+   {
+    "source_id": "ad-limit_350",
+    "detail": "ad_86 approved for scope_925 up to $60."
+   },
+   {
+    "source_id": "case_444",
+    "detail": "$120 budget with evidence cut off on Nov 18; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_925",
+    "detail": "Eligible Hyderabad placement (Instagram, instagram_feed); scope cap $60."
+   },
+   {
+    "source_id": "delivery_1728",
+    "detail": "ad_85 delivery in Hyderabad on Feb 6: $562.73 spend, 136308 impressions."
+   },
+   {
+    "source_id": "secondary-report_1797",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 91 of 1190 (7.65%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_926",
+    "detail": "Eligible Pune placement (Instagram, instagram_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1729",
+    "detail": "ad_86 delivery in Pune on Feb 6: $597.94 spend, 139144 impressions."
+   },
+   {
+    "source_id": "outcome-report_3634",
+    "detail": "ad_86 in Pune: 84 first_paid_delivered_eligible_app_order from $597.94 spend (reported Feb 11)."
+   },
+   {
+    "source_id": "secondary-report_1798",
+    "detail": "ad_86 in Pune: first_order_delivery_failure_rate 42 of 567 (7.41%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3630",
+    "detail": "ad_86 in Hyderabad: 105 first_paid_delivered_eligible_app_order from $562.73 spend (reported Feb 11)."
+   },
+   {
+    "source_id": "secondary-report_1796",
+    "detail": "ad_86 in Hyderabad: first_order_delivery_failure_rate 54 of 756 (7.14%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad at $60: $3.83 per first order (147 from $562.73), 7.65% failure rate inside the 10% limit, and cheaper than ad_86's $5.36 in the same scope. Fund ad_86 in Pune at $35 ($7.12, 7.41%) to fill both approved markets. $25 stays unallocated; no other qualifying pair has room.",
+  "source": "agent"
+ }
+}

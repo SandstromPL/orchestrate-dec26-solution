@@ -1,0 +1,592 @@
+{
+ "case_id": "case_430",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_338",
+  "ad-limit_339",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_430",
+  "delivery_1713",
+  "delivery_1714",
+  "delivery_1715",
+  "outcome-report_3600",
+  "outcome-report_3602",
+  "outcome-report_3604",
+  "scope_913",
+  "scope_914",
+  "secondary-report_1782",
+  "secondary-report_1783",
+  "secondary-report_1784"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1237,
+    "prompt_tokens": 6354,
+    "total_tokens": 7591,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1150,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2002
+   },
+   "latency_s": 5.339,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze the request. \"The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it.\"\n\nBudget is 145. Scopes: scope_913 cap 72 (shared by ad_67 and ad_68), scope_914 cap 35.\n\nCandidates:\n- ad_67 / scope_913: cost per outcome 4.80, secondary 4.65% ok, cap 72\n- ad_68 / scope_913: cost per outcome 7.69, secondary 5.45% ok, cap 72 (shared scope cap 72)\n- ad_68 / scope_914: cost per outcome 11.67, secondary 5.88% ok, cap 35\n\nScope_913 cap is 72 shared by all ads in that scope. So ad_67 and ad_68 in scope_913 compete for the same 72. Baseline funds ad_67 (better objective) with 72. And ad_68 in scope_914 with 35. That's 107, unallocated 38.\n\nThe question: \"Which version should we fund, where, and how much?\" \"Use the available room in each approved market where the delivery-level results support it.\" So fund the best version per market up to the scope cap.\n\nBudget 145 but caps total 72+35 = 107. So unallocated 38 regardless. Total cap is 107.\n\nSo the baseline plan is essentially optimal. But let me think if there's a creative angle. The question says \"credits one creative for fulfilled featured multipack orders. Which version should we fund\" - there's a subtlety. ad_67 vs ad_68 have different copy. ad_67 mentions \"Getting together over the holidays?\" ad_68 mentions \"Picking up drinks for the weekend?\" Both are multipack-focused.\n\nActually the request mentions \"The latest performance deck credits one creative\" - this might be referencing a comparison, but completed_comparisons is empty. So there's no test. But we might need to analyze... there's no completed comparison. So comparisons = [].\n\nWait, but the request says \"credits one creative for fulfilled featured multipack orders\" - maybe there's a claim in a report that one creative is responsible. But no comparison exists. We judge by "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1448,
+    "prompt_tokens": 9857,
+    "total_tokens": 11305,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1048,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7552,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7552,
+    "prompt_cache_miss_tokens": 2305
+   },
+   "latency_s": 5.839,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The two ads are essentially the same video animation (same media content, near-identical). The copy differs slightly: ad_67 \"Getting together over the holidays?\" vs ad_68 \"Picking up drinks for the weekend?\" Both are the featured multipack.\n\nad_67 is the better performing: $4.80 per outcome, 224 outcomes, secondary 4.65%. ad_68: $7.69 (scope_913), 7.69; in scope_914 $11.67.\n\nNote ad_68's media timeline lacks call_to_action_visible at final frame (false), while ad_67 has call_to_action_visible true at 5.87. Interesting—but CTA is \"Learn more\" same.\n\nSo fund ad_67 in scope_913 ($72) and ad_68 in scope_914 ($35). Total 107, unallocated 38.\n\nWait — request: \"Use the available room in each approved market where the delivery-level results support it.\" So in West Midlands only ad_68 available → fund $35. In Greater London, fund the best (ad_67) but the scope cap is $72 shared. Should we split between ad_67 and ad_68? No — fund best. ad_67 at 4.80 dominates.\n\nBudget 145 but caps total 107. Unallocated 38 (budget minus). Yes.\n\nBaseline matches. So allocations = baseline.\n\nNow is there a creative edit request? \"Which version should we fund\" — that's a selection, not really an edit. But there's a subtle element: ad_68 in West Midlands is funded; its creative. No creative change explicitly requested. The request doesn't ask to edit or propose test. \"The latest performance deck credits one creative\" — hmm.\n\nShould I propose a creative recommendation? The rules: \"Add one whenever the request asks for a creative edit, an opening, a timestamp, an image detail, a copy line or a new creative.\" The request doesn't ask for an edit. So creative_recommendations = [].\n\nBut wait, could the \"performance deck credits one creative\" be leading us to analyze whether one creative deserves credit? There is no completed comparison. So no.\n\nActually, consider the two videos are near-identical, only copy differs. But there's no A/B test. So can't attribute.\n\nLet me reconsider whether \"credits one cr"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result": {
+    "ad_id": "ad_67",
+    "brand": "Red Bull",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_15",
+    "ad_copy": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+      "kind": "video",
+      "duration_s": 6.016,
+      "summary": "An illustrated holiday scene shows two winged, red-antlered people and two reindeer dancing beneath a string of lights, with a large Red Bull can appearing among them. The camera then zooms toward a reindeer drinking from the can, and finally shows the pink Forest Fruits Sugarfree Red Bull next to a larger Red Bull Zero can on a sleigh, with the tagline \"Red Bull gives you wiiings.\"",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Product first appears at 1.34 s as small cans held by the dancing figures",
+       "A full-size Red Bull can enters the foreground at 2.25 s",
+       "Close-up of a reindeer drinking from the can at 3.47 s",
+       "The pink Forest Fruits Sugarfree can appears at 4.25 s",
+       "Final pack shot of both cans on a sleigh at 5.87 s",
+       "Tagline \"Red Bull gives you wiiings.\" appears in the final frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Illustrated scene of two people with wings and red reindeer antlers dancing beside two dancing reindeer, with musical notes and a string of lights across the top",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.34,
+        "at": "00:01.3",
+        "shows": "Same dancing scene with the winged people and reindeer; one person holds a small can in each hand",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A large silver and blue Red Bull can is held in the foreground by a reindeer, while the winged dancers and other reindeer dance behind it",
+        "on_screen_text": [
+         "Red Bull"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.47,
+        "at": "00:03.5",
+        "shows": "Close-up of a reindeer with a pink-and-white scarf holding a silver and blue Red Bull can up to its mouth",
+        "on_screen_text": [
+         "Red Bull"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The reindeer with the red-and-white scarf stands beside a pink can labeled \"THE PINK EDITION SUGARFREE\" marked Forest Fruits, with part of the caption \"Red Bull giv\" at the bottom",
+        "on_screen_text": [
+         "THE PINK EDITION SUGARFREE",
+         "Forest Fruits",
+         "Red Bull giv"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.87,
+        "at": "00:05.9",
+        "shows": "A silver Red Bull Zero Calories can and a pink The Pink Edition Sugarfree Forest Fruits can sit together on an illustrated red sleigh",
+        "on_screen_text": [
+         "ZERO CALORIES",
+         "Red Bull",
+         "THE PINK EDITION SUGARFREE",
+         "Forest Fruits",
+         "Red Bull gives you wiiings."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1713",
+      "scope_id": "scope_913",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-27",
+      "spend_usd": 1076.18,
+      "video_starts": 18984,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result": {
+    "ad_id": "ad_68",
+    "brand": "Red Bull",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_15",
+    "ad_copy": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/red-bull/festive-plans-2-4732549503647523.mp4",
+      "kind": "video",
+      "duration_s": 6.016,
+      "summary": "The video is an illustrated animation of people in party hats dancing alongside reindeer under a string of lights while holding cans. It moves to a close-up of a reindeer's back in a scarf, then to a pink and a blue Red Bull can riding in a small sleigh, ending on the end line 'Red Bull gives you wiiings.'",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Illustrated dancing scene with string lights and musical notes runs from 0.25 s to about 2 s.",
+       "A large hand holding a blue Red Bull can enters at 2.25 s.",
+       "Close-up of the reindeer's back and scarf at 3.47 s.",
+       "A pink can and sleigh appear at 4.25 s with partial text 'Red Bull give'.",
+       "Full tagline 'Red Bull gives you wiiings.' appears at 5.87 s.",
+       "End card shows two cans: blue Red Bull Zero and pink The Pink Edition Sugarfree."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Illustration of two dancing reindeer with two winged, antler-wearing people holding cans, under a string of lights; musical notes float around.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.34,
+        "at": "00:01.3",
+        "shows": "Same dancing scene, with both people and both reindeer visible; the people each hold a can aloft.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A large hand enters from the left holding a tall blue Red Bull can in the foreground, with the dancing people and reindeer behind it.",
+        "on_screen_text": [
+         "Red Bull"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.47,
+        "at": "00:03.5",
+        "shows": "Close-up of a reindeer's back and neck wearing a red-and-white striped scarf, with a can visible near the top.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "A pink Red Bull can rides on a small pink-and-gold sleigh next to the reindeer; a caption line begins at the bottom.",
+        "on_screen_text": [
+         "Red Bull give"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.87,
+        "at": "00:05.9",
+        "shows": "End card with a blue Red Bull Zero can and a pink Red Bull The Pink Edition Sugarfree can sitting in the sleigh, with the full tagline at the bottom.",
+        "on_screen_text": [
+         "Red Bull",
+         "Red Bull",
+         "THE PINK EDITION SUGARFREE",
+         "ZERO",
+         "Forest Fruits",
+         "Red Bull gives you wiiings."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1714",
+      "scope_id": "scope_913",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-27",
+      "spend_usd": 1076.18,
+      "video_starts": 30016,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1715",
+      "scope_id": "scope_914",
+      "region": "West Midlands",
+      "eligible": true,
+      "delivery_date": "2026-11-27",
+      "spend_usd": 1143.38,
+      "video_starts": 35798,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_338",
+      "scope_id": "scope_913",
+      "ad_id": "ad_67",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_339",
+      "scope_id": "scope_913",
+      "ad_id": "ad_68",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_913",
+      "allocation_usd": 72.0
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_914",
+      "allocation_usd": 35.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_67",
+      "detail": "Holiday-hosting copy; delivers $4.80 per fulfilled order on 224 outcomes in Greater London."
+     },
+     {
+      "source_id": "ad_68",
+      "detail": "Weekend-pickup copy; $7.69 per outcome in Greater London and $11.67 in West Midlands."
+     },
+     {
+      "source_id": "ad-limit_338",
+      "detail": "ad_67 placement approved up to $72 in scope_913."
+     },
+     {
+      "source_id": "ad-limit_339",
+      "detail": "ad_68 approved up to $72 but scope_913's shared cap stays $72."
+     }
+    ],
+    "rationale": "Fund ad_67 in Greater London at $72: $4.80 per fulfilled multipack order on 224 outcomes and 4.65% stock cancellations, beating ad_68's $7.69 there. Fund ad_68 in West Midlands at its $35 cap: $11.67 per outcome, 5.88%. Both caps bind, so $38 of the $145 budget stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_338",
+  "ad-limit_339",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_430",
+  "delivery_1713",
+  "delivery_1714",
+  "delivery_1715",
+  "outcome-report_3600",
+  "outcome-report_3602",
+  "outcome-report_3604",
+  "scope_913",
+  "scope_914",
+  "secondary-report_1782",
+  "secondary-report_1783",
+  "secondary-report_1784"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "allocation_usd": 72.0
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_914"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "spend_usd": 1076.18,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 4.65,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "spend_usd": 1076.18,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.45,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_914"
+    },
+    "spend_usd": 1143.38,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_67",
+    "detail": "Holiday-hosting copy; delivers $4.80 per fulfilled order on 224 outcomes in Greater London."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Weekend-pickup copy; $7.69 per outcome in Greater London and $11.67 in West Midlands."
+   },
+   {
+    "source_id": "ad-limit_338",
+    "detail": "ad_67 placement approved up to $72 in scope_913."
+   },
+   {
+    "source_id": "ad-limit_339",
+    "detail": "ad_68 approved up to $72 but scope_913's shared cap stays $72."
+   },
+   {
+    "source_id": "case_430",
+    "detail": "$145 budget with evidence cut off on Dec 17; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_913",
+    "detail": "Eligible Greater London placement (Facebook, facebook_stories); scope cap $72."
+   },
+   {
+    "source_id": "delivery_1713",
+    "detail": "ad_67 delivery in Greater London on Nov 27: $1,076.18 spend, 82973 impressions."
+   },
+   {
+    "source_id": "outcome-report_3600",
+    "detail": "ad_67 in Greater London: 224 fulfilled_featured_multipack_order from $1,076.18 spend (reported Dec 2)."
+   },
+   {
+    "source_id": "secondary-report_1782",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 28 of 602 (4.65%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_914",
+    "detail": "Eligible West Midlands placement (Facebook, facebook_stories); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1715",
+    "detail": "ad_68 delivery in West Midlands on Nov 27: $1,143.38 spend, 105217 impressions."
+   },
+   {
+    "source_id": "outcome-report_3604",
+    "detail": "ad_68 in West Midlands: 98 fulfilled_featured_multipack_order from $1,143.38 spend (reported Dec 2)."
+   },
+   {
+    "source_id": "secondary-report_1784",
+    "detail": "ad_68 in West Midlands: stock_related_cancellation_rate 39 of 663 (5.88%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3602",
+    "detail": "ad_68 in Greater London: 140 fulfilled_featured_multipack_order from $1,076.18 spend (reported Dec 2)."
+   },
+   {
+    "source_id": "secondary-report_1783",
+    "detail": "ad_68 in Greater London: stock_related_cancellation_rate 30 of 550 (5.45%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_67 in Greater London at $72: $4.80 per fulfilled multipack order on 224 outcomes and 4.65% stock cancellations, beating ad_68's $7.69 there. Fund ad_68 in West Midlands at its $35 cap: $11.67 per outcome, 5.88%. Both caps bind, so $38 of the $145 budget stays unallocated.",
+  "source": "agent"
+ }
+}

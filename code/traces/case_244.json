@@ -1,0 +1,598 @@
+{
+ "case_id": "case_244",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_244",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "arm_01",
+  "arm_02",
+  "campaign_05",
+  "case_244",
+  "delivery_552",
+  "delivery_553",
+  "outcome-report_1160",
+  "outcome-report_1162",
+  "scope_146",
+  "scope_147",
+  "secondary-report_642",
+  "secondary-report_643"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 250,
+    "prompt_tokens": 6123,
+    "total_tokens": 6373,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 128,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1771
+   },
+   "latency_s": 1.269,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. The question: \"The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it?\"\n\nSo we need to analyze the A/B test ab-test_244 (arms arm_01, arm_02) and determine whether a single creative edit is responsible. Then recommend where to repeat.\n\nLet me fetch the AB test, creative for relevant ads, limits.\n\nBudget is $140 (in request). Objective cost per outcome lower better. Eligible scope 146 with ad_150 and ad_24.\n\nLet me get the AB test and creative."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5073,
+    "prompt_tokens": 8090,
+    "total_tokens": 13163,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4299,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 1818
+   },
+   "latency_s": 21.764,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The A/B test confounds two changes: added opening line AND CTA changed from \"Download\" to \"Learn More\". So the account team cannot credit a single creative edit — two elements changed simultaneously. So claim: cannot isolate a single element.\n\nHowever the question asks \"What can we claim and where could we repeat it?\" So we analyze the test and propose a new test to isolate the opening line, and recommend a creative edit on the winner.\n\nFunding: baseline funds ad_150 at $140 in scope_146. That's still the best (cost per outcome $3.10, confirmed, secondary 6.84% meets). Keep baseline. ad_24 is worse. So allocations = ad_150 $140.\n\nWait but budget is $140. Baseline allocates full $140. Keep it. The question asks analysis + where to repeat. The testing allowance up to $280 of total budget 560 — but request budget is $140. Hmm. Actually plan_test uses rollout_allocated_usd and budget left. The request budget is $140, all allocated to rollout. So available for test = $140 - $140 = $0? Let me think.\n\nActually the \"budget_usd\": 140.0 in request. But brief says total budget 560, testing allowance up to 280. The request budget is what we decide on. Hmm, this is confusing. The submit plan's unallocated_budget_usd = budget - allocations = 140 - 140 = 0. Test cost not part of allocation.\n\nFor the proposed test, we need estimated_cost_usd, available_for_test_usd, fits_budget from plan_test. But do we have test prices? The request doesn't give per-arm cost. No limit records with test pricing. The brief says testing allowance up to $280. Hmm.\n\nActually the proposed test: we should propose a test to isolate the opening line change from the CTA change, since the original test confounds them. That's the key insight — \"What can we claim\" = not a single creative edit because two things changed. \"where could we repeat it\" = in scope_146 US on LinkedIn feed, and perhaps scope_147 Canada but that's ineligible.\n\nLet me think about whether we need to propose a test. The request asks \"What c"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_244"
+   },
+   "result": {
+    "comparison_id": "ab-test_244",
+    "reported_on": "2026-01-25",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_552"
+      ],
+      "ad_id": "ad_24",
+      "scope_ids": [
+       "scope_146"
+      ],
+      "regions": [
+       "United States"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Platform engineering leads reviewing API ownership”. Postman ran this ad in United States on 2026-01-16.",
+      "changed_element": "This is the Postman control in United States. The caption opens with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API…” The button reads “Download”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Download” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Postman control ran on LinkedIn feed in United States on 2026-01-16.",
+      "spend_usd": 484.32,
+      "qualifying_outcomes": 72,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 6.73,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "failed_guide_delivery_rate",
+       "unit": "percent",
+       "value": 7.45,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       28,
+       376
+      ],
+      "report_ids": [
+       "outcome-report_1160",
+       "secondary-report_642"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_553"
+      ],
+      "ad_id": "ad_150",
+      "scope_ids": [
+       "scope_146"
+      ],
+      "regions": [
+       "United States"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Platform engineering leads reviewing API ownership”. Postman ran this ad in United States on 2026-01-16.",
+      "changed_element": "This is the Postman treatment in United States. The caption opens with “Find out who owns each API before your next platform review.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Download” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Postman treatment ran on LinkedIn feed in United States on 2026-01-16.",
+      "spend_usd": 484.32,
+      "qualifying_outcomes": 156,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.1,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "failed_guide_delivery_rate",
+       "unit": "percent",
+       "value": 6.84,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       40,
+       585
+      ],
+      "report_ids": [
+       "outcome-report_1162",
+       "secondary-report_643"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result": {
+    "ad_id": "ad_150",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Find out who owns each API before your next platform review.\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/postman/api-platform-guide-908447204974668.jpg",
+      "kind": "image",
+      "summary": "A Postman promotional graphic announcing a guide about managing API sprawl, with a headline, supporting text, a call-to-action button, and a mockup of the guide cover on a peach gradient background.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "API Platform Engineering: From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover mockup titled 'API Platform Engineering: From API Sprawl to Governed by Default'",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "flat graphic design layout, not a physical scene",
+      "brand_elements": [
+       "Postman logo (orange circle with white rocket)",
+       "POSTMAN wordmark",
+       "orange accent color"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout with logo top-left, large headline upper center-left, supporting text and button lower left, guide cover mockup on the right side, peach-to-white gradient background.",
+      "notable_details": [
+       "orange 'Read the guide' button with white text",
+       "guide cover shows icons of a building with coins, a hexagon, a coin with dollar sign, a chart, and a central button",
+       "text is dark charcoal and orange"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_553",
+      "scope_id": "scope_146",
+      "region": "United States",
+      "eligible": true,
+      "delivery_date": "2026-01-16",
+      "spend_usd": 484.32,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": {
+    "ad_id": "ad_24",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/postman/api-platform-guide-908447204974668.jpg",
+      "kind": "image",
+      "summary": "A Postman promotional graphic announcing a guide about managing API sprawl, with a headline, supporting text, a call-to-action button, and a mockup of the guide cover on a peach gradient background.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "API Platform Engineering: From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover mockup titled 'API Platform Engineering: From API Sprawl to Governed by Default'",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "flat graphic design layout, not a physical scene",
+      "brand_elements": [
+       "Postman logo (orange circle with white rocket)",
+       "POSTMAN wordmark",
+       "orange accent color"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout with logo top-left, large headline upper center-left, supporting text and button lower left, guide cover mockup on the right side, peach-to-white gradient background.",
+      "notable_details": [
+       "orange 'Read the guide' button with white text",
+       "guide cover shows icons of a building with coins, a hexagon, a coin with dollar sign, a chart, and a central button",
+       "text is dark charcoal and orange"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_552",
+      "scope_id": "scope_146",
+      "region": "United States",
+      "eligible": true,
+      "delivery_date": "2026-01-16",
+      "spend_usd": 484.32,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-21",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_150",
+      "scope_id": "scope_146",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_244",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line",
+       "CTA button"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "media asset",
+       "body copy",
+       "spend per arm"
+      ],
+      "finding": "Arm B (ad_150) cut cost per confirmed download to $3.10 on 156 outcomes from $484.32, versus $6.73 on 72 outcomes for Arm A (ad_24); failed guide delivery was 6.84% versus 7.45%, both inside the 8% limit. But the test changed two things at once, adding an opening line and switching the CTA from Download to Learn More, so it does not isolate a single element and the single-edit credit is not supported. Both arms are confirmed as of the Jan 25 report; nothing is pending."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Opening line",
+       "Body only"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "CTA",
+       "media asset",
+       "spend per arm"
+      ],
+      "decision_rule": "Keep the winning opening line only if it lowers cost per confirmed download and failed guide delivery stays at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_150",
+      "element": "opening line",
+      "proposed_change": "Test ad_150's opening line against the same copy without it, holding the Learn More CTA and body copy fixed.",
+      "reference": "Find out who owns each API before your next platform review.",
+      "reason": "The winning arm's $3.10 per download beat $6.73, but the opening line and CTA changed together, so the opening line's own effect is untested.",
+      "source_id": "ad_150"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_244",
+      "detail": "Treatment ad_150 reached $3.10 per download (156 outcomes from $484.32) versus $6.73 for ad_24 (72 outcomes), but both the opening line and the CTA changed."
+     },
+     {
+      "source_id": "ad_150",
+      "detail": "ad_150 opens 'Find out who owns each API before your next platform review.' with a Learn More button and 6.84% failed delivery."
+     },
+     {
+      "source_id": "ad_24",
+      "detail": "ad_24 opens 'Teams building the same API twice?' with a Download button and 7.45% failed delivery."
+     }
+    ],
+    "rationale": "Fund ad_150 at $140 in the US: $3.10 per download from 156 outcomes, 6.84% failed delivery within 8%; ad_24 costs $6.73. I cannot credit one edit — the test changed both opening line and CTA — so repeat only in scope_146 via a clean single-element test."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_244",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "arm_01",
+  "arm_02",
+  "campaign_05",
+  "case_244",
+  "delivery_552",
+  "delivery_553",
+  "outcome-report_1160",
+  "outcome-report_1162",
+  "scope_146",
+  "scope_147",
+  "secondary-report_642",
+  "secondary-report_643"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.45,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "opening line",
+    "proposed_change": "Test ad_150's opening line against the same copy without it, holding the Learn More CTA and body copy fixed.",
+    "reference": "Find out who owns each API before your next platform review.",
+    "reason": "The winning arm's $3.10 per download beat $6.73, but the opening line and CTA changed together, so the opening line's own effect is untested.",
+    "source_id": "ad_150"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_244",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "CTA button"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "media asset",
+     "body copy",
+     "spend per arm"
+    ],
+    "finding": "Arm B (ad_150) cut cost per confirmed download to $3.10 on 156 outcomes from $484.32, versus $6.73 on 72 outcomes for Arm A (ad_24); failed guide delivery was 6.84% versus 7.45%, both inside the 8% limit. But the test changed two things at once, adding an opening line and switching the CTA from Download to Learn More, so it does not isolate a single element and the single-edit credit is not supported. Both arms are confirmed as of the Jan 25 report; nothing is pending."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line",
+     "Body only"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "media asset",
+     "spend per arm"
+    ],
+    "decision_rule": "Keep the winning opening line only if it lowers cost per confirmed download and failed guide delivery stays at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_244",
+    "detail": "Treatment ad_150 reached $3.10 per download (156 outcomes from $484.32) versus $6.73 for ad_24 (72 outcomes), but both the opening line and the CTA changed."
+   },
+   {
+    "source_id": "ad_150",
+    "detail": "ad_150 opens 'Find out who owns each API before your next platform review.' with a Learn More button and 6.84% failed delivery."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "ad_24 opens 'Teams building the same API twice?' with a Download button and 7.45% failed delivery."
+   },
+   {
+    "source_id": "case_244",
+    "detail": "$140 budget with evidence cut off on Feb 21; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_146",
+    "detail": "Eligible United States placement (LinkedIn, linkedin_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_553",
+    "detail": "ad_150 delivery in United States on Jan 16: $484.32 spend, 35401 impressions."
+   },
+   {
+    "source_id": "outcome-report_1162",
+    "detail": "ad_150 in United States: 156 unique_confirmed_intended_guide_download from $484.32 spend (reported Jan 19)."
+   },
+   {
+    "source_id": "secondary-report_643",
+    "detail": "ad_150 in United States: failed_guide_delivery_rate 40 of 585 (6.84%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1160",
+    "detail": "ad_24 in United States: 72 unique_confirmed_intended_guide_download from $484.32 spend (reported Jan 19)."
+   },
+   {
+    "source_id": "secondary-report_642",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 28 of 376 (7.45%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_150 at $140 in the US: $3.10 per download from 156 outcomes, 6.84% failed delivery within 8%; ad_24 costs $6.73. I cannot credit one edit — the test changed both opening line and CTA — so repeat only in scope_146 via a clean single-element test.",
+  "source": "agent"
+ }
+}

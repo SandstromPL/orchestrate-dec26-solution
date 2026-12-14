@@ -1,0 +1,654 @@
+{
+ "case_id": "case_168",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_87",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_168",
+  "delivery_929",
+  "delivery_930",
+  "outcome-report_1893",
+  "outcome-report_1895",
+  "scope_404",
+  "scope_405",
+  "secondary-report_998",
+  "secondary-report_999"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1087,
+    "prompt_tokens": 6287,
+    "total_tokens": 7374,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1000,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1935
+   },
+   "latency_s": 4.588,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nKey facts:\n- Campaign asks about revising next creative after disappointing launch for households with four active lines and completed ports.\n- Ad_28: scope_404, spend $470.70, 0 qualifying outcomes, primary unavailable, secondary 7.87% within limit, not fundable (primary unavailable). Account note: Recommend follow-up creative test for ad_28 only if current cohort has a settled count of zero. It has 0 outcomes — settled count of zero. So we should recommend a follow-up creative test for ad_28.\n- Ad_29: scope_404, spend $558.95, 60 outcomes, $9.32 per outcome, secondary 7.55% within limit, fundable. Pair cap $72. Baseline funds ad_29 at $72.\n\nSo allocations: fund ad_29 in scope_404 at $72. Budget $145, unallocated $73.\n\nNow the test and creative recommendation. The request says \"Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero.\" Ad_28 has 0 qualifying outcomes. Is the cohort settled? Primary status is \"unavailable\" — hmm. But the account note says \"settled count of zero.\" The brief says use cohorts whose seven-day activation window has closed. ad_28 spend $470.70 with 0 outcomes and primary unavailable. Its secondary is confirmed with counts [20, 254]. So the cohort seems settled — the count is zero.\n\nWait, the request asks about \"completed ports\" and \"disappointing launch.\" Ad_28 is the disappointing one with zero outcomes. So yes, recommend a follow-up creative test for ad_28.\n\nWe need to propose a test. Let me think about what creative edit to recommend. Ad_28 is a jpg (image) with copy \"Bring four eligible phones and see whether your household qualifies...\" CTA Shop Now.\n\nWe should look at ad_28's creative to make a recommendation, and possibly get_creative for ad_29 (the winner we fund) to base edit on winner? The instructions: \"Base the edit on the ad you keep funding (or the ad the request names); test a change to the current winner rather than redesigning the loser.\"\n\nBut the a"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3182,
+    "prompt_tokens": 9855,
+    "total_tokens": 13037,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2628,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 2559
+   },
+   "latency_s": 13.147,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now I have the info. Let me think about the plan.\n\nAllocations: ad_29 scope_404 $72 (from baseline, cap $72). Budget $145, unallocated $73.\n\nShould I keep baseline? The question doesn't ask for a different ranking or allocation. It asks about creative revision and test. So keep baseline: fund ad_29 at $72.\n\nTest: proposed follow-up creative test for ad_28 (settled count zero). Ad_28 is a static image with copy about \"Bring four eligible phones and see whether your household qualifies...\" The winner ad_29 is a video emphasizing \"Same phones. New plan.\" and checking which phones work.\n\nThe creative recommendation: base edit on ad_28 (the ad request names) or on the winner. Hmm. The proposed test changes a creative element of ad_28. The creative recommendation should describe that same change.\n\nWhat is the edit? Ad_28 got 0 qualifying outcomes. What could improve it? Perhaps shift from \"Shop Now\" CTA to \"Learn More\" like the winner? Or add copy about \"Same phones. New plan.\" and checking which phones work. \n\nActually notice ad_28's copy says \"Bring four eligible phones and see whether your household qualifies... Review the terms before transferring your numbers.\" Ad_29's copy: \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\" CTA \"Learn More\" vs \"Shop Now\".\n\nFor a still image, a good recommendation: change the CTA from \"Shop Now\" to \"Learn More\" (lower commitment, matches winner). Or change the headline to lead with \"Same phones. New plan.\" \n\nBut creative_recommendation requires reference: for an image, state the detail (e.g., \"The winning still shows one cup.\"). source_id to the ad. For copy, quote current line word for word and source_id to ad.\n\nLet me think about the most defensible edit. The winner ad_29 opens with \"Same phones. New plan.\" — reassurance that they keep phones. Ad_28's image shows four phones on blue background with \"$25/mo per line for 4 lines\". The disappointing launch: 0 qualifying "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result": {
+    "ad_id": "ad_28",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "kind": "image",
+      "summary": "A vertical AT&T ad on a bright blue background showing several hands holding smartphones, with large headline text about unlimited plans starting at $25/mo per line for 4 lines.",
+      "on_screen_text": [
+       "AT&T",
+       "Learn how to get",
+       "AT&T unlimited",
+       "starting at",
+       "$25",
+       "mo",
+       "per line",
+       "for 4 lines",
+       "AT&T may temporarily slow data speeds if the network is busy.",
+       "Taxes & fees extra. Terms & rest's apply."
+      ],
+      "products": [
+       {
+        "name": "smartphone in a yellow-green case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a white case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in a teal case",
+        "count": 1
+       },
+       {
+        "name": "smartphone in an orange case",
+        "count": 1
+       }
+      ],
+      "people": "Four people's hands and arms are visible holding phones; no faces are shown.",
+      "setting": "Plain bright blue studio background",
+      "brand_elements": [
+       "AT&T logo and wordmark at top",
+       "AT&T brand name in headline",
+       "bright blue background"
+      ],
+      "call_to_action": null,
+      "offer_or_price": "$25/mo per line for 4 lines",
+      "composition": "Close-up top-down view of hands and phones clustered in the lower half, logo and headline text stacked in the upper half, fine print below the price block.",
+      "notable_details": [
+       "four phones shown",
+       "four hands/arms visible",
+       "yellow sleeve on the right arm",
+       "white phone held at an angle across the center",
+       "fine print in small white text above the phones"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_929",
+      "scope_id": "scope_404",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2026-02-25",
+      "spend_usd": 470.7,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_931",
+      "scope_id": "scope_405",
+      "region": "Houston",
+      "eligible": false,
+      "delivery_date": "2026-02-16",
+      "spend_usd": 235.35,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result": {
+    "ad_id": "ad_29",
+    "brand": "AT&T",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_06",
+    "ad_copy": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+      "kind": "video",
+      "duration_s": 12.005,
+      "summary": "The video opens on a plain blue background with the AT&T globe logo, then shows the text \"Same phones. New plan.\" A hand fans out four colored phones (white, purple, teal and orange), which is followed by an AT&T logo on a plain blue background. The closing scene is a bright blue end card showing several hands holding patterned phones with the offer \"Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines\" and small print.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "AT&T globe logo is isolated on a plain blue background at 0.63 s",
+       "Text line 'New plan.' changes from white to dark blue across the 2.29, 2.70 and 3.60 s frames",
+       "Four phones with colored cases (orange, purple, teal and white) are fanned out in one hand at 4.25 and 4.86 s",
+       "The word 'New' overlaps the phones at 4.25 s",
+       "A faint AT&T logo and wordmark appear at the top of the plain blue frame at 6.25 s",
+       "The $25 price is not visible at 7.90 s but appears at 9.46 s",
+       "Small print reads 'AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restr's apply'",
+       "The final frame at 11.86 s removes the hands and phones, leaving only the offer text and small print"
+      ],
+      "timeline": [
+       {
+        "t": 0.63,
+        "at": "00:00.6",
+        "shows": "AT&T globe logo centered on a solid light blue background",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.29,
+        "at": "00:02.3",
+        "shows": "Two lines of bold white text on a light blue background",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "The same two lines of text, with the second line now in dark blue instead of white",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.6,
+        "at": "00:03.6",
+        "shows": "The same two-line text, with both lines in dark blue",
+        "on_screen_text": [
+         "Same phones.",
+         "New plan."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "A hand with painted nails fanning out four phones with colored cases (orange, purple, teal and white), partly covering the left word of the second text line",
+        "on_screen_text": [
+         "New"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.86,
+        "at": "00:04.9",
+        "shows": "The same hand fanning the four phones, now fully visible with their camera modules showing",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Plain light blue background with a faint AT&T logo and wordmark in the top center",
+        "on_screen_text": [
+         "AT&T"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.9,
+        "at": "00:07.9",
+        "shows": "End card on a light blue background with AT&T logo at the top, offer text in the middle, and several hands holding patterned phones at the bottom; no $25 shown yet",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "mo",
+         "per line"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.46,
+        "at": "00:09.5",
+        "shows": "The same end card, now with the $25 price added and 'for 4 lines' plus small print at the bottom",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The end card, with the offer text and small print over hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 10.96,
+        "at": "00:10.0",
+        "shows": "The end card, same offer text and small print above the hands holding patterned phones",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 11.86,
+        "at": "00:11.9",
+        "shows": "The offer text and small print alone on a light blue background; the phones and hands are no longer visible",
+        "on_screen_text": [
+         "AT&T",
+         "Learn how to get",
+         "AT&T unlimited",
+         "starting at",
+         "$25",
+         "mo",
+         "per line",
+         "for 4 lines",
+         "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.",
+         "Terms & restr's apply"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_930",
+      "scope_id": "scope_404",
+      "region": "Dallas–Fort Worth",
+      "eligible": true,
+      "delivery_date": "2026-02-25",
+      "spend_usd": 558.95,
+      "video_starts": 13815,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-11",
+    "limits": [
+     {
+      "limit_id": "ad-limit_87",
+      "scope_id": "scope_404",
+      "ad_id": "ad_29",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-10",
+      "reported_on": "2026-03-10",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_404",
+      "allocation_usd": 72.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current ad_28 still",
+       "Revised-opening still"
+      ],
+      "varied": [
+       "copy opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "creative format",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the revised opening if it produces a lower cost per four-line activation and the transfer failure rate stays at or below 10% once both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "element": "copy opening",
+      "proposed_change": "Open the copy with 'Same phones. New plan.' before the four-phone qualification line, mirroring the winning video's hook.",
+      "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+      "reason": "The winning video's 'Same phones. New plan.' hook drove 60 activations at $9.32, while this still's current opening produced a settled zero outcomes.",
+      "source_id": "ad_28"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_29",
+      "detail": "Winning video delivered 60 four-line activations at $9.32 with 7.55% transfer failures."
+     },
+     {
+      "source_id": "ad_28",
+      "detail": "Still spent $470.70 with a settled zero qualifying outcomes and 7.87% transfer failures."
+     },
+     {
+      "source_id": "ad-limit_87",
+      "detail": "Approved $72 ceiling for ad_29 in scope_404 effective 2026-03-10."
+     }
+    ],
+    "rationale": "Fund ad_29 in Dallas–Fort Worth at its $72 cap: 60 four-line activations at $9.32 each and 7.55% transfer failures, inside the 10% limit. ad_28 has a settled zero outcomes on $470.70, so fund nothing there and hold $73. That zero triggers the follow-up creative test of ad_28."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_87",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_168",
+  "delivery_929",
+  "delivery_930",
+  "delivery_931",
+  "outcome-report_1893",
+  "outcome-report_1895",
+  "scope_404",
+  "scope_405",
+  "secondary-report_998",
+  "secondary-report_999"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "allocation_usd": 72.0
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 470.7,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.87,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 558.95,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "copy opening",
+    "proposed_change": "Open the copy with 'Same phones. New plan.' before the four-phone qualification line, mirroring the winning video's hook.",
+    "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+    "reason": "The winning video's 'Same phones. New plan.' hook drove 60 activations at $9.32, while this still's current opening produced a settled zero outcomes.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_28 still",
+     "Revised-opening still"
+    ],
+    "varied": [
+     "copy opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "creative format",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the revised opening if it produces a lower cost per four-line activation and the transfer failure rate stays at or below 10% once both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_29",
+    "detail": "Winning video delivered 60 four-line activations at $9.32 with 7.55% transfer failures."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Still spent $470.70 with a settled zero qualifying outcomes and 7.87% transfer failures."
+   },
+   {
+    "source_id": "ad-limit_87",
+    "detail": "Approved $72 ceiling for ad_29 in scope_404 effective 2026-03-10."
+   },
+   {
+    "source_id": "case_168",
+    "detail": "$145 budget with evidence cut off on Mar 11; objective cost_per_outcome; number_transfer_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_404",
+    "detail": "Eligible Dallas–Fort Worth placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_930",
+    "detail": "ad_29 delivery in Dallas–Fort Worth on Feb 25: $558.95 spend, 38631 impressions."
+   },
+   {
+    "source_id": "outcome-report_1893",
+    "detail": "ad_29 in Dallas–Fort Worth: 60 four_distinct_lines_active_and_ports_complete from $558.95 spend (reported Mar 8)."
+   },
+   {
+    "source_id": "secondary-report_999",
+    "detail": "ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 24 of 318 (7.55%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1895",
+    "detail": "ad_28 in Dallas–Fort Worth: 0 four_distinct_lines_active_and_ports_complete from $470.70 spend (reported Mar 10)."
+   },
+   {
+    "source_id": "secondary-report_998",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 20 of 254 (7.87%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_29 in Dallas–Fort Worth at its $72 cap: 60 four-line activations at $9.32 each and 7.55% transfer failures, inside the 10% limit. ad_28 has a settled zero outcomes on $470.70, so fund nothing there and hold $73. That zero triggers the follow-up creative test of ad_28.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "case_id": "case_312",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_269",
+  "ad-limit_270",
+  "ad-limit_271",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_312",
+  "delivery_1602",
+  "delivery_1603",
+  "outcome-report_3369",
+  "outcome-report_3371",
+  "scope_838",
+  "scope_839",
+  "secondary-report_1671",
+  "secondary-report_1672"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 782,
+    "prompt_tokens": 6110,
+    "total_tokens": 6892,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 759,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1758
+   },
+   "latency_s": 4.265,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. Budget is 145. Two candidates: ad_67 (scope_838, cap 145, cost per outcome 4.75) and ad_68 (scope_839, cap 72, cost per outcome 7.13). Both fundable. Objective is cost per outcome (lower better). ad_67 is better.\n\nBudget 145. baseline funds ad_67 at 145, full budget.\n\nQuestion: \"Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff?\" This suggests funding additional spend. ad_67 cap is 145. ad_68 cap is 72. Budget 145 total.\n\nHmm, if we fund ad_67 at 145, that uses the whole budget. But \"additional spend\" — maybe should fund both? Let's think. Budget is 145. ad_67 cap 145. ad_68 cap 72. Can't fund both fully within 145 budget.\n\nObjective cost per outcome lower better, so ad_67 first. Fund ad_67 at 145 uses all budget. That's baseline.\n\nBut maybe the request wants to use spend productively. ad_68 at 7.13 also fundable. But budget only 145. We rank by objective. ad_67 gets 145 (full cap), leaving 0 for ad_68.\n\nWait, but \"additional spend we can actually use... before the next operating cutoff\" — the upcoming limit for ad_67 is effective 2026-12-21, after the decision deadline 2026-12-20. So today's booking uses ad-limit_269 (145). ad_68's limit 72 is in force.\n\nThe baseline is ad_67 at 145. Should we keep baseline? The question asks which additional spend we can use. If we fund ad_67 at 145 (its full cap), that's all the budget. ad_68 can't be funded.\n\nActually let me reconsider. Is 145 the whole budget and also ad_67's cap? Yes. So fund ad_67 at 145. ad_68 gets nothing because no budget remains. But since ad_67 is cheaper per outcome, that's optimal.\n\nActually wait — could we split to get more total outcomes? No, ranking is by cost per outcome. The objective is to minimize cost per outcome, so fund the cheapest first. ad_67 at 145 yields 145/4.75 ≈ 30.5 more outcomes. ad_68 at 72 yields 72/7.13 ≈ 10. all budget on ad_67.\n\nSo the plan is baseline essentially. Let me check limit records "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1050,
+    "prompt_tokens": 7359,
+    "total_tokens": 8409,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 712,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 575
+   },
+   "latency_s": 4.855,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms. No incentive. So allocations straightforward.\n\nBudget 145. ad_67 cheaper (4.75 vs 7.13). Fund ad_67 at 145 (its cap). ad_68 gets nothing since budget exhausted.\n\nWait, but \"additional spend we can actually use\" — maybe they want to know how much additional spend can be used. Baseline already fund ad_67 at 145. But could we also fund ad_68 with additional budget? The budget is 145 total, and ad_67 cap is 145. So no room.\n\nHmm, but actually is the \"budget_usd\": 145.0 the total budget? Yes. So baseline = ad_67 at 145, unallocated 0.\n\nActually, wait. Let me reconsider whether we should fund ad_68 instead or split. The objective is cost per outcome lower better. ad_67 at 4.75 is cheapest. So fund it first, up to cap 145. That equals the entire budget. So the answer is baseline.\n\nBut maybe the check wants us to consider that we cannot exceed ad_67 cap and scope cap (both 145). So allocation 145 for ad_67 = fine.\n\nIs there anything about \"additional spend\" implying there might be remaining capacity? remaining_capacity null means unlimited relative to cap? The pair cap is 145. So max new booking 145.\n\nSo final: fund ad_67 at 145 in scope_838. Same as baseline. No deviation needed.\n\nNo completed comparisons. No test proposal needed (request doesn't ask). No creative recommendation.\n\nLet me double check: does the request ask to propose a test or creative edit? No. It asks which additional spend we can use. So comparisons [] and creative_recommendations [].\n\nEvidence refs: need to add records relied on. Include limits (ad-limit_269 and ad-limit_271) used for caps. Include candidate outcome/secondary? Code auto-adds funded pairs' scopes, deliveries, live limits, and compared pairs' outcome and secondary reports. For ad_67 funded, its scope, delivery, live limit auto-added. I could add ad-limit_271 detail for ad_68 held back. And maybe note upcoming limit 270.\n\nLet me write rationale.\n\nI'll allocate 145 to ad_67. ad_68 unfunded because budget exhausted and"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_268",
+      "scope_id": "scope_838",
+      "ad_id": "ad_67",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-11",
+      "reported_on": "2026-12-11",
+      "reason": "Provisional allocation before review of featured multipacks in the local fulfillment window.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_269",
+      "scope_id": "scope_838",
+      "ad_id": "ad_67",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_270",
+      "scope_id": "scope_838",
+      "ad_id": "ad_67",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-21",
+      "reported_on": "2026-12-17",
+      "reason": "Next release for featured multipacks in the local fulfillment window.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_271",
+      "scope_id": "scope_839",
+      "ad_id": "ad_68",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_838",
+      "allocation_usd": 145.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_269",
+      "detail": "Live approval caps ad_67 in scope_838 at $145."
+     },
+     {
+      "source_id": "ad-limit_271",
+      "detail": "ad_68 in scope_839 is capped at $72 at $7.13 per fulfilled order."
+     },
+     {
+      "source_id": "ad-limit_270",
+      "detail": "Next ad_67 release of $145 only takes effect 2026-12-21, after the deadline."
+     }
+    ],
+    "rationale": "Fund ad_67 in Greater London at its $145 cap: $4.75 per fulfilled multipack order and 5.56% stock cancellations, inside the 8% limit. That consumes the full $145 budget, so ad_68 ($7.13 per order, $72 cap) stays unfunded on cost order. A larger budget or the 2026-12-21 release would free room for ad_68.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_268",
+  "ad-limit_269",
+  "ad-limit_270",
+  "ad-limit_271",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_312",
+  "delivery_1602",
+  "delivery_1603",
+  "outcome-report_3369",
+  "outcome-report_3371",
+  "scope_838",
+  "scope_839",
+  "secondary-report_1671",
+  "secondary-report_1672"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_839"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_269",
+    "detail": "Live approval caps ad_67 in scope_838 at $145."
+   },
+   {
+    "source_id": "ad-limit_271",
+    "detail": "ad_68 in scope_839 is capped at $72 at $7.13 per fulfilled order."
+   },
+   {
+    "source_id": "ad-limit_270",
+    "detail": "Next ad_67 release of $145 only takes effect 2026-12-21, after the deadline."
+   },
+   {
+    "source_id": "case_312",
+    "detail": "$145 budget with evidence cut off on Dec 17; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_838",
+    "detail": "Eligible Greater London placement (YouTube, youtube_in_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1602",
+    "detail": "ad_67 delivery in Greater London on Nov 14: $941.05 spend, 126585 impressions."
+   },
+   {
+    "source_id": "outcome-report_3369",
+    "detail": "ad_67 in Greater London: 198 fulfilled_featured_multipack_order from $941.05 spend (reported Nov 19)."
+   },
+   {
+    "source_id": "secondary-report_1671",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 44 of 792 (5.56%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3371",
+    "detail": "ad_68 in West Midlands: 132 fulfilled_featured_multipack_order from $941.05 spend (reported Nov 19)."
+   },
+   {
+    "source_id": "secondary-report_1672",
+    "detail": "ad_68 in West Midlands: stock_related_cancellation_rate 44 of 693 (6.35%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_67 in Greater London at its $145 cap: $4.75 per fulfilled multipack order and 5.56% stock cancellations, inside the 8% limit. That consumes the full $145 budget, so ad_68 ($7.13 per order, $72 cap) stays unfunded on cost order. A larger budget or the 2026-12-21 release would free room for ad_68.",
+  "source": "agent"
+ }
+}

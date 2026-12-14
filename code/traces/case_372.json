@@ -1,0 +1,225 @@
+{
+ "case_id": "case_372",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_372",
+  "delivery_1672",
+  "delivery_1673",
+  "outcome-report_3515",
+  "outcome-report_3517",
+  "scope_885",
+  "scope_886",
+  "scope_887",
+  "secondary-report_1741",
+  "secondary-report_1742"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1096,
+    "prompt_tokens": 6137,
+    "total_tokens": 7233,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 712,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1785
+   },
+   "latency_s": 4.784,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request: budget 150. Objective cost per outcome. Only eligible scope is scope_886 with cap 150. Candidates ad_117 ($14.84, 66 outcomes) and ad_118 ($4.69, 209 outcomes). Baseline funds ad_118 at $150. Request asks \"where would the next spend be backed by the most efficient qualified delivery\" — that's ad_118 already. No change needed.\n\nThe question also asks \"Explain which breakdown matters.\" And \"Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.\" This is just clarifying the outcome (retained orders).\n\nNo completed comparisons, no test proposal asked, no creative edit asked. So comparisons [] and creative_recommendations [].\n\nWait — the question mentions \"which breakdown matters\" — meaning breakdown dimension? Let me think. It might refer to audience/placement breakdown. But the request is a straightforward funding decision. \"Explain which breakdown matters\" could mean explain that the qualifying outcome (retained orders) is the breakdown that matters vs installs. I'll explain in rationale: rank by retained orders cost per outcome, not installs/clicks.\n\nShould I change baseline? Baseline funds ad_118 at $150, which matches objective. Keep it. No baseline_deviation needed.\n\nLet me verify caps: pair cap 150, scope cap 150. Budget 150. So full $150 to ad_118. Good.\n\nDo I need tools? The candidates already hold all numbers. No comparisons, no creative request. I could just submit. But \"Explain which breakdown matters\" — maybe check get_creative to understand? Not necessary for funding. But maybe to compare ad_117 vs ad_118? Not needed since numbers decide.\n\nActually, let me reconsider — is there a mention of a \"breakdown\" that could hint at something in the delivery record? The request says \"Explain which breakdown matters. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.\" I think this is defining the success event: retained orders (fulfilled minus returns). The breakdown that matte"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_886",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3515",
+      "detail": "ad_117 delivers 66 retained orders at $14.84 each from $979.77 spend."
+     },
+     {
+      "source_id": "secondary-report_1741",
+      "detail": "ad_117 return rate 8.11% within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_3517",
+      "detail": "ad_118 delivers 209 retained orders at $4.69 each from $979.77 spend, the most efficient qualified delivery."
+     },
+     {
+      "source_id": "secondary-report_1742",
+      "detail": "ad_118 return rate 6.0% within the 10% limit."
+     }
+    ],
+    "rationale": "Fund ad_118 in the one eligible scope (California desktop) at the $150 pair and scope cap: $4.69 per retained Soundgear Clips order across 209 outcomes, with a 6.0% return rate inside the 10% limit. The cost-per-retained-order breakdown matters, not raw orders, installs or clicks. ad_117 is the same audience but $14.84 per retained order, so it stays unfunded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_372",
+  "delivery_1672",
+  "delivery_1673",
+  "outcome-report_3515",
+  "outcome-report_3517",
+  "scope_885",
+  "scope_886",
+  "scope_887",
+  "secondary-report_1741",
+  "secondary-report_1742"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "spend_usd": 979.77,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 14.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 8.11,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "spend_usd": 979.77,
+    "qualifying_outcomes": 209,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3515",
+    "detail": "ad_117 delivers 66 retained orders at $14.84 each from $979.77 spend."
+   },
+   {
+    "source_id": "secondary-report_1741",
+    "detail": "ad_117 return rate 8.11% within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3517",
+    "detail": "ad_118 delivers 209 retained orders at $4.69 each from $979.77 spend, the most efficient qualified delivery."
+   },
+   {
+    "source_id": "secondary-report_1742",
+    "detail": "ad_118 return rate 6.0% within the 10% limit."
+   },
+   {
+    "source_id": "case_372",
+    "detail": "$150 budget with evidence cut off on Jul 17; objective cost_per_outcome; eligible_soundgear_clips_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_886",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_1673",
+    "detail": "ad_118 delivery in California on Feb 12: $979.77 spend, 77025 impressions."
+   }
+  ],
+  "rationale": "Fund ad_118 in the one eligible scope (California desktop) at the $150 pair and scope cap: $4.69 per retained Soundgear Clips order across 209 outcomes, with a 6.0% return rate inside the 10% limit. The cost-per-retained-order breakdown matters, not raw orders, installs or clicks. ad_117 is the same audience but $14.84 per retained order, so it stays unfunded.",
+  "source": "agent"
+ }
+}

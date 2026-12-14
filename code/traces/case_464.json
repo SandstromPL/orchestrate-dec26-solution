@@ -1,0 +1,221 @@
+{
+ "case_id": "case_464",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_464",
+  "delivery_1758",
+  "delivery_1759",
+  "outcome-report_3695",
+  "outcome-report_3697",
+  "scope_942",
+  "scope_943",
+  "scope_944",
+  "secondary-report_1827",
+  "secondary-report_1828"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1297,
+    "prompt_tokens": 6142,
+    "total_tokens": 7439,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 991,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1790
+   },
+   "latency_s": 6.714,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The budget is $125. Objective max_confirmed_outcomes. Only eligible scope is scope_943. Two fundable candidates ad_09 (40 outcomes, 3.47% late) and ad_11 (92 outcomes, 3.33%). Baseline funds ad_11 at $125 (cap). Both share the pair cap of 125 (scope cap). Scope cap 125 shared across ads. So we can only allocate $125 total in scope_943. ad_11 has more outcomes, so fund it. Baseline is already correct.\n\nThe question asks \"where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured Apple units? Explain which breakdown matters.\"\n\nThere's no \"efficiency\" per dollar necessarily — objective is max_confirmed_outcomes, so rank by outcomes. ad_11 has 92 outcomes vs 40. Both same spend. ad_11 wins.\n\nLet me check: the question mentions \"which breakdown matters\" — this suggests breakdown by device (desktop scope_943 vs mobile scopes which are ineligible). Only scope_943 is eligible. So the breakdown that matters is placement/device (desktop Facebook feed). The eligible scope is desktop.\n\nNo completed comparisons. No test asked? The question doesn't ask for a test explicitly. \"Explain which breakdown matters\" — not asking to propose test. So comparisons = [].\n\nDo we need creative recommendation? Request doesn't ask for creative edit. So [].\n\nBut maybe there's a creative element - the question is about net fulfilled featured Apple units. But no creative edit asked.\n\nLet me check if we need tool calls. The candidates give everything. But let me consider: maybe I should verify via get_creative? Not necessary for funding. But the request doesn't ask creative.\n\nActually, let me reconsider \"net_fulfilled_featured_apple_unit\" - the qualifying outcome is 40 and 92. But brief says deduct cancellations and returns. That's already computed in candidates supposedly.\n\nLet me just confirm there are no limit records that matter. limit_records_by_cutoff: 0. So no limits.\n\nBoth ads have same pair_cap 125 and scope cap 125. So allocating full $125 to ad"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_943",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_11",
+      "detail": "Funded ad_11 posts 92 confirmed net fulfilled featured Apple units with a 3.33% late-gift rate, inside the 6% limit."
+     },
+     {
+      "source_id": "ad_09",
+      "detail": "ad_09 in the same scope yields only 40 confirmed units at 3.47% late-gift, so it trails ad_11."
+     }
+    ],
+    "rationale": "Fund ad_11 in scope_943 at the $125 cap: 92 net fulfilled Apple units at 3.33% late-gift, inside the 6% limit, versus 40 units for ad_09. Desktop Facebook is the only eligible breakdown; the mobile Twin Cities and Chicago scopes are ineligible, so no other spend is supportable.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_464",
+  "delivery_1758",
+  "delivery_1759",
+  "outcome-report_3695",
+  "outcome-report_3697",
+  "scope_942",
+  "scope_943",
+  "scope_944",
+  "secondary-report_1827",
+  "secondary-report_1828"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_943"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_943"
+    },
+    "spend_usd": 388.4,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 40,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.47,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_943"
+    },
+    "spend_usd": 388.4,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_11",
+    "detail": "Funded ad_11 posts 92 confirmed net fulfilled featured Apple units with a 3.33% late-gift rate, inside the 6% limit."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "ad_09 in the same scope yields only 40 confirmed units at 3.47% late-gift, so it trails ad_11."
+   },
+   {
+    "source_id": "case_464",
+    "detail": "$125 budget with evidence cut off on Dec 19; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_943",
+    "detail": "Eligible Twin Cities placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1759",
+    "detail": "ad_11 delivery in Twin Cities on Dec 7: $388.40 spend, 31284 impressions."
+   },
+   {
+    "source_id": "outcome-report_3697",
+    "detail": "ad_11 in Twin Cities: 92 net_fulfilled_featured_apple_unit from $388.40 spend (reported Dec 12)."
+   },
+   {
+    "source_id": "secondary-report_1828",
+    "detail": "ad_11 in Twin Cities: late_gift_fulfillment_rate 12 of 360 (3.33%), within the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_3695",
+    "detail": "ad_09 in Twin Cities: 40 net_fulfilled_featured_apple_unit from $388.40 spend (reported Dec 12)."
+   },
+   {
+    "source_id": "secondary-report_1827",
+    "detail": "ad_09 in Twin Cities: late_gift_fulfillment_rate 15 of 432 (3.47%), within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_11 in scope_943 at the $125 cap: 92 net fulfilled Apple units at 3.33% late-gift, inside the 6% limit, versus 40 units for ad_09. Desktop Facebook is the only eligible breakdown; the mobile Twin Cities and Chicago scopes are ineligible, so no other spend is supportable.",
+  "source": "agent"
+ }
+}

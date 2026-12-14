@@ -1,0 +1,215 @@
+{
+ "case_id": "case_360",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_360",
+  "delivery_1092",
+  "delivery_1093",
+  "outcome-report_2270",
+  "outcome-report_2272",
+  "scope_511",
+  "scope_512",
+  "secondary-report_1161",
+  "secondary-report_1162"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 758,
+    "prompt_tokens": 5898,
+    "total_tokens": 6656,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 411,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1546
+   },
+   "latency_s": 3.499,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Candidates: ad_67 fails secondary (9% > 8%), so not fundable. ad_68 fundable: $3.19 per outcome, 6% within limit. Baseline allocates $145 to ad_68 in scope_511. Scope cap null, pair cap null. Budget $145.\n\nQuestion: \"Which creative earns the next $145 when optimizing for fulfilled featured multipack orders and caps cancellation at 8%?\" No mention of tests or creative edits explicitly. baseline_plan already funds ad_68 $145. Keep baseline.\n\nNo completed comparisons. Request doesn't ask for test or creative edit. So comparisons [] and creative_recommendations [].\n\nNeed evidence_refs: I should cite records I relied on. The rule says code automatically adds request, outcome/secondary reports, funded pairs' scopes, deliveries, live limits. I add other records I relied on. Here I mainly relied on candidate data. Do I need to fetch anything? The primary and secondary numbers are in candidates already. I could add evidence for ad_67's failure. But code auto-adds reports of compared pairs — the compared pairs are the candidates I'm judging. Actually \"outcome and secondary reports of every compared pair\" — ad_67 and ad_68 both compared. So reports auto-added.\n\nShould I call get_creative? The request doesn't ask for creative details. No. Just submit.\n\nLet me consider whether to check limits — limit_records_by_cutoff = 0, so nothing. No need.\n\nLet me just submit. baseline_deviation not needed since matches baseline.\n\nLet me craft evidence_refs with candidate-level detail. Perhaps cite the candidates' reports? They're auto. I can add ad_67's secondary report detail. Let me add a couple entries.\n\nActually evidence_refs should include records I relied on. I'll include ad_68 and ad_67 data. But IDs like ad_67, ad_68 are valid.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_511",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_68",
+      "detail": "ad_68 in scope_511: $3.19 per fulfilled featured multipack order from 247 outcomes on $786.76, cancellation rate 6.0% within the 8% limit."
+     },
+     {
+      "source_id": "ad_67",
+      "detail": "ad_67 in scope_511 is cheaper at $2.52 per outcome but its stock_related_cancellation_rate is 9.0%, above the 8% cap, so it cannot be funded."
+     }
+    ],
+    "rationale": "Fund ad_68 in Greater London with the full $145: it is the only fundable creative, at $3.19 per fulfilled featured multipack order and a 6.0% stock-related cancellation rate inside the 8% cap. ad_67 is cheaper at $2.52 but its 9.0% cancellation rate breaches the limit. Nothing is held back; a passing ad_67 or a new winner would change the plan."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_360",
+  "delivery_1092",
+  "delivery_1093",
+  "outcome-report_2270",
+  "outcome-report_2272",
+  "scope_511",
+  "scope_512",
+  "secondary-report_1161",
+  "secondary-report_1162"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "spend_usd": 786.76,
+    "qualifying_outcomes": 312,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "spend_usd": 786.76,
+    "qualifying_outcomes": 247,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_68",
+    "detail": "ad_68 in scope_511: $3.19 per fulfilled featured multipack order from 247 outcomes on $786.76, cancellation rate 6.0% within the 8% limit."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "ad_67 in scope_511 is cheaper at $2.52 per outcome but its stock_related_cancellation_rate is 9.0%, above the 8% cap, so it cannot be funded."
+   },
+   {
+    "source_id": "case_360",
+    "detail": "$145 budget with evidence cut off on Dec 20; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_511",
+    "detail": "Eligible Greater London placement (YouTube, youtube_in_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1093",
+    "detail": "ad_68 delivery in Greater London on Dec 2: $786.76 spend, 59545 impressions."
+   },
+   {
+    "source_id": "outcome-report_2272",
+    "detail": "ad_68 in Greater London: 247 fulfilled_featured_multipack_order from $786.76 spend (reported Dec 7)."
+   },
+   {
+    "source_id": "secondary-report_1162",
+    "detail": "ad_68 in Greater London: stock_related_cancellation_rate 39 of 650 (6%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2270",
+    "detail": "ad_67 in Greater London: 312 fulfilled_featured_multipack_order from $786.76 spend (reported Dec 7)."
+   },
+   {
+    "source_id": "secondary-report_1161",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 72 of 800 (9%), outside the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_68 in Greater London with the full $145: it is the only fundable creative, at $3.19 per fulfilled featured multipack order and a 6.0% stock-related cancellation rate inside the 8% cap. ad_67 is cheaper at $2.52 but its 9.0% cancellation rate breaches the limit. Nothing is held back; a passing ad_67 or a new winner would change the plan.",
+  "source": "agent"
+ }
+}

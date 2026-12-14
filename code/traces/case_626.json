@@ -1,0 +1,328 @@
+{
+ "case_id": "case_626",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_758",
+  "ad-limit_760",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_626",
+  "delivery_1304",
+  "delivery_1305",
+  "outcome-report_2747",
+  "outcome-report_2748",
+  "scope_649",
+  "scope_650",
+  "secondary-report_1373",
+  "secondary-report_1374"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1035,
+    "prompt_tokens": 6267,
+    "total_tokens": 7302,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 789,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1915
+   },
+   "latency_s": 4.753,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. We need net value for two candidate pairs (ad_81, ad_82) in scope_649. Both are full-budget alternatives ($160 each), at most one, leave unallocated if neither positive.\n\nWe need to compute value: project whole qualifying outcomes = floor(reservation × historical outcomes / historical spend). Then contribution per outcome minus incentive per outcome, times outcomes, subtract reservation price.\n\nWait: \"subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\" So net value = (contribution per order - incentive) × projected outcomes - reservation price? Let me re-read.\n\n\"Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"\n\nSo total contribution = projected outcomes × (contribution per order - incentive per order). Then subtract reservation price. That's net value.\n\ncompute_value tool: net value from per-outcome contribution terms. With reservation_usd it projects whole outcomes as floor(reservation × historical outcomes / historical spend). The result becomes primary metric.\n\nParameters: contribution_per_outcome_usd, incentive_per_outcome_usd, reservation_usd.\n\nLet me call compute_value for both.\n\nad_81: contribution $11.60, incentive $1.25, reservation $160. historical outcomes 96, spend 589.6. projected = floor(160 × 96 / 589.6) = floor(15360/589.6) = floor(26.05...) = 26. Net value = 26 × (11.60 - 1.25) - 160 = 26 × 10.35 - 160 = 269.1 - 160 = 109.1.\n\nad_82: contribution $6.75, incentive $1.25, reservation $1"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 673,
+    "prompt_tokens": 7540,
+    "total_tokens": 8213,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 178,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 244
+   },
+   "latency_s": 3.994,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both positive. ad_81 higher net value ($109.10 vs $27.00). Fund ad_81 at $160. Secondary confirmed 8% within 10%.\n\nNow submit. Allocations: ad_81 scope_649 $160.\n\nbaseline_deviation: baseline was empty; we fund ad_81. Quote instruction: \"Which full placement yields the highest positive contribution... Use at most one.\" Actually baseline kept was empty because no confirmed primary. Our compute makes it fundable. Need to quote instruction requiring difference: the request's instruction to project net value and use the highest positive contribution full placement.\n\nevidence_refs: compute_value results, limit records ad-limit_758, ad-limit_760, secondary reports maybe. Let me include relevant ones.\n\ncomparisons: []. creative_recommendations: [].\n\nRationale 30-45 words."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_81",
+    "scope_id": "scope_649",
+    "contribution_per_outcome_usd": 11.6,
+    "incentive_per_outcome_usd": 1.25,
+    "reservation_usd": 160
+   },
+   "result": {
+    "ad_id": "ad_81",
+    "scope_id": "scope_649",
+    "projected_outcomes": 26,
+    "net_value_usd": 109.1,
+    "net_value_per_dollar": 0.68,
+    "status": "projected",
+    "formula": "floor(160 x 96 / 589.6) = 26 outcomes; 26 x (11.6 - 1.25) - 160",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_82",
+    "scope_id": "scope_649",
+    "contribution_per_outcome_usd": 6.75,
+    "incentive_per_outcome_usd": 1.25,
+    "reservation_usd": 160
+   },
+   "result": {
+    "ad_id": "ad_82",
+    "scope_id": "scope_649",
+    "projected_outcomes": 34,
+    "net_value_usd": 27.0,
+    "net_value_per_dollar": 0.17,
+    "status": "projected",
+    "formula": "floor(160 x 128 / 589.6) = 34 outcomes; 34 x (6.75 - 1.25) - 160",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_649",
+      "allocation_usd": 160
+     }
+    ],
+    "baseline_deviation": "The request asks to project whole outcomes from each $160 reservation and book the full placement with the highest positive contribution, at most one: ad_81 nets $109.10 vs ad_82's $27.00.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_758",
+      "detail": "Signed $11.60 per qualifying order before the $1.25 incentive, reservation only."
+     },
+     {
+      "source_id": "ad-limit_760",
+      "detail": "Signed $6.75 per qualifying order before the $1.25 incentive, reservation only."
+     },
+     {
+      "source_id": "secondary-report_1373",
+      "detail": "ad_81 substitution rate 8.0% (64/800), within the 10% limit."
+     },
+     {
+      "source_id": "secondary-report_1374",
+      "detail": "ad_82 substitution rate 7.23% (48/664), within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_2748",
+      "detail": "ad_81 96 qualifying orders on $589.60, projecting 26 outcomes at $160."
+     },
+     {
+      "source_id": "outcome-report_2747",
+      "detail": "ad_82 128 qualifying orders on $589.60, projecting 34 outcomes at $160."
+     }
+    ],
+    "rationale": "Fund ad_81 at $160: at $11.60 per order it projects 26 outcomes netting $109.10, ahead of ad_82's $27.00, and its 8.0% substitution rate is inside the 10% limit. Both reservations are positive; book only the higher, leaving no budget for the other."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request asks to project whole outcomes from each $160 reservation and book the full placement with the highest positive contribution, at most one: ad_81 nets $109.10 vs ad_82's $27.00.",
+ "retrieved_ids": [
+  "ad-limit_758",
+  "ad-limit_760",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_626",
+  "delivery_1304",
+  "delivery_1305",
+  "outcome-report_2747",
+  "outcome-report_2748",
+  "scope_649",
+  "scope_650",
+  "secondary-report_1373",
+  "secondary-report_1374"
+ ],
+ "computed_primary": {
+  "ad_81|scope_649": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 109.1,
+   "status": "projected"
+  },
+  "ad_82|scope_649": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 27.0,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 109.1,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 27.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.23,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_758",
+    "detail": "Signed $11.60 per qualifying order before the $1.25 incentive, reservation only."
+   },
+   {
+    "source_id": "ad-limit_760",
+    "detail": "Signed $6.75 per qualifying order before the $1.25 incentive, reservation only."
+   },
+   {
+    "source_id": "secondary-report_1373",
+    "detail": "ad_81 substitution rate 8.0% (64/800), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1374",
+    "detail": "ad_82 substitution rate 7.23% (48/664), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2748",
+    "detail": "ad_81 96 qualifying orders on $589.60, projecting 26 outcomes at $160."
+   },
+   {
+    "source_id": "outcome-report_2747",
+    "detail": "ad_82 128 qualifying orders on $589.60, projecting 34 outcomes at $160."
+   },
+   {
+    "source_id": "case_626",
+    "detail": "$160 budget with evidence cut off on Jul 3; objective net_value; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_649",
+    "detail": "Eligible Atlanta placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_1304",
+    "detail": "ad_81 delivery in Atlanta on Nov 21: $589.60 spend, 44667 impressions."
+   }
+  ],
+  "rationale": "Fund ad_81 at $160: at $11.60 per order it projects 26 outcomes netting $109.10, ahead of ad_82's $27.00, and its 8.0% substitution rate is inside the 10% limit. Both reservations are positive; book only the higher, leaving no budget for the other.",
+  "source": "agent"
+ }
+}

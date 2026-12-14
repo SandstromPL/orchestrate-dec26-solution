@@ -1,0 +1,1440 @@
+{
+ "case_id": "case_192",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_192",
+  "ad-limit_825",
+  "ad-limit_826",
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "arm_01",
+  "arm_02",
+  "campaign_25",
+  "case_192",
+  "delivery_2072",
+  "delivery_2073",
+  "outcome-report_5236",
+  "outcome-report_5237",
+  "scope_1161",
+  "scope_1162",
+  "secondary-report_2125",
+  "secondary-report_2126"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 163,
+    "prompt_tokens": 6411,
+    "total_tokens": 6574,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 41,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2059
+   },
+   "latency_s": 1.465,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. I need to look at the A/B test, creative for ad_200 and ad_201, limits, and possibly peers.\n\nLet me start by calling the necessary tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 7733,
+    "prompt_tokens": 15743,
+    "total_tokens": 23476,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6597,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 9215
+   },
+   "latency_s": 32.041,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The key facts are clear. Both ads share one asset, but the trial deliveries played different footage: ad_201 ran the side-on clip window (00:31.7–00:35.8) and ad_200 the forward opener (00:00.4–00:04.4). The latest signed handoff (ad-limit_825/826) requires a side-on view of the blue clip while moving, so only ad_201's delivered footage qualifies.",
+   "reasoning": "The key insight: The live signed limit requires the \"fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. Apply the limit to the footage that actually played in this placement.\"\n\nBoth ad_200 and ad_201 use the same asset file. But the deliveries played different windows! ad_200's delivery_2072 played segments in the 00:00-00:04 range (opening running footage). ad_201's delivery_2073 played segments around 00:31.7-00:35.8 (side profile of woman with blue earbud, phone running).\n\nWait, let me look. The \"Apply the limit to the footage that actually played in this placement\" — meaning we need to determine which footage actually played. The winning arm ad_201's segments are at 00:31.7–00:35.8, which is the side profile of the woman in mauve with blue earbud, running, peace sign, phone. That satisfies the \"side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.\"\n\nad_200's delivery played segments at 00:00.4–00:04.4 which is forward-facing outdoor running footage with training caption. That does NOT satisfy the fit placement requirement (needs side-on view of blue clip while moving).\n\nWait, but the live limit ad-limit_825/826 says \"The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving... Apply the limit to the footage that actually played in this placement.\"\n\nSo the actual footage that played in the placement differs. ad_200 played the opening (forward running). ad_201 played the 31-35s window (side profile blue earbud). \n\nSo which version can we buy today? The one that satisfies the signed condition — ad_201 (side-on view of blue clip while moving). That matches baseline.\n\nBut wait — both ads use same asset (same media file). The difference is which segment played. ad_201's delivery played the side-on footage. ad_200's delivery played forward footage that doesn't satisfy the fit requireme"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_192"
+   },
+   "result": {
+    "comparison_id": "ab-test_192",
+    "reported_on": "2026-07-15",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2073"
+      ],
+      "ad_id": "ad_201",
+      "scope_ids": [
+       "scope_1161"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2073 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 685.71,
+      "qualifying_outcomes": 69,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 9.94,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_soundgear_clips_return_rate",
+       "unit": "percent",
+       "value": 6.35,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       20,
+       315
+      ],
+      "report_ids": [
+       "outcome-report_5237",
+       "secondary-report_2126"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2072"
+      ],
+      "ad_id": "ad_200",
+      "scope_ids": [
+       "scope_1161"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2072 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 685.71,
+      "qualifying_outcomes": 51,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 13.45,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_soundgear_clips_return_rate",
+       "unit": "percent",
+       "value": 6.67,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       20,
+       300
+      ],
+      "report_ids": [
+       "outcome-report_5236",
+       "secondary-report_2125"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result": {
+    "ad_id": "ad_200",
+    "brand": "JBL",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_25",
+    "ad_copy": "See how JBL Soundgear Clips sit on the ear during an everyday workout.",
+    "cta": "Shop now",
+    "media": [
+     {
+      "path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+      "kind": "video",
+      "duration_s": 53.939,
+      "summary": "A women's fitness/wellness brand ad told in a vlog/skit style. It opens with a woman running outdoors wearing a weighted vest with earphones in, captioning that she signed up for a 5K with her runner sister but accidentally joined a training camp. The action moves into a hotel room where her sister convinces her, then they get ready with the vest and blue earbuds, and the video cuts through a DJ set, a group fun run on city streets, a dog walk, on-lookers cheering, and ends with the two women taking a selfie at a crowded finish-line/after-party with JBL branding, a DJ booth, and a beaded-bracelet craft station.",
+      "captions_or_sound_labels": [
+       "Signed up for a 5K with my runner sister...accidentally joined training camp",
+       "...her two seconds later"
+      ],
+      "notable_details": [
+       "Caption text stays on screen from 0.25 s to 4.25 s reading 'Signed up for a 5K with my runner sister...accidentally joined training camp'.",
+       "Blue wireless earbuds are shown in hand and in ears around 18-22 s.",
+       "A blue earbud charging case is held out at about 20 s.",
+       "Black weighted vest is worn by both women in different scenes.",
+       "DJ equipment labeled Pioneer DJ and a white JBL cap appear around 44 s.",
+       "Outdoor event signage includes tents labeled SALTY around 40 s.",
+       "A golden retriever is walked across a street at about 32 s.",
+       "Bracelet-making station with colorful beads appears from about 48 s.",
+       "JBL-branded red structure visible in the final after-party shots."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A smiling woman in a pink sports bra and pink leggings runs outdoors toward the camera in a residential street, wearing a black weighted vest with straps and white earphones. Trees and houses behind her.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.04,
+        "at": "00:01",
+        "shows": "Same woman continues running, holding a phone in her right hand and the vest strap with her left; pink bra, pink leggings, black vest visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.2,
+        "at": "00:02.2",
+        "shows": "The running woman passes a tree with bright yellow autumn leaves; she still wears the vest and pink outfit.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.46,
+        "at": "00:02.5",
+        "shows": "Side view of the same woman running past the yellow tree, black vest straps across her chest, pink leggings.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.82,
+        "at": "00:03.8",
+        "shows": "The woman, still running, holds her phone up near her chest; a blue earbud is visible in her ear; suburban houses behind.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The woman runs on a sunny suburban street, looking toward the camera; cell phone in hand, vest and earphones visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Indoor hotel room: a woman in a dark zip-up long-sleeve top and dark leggings stands by a bed with hands clasped near her face; a second woman in a mauve top is in the background by a door.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.3,
+        "at": "00:07.3",
+        "shows": "Same hotel room scene; woman in black top clasps hands; the mauve-clad woman in background is partly obscured.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Woman in black top gestures with both hands, smiling, toward the camera; the mauve-clad woman behind is looking at her phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The woman in black is close to the camera with hands clasped in a pleading gesture; the other woman behind raises one arm and holds a phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close side view of the woman in black facing the mauve-clad woman, who waves a hand and holds a phone; a folded black-and-white garment lies on the bed.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The woman in mauve stands in front of a wooden door, buckling the black weighted vest over her pink sports bra.",
+        "on_screen_text": [
+         "...her two seconds later"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Woman in black zip-up top stands beside a bed with a wooden headboard against a teal wall, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Both women side by side: left in mauve top holding a small blue case, right in black top touching her ear with a blue earbud visible.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "The left woman holds out an open blue earbud charging case; the right woman holds up a blue wireless earbud near her face.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Both women pose smiling, left arm over the other's shoulder; the right woman wears the black vest/leggings and raises an arm; both have blue earbuds in.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Close-up of a DJ's hands adjusting knobs on a Pioneer DJ mixer/controller labeled BREAKAWAY, with cables coiled below.",
+        "on_screen_text": [
+         "BREAKAWAY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Selfie-style running shot on a suburban road; the woman in black runs toward the camera while her sister in mauve and vest runs alongside; trees and mountains in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The woman in black laughs while running toward the camera on a sunny street with houses and bushes.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "Wide shot of a city street with many runners and walkers in athletic wear crossing near traffic lights; mountains in the distance.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.36,
+        "at": "00:32.4",
+        "shows": "Crowd of runners on a road crosswalk, one person walking a golden retriever; street signs and mountains visible.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 33.81,
+        "at": "00:33.8",
+        "shows": "Side profile of the woman in mauve and black vest, blue earbud in ear, raising one hand in a peace sign on a street corner.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "Same woman in profile holding a phone to her ear/mouth, wearing the weighted vest and a blue earbud.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 35.2,
+        "at": "00:35.2",
+        "shows": "Low-angle shot looking up at the woman in black smiling with a green street sign and light pole against a blue sky.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "Ground-level view of a small fluffy dog on a leash walking on a sidewalk, with a person's leg and white sneaker in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "Shadows of two people walking with raised arms cast on pavement.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The woman in black gives two thumbs up in a crowded outdoor finish-line area with tents (one labeled SALTY) and other people in athletic gear.",
+        "on_screen_text": [
+         "SALTY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The woman in mauve and weighted vest runs toward the camera with arms out for a high-five; a first-person hand is raised near the lens; other runners in a parking lot behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "DJ booth close-up with a Pioneer DJ controller, a microphone, and a white JBL cap in the foreground on a table.",
+        "on_screen_text": [
+         "Pioneer DJ",
+         "JBL"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.25,
+        "at": "00:46.2",
+        "shows": "Selfie of the two women smiling, arms around each other, in a crowded outdoor venue with a wooden fence and metal pergola; others in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 48.25,
+        "at": "00:48.2",
+        "shows": "Overhead view of hands picking beaded bracelets from white and orange bins on a table at what appears to be a craft station.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 50.25,
+        "at": "00:50.2",
+        "shows": "A woman with a white visor and high bun leans over a divided plastic tray of colorful charms and beads, selecting one; bins of bracelets nearby.",
+        "on_screen_text": [
+         "C"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 52.25,
+        "at": "00:52.2",
+        "shows": "A hand makes a pinching/OK gesture in front of the camera; in the background people stand around a DJ table under a pergola with a red JBL-branded structure and a speaker labeled BREAKAWAY.",
+        "on_screen_text": [
+         "JBL",
+         "BREAKAWAY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 53.79,
+        "at": "00:53.8",
+        "shows": "The two women embrace and smile for a selfie at the outdoor after-party, with JBL-red structure, pergola, and crowd behind them.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2072",
+      "scope_id": "scope_1161",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-06-23",
+      "spend_usd": 685.71,
+      "video_starts": 13555,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_564",
+        "start_s": 0.4,
+        "end_s": 1.679,
+        "window": "00:00.4–00:01.7",
+        "playbacks_at_start": 13555,
+        "playbacks_at_end": 10708,
+        "retained_pct": 79.0,
+        "cta_clicks": 49,
+        "cta_clicks_per_100_playbacks": 0.36,
+        "reported_on": "2026-07-15",
+        "frames_at": [
+         "00:01"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_565",
+        "start_s": 1.679,
+        "end_s": 3.239,
+        "window": "00:01.7–00:03.2",
+        "playbacks_at_start": 10708,
+        "playbacks_at_end": 8404,
+        "retained_pct": 78.48,
+        "cta_clicks": 82,
+        "cta_clicks_per_100_playbacks": 0.77,
+        "reported_on": "2026-07-15",
+        "frames_at": [
+         "00:02.2",
+         "00:02.5"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_566",
+        "start_s": 3.239,
+        "end_s": 4.4,
+        "window": "00:03.2–00:04.4",
+        "playbacks_at_start": 8404,
+        "playbacks_at_end": 7455,
+        "retained_pct": 88.71,
+        "cta_clicks": 66,
+        "cta_clicks_per_100_playbacks": 0.79,
+        "reported_on": "2026-07-15",
+        "frames_at": [
+         "00:03.8",
+         "00:04.2"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result": {
+    "ad_id": "ad_201",
+    "brand": "JBL",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_25",
+    "ad_copy": "See how JBL Soundgear Clips sit on the ear during an everyday workout.",
+    "cta": "Shop now",
+    "media": [
+     {
+      "path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+      "kind": "video",
+      "duration_s": 53.939,
+      "summary": "A women's fitness/wellness brand ad told in a vlog/skit style. It opens with a woman running outdoors wearing a weighted vest with earphones in, captioning that she signed up for a 5K with her runner sister but accidentally joined a training camp. The action moves into a hotel room where her sister convinces her, then they get ready with the vest and blue earbuds, and the video cuts through a DJ set, a group fun run on city streets, a dog walk, on-lookers cheering, and ends with the two women taking a selfie at a crowded finish-line/after-party with JBL branding, a DJ booth, and a beaded-bracelet craft station.",
+      "captions_or_sound_labels": [
+       "Signed up for a 5K with my runner sister...accidentally joined training camp",
+       "...her two seconds later"
+      ],
+      "notable_details": [
+       "Caption text stays on screen from 0.25 s to 4.25 s reading 'Signed up for a 5K with my runner sister...accidentally joined training camp'.",
+       "Blue wireless earbuds are shown in hand and in ears around 18-22 s.",
+       "A blue earbud charging case is held out at about 20 s.",
+       "Black weighted vest is worn by both women in different scenes.",
+       "DJ equipment labeled Pioneer DJ and a white JBL cap appear around 44 s.",
+       "Outdoor event signage includes tents labeled SALTY around 40 s.",
+       "A golden retriever is walked across a street at about 32 s.",
+       "Bracelet-making station with colorful beads appears from about 48 s.",
+       "JBL-branded red structure visible in the final after-party shots."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A smiling woman in a pink sports bra and pink leggings runs outdoors toward the camera in a residential street, wearing a black weighted vest with straps and white earphones. Trees and houses behind her.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.04,
+        "at": "00:01",
+        "shows": "Same woman continues running, holding a phone in her right hand and the vest strap with her left; pink bra, pink leggings, black vest visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.2,
+        "at": "00:02.2",
+        "shows": "The running woman passes a tree with bright yellow autumn leaves; she still wears the vest and pink outfit.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.46,
+        "at": "00:02.5",
+        "shows": "Side view of the same woman running past the yellow tree, black vest straps across her chest, pink leggings.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.82,
+        "at": "00:03.8",
+        "shows": "The woman, still running, holds her phone up near her chest; a blue earbud is visible in her ear; suburban houses behind.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The woman runs on a sunny suburban street, looking toward the camera; cell phone in hand, vest and earphones visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Indoor hotel room: a woman in a dark zip-up long-sleeve top and dark leggings stands by a bed with hands clasped near her face; a second woman in a mauve top is in the background by a door.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.3,
+        "at": "00:07.3",
+        "shows": "Same hotel room scene; woman in black top clasps hands; the mauve-clad woman in background is partly obscured.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Woman in black top gestures with both hands, smiling, toward the camera; the mauve-clad woman behind is looking at her phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The woman in black is close to the camera with hands clasped in a pleading gesture; the other woman behind raises one arm and holds a phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close side view of the woman in black facing the mauve-clad woman, who waves a hand and holds a phone; a folded black-and-white garment lies on the bed.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The woman in mauve stands in front of a wooden door, buckling the black weighted vest over her pink sports bra.",
+        "on_screen_text": [
+         "...her two seconds later"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Woman in black zip-up top stands beside a bed with a wooden headboard against a teal wall, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Both women side by side: left in mauve top holding a small blue case, right in black top touching her ear with a blue earbud visible.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "The left woman holds out an open blue earbud charging case; the right woman holds up a blue wireless earbud near her face.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Both women pose smiling, left arm over the other's shoulder; the right woman wears the black vest/leggings and raises an arm; both have blue earbuds in.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Close-up of a DJ's hands adjusting knobs on a Pioneer DJ mixer/controller labeled BREAKAWAY, with cables coiled below.",
+        "on_screen_text": [
+         "BREAKAWAY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Selfie-style running shot on a suburban road; the woman in black runs toward the camera while her sister in mauve and vest runs alongside; trees and mountains in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The woman in black laughs while running toward the camera on a sunny street with houses and bushes.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "Wide shot of a city street with many runners and walkers in athletic wear crossing near traffic lights; mountains in the distance.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.36,
+        "at": "00:32.4",
+        "shows": "Crowd of runners on a road crosswalk, one person walking a golden retriever; street signs and mountains visible.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 33.81,
+        "at": "00:33.8",
+        "shows": "Side profile of the woman in mauve and black vest, blue earbud in ear, raising one hand in a peace sign on a street corner.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "Same woman in profile holding a phone to her ear/mouth, wearing the weighted vest and a blue earbud.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 35.2,
+        "at": "00:35.2",
+        "shows": "Low-angle shot looking up at the woman in black smiling with a green street sign and light pole against a blue sky.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "Ground-level view of a small fluffy dog on a leash walking on a sidewalk, with a person's leg and white sneaker in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "Shadows of two people walking with raised arms cast on pavement.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The woman in black gives two thumbs up in a crowded outdoor finish-line area with tents (one labeled SALTY) and other people in athletic gear.",
+        "on_screen_text": [
+         "SALTY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The woman in mauve and weighted vest runs toward the camera with arms out for a high-five; a first-person hand is raised near the lens; other runners in a parking lot behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "DJ booth close-up with a Pioneer DJ controller, a microphone, and a white JBL cap in the foreground on a table.",
+        "on_screen_text": [
+         "Pioneer DJ",
+         "JBL"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.25,
+        "at": "00:46.2",
+        "shows": "Selfie of the two women smiling, arms around each other, in a crowded outdoor venue with a wooden fence and metal pergola; others in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 48.25,
+        "at": "00:48.2",
+        "shows": "Overhead view of hands picking beaded bracelets from white and orange bins on a table at what appears to be a craft station.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 50.25,
+        "at": "00:50.2",
+        "shows": "A woman with a white visor and high bun leans over a divided plastic tray of colorful charms and beads, selecting one; bins of bracelets nearby.",
+        "on_screen_text": [
+         "C"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 52.25,
+        "at": "00:52.2",
+        "shows": "A hand makes a pinching/OK gesture in front of the camera; in the background people stand around a DJ table under a pergola with a red JBL-branded structure and a speaker labeled BREAKAWAY.",
+        "on_screen_text": [
+         "JBL",
+         "BREAKAWAY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 53.79,
+        "at": "00:53.8",
+        "shows": "The two women embrace and smile for a selfie at the outdoor after-party, with JBL-red structure, pergola, and crowd behind them.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2073",
+      "scope_id": "scope_1161",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-06-23",
+      "spend_usd": 685.71,
+      "video_starts": 14913,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_561",
+        "start_s": 31.7,
+        "end_s": 33.011,
+        "window": "00:31.7–00:33",
+        "playbacks_at_start": 14913,
+        "playbacks_at_end": 11781,
+        "retained_pct": 79.0,
+        "cta_clicks": 47,
+        "cta_clicks_per_100_playbacks": 0.32,
+        "reported_on": "2026-07-15",
+        "frames_at": [
+         "00:32.4"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_562",
+        "start_s": 33.011,
+        "end_s": 34.61,
+        "window": "00:33–00:34.6",
+        "playbacks_at_start": 11781,
+        "playbacks_at_end": 9246,
+        "retained_pct": 78.48,
+        "cta_clicks": 78,
+        "cta_clicks_per_100_playbacks": 0.66,
+        "reported_on": "2026-07-15",
+        "frames_at": [
+         "00:33.8",
+         "00:34.2"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_563",
+        "start_s": 34.61,
+        "end_s": 35.8,
+        "window": "00:34.6–00:35.8",
+        "playbacks_at_start": 9246,
+        "playbacks_at_end": 8202,
+        "retained_pct": 88.71,
+        "cta_clicks": 63,
+        "cta_clicks_per_100_playbacks": 0.68,
+        "reported_on": "2026-07-15",
+        "frames_at": [
+         "00:35.2"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-16",
+    "limits": [
+     {
+      "limit_id": "ad-limit_821",
+      "scope_id": "scope_1161",
+      "ad_id": "ad_200",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-13",
+      "reported_on": "2026-07-13",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_825",
+      "scope_id": "scope_1161",
+      "ad_id": "ad_200",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-15",
+      "reported_on": "2026-07-15",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_823",
+      "scope_id": "scope_1161",
+      "ad_id": "ad_201",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-13",
+      "reported_on": "2026-07-13",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_826",
+      "scope_id": "scope_1161",
+      "ad_id": "ad_201",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-15",
+      "reported_on": "2026-07-15",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_201",
+      "scope_id": "scope_1161",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_192",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "playback footage"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "offer",
+       "destination",
+       "copy",
+       "CTA"
+      ],
+      "finding": "arm_01 (ad_201) confirmed at $9.94 per retained order (69 orders from $685.71) with a 6.35% return rate; arm_02 (ad_200) confirmed at $13.45 (51 orders from $685.71) with 6.67%. Both clear the 10% return limit and nothing is pending. Same asset, copy and CTA ran in each arm; only the footage that played differed (side-on fit shot 00:33–00:34.6 versus the forward running opener 00:00.4–00:01.7), so the test isolates one element."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Side-on clip opening",
+       "Current crowd opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "cue",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the side-on clip opening lowers cost per retained order and the 10% return rate holds after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_201",
+      "element": "video opening",
+      "proposed_change": "Open the clip with the side-on shot of the blue open-ear clip on the moving wearer (currently at 00:33–00:34.6) instead of the crowd-and-dog opener.",
+      "reference": "00:33–00:34.6",
+      "reason": "That side-on segment drew 0.66 CTA clicks per 100 playbacks versus 0.32 for the current crowd opener, and it shows the clip position the signed handoff requires.",
+      "source_id": "video-segment_562"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_192",
+      "detail": "Completed trial: arm_01 (ad_201) $9.94 per outcome from 69 orders, 6.35% return; arm_02 (ad_200) $13.45 from 51 orders, 6.67% return."
+     },
+     {
+      "source_id": "ad-limit_826",
+      "detail": "Latest signed handoff requires a side-on view of the blue open-ear clip while the wearer is moving, applied to footage that actually played."
+     },
+     {
+      "source_id": "ad-limit_825",
+      "detail": "Signed handoff for the trial variants; fit placement needs side-on clip visibility while moving."
+     },
+     {
+      "source_id": "video-segment_562",
+      "detail": "ad_201 side-on blue-clip shot at 00:33–00:34.6 drew 0.66 CTA clicks per 100 playbacks."
+     },
+     {
+      "source_id": "video-segment_561",
+      "detail": "ad_201 opener at 00:31.7–00:33 (crowd/dog) drew only 0.32 CTA clicks per 100 playbacks."
+     },
+     {
+      "source_id": "video-segment_563",
+      "detail": "ad_201 segment at 00:34.6–00:35.8 retained 88.71% of playbacks."
+     },
+     {
+      "source_id": "ad_201",
+      "detail": "Copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' with CTA Shop now; delivered side-on footage meets the fit note."
+     },
+     {
+      "source_id": "ad_200",
+      "detail": "Delivered footage played the forward running opener 00:00.4–00:04.4, which does not show the side-on clip view."
+     }
+    ],
+    "rationale": "Fund ad_201 at $150 in California: $9.94 per retained order (69 orders) and 6.35% returns, inside the 10% limit, with the delivered side-on shot the latest signed fit note requires. ad_200's $13.45 forward opener misses that condition, so nothing else qualifies."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_192",
+  "ad-limit_821",
+  "ad-limit_823",
+  "ad-limit_825",
+  "ad-limit_826",
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "arm_01",
+  "arm_02",
+  "campaign_25",
+  "case_192",
+  "delivery_2072",
+  "delivery_2073",
+  "outcome-report_5236",
+  "outcome-report_5237",
+  "scope_1161",
+  "scope_1162",
+  "secondary-report_2125",
+  "secondary-report_2126",
+  "video-segment_561",
+  "video-segment_562",
+  "video-segment_563",
+  "video-segment_564",
+  "video-segment_565",
+  "video-segment_566"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.94,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "video opening",
+    "proposed_change": "Open the clip with the side-on shot of the blue open-ear clip on the moving wearer (currently at 00:33–00:34.6) instead of the crowd-and-dog opener.",
+    "reference": "00:33–00:34.6",
+    "reason": "That side-on segment drew 0.66 CTA clicks per 100 playbacks versus 0.32 for the current crowd opener, and it shows the clip position the signed handoff requires.",
+    "source_id": "video-segment_562"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_192",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "playback footage"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "offer",
+     "destination",
+     "copy",
+     "CTA"
+    ],
+    "finding": "arm_01 (ad_201) confirmed at $9.94 per retained order (69 orders from $685.71) with a 6.35% return rate; arm_02 (ad_200) confirmed at $13.45 (51 orders from $685.71) with 6.67%. Both clear the 10% return limit and nothing is pending. Same asset, copy and CTA ran in each arm; only the footage that played differed (side-on fit shot 00:33–00:34.6 versus the forward running opener 00:00.4–00:01.7), so the test isolates one element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Side-on clip opening",
+     "Current crowd opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "cue",
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the side-on clip opening lowers cost per retained order and the 10% return rate holds after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_192",
+    "detail": "Completed trial: arm_01 (ad_201) $9.94 per outcome from 69 orders, 6.35% return; arm_02 (ad_200) $13.45 from 51 orders, 6.67% return."
+   },
+   {
+    "source_id": "ad-limit_826",
+    "detail": "Latest signed handoff requires a side-on view of the blue open-ear clip while the wearer is moving, applied to footage that actually played."
+   },
+   {
+    "source_id": "ad-limit_825",
+    "detail": "Signed handoff for the trial variants; fit placement needs side-on clip visibility while moving."
+   },
+   {
+    "source_id": "video-segment_562",
+    "detail": "ad_201 side-on blue-clip shot at 00:33–00:34.6 drew 0.66 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_561",
+    "detail": "ad_201 opener at 00:31.7–00:33 (crowd/dog) drew only 0.32 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_563",
+    "detail": "ad_201 segment at 00:34.6–00:35.8 retained 88.71% of playbacks."
+   },
+   {
+    "source_id": "ad_201",
+    "detail": "Copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' with CTA Shop now; delivered side-on footage meets the fit note."
+   },
+   {
+    "source_id": "ad_200",
+    "detail": "Delivered footage played the forward running opener 00:00.4–00:04.4, which does not show the side-on clip view."
+   },
+   {
+    "source_id": "case_192",
+    "detail": "$150 budget with evidence cut off on Jul 16; objective cost_per_outcome; eligible_soundgear_clips_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1161",
+    "detail": "Eligible California placement (Instagram, instagram_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_2073",
+    "detail": "ad_201 delivery in California on Jun 23: $685.71 spend, 64839 impressions."
+   },
+   {
+    "source_id": "outcome-report_5237",
+    "detail": "ad_201 in California: 69 retained_eligible_soundgear_clips_order from $685.71 spend (reported Jul 16)."
+   },
+   {
+    "source_id": "secondary-report_2126",
+    "detail": "ad_201 in California: eligible_soundgear_clips_return_rate 20 of 315 (6.35%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5236",
+    "detail": "ad_200 in California: 51 retained_eligible_soundgear_clips_order from $685.71 spend (reported Jul 16)."
+   },
+   {
+    "source_id": "secondary-report_2125",
+    "detail": "ad_200 in California: eligible_soundgear_clips_return_rate 20 of 300 (6.67%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_201 at $150 in California: $9.94 per retained order (69 orders) and 6.35% returns, inside the 10% limit, with the delivered side-on shot the latest signed fit note requires. ad_200's $13.45 forward opener misses that condition, so nothing else qualifies.",
+  "source": "agent"
+ }
+}

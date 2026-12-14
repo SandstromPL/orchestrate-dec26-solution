@@ -1,0 +1,349 @@
+{
+ "case_id": "case_608",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_608",
+  "delivery_1920",
+  "delivery_1921",
+  "delivery_1922",
+  "delivery_1923",
+  "outcome-report_4037",
+  "outcome-report_4039",
+  "outcome-report_4041",
+  "outcome-report_4043",
+  "scope_1055",
+  "scope_1056",
+  "scope_1057",
+  "secondary-report_1989",
+  "secondary-report_1990",
+  "secondary-report_1991",
+  "secondary-report_1992"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1273,
+    "prompt_tokens": 6682,
+    "total_tokens": 7955,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1250,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2330
+   },
+   "latency_s": 11.393,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: most efficient qualified delivery for households with four active lines and completed ports. Budget $145. Objective cost_per_outcome lower better. Baseline funds ad_29 scope_1056 at $145 (cost $4.94, best). That's indeed the best primary. Baseline already is optimal. So keep baseline.\n\nWait, but scope_1055 caps are 0, scope_1057 ineligible. Only scope_1056 has cap 145. ad_29 scope_1056 primary $4.94 best. So baseline good.\n\nBut question asks \"Explain which breakdown matters.\" Possibly about device/os breakdown? Let me think—the question mentions \"households with four active lines and completed ports\" and \"which breakdown matters\". Might relate to region or device. Let me check tools—do I need get_ab_test? No completed comparisons. get_limits? limit_records_by_cutoff 0, but let me check get_limits anyway. Actually candidates show live_limit null. No contribution terms (outcome_value null). So compute_value not needed.\n\nThe question mentions \"breakdown\" — possibly the cost per outcome differs by device. In scope_1056 (desktop) ad_29 is $4.94, in scope_1055 (mobile) ad_28 is $5.84. So the breakdown that matters is device/placement: desktop outperforms mobile. But scope_1055 cap 0 so can't fund mobile anyway.\n\nActually let me reconsider. The question asks \"Where would the next spend be backed by the most efficient qualified delivery... Explain which breakdown matters.\" The answer: fund ad_29 in scope_1056 desktop at $145. The breakdown that matters is device/platform (desktop vs mobile), not region. Because both scopes are Dallas–Fort Worth; the difference is device. Actually ad_29 on desktop $4.94 vs ad_29 on mobile $9.18. So the breakdown is device.\n\nNo creative request, no test request. So comparisons [] and creative_recommendations []. Baseline stays.\n\nLet me verify get_limits to be safe, and maybe get_creative not needed. Actually there's no test/comparison. Let me just call get_limits to confirm no terms affecting booking. And maybe ch"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 421,
+    "prompt_tokens": 7983,
+    "total_tokens": 8404,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7808,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7808,
+    "prompt_cache_miss_tokens": 175
+   },
+   "latency_s": 2.536,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No limits. Submit baseline."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-14",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1056",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_4043",
+      "detail": "ad_29 on desktop delivered 156 qualifying households at $4.94 each."
+     },
+     {
+      "source_id": "outcome-report_4039",
+      "detail": "ad_29 on mobile cost $9.18 per qualifying household (84 outcomes)."
+     },
+     {
+      "source_id": "outcome-report_4037",
+      "detail": "ad_28 on mobile cost $5.84 per qualifying household (132 outcomes)."
+     },
+     {
+      "source_id": "outcome-report_4041",
+      "detail": "ad_28 on desktop cost $9.88 per qualifying household (78 outcomes)."
+     },
+     {
+      "source_id": "secondary-report_1992",
+      "detail": "ad_29 desktop number transfer failure rate 7.47%, within the 10% limit."
+     },
+     {
+      "source_id": "scope_1055",
+      "detail": "Mobile scope cap is $0, so no mobile buy is supportable today."
+     }
+    ],
+    "rationale": "Fund ad_29 on desktop, Dallas–Fort Worth at $145: $4.94 per qualifying household versus $9.18 for the same ad on mobile and $5.84 for ad_28. Device is the breakdown that matters; mobile caps at $0 and Houston is ineligible. Hold the rest until a mobile slot opens."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_608",
+  "delivery_1920",
+  "delivery_1921",
+  "delivery_1922",
+  "delivery_1923",
+  "outcome-report_4037",
+  "outcome-report_4039",
+  "outcome-report_4041",
+  "outcome-report_4043",
+  "scope_1055",
+  "scope_1056",
+  "scope_1057",
+  "secondary-report_1989",
+  "secondary-report_1990",
+  "secondary-report_1991",
+  "secondary-report_1992"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1055"
+    },
+    "spend_usd": 771.0,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 5.71,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1055"
+    },
+    "spend_usd": 771.0,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "spend_usd": 771.0,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "spend_usd": 771.0,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.94,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.47,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_4043",
+    "detail": "ad_29 on desktop delivered 156 qualifying households at $4.94 each."
+   },
+   {
+    "source_id": "outcome-report_4039",
+    "detail": "ad_29 on mobile cost $9.18 per qualifying household (84 outcomes)."
+   },
+   {
+    "source_id": "outcome-report_4037",
+    "detail": "ad_28 on mobile cost $5.84 per qualifying household (132 outcomes)."
+   },
+   {
+    "source_id": "outcome-report_4041",
+    "detail": "ad_28 on desktop cost $9.88 per qualifying household (78 outcomes)."
+   },
+   {
+    "source_id": "secondary-report_1992",
+    "detail": "ad_29 desktop number transfer failure rate 7.47%, within the 10% limit."
+   },
+   {
+    "source_id": "scope_1055",
+    "detail": "Mobile scope cap is $0, so no mobile buy is supportable today."
+   },
+   {
+    "source_id": "case_608",
+    "detail": "$145 budget with evidence cut off on Mar 14; objective cost_per_outcome; number_transfer_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1056",
+    "detail": "Eligible Dallas–Fort Worth placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_1923",
+    "detail": "ad_29 delivery in Dallas–Fort Worth on Oct 10: $771 spend, 69262 impressions."
+   },
+   {
+    "source_id": "secondary-report_1989",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 12 of 210 (5.71%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1990",
+    "detail": "ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 30 of 414 (7.25%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1991",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 12 of 180 (6.67%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_29 on desktop, Dallas–Fort Worth at $145: $4.94 per qualifying household versus $9.18 for the same ad on mobile and $5.84 for ad_28. Device is the breakdown that matters; mobile caps at $0 and Houston is ineligible. Hold the rest until a mobile slot opens.",
+  "source": "agent"
+ }
+}

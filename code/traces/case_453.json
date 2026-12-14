@@ -1,0 +1,207 @@
+{
+ "case_id": "case_453",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_453",
+  "delivery_1163",
+  "delivery_1164",
+  "outcome-report_2431",
+  "outcome-report_2433",
+  "scope_558",
+  "scope_559",
+  "secondary-report_1232",
+  "secondary-report_1233"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1380,
+    "prompt_tokens": 5889,
+    "total_tokens": 7269,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1065,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1537
+   },
+   "latency_s": 5.434,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The case is fully specified in the candidates and no comparison, limit, peer, or test work is implied. I'll submit the plan directly.",
+   "reasoning": "Let me analyze. Budget $130, optimize cost per outcome (lower better), secondary uninstall rate <=10%.\n\nCandidates: ad_97 scope_558: $3.89 per outcome, but secondary 11% fails limit -> not fundable.\nad_98 scope_558: $5.10 per outcome, 8% uninstall, fundable, cap scope_558 null. Baseline funds ad_98 with $130.\n\nscope_559 is ineligible. ad_97 only in scope_558 also (delivered), but ad_97 not fundable.\n\nSo the only fundable pair is ad_98 scope_558. Fund $130 (budget). Question: \"Which creative earns the next $130... optimizing for fulfilled first app orders and caps uninstall at 10%.\" Single booking, full budget. ad_98 wins.\n\nNo completed comparisons. No test asked... Wait, does the request ask to propose a test? Question just asks which creative earns the next $130. Brief mentions testing allowance but request does not ask for a test explicitly. Should we propose? \"Testing allowance up to USD 370\" — but request doesn't ask to propose a test. Rules: include proposed entry whenever request asks to propose/design/draft/price/evaluate a test or edit. This request doesn't. So comparisons [].\n\nCreative recommendations: request doesn't ask for creative edit. So [].\n\nWait, but maybe should there be a creative recommendation? \"Which creative earns\" — no edit asked. So [].\n\nNeed evidence_refs. Add candidate reports? Code auto-adds outcome and secondary reports of compared pairs, and funded pairs' scopes, deliveries, live limits. We add other records relied on. We could add ad_97's outcome report maybe. Actually code auto-adds the outcome and secondary reports of every compared pair. Hmm \"every compared pair\" - ad_97 is compared (we compared to reject). Let me add evidence for ad_97 rejection: outcome-report_2431, secondary-report_1232? Those might be auto. To be safe add them.\n\nNo tool calls really needed. But instructions say call tools for what you need. Candidates already hold all numbers. No completed comparisons. No limits. No peers. No test. So maybe no tool calls needed."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_558",
+      "allocation_usd": 130.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2431",
+      "detail": "ad_97 produced 168 fulfilled first app orders from $652.80 at $3.89 each."
+     },
+     {
+      "source_id": "secondary-report_1232",
+      "detail": "ad_97 seven-day uninstall rate is 11%, above the 10% limit."
+     }
+    ],
+    "rationale": "Fund ad_98 in Colorado at $130: $5.10 per fulfilled order (128 from $652.80) and 8% uninstalls, inside the 10% cap. Hold ad_97 back despite its $3.89 because its 11% uninstall rate fails. Texas is ineligible and the budget is fully used.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_453",
+  "delivery_1163",
+  "delivery_1164",
+  "outcome-report_2431",
+  "outcome-report_2433",
+  "scope_558",
+  "scope_559",
+  "secondary-report_1232",
+  "secondary-report_1233"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.89,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 11.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2431",
+    "detail": "ad_97 produced 168 fulfilled first app orders from $652.80 at $3.89 each."
+   },
+   {
+    "source_id": "secondary-report_1232",
+    "detail": "ad_97 seven-day uninstall rate is 11%, above the 10% limit."
+   },
+   {
+    "source_id": "case_453",
+    "detail": "$130 budget with evidence cut off on Oct 18; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_558",
+    "detail": "Eligible Colorado placement (Google Ads, google_display); scope cap none."
+   },
+   {
+    "source_id": "delivery_1164",
+    "detail": "ad_98 delivery in Colorado on Jun 15: $652.80 spend, 62252 impressions."
+   },
+   {
+    "source_id": "outcome-report_2433",
+    "detail": "ad_98 in Colorado: 128 fulfilled_first_app_order_from_new_install from $652.80 spend (reported Jun 19)."
+   },
+   {
+    "source_id": "secondary-report_1233",
+    "detail": "ad_98 in Colorado: seven_day_uninstall_rate 46 of 575 (8%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_98 in Colorado at $130: $5.10 per fulfilled order (128 from $652.80) and 8% uninstalls, inside the 10% cap. Hold ad_97 back despite its $3.89 because its 11% uninstall rate fails. Texas is ineligible and the budget is fully used.",
+  "source": "agent"
+ }
+}

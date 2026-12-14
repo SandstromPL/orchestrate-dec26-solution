@@ -1,0 +1,773 @@
+{
+ "case_id": "case_437",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_437",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "arm_01",
+  "arm_02",
+  "campaign_27",
+  "case_437",
+  "delivery_690",
+  "delivery_691",
+  "outcome-report_1436",
+  "outcome-report_1438",
+  "scope_237",
+  "scope_238",
+  "secondary-report_787",
+  "secondary-report_788"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 319,
+    "prompt_tokens": 6078,
+    "total_tokens": 6397,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 197,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1726
+   },
+   "latency_s": 1.546,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Need to review A/B test ab-test_437, and check creative for proposed edit in Northeast before next flight.\n\nLet me fetch the A/B test, creative for ads, and limits.\n\nRequest: \"Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight?\"\n\nSo I need to analyze ab-test_437 and propose a creative edit. Let me get the test and creatives.\n\nCandidates: ad_127 fundable (5.83, 8.79% within limit), ad_183 pending secondary, not fundable. Baseline funds ad_127 $160.\n\nad_183 has lower cost per outcome (3.55) but secondary pending until 2026-05-13, after decision deadline 2026-05-12. So can't fund.\n\nLet me get the A/B test, creative for ad_127 and ad_183."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4282,
+    "prompt_tokens": 9937,
+    "total_tokens": 14219,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3438,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 3665
+   },
+   "latency_s": 17.855,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "## Analysis\n\n**A/B test ab-test_437** (reported 2026-05-06, Northeast): clean one-element test — only the opening line of the copy differs. Control ad_127 ($5.83/order, 112 orders, 8.79% substitution, within limit) vs treatment ad_183 ($3.55/order, 184 orders, substitution rate **pending until 2026-05-13** — one day after the May 12 deadline). So the edit's cost gain is confirmed but its secondary metric cannot be validated before the next flight.\n\n**Funding:** ad_183's pending secondary bars it under the rules. ad_127 is fully confirmed and fundable, so I keep the baseline $160 in Northeast.",
+   "reasoning": "Let me analyze.\n\nThe A/B test ab-test_437: arm_01 (ad_127, control) vs arm_02 (ad_183, treatment). The changed element was adding an opening line to the existing ad copy. Held fixed: audience, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend.\n\nControl: $5.83 per outcome, 112 outcomes, secondary 8.79% within limit.\nTreatment: $3.55 per outcome, 184 outcomes, secondary pending until 2026-05-13.\n\nSo the treatment ad_183 has lower cost per outcome but its secondary metric is pending until 2026-05-13, after the decision deadline 2026-05-12. So it's not fundable today ('secondary metric is pending').\n\nNow the request: \"Can the team apply the proposed creative edit in Northeast before the next flight?\" The proposed creative edit = the opening line added (the treatment's opening line). The request asks about applying the proposed creative edit in Northeast before the next flight. \n\nThe \"proposed creative edit\" is the opening line that arm_02 added. But we need to judge: the test shows the treatment lowers cost per outcome, but secondary pending so can't confirm it meets the substitution limit. So we cannot yet conclude the edit is safe.\n\nNow funding: baseline funds ad_127 at $160 (the only fundable pair). ad_183 is not fundable because secondary pending. So we keep baseline allocation ad_127 $160.\n\nNow for the creative recommendation: The request asks for a creative edit. Base the edit on the ad we keep funding (ad_127) — test a change to the current winner rather than redesigning the loser. Hmm but the current winner on cost per outcome is ad_183. However ad_183 isn't fundable. The funded ad is ad_127. But the request is about applying \"the proposed creative edit\" — the added opening line.\n\nWait. Let me reconsider. The creative recommendation should describe the edit. The edit is adding an opening line. But which ad do we base it on? Rule: \"Base the edit on the ad you keep funding (or the ad the request names); test a "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_437"
+   },
+   "result": {
+    "comparison_id": "ab-test_437",
+    "reported_on": "2026-05-06",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_690"
+      ],
+      "ad_id": "ad_127",
+      "scope_ids": [
+       "scope_237"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Shoppers looking for Creme Bars at participating retailers”. Hershey’s ran this ad in Northeast on 2026-04-25.",
+      "changed_element": "This is the Hershey’s control in Northeast. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-25.",
+      "spend_usd": 652.88,
+      "qualifying_outcomes": 112,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.83,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "featured_bar_substitution_rate",
+       "unit": "percent",
+       "value": 8.79,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       64,
+       728
+      ],
+      "report_ids": [
+       "outcome-report_1436",
+       "secondary-report_787"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_691"
+      ],
+      "ad_id": "ad_183",
+      "scope_ids": [
+       "scope_237"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Shoppers looking for Creme Bars at participating retailers”. Hershey’s ran this ad in Northeast on 2026-04-25.",
+      "changed_element": "This is the Hershey’s treatment in Northeast. Added an opening line to the existing ad copy. The caption opens with “Look for the Affogato Creme Bar in your retailer’s current stock.” The button reads “Shop Now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s treatment ran on Facebook feed in Northeast on 2026-04-25.",
+      "spend_usd": 652.88,
+      "qualifying_outcomes": 184,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.55,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "featured_bar_substitution_rate",
+       "unit": "percent",
+       "value": null,
+       "status": "pending",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": null
+      },
+      "secondary_counts": null,
+      "report_ids": [
+       "outcome-report_1438",
+       "secondary-report_788"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": {
+    "ad_id": "ad_127",
+    "brand": "Hershey’s",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_27",
+    "ad_copy": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+      "kind": "video",
+      "duration_s": 15.017,
+      "summary": "The video ad opens with a blonde influencer eating a Hershey's bar on a moving train, followed by quick cuts of various passengers, including a woman holding the product. It ends with a title card for \"NEW HERSHEY'S Creme Bars\" featuring two hands holding the bars. The sequence is set entirely in a subway/train environment, with a strong emphasis on the new product varieties.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The product first appears at 0.5 s, held by the main actor.",
+       "The actor bites into the product at 1.27 s.",
+       "The title card appears at 12.25 s and remains through the end.",
+       "Two different bars are shown in the title card, one white/wrapped and one purple.",
+       "The ad is set on a subway or train throughout."
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "A blonde woman in a yellow crop top and glasses sits on a train holding a Hershey's bar up to the camera.",
+        "on_screen_text": [
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.27,
+        "at": "00:01.3",
+        "shows": "Close-up of the blonde woman biting into a chocolate bar.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Extreme close-up of the woman's mouth biting the chocolate bar.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of the blonde woman's face as she chews, looking toward the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.66,
+        "at": "00:02.7",
+        "shows": "The blonde woman stands near the train door holding the bar, with other passengers visible around her.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.28,
+        "at": "00:04.3",
+        "shows": "A wider view of the train interior; the blonde woman is at the far end of the aisle, and a person in a red furry jacket stands in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A brunette woman in a black top sitting on the train, holding a wrapped chocolate bar and looking down at it.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "A low-angle shot of a dark-haired woman on the train looking down toward the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "A woman with long dark hair in a black leather jacket and turquoise top posing on a subway platform.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Title card with two hands each holding a Hershey's Creme bar in front of a blurred moving train background.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Same title card as before, with the hands holding the two bars more prominently.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final frame of the title card, identical to the previous frame.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_690",
+      "scope_id": "scope_237",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-04-25",
+      "spend_usd": 652.88,
+      "video_starts": 3768,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result": {
+    "ad_id": "ad_183",
+    "brand": "Hershey’s",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_27",
+    "ad_copy": "Look for the Affogato Creme Bar in your retailer’s current stock.\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+      "kind": "video",
+      "duration_s": 15.017,
+      "summary": "The video ad opens with a blonde influencer eating a Hershey's bar on a moving train, followed by quick cuts of various passengers, including a woman holding the product. It ends with a title card for \"NEW HERSHEY'S Creme Bars\" featuring two hands holding the bars. The sequence is set entirely in a subway/train environment, with a strong emphasis on the new product varieties.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The product first appears at 0.5 s, held by the main actor.",
+       "The actor bites into the product at 1.27 s.",
+       "The title card appears at 12.25 s and remains through the end.",
+       "Two different bars are shown in the title card, one white/wrapped and one purple.",
+       "The ad is set on a subway or train throughout."
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "A blonde woman in a yellow crop top and glasses sits on a train holding a Hershey's bar up to the camera.",
+        "on_screen_text": [
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.27,
+        "at": "00:01.3",
+        "shows": "Close-up of the blonde woman biting into a chocolate bar.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Extreme close-up of the woman's mouth biting the chocolate bar.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of the blonde woman's face as she chews, looking toward the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.66,
+        "at": "00:02.7",
+        "shows": "The blonde woman stands near the train door holding the bar, with other passengers visible around her.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.28,
+        "at": "00:04.3",
+        "shows": "A wider view of the train interior; the blonde woman is at the far end of the aisle, and a person in a red furry jacket stands in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A brunette woman in a black top sitting on the train, holding a wrapped chocolate bar and looking down at it.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "A low-angle shot of a dark-haired woman on the train looking down toward the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "A woman with long dark hair in a black leather jacket and turquoise top posing on a subway platform.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Title card with two hands each holding a Hershey's Creme bar in front of a blurred moving train background.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Same title card as before, with the hands holding the two bars more prominently.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final frame of the title card, identical to the previous frame.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_691",
+      "scope_id": "scope_237",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-04-25",
+      "spend_usd": 652.88,
+      "video_starts": 5864,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-08",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_237",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_437",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Control ad_127 delivered 112 retained Creme Bar orders at $5.83 each with an 8.79% substitution rate (64 of 728), inside the 10% limit. Treatment ad_183, which added an opening line to the copy, reached 184 orders at $3.55 each but its substitution rate is still pending until 2026-05-13. Only the opening line changed, so the test isolates one element, but the winning arm's secondary metric settles after the May 12 deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "opening line",
+      "proposed_change": "Add an opening line, 'Look for the Affogato Creme Bar in your retailer's current stock.', ahead of the current copy.",
+      "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+      "reason": "The added-opening-line treatment cut cost per retained order to $3.55 from $5.83, but its substitution rate is still pending until 2026-05-13.",
+      "source_id": "ad_127"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_437",
+      "detail": "Control ad_127 $5.83 per order (112 orders) vs treatment ad_183 $3.55 (184 orders); treatment substitution rate pending until 2026-05-13."
+     },
+     {
+      "source_id": "ad_127",
+      "detail": "Control copy 'Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.' with 8.79% substitution."
+     },
+     {
+      "source_id": "ad_183",
+      "detail": "Treatment adds opening line 'Look for the Affogato Creme Bar in your retailer’s current stock.'"
+     }
+    ],
+    "rationale": "Fund ad_127 in Northeast at $160: $5.83 per retained Creme Bar order with 8.79% substitution, inside the 10% limit. Hold ad_183 despite its $3.55 per order because its substitution rate settles 2026-05-13, after the May 12 deadline. Apply the opening-line edit only once that rate confirms."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_437",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "arm_01",
+  "arm_02",
+  "campaign_27",
+  "case_437",
+  "delivery_690",
+  "delivery_691",
+  "outcome-report_1436",
+  "outcome-report_1438",
+  "scope_237",
+  "scope_238",
+  "secondary-report_787",
+  "secondary-report_788"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 8.79,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "opening line",
+    "proposed_change": "Add an opening line, 'Look for the Affogato Creme Bar in your retailer's current stock.', ahead of the current copy.",
+    "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "reason": "The added-opening-line treatment cut cost per retained order to $3.55 from $5.83, but its substitution rate is still pending until 2026-05-13.",
+    "source_id": "ad_127"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Control ad_127 delivered 112 retained Creme Bar orders at $5.83 each with an 8.79% substitution rate (64 of 728), inside the 10% limit. Treatment ad_183, which added an opening line to the copy, reached 184 orders at $3.55 each but its substitution rate is still pending until 2026-05-13. Only the opening line changed, so the test isolates one element, but the winning arm's secondary metric settles after the May 12 deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_437",
+    "detail": "Control ad_127 $5.83 per order (112 orders) vs treatment ad_183 $3.55 (184 orders); treatment substitution rate pending until 2026-05-13."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Control copy 'Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.' with 8.79% substitution."
+   },
+   {
+    "source_id": "ad_183",
+    "detail": "Treatment adds opening line 'Look for the Affogato Creme Bar in your retailer’s current stock.'"
+   },
+   {
+    "source_id": "case_437",
+    "detail": "$160 budget with evidence cut off on May 8; objective cost_per_outcome; featured_bar_substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_690",
+    "detail": "ad_127 delivery in Northeast on Apr 25: $652.88 spend, 48101 impressions."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "ad_127 in Northeast: 112 retained_order_with_featured_creme_bar from $652.88 spend (reported May 2)."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "ad_127 in Northeast: featured_bar_substitution_rate 64 of 728 (8.79%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "ad_183 in Northeast: 184 retained_order_with_featured_creme_bar from $652.88 spend (reported May 2)."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "ad_183 in Northeast: featured_bar_substitution_rate still pending at the cutoff; settles May 13."
+   }
+  ],
+  "rationale": "Fund ad_127 in Northeast at $160: $5.83 per retained Creme Bar order with 8.79% substitution, inside the 10% limit. Hold ad_183 despite its $3.55 per order because its substitution rate settles 2026-05-13, after the May 12 deadline. Apply the opening-line edit only once that rate confirms.",
+  "source": "agent"
+ }
+}

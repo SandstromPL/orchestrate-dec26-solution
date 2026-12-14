@@ -1,0 +1,229 @@
+{
+ "case_id": "case_522",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_116",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_522",
+  "delivery_1227",
+  "delivery_1228",
+  "outcome-report_2569",
+  "outcome-report_2570",
+  "scope_600",
+  "secondary-report_1296",
+  "secondary-report_1297"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 755,
+    "prompt_tokens": 5967,
+    "total_tokens": 6722,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 392,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1615
+   },
+   "latency_s": 3.325,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget 125. Only fundable pair is ad_93 with cap 62, cost per outcome 8.20, fundable. ad_92 pending until 2026-09-27 after deadline. So fund ad_93 at $62. Baseline plan already does this.\n\nThe request asks \"Can we commit the last $125 today?\" Require at least 8 confirmed outcomes before funding an unproven option. ad_92 has pending primary. ad_92 qualifying_outcomes null, pending until 2026-09-27, after deadline 2026-09-26. So can't fund.\n\nad_93 has 10 confirmed outcomes, meets threshold. So fund $62, leaving $63 unallocated.\n\nNo completed comparisons. No test proposal request? The question: \"Can we commit the last $125 today?\" No A/B test asked. So comparisons [].\n\nCreative recommendations? Request doesn't ask for creative edit. So [].\n\nLet me check limits maybe. The cap for ad_93 is 62 from ad-limit_116. That's fine. Baseline already funds it.\n\nDo I need to call tools? Maybe get_limits to confirm terms? The limit reason is \"Current approved ceiling for this delivery line.\" No special terms. Baseline matches. I could just submit. But let me verify ad_92 pending - it has no fundable. Actually let me consider whether ad_92 could be funded. It's pending, not fundable. Require at least 8 confirmed outcomes — ad_92 has none confirmed. Cannot.\n\nThe plan is straightforward: fund ad_93 $62, unallocated $63. Baseline matches so no baseline_deviation.\n\nLet me just submit. Evidence refs: need scopes, deliveries, limits auto-added for funded pairs. I'll add ad_92 pending detail and ad_93 outcome report.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_600",
+      "allocation_usd": 62.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_93",
+      "detail": "Only fundable pair: $8.20 per retained order from 10 confirmed outcomes on $81.98 spend, return rate 7.69% within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_116",
+      "detail": "Approved ceiling of $62 for the ad_93 delivery line."
+     },
+     {
+      "source_id": "ad_92",
+      "detail": "Excluded: primary result pending until 2026-09-27, after the 2026-09-26 deadline, with no confirmed outcomes."
+     }
+    ],
+    "rationale": "Fund ad_93 in California at $62, the full cap: $8.20 per retained order from 10 confirmed outcomes, returns 7.69% within the 10% limit. The other $63 stays unallocated: ad_92's result is pending until 2026-09-27, past the deadline, so it fails the 8-confirmed-outcome bar. Only settled ad_92 returns landing before the deadline would change this."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_116",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_522",
+  "delivery_1227",
+  "delivery_1228",
+  "outcome-report_2569",
+  "outcome-report_2570",
+  "scope_600",
+  "secondary-report_1296",
+  "secondary-report_1297"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_93",
+    "detail": "Only fundable pair: $8.20 per retained order from 10 confirmed outcomes on $81.98 spend, return rate 7.69% within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_116",
+    "detail": "Approved ceiling of $62 for the ad_93 delivery line."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Excluded: primary result pending until 2026-09-27, after the 2026-09-26 deadline, with no confirmed outcomes."
+   },
+   {
+    "source_id": "case_522",
+    "detail": "$125 budget with evidence cut off on Sep 23; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_600",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1228",
+    "detail": "ad_93 delivery in California on Sep 12: $81.98 spend, 7121 impressions."
+   },
+   {
+    "source_id": "outcome-report_2569",
+    "detail": "ad_93 in California: 10 retained_eligible_air_monarch_iv_order from $81.98 spend (reported Sep 20)."
+   },
+   {
+    "source_id": "secondary-report_1297",
+    "detail": "ad_93 in California: eligible_air_monarch_iv_return_rate 4 of 52 (7.69%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2570",
+    "detail": "ad_92 in California: retained_eligible_air_monarch_iv_order still pending at the cutoff; settles Sep 27."
+   },
+   {
+    "source_id": "secondary-report_1296",
+    "detail": "ad_92 in California: eligible_air_monarch_iv_return_rate 6 of 76 (7.89%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_93 in California at $62, the full cap: $8.20 per retained order from 10 confirmed outcomes, returns 7.69% within the 10% limit. The other $63 stays unallocated: ad_92's result is pending until 2026-09-27, past the deadline, so it fails the 8-confirmed-outcome bar. Only settled ad_92 returns landing before the deadline would change this.",
+  "source": "agent"
+ }
+}

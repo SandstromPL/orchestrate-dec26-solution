@@ -1,0 +1,512 @@
+{
+ "case_id": "case_433",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_698",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_433",
+  "delivery_715",
+  "outcome-report_1486",
+  "scope_253",
+  "scope_254",
+  "scope_255",
+  "scope_256",
+  "secondary-report_813"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 4291,
+    "prompt_tokens": 6374,
+    "total_tokens": 10665,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3896,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2022
+   },
+   "latency_s": 17.215,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "plan_test",
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. The client wants:\n1. US general-guide rollout - keep the general PDF (ad_24) and current CTA\n2. A/B design for a first line aimed at platform engineering leads\n3. Use signed test inventory, choose largest feasible slot with settled result by February 25\n4. Credit first confirmed delivery per eligible person\n\nLet me look at the data:\n- Budget: $140\n- as_of: 2026-02-22\n- deadline: 2026-02-25\n- objective: cost_per_outcome (lower better)\n- success: unique_confirmed_intended_guide_download\n- secondary: failed_guide_delivery_rate <= 8%\n\nCandidate: ad_24 in scope_253, spend $90, outcomes 17, primary $5.29 confirmed, secondary 5.56% confirmed meets limit, pair cap $110, fundable.\n\nOnly one candidate, baseline funds ad_24 at $110 (scope cap $110), leaving $30 unallocated.\n\nNow the request also asks for A/B test design. Let me read the limit reason carefully:\n\n\"Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"\n\nSo there are two test slots: Standard and Accelerated. Mutually exclusive. Need to choose largest feasible slot with settled result by February 25.\n\nLet me compute result dates. Start date Feb 22 = day zero. \"allow two more days after delivery for confirmed download and failure reports\" - so review days = 2? Actually \"add full delivery days and then full review days\". Let me parse.\n\nStandard: costs $28 total, needs 24 assigned users per arm,"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2566,
+    "prompt_tokens": 12280,
+    "total_tokens": 14846,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1900,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 10624,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 10624,
+    "prompt_cache_miss_tokens": 1656
+   },
+   "latency_s": 10.015,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed:\n- Accelerated: $22, available $30, fits budget, settles Feb 25, fits deadline.\n- Standard: $28, fits budget, settles Feb 26, misses deadline.\n\nSo choose Accelerated as the largest feasible slot settling by Feb 25. Standard is larger capacity but settles Feb 26, missing.\n\nNote there's an older provisional limit ad-limit_697 ($19, 28 available per arm, not deduplicated) — but it's not the live limit (is_live_limit false, and superseded). The live limit is ad-limit_698. Use 698's terms (deduplicated, 17 approved unique per arm).\n\nNow build the plan.\n\nAllocation: ad_24 scope_253 $110. Same as baseline → no baseline_deviation needed.\n\nWait, but should I reconsider allocation given the test uses $22 from within budget? The rollout allocation is $110, test $22, total $132 ≤ $140. Good.\n\nBut hold on — the test needs 16 assigned users per arm in US, from approved inventory. That's inventory not spend. The $22 is test cost. Fine.\n\nNow comparisons: proposed only.\n- status: proposed, comparison_id: null\n- arms: [\"Current first line\", \"Platform-leads first line\"]\n- varied: [\"first copy line\"]\n- held_fixed: [\"general PDF\", \"CTA\", \"audience\", \"placement\", \"spend per arm\"]\n- decision_rule: \"Switch if the platform-leads first line lowers cost per confirmed download and the failed guide delivery rate stays at or below 8% after both arms settle.\"\n- estimated_cost_usd: 22\n- available_for_test_usd: 30\n- fits_budget: true\n- fits_deadline: true\n\nCreative recommendation:\n- ad_variant_id: ad_24\n- element: \"first line of copy\"\n- proposed_change: \"Replace the opening question with a first line that speaks directly to platform engineering leads, keeping the general guide offer and Download CTA.\"\n- reference: \"Teams building the same API twice?\" (word for word current first line)\n- reason: number behind it. ad_24 converts at $5.29 per confirmed download with 5.56% failed deliveries. \n- source_id: ad_24\n\nActually the proposed_change should be one sentence describing the actual new lin"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-22",
+    "limits": [
+     {
+      "limit_id": "ad-limit_697",
+      "scope_id": "scope_253",
+      "ad_id": "ad_24",
+      "max_spend_usd": 110.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-19",
+      "reported_on": "2026-02-19",
+      "reason": "Provisional accelerated quote: $19 and 28 available per arm. The audience roster had not been deduplicated when this was quoted.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_698",
+      "scope_id": "scope_253",
+      "ad_id": "ad_24",
+      "max_spend_usd": 110.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-21",
+      "reported_on": "2026-02-21",
+      "reason": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": {
+    "ad_id": "ad_24",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/postman/api-platform-guide-908447204974668.jpg",
+      "kind": "image",
+      "summary": "A Postman promotional graphic announcing a guide about managing API sprawl, with a headline, supporting text, a call-to-action button, and a mockup of the guide cover on a peach gradient background.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "API Platform Engineering: From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover mockup titled 'API Platform Engineering: From API Sprawl to Governed by Default'",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "flat graphic design layout, not a physical scene",
+      "brand_elements": [
+       "Postman logo (orange circle with white rocket)",
+       "POSTMAN wordmark",
+       "orange accent color"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout with logo top-left, large headline upper center-left, supporting text and button lower left, guide cover mockup on the right side, peach-to-white gradient background.",
+      "notable_details": [
+       "orange 'Read the guide' button with white text",
+       "guide cover shows icons of a building with coins, a hexagon, a coin with dollar sign, a chart, and a central button",
+       "text is dark charcoal and orange"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_715",
+      "scope_id": "scope_253",
+      "region": "United States",
+      "eligible": true,
+      "delivery_date": "2026-02-16",
+      "spend_usd": 90.0,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_718",
+      "scope_id": "scope_256",
+      "region": "Canada",
+      "eligible": false,
+      "delivery_date": "2026-02-16",
+      "spend_usd": 75.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result": {
+    "ad_id": "ad_27",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt, resulting in multiple implementations to maintain, governance that developers avoid, and breaking changes",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/postman/api-platform-guide-908447204974668.jpg",
+      "kind": "image",
+      "summary": "A Postman promotional graphic announcing a guide about managing API sprawl, with a headline, supporting text, a call-to-action button, and a mockup of the guide cover on a peach gradient background.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "API Platform Engineering: From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover mockup titled 'API Platform Engineering: From API Sprawl to Governed by Default'",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "flat graphic design layout, not a physical scene",
+      "brand_elements": [
+       "Postman logo (orange circle with white rocket)",
+       "POSTMAN wordmark",
+       "orange accent color"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout with logo top-left, large headline upper center-left, supporting text and button lower left, guide cover mockup on the right side, peach-to-white gradient background.",
+      "notable_details": [
+       "orange 'Read the guide' button with white text",
+       "guide cover shows icons of a building with coins, a hexagon, a coin with dollar sign, a chart, and a central button",
+       "text is dark charcoal and orange"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_717",
+      "scope_id": "scope_255",
+      "region": "United States",
+      "eligible": false,
+      "delivery_date": "2026-01-22",
+      "spend_usd": 214.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 11,
+    "arms": 2,
+    "rollout_allocated_usd": 110,
+    "run_days": 1,
+    "settle_days": 2,
+    "start_date": "2026-02-22",
+    "result_needed_by": "2026-02-25"
+   },
+   "result": {
+    "estimated_cost_usd": 22.0,
+    "available_for_test_usd": 30.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $11 + $0 fees vs budget $140 - rollout $110",
+    "result_settles_on": "2026-02-25",
+    "fits_deadline": true
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 14,
+    "arms": 2,
+    "rollout_allocated_usd": 110,
+    "run_days": 2,
+    "settle_days": 2,
+    "start_date": "2026-02-22",
+    "result_needed_by": "2026-02-25"
+   },
+   "result": {
+    "estimated_cost_usd": 28.0,
+    "available_for_test_usd": 30.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $14 + $0 fees vs budget $140 - rollout $110",
+    "result_settles_on": "2026-02-26",
+    "fits_deadline": false
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_253",
+      "allocation_usd": 110.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current first line",
+       "Platform-leads first line"
+      ],
+      "varied": [
+       "first copy line"
+      ],
+      "held_fixed": [
+       "general PDF",
+       "Download CTA",
+       "audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the platform-leads first line lowers cost per confirmed download and the failed guide delivery rate stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": 22.0,
+      "available_for_test_usd": 30.0,
+      "fits_budget": true,
+      "fits_deadline": true
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_24",
+      "element": "first line of copy",
+      "proposed_change": "Open by addressing platform engineering leads directly, for example 'Platform engineering leads: is API sprawl slowing your roadmap?', then keep the existing general guide offer and Download CTA.",
+      "reference": "Teams building the same API twice?",
+      "reason": "The general-PDF ad converts at $5.29 per confirmed download with 5.56% failed deliveries, so test a sharper opening aimed at platform leads without disturbing the proven offer.",
+      "source_id": "ad_24"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_698",
+      "detail": "Signed inventory: Standard $28 (24/arm, 12 per day) settles Feb 26 while Accelerated $22 (16/arm, 17 approved per arm) settles Feb 25; slots mutually exclusive, start Feb 22 plus two review days."
+     },
+     {
+      "source_id": "ad-limit_697",
+      "detail": "Provisional accelerated quote of $19 and 28 users/arm was pre-deduplication and is superseded by the 17 approved unique per arm in ad-limit_698."
+     },
+     {
+      "source_id": "ad_24",
+      "detail": "Funded general-PDF ad with opening line 'Teams building the same API twice?'; $5.29 per confirmed download, 5.56% failed deliveries within the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_24 in scope_253 at $110: $5.29 per confirmed download, 5.56% failed deliveries, inside the 8% limit. Propose the Accelerated test slot ($22, 16 per arm) since it settles Feb 25; Standard ($28) is larger but settles Feb 26, past the deadline. $30 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_697",
+  "ad-limit_698",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_433",
+  "delivery_715",
+  "delivery_717",
+  "delivery_718",
+  "outcome-report_1486",
+  "scope_253",
+  "scope_254",
+  "scope_255",
+  "scope_256",
+  "secondary-report_813"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "allocation_usd": 110.0
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "spend_usd": 90.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "first line of copy",
+    "proposed_change": "Open by addressing platform engineering leads directly, for example 'Platform engineering leads: is API sprawl slowing your roadmap?', then keep the existing general guide offer and Download CTA.",
+    "reference": "Teams building the same API twice?",
+    "reason": "The general-PDF ad converts at $5.29 per confirmed download with 5.56% failed deliveries, so test a sharper opening aimed at platform leads without disturbing the proven offer.",
+    "source_id": "ad_24"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current first line",
+     "Platform-leads first line"
+    ],
+    "varied": [
+     "first copy line"
+    ],
+    "held_fixed": [
+     "general PDF",
+     "Download CTA",
+     "audience",
+     "placement",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the platform-leads first line lowers cost per confirmed download and the failed guide delivery rate stays at or below 8% after both arms settle.",
+    "estimated_cost_usd": 22.0,
+    "available_for_test_usd": 30.0,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_698",
+    "detail": "Signed inventory: Standard $28 (24/arm, 12 per day) settles Feb 26 while Accelerated $22 (16/arm, 17 approved per arm) settles Feb 25; slots mutually exclusive, start Feb 22 plus two review days."
+   },
+   {
+    "source_id": "ad-limit_697",
+    "detail": "Provisional accelerated quote of $19 and 28 users/arm was pre-deduplication and is superseded by the 17 approved unique per arm in ad-limit_698."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Funded general-PDF ad with opening line 'Teams building the same API twice?'; $5.29 per confirmed download, 5.56% failed deliveries within the 8% limit."
+   },
+   {
+    "source_id": "case_433",
+    "detail": "$140 budget with evidence cut off on Feb 22; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_253",
+    "detail": "Eligible United States placement (Facebook, facebook_feed); scope cap $110."
+   },
+   {
+    "source_id": "delivery_715",
+    "detail": "ad_24 delivery in United States on Feb 16: $90 spend, 6000 impressions."
+   },
+   {
+    "source_id": "outcome-report_1486",
+    "detail": "ad_24 in United States: 17 unique_confirmed_intended_guide_download from $90 spend (reported Feb 18)."
+   },
+   {
+    "source_id": "secondary-report_813",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 1 of 18 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_24 in scope_253 at $110: $5.29 per confirmed download, 5.56% failed deliveries, inside the 8% limit. Propose the Accelerated test slot ($22, 16 per arm) since it settles Feb 25; Standard ($28) is larger but settles Feb 26, past the deadline. $30 stays unallocated.",
+  "source": "agent"
+ }
+}

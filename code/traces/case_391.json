@@ -1,0 +1,1061 @@
+{
+ "case_id": "case_391",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_391",
+  "ad-limit_939",
+  "ad-limit_940",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "arm_01",
+  "arm_02",
+  "campaign_18",
+  "case_391",
+  "delivery_2229",
+  "delivery_2230",
+  "outcome-report_5274",
+  "outcome-report_5275",
+  "scope_1275",
+  "scope_1276",
+  "secondary-report_2257",
+  "secondary-report_2258"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 424,
+    "prompt_tokens": 6387,
+    "total_tokens": 6811,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 302,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2035
+   },
+   "latency_s": 2.087,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The request asks for a first-basket creative, inspect served playback windows and latest handoff, explain what ran, what trial measured, clean next test for placement. Decide what can go live today citing timestamp/image detail/line of copy. Report both completed arms and what changed. Propose follow-up A/B test on rollout-ready creative.\n\nLet me gather data. Need get_ab_test, get_creative for ad_220, ad_221, get_limits. Also perhaps creative for campaign ads. Let me fetch.\n\nBudget is $160 (though brief says 640, request budget 160). Baseline funds ad_220 at $160. But careful: scope cap 160, pair cap 160. ad_220 is better cost per outcome ($6.04 vs $8.10). So fund ad_220 at $160.\n\nBut the request mentions \"one approved first-basket creative\" and \"Apply the limit to the footage that actually played in this placement\" - the signed condition requires playback window with the shared meal table visibly on screen. This is important: the live limit reason says the meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. So we need to check the creative of ad_220 and ad_221 to see which footage actually played and whether the shared meal table is visibly on screen. That could restrict which creative may run.\n\nLet me fetch A/B test and creatives and limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 12000,
+    "prompt_tokens": 11899,
+    "total_tokens": 23899,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 12000,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 5115
+   },
+   "latency_s": 47.041,
+   "cached": false,
+   "finish_reason": "length",
+   "tools": [],
+   "text": "",
+   "reasoning": "Now let me understand the situation carefully.\n\nThe signed handoff (live limit, ad-limit_940 for ad_220 and ad-limit_939 for ad_221) says: \"The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"\n\nSo the condition: the footage that actually played must have the shared meal table visibly on screen. The played segments (video segment windows reported) are 00:04.9–00:06.7, 00:06.7–00:08.9, 00:08.9–00:10.5 for both.\n\nFor ad_220: at 5.8s, 6.2s (segment 618, 00:04.9–00:06.7) shows \"The woman sits at a kitchen table holding a white mug\" - that's a solo kitchen table, not a shared meal table. At 7.8, 8.25 (segment 619) a man drinking green drink - solo. At 9.7, 10.2 (segment 620) woman with mug. ad_220 does NOT show a shared meal table. It's the solo kitchen-counter / mug sequence.\n\nFor ad_221: at 5.8, 6.2 (segment 615, 00:04.9–00:06.7) - \"table covered with groceries... with two young people in blue shirts on either side\" - shared meal table! At 7.8, 8.25 (segment 616) - the trio at the table. At 9.7, 10.2 (segment 617) - trio at table. So ad_221 DOES show the shared meal table in the played footage.\n\nSo the signed handoff condition \"meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen\" means only ad_221 meets the condition, NOT ad_220. Wait, but this seems counter to the objective which favors ad_220 ($6.04).\n\nHmm, let me re-read the rules. \"Restrict which creative may run only when the request names an ad ID or a signed condition (for example in a limit reason) requires it.\"\n\nSo there's a signed condition in the limit reason requiring the shared meal table visibly on screen. ad_220 doesn't have a shared meal table in the played footage. ad_221 does. So only ad_221 is cleared to run in this placement.\n\nBut w"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 1075,
+    "prompt_tokens": 23918,
+    "total_tokens": 24993,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 23680,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 23680,
+    "prompt_cache_miss_tokens": 238
+   },
+   "latency_s": 3.037,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me submit the plan."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_391"
+   },
+   "result": {
+    "comparison_id": "ab-test_391",
+    "reported_on": "2026-07-02",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2229"
+      ],
+      "ad_id": "ad_221",
+      "scope_ids": [
+       "scope_1275"
+      ],
+      "regions": [
+       "Atlanta"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2229 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 664.08,
+      "qualifying_outcomes": 82,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.1,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "substitution_rate",
+       "unit": "percent",
+       "value": 6.38,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       24,
+       376
+      ],
+      "report_ids": [
+       "outcome-report_5274",
+       "secondary-report_2257"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2230"
+      ],
+      "ad_id": "ad_220",
+      "scope_ids": [
+       "scope_1275"
+      ],
+      "regions": [
+       "Atlanta"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2230 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 664.08,
+      "qualifying_outcomes": 110,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 6.04,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "substitution_rate",
+       "unit": "percent",
+       "value": 7.41,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       32,
+       432
+      ],
+      "report_ids": [
+       "outcome-report_5275",
+       "secondary-report_2258"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result": {
+    "ad_id": "ad_220",
+    "brand": "Amazon",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_18",
+    "ad_copy": "Check delivery for your ZIP code before building your first Amazon Grocery basket.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A woman opens her front door to find Amazon Grocery paper bags on the doorstep, then holds up a phone showing an Amazon grocery app screen with a bag of produce and the text Low prices, every day. She is later seen holding a mug in her kitchen while a man nearby drinks from a glass, and the ad ends on a paper grocery bag full of vegetables and bread with the tagline Spend less. Smile more.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Three Amazon Grocery bags are on the doorstep at 0.25 s.",
+       "The Amazon grocery app screen is first shown at 3.75 s with the phrase Low prices, every day.",
+       "The woman appears with a mug in a kitchen from 5.8 s to 10.25 s.",
+       "A man drinking a green drink appears at 7.8 s and 8.25 s.",
+       "The final grocery bag hero shot with the tagline Spend less. Smile more. begins at 12.25 s.",
+       "The Amazon smile arrow is visible on the bags and app screen."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman with curly dark hair stands in an open doorway, looking down at three kraft paper bags on a doormat; a potted plant sits to the right.",
+        "on_screen_text": [
+         "amazon grocery",
+         "amazon grocery",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.33,
+        "at": "00:01.3",
+        "shows": "Medium close-up of the woman in a navy button-front top and jeans, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "The same medium close-up of the woman, smiling slightly.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.75,
+        "at": "00:03.8",
+        "shows": "A hand holds a phone screen displaying the Amazon logo, a green panel with a grocery bag full of produce, and the text Low prices, every day.",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The phone screen with the Amazon grocery promotion remains held in frame.",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.8,
+        "at": "00:05.8",
+        "shows": "The woman sits at a kitchen table holding a white mug, with a bright window behind her.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The woman at the table, mug in hand, looking slightly down.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.8,
+        "at": "00:07.8",
+        "shows": "A man in a gray sweatshirt stands in a kitchen holding a glass of green drink, with a window behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The man lifts the glass of green drink toward his mouth.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.7,
+        "at": "00:09.7",
+        "shows": "The woman at the table holds the white mug near her chest, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The woman looks down at the mug in her hand.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A kraft Amazon Grocery bag sits on a wooden table, filled with carrots, greens, tomatoes, basil, and a loaf of bread, with tagline text above it.",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The same grocery bag and tagline remain on screen.",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "The grocery bag and tagline hold as the final frame.",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2230",
+      "scope_id": "scope_1275",
+      "region": "Atlanta",
+      "eligible": true,
+      "delivery_date": "2026-04-08",
+      "spend_usd": 664.08,
+      "video_starts": 10902,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_618",
+        "start_s": 4.9,
+        "end_s": 6.7,
+        "window": "00:04.9–00:06.7",
+        "playbacks_at_start": 10902,
+        "playbacks_at_end": 8612,
+        "retained_pct": 78.99,
+        "cta_clicks": 50,
+        "cta_clicks_per_100_playbacks": 0.46,
+        "reported_on": "2026-07-02",
+        "frames_at": [
+         "00:05.8",
+         "00:06.2"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_619",
+        "start_s": 6.7,
+        "end_s": 8.895,
+        "window": "00:06.7–00:08.9",
+        "playbacks_at_start": 8612,
+        "playbacks_at_end": 6759,
+        "retained_pct": 78.48,
+        "cta_clicks": 83,
+        "cta_clicks_per_100_playbacks": 0.96,
+        "reported_on": "2026-07-02",
+        "frames_at": [
+         "00:07.8",
+         "00:08.2"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_620",
+        "start_s": 8.895,
+        "end_s": 10.5,
+        "window": "00:08.9–00:10.5",
+        "playbacks_at_start": 6759,
+        "playbacks_at_end": 5996,
+        "retained_pct": 88.71,
+        "cta_clicks": 66,
+        "cta_clicks_per_100_playbacks": 0.98,
+        "reported_on": "2026-07-02",
+        "frames_at": [
+         "00:09.7",
+         "00:10.2"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result": {
+    "ad_id": "ad_221",
+    "brand": "Amazon",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_18",
+    "ad_copy": "Check delivery for your ZIP code before building your first Amazon Grocery basket.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A woman opens her front door to find three Amazon Grocery paper bags waiting on the doorstep, then the ad cuts to a close-up of a phone showing the Amazon app with a green 'Low prices, every day.' banner. She and two young people in blue shirts then gather around a table packed with groceries, and the video ends on a product shot of a full Amazon Grocery bag with the text 'Spend less. Smile more.'",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Three Amazon Grocery paper bags sit on the doorstep in the opening frame",
+       "The Amazon app screen at 4.0 s shows the green banner 'Low prices, every day.' over a grocery bag photo",
+       "The table scene includes apples, green grapes, oranges, strawberries, sandwich ingredients, and jars",
+       "Two young people wear light blue shirts, one with a visible number '4'",
+       "The end card text 'Spend less. Smile more.' appears at 12.25 s and stays through 14.87 s",
+       "No spoken captions or sound labels are visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman in a black top and dark jeans emerges from a doorway toward three tan Amazon Grocery paper bags standing on the doorstep beside a plant pot",
+        "on_screen_text": [
+         "amazon grocery",
+         "amazon grocery",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.33,
+        "at": "00:01.3",
+        "shows": "Close-up of the woman standing in the doorway, smiling at the camera, wearing a black collared shirt and belt",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same close-up of the woman, slightly different expression, looking at the camera",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.0,
+        "at": "00:04",
+        "shows": "A hand holds a smartphone displaying the Amazon app with a green banner over a photo of a grocery bag filled with vegetables",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.8,
+        "at": "00:05.8",
+        "shows": "The woman stands at a table covered with groceries including apples, grapes, oranges, strawberries, bread, and jars, with two young people in blue shirts on either side",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The same table scene; the woman gestures with her hand as the young people look on",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.8,
+        "at": "00:07.8",
+        "shows": "The woman smiles between the two young people, one of whom is laughing; bowls of fruit and bread are in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The young person on the right reaches across the table toward the food; the woman watches smiling",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.7,
+        "at": "00:09.7",
+        "shows": "The young person on the right eats something while the woman looks toward the left-hand girl",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The trio at the table continue interacting; a hand is blurred in motion in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of a tan Amazon Grocery paper bag on a wooden table, overflowing with carrots, cherry tomatoes, basil, dill, and a loaf of bread, with text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The same product shot of the overflowing Amazon Grocery bag with the text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final frame of the same product shot with the Amazon Grocery bag and text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2229",
+      "scope_id": "scope_1275",
+      "region": "Atlanta",
+      "eligible": true,
+      "delivery_date": "2026-04-08",
+      "spend_usd": 664.08,
+      "video_starts": 11128,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_615",
+        "start_s": 4.9,
+        "end_s": 6.7,
+        "window": "00:04.9–00:06.7",
+        "playbacks_at_start": 11128,
+        "playbacks_at_end": 8791,
+        "retained_pct": 79.0,
+        "cta_clicks": 42,
+        "cta_clicks_per_100_playbacks": 0.38,
+        "reported_on": "2026-07-02",
+        "frames_at": [
+         "00:05.8",
+         "00:06.2"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_616",
+        "start_s": 6.7,
+        "end_s": 8.895,
+        "window": "00:06.7–00:08.9",
+        "playbacks_at_start": 8791,
+        "playbacks_at_end": 6899,
+        "retained_pct": 78.48,
+        "cta_clicks": 70,
+        "cta_clicks_per_100_playbacks": 0.8,
+        "reported_on": "2026-07-02",
+        "frames_at": [
+         "00:07.8",
+         "00:08.2"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_617",
+        "start_s": 8.895,
+        "end_s": 10.5,
+        "window": "00:08.9–00:10.5",
+        "playbacks_at_start": 6899,
+        "playbacks_at_end": 6120,
+        "retained_pct": 88.71,
+        "cta_clicks": 56,
+        "cta_clicks_per_100_playbacks": 0.81,
+        "reported_on": "2026-07-02",
+        "frames_at": [
+         "00:09.7",
+         "00:10.2"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-03",
+    "limits": [
+     {
+      "limit_id": "ad-limit_935",
+      "scope_id": "scope_1275",
+      "ad_id": "ad_221",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-30",
+      "reported_on": "2026-06-30",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_939",
+      "scope_id": "scope_1275",
+      "ad_id": "ad_221",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-02",
+      "reported_on": "2026-07-02",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_937",
+      "scope_id": "scope_1275",
+      "ad_id": "ad_220",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-30",
+      "reported_on": "2026-06-30",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_940",
+      "scope_id": "scope_1275",
+      "ad_id": "ad_220",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-02",
+      "reported_on": "2026-07-02",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_221",
+      "scope_id": "scope_1275",
+      "allocation_usd": 160.0
+     }
+    ],
+    "baseline_deviation": "Request asks for \"one approved first-basket creative\" and to \"Decide what can go live today\"; the signed handoff ad-limit_940 clears the placement only for footage with the shared meal table visibly on screen, which ad_221's served frames show and ad_220's do not, so I fund ad_221 instead of the baseline ad_220.",
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_391",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "video presentation"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "copy",
+       "CTA"
+      ],
+      "finding": "Arm_02 (ad_220, solo kitchen-mug footage) delivered $6.04 per fulfilled first grocery order on 110 outcomes versus arm_01 (ad_221, shared family meal table) at $8.10 on 82; with identical copy and CTA and the same audience, placement, offer and destination held fixed, the test isolates the video presentation. Substitution stayed inside the 10% limit on both arms, 7.41% for ad_220 and 6.38% for ad_221, and both results are confirmed by the cutoff with nothing pending. ad_220 wins on cost per outcome, but the signed handoff's shared-meal-table requirement clears only ad_221's footage for this placement."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Table-first opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "copy",
+       "CTA",
+       "shared meal table footage"
+      ],
+      "decision_rule": "Switch if the table-first opening lowers cost per fulfilled first grocery order and substitution stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_221",
+      "element": "video opening",
+      "proposed_change": "Open on the shared family meal table from the 00:08.9–00:10.5 segment instead of the doorstep bags, keeping the same copy, offer and Shop Now CTA.",
+      "reference": "00:08.9–00:10.5",
+      "reason": "The 00:08.9–00:10.5 shared-table window draws 0.81 CTA clicks per 100 playbacks, over twice the 0.38 of the earlier 00:04.9–00:06.7 served window.",
+      "source_id": "video-segment_617"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_391",
+      "detail": "ad_220 delivered $6.04 per outcome on 110 outcomes versus ad_221's $8.10 on 82; substitution 7.41% and 6.38%, both within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_940",
+      "detail": "Signed handoff clears the placement only for footage with the shared meal table visibly on screen, applied to what actually played."
+     },
+     {
+      "source_id": "ad_221",
+      "detail": "Served frames at 5.8 s and 6.2 s show the woman and two young people around a table packed with groceries, the shared meal table."
+     },
+     {
+      "source_id": "ad_220",
+      "detail": "Served frames at 5.8–10.2 s show only the solo woman with a mug and a man with a green drink, no shared meal table."
+     },
+     {
+      "source_id": "video-segment_617",
+      "detail": "ad_221 shared-table window 00:08.9–00:10.5 drew 0.81 CTA clicks per 100 playbacks, its highest."
+     },
+     {
+      "source_id": "video-segment_615",
+      "detail": "ad_221 earlier served window 00:04.9–00:06.7 drew 0.38 CTA clicks per 100 playbacks."
+     }
+    ],
+    "rationale": "Fund ad_221 at $160: the signed handoff clears the Atlanta placement only for footage showing the shared meal table. Ad_220's cheaper $6.04 footage lacks it, so I hold it back; substitution 6.38% is inside 10%. Lifting the table rule would flip to ad_220."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request asks for \"one approved first-basket creative\" and to \"Decide what can go live today\"; the signed handoff ad-limit_940 clears the placement only for footage with the shared meal table visibly on screen, which ad_221's served frames show and ad_220's do not, so I fund ad_221 instead of the baseline ad_220.",
+ "retrieved_ids": [
+  "ab-test_391",
+  "ad-limit_935",
+  "ad-limit_937",
+  "ad-limit_939",
+  "ad-limit_940",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "arm_01",
+  "arm_02",
+  "campaign_18",
+  "case_391",
+  "delivery_2229",
+  "delivery_2230",
+  "outcome-report_5274",
+  "outcome-report_5275",
+  "scope_1275",
+  "scope_1276",
+  "secondary-report_2257",
+  "secondary-report_2258",
+  "video-segment_615",
+  "video-segment_616",
+  "video-segment_617",
+  "video-segment_618",
+  "video-segment_619",
+  "video-segment_620"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_221",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_221",
+    "scope": {
+     "scope_id": "scope_1275"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 82,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_221",
+    "element": "video opening",
+    "proposed_change": "Open on the shared family meal table from the 00:08.9–00:10.5 segment instead of the doorstep bags, keeping the same copy, offer and Shop Now CTA.",
+    "reference": "00:08.9–00:10.5",
+    "reason": "The 00:08.9–00:10.5 shared-table window draws 0.81 CTA clicks per 100 playbacks, over twice the 0.38 of the earlier 00:04.9–00:06.7 served window.",
+    "source_id": "video-segment_617"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_391",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "video presentation"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "copy",
+     "CTA"
+    ],
+    "finding": "Arm_02 (ad_220, solo kitchen-mug footage) delivered $6.04 per fulfilled first grocery order on 110 outcomes versus arm_01 (ad_221, shared family meal table) at $8.10 on 82; with identical copy and CTA and the same audience, placement, offer and destination held fixed, the test isolates the video presentation. Substitution stayed inside the 10% limit on both arms, 7.41% for ad_220 and 6.38% for ad_221, and both results are confirmed by the cutoff with nothing pending. ad_220 wins on cost per outcome, but the signed handoff's shared-meal-table requirement clears only ad_221's footage for this placement."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Table-first opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "copy",
+     "CTA",
+     "shared meal table footage"
+    ],
+    "decision_rule": "Switch if the table-first opening lowers cost per fulfilled first grocery order and substitution stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_391",
+    "detail": "ad_220 delivered $6.04 per outcome on 110 outcomes versus ad_221's $8.10 on 82; substitution 7.41% and 6.38%, both within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_940",
+    "detail": "Signed handoff clears the placement only for footage with the shared meal table visibly on screen, applied to what actually played."
+   },
+   {
+    "source_id": "ad_221",
+    "detail": "Served frames at 5.8 s and 6.2 s show the woman and two young people around a table packed with groceries, the shared meal table."
+   },
+   {
+    "source_id": "ad_220",
+    "detail": "Served frames at 5.8–10.2 s show only the solo woman with a mug and a man with a green drink, no shared meal table."
+   },
+   {
+    "source_id": "video-segment_617",
+    "detail": "ad_221 shared-table window 00:08.9–00:10.5 drew 0.81 CTA clicks per 100 playbacks, its highest."
+   },
+   {
+    "source_id": "video-segment_615",
+    "detail": "ad_221 earlier served window 00:04.9–00:06.7 drew 0.38 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "case_391",
+    "detail": "$160 budget with evidence cut off on Jul 3; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1275",
+    "detail": "Eligible Atlanta placement (Instagram, instagram_feed); scope cap $160."
+   },
+   {
+    "source_id": "ad-limit_939",
+    "detail": "Live limit for ad_221 in Atlanta: $160. Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "delivery_2229",
+    "detail": "ad_221 delivery in Atlanta on Apr 8: $664.08 spend, 48383 impressions."
+   },
+   {
+    "source_id": "outcome-report_5274",
+    "detail": "ad_221 in Atlanta: 82 fulfilled_eligible_first_grocery_order from $664.08 spend (reported Jul 3)."
+   },
+   {
+    "source_id": "secondary-report_2257",
+    "detail": "ad_221 in Atlanta: substitution_rate 24 of 376 (6.38%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5275",
+    "detail": "ad_220 in Atlanta: 110 fulfilled_eligible_first_grocery_order from $664.08 spend (reported Jul 3)."
+   },
+   {
+    "source_id": "secondary-report_2258",
+    "detail": "ad_220 in Atlanta: substitution_rate 32 of 432 (7.41%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_221 at $160: the signed handoff clears the Atlanta placement only for footage showing the shared meal table. Ad_220's cheaper $6.04 footage lacks it, so I hold it back; substitution 6.38% is inside 10%. Lifting the table rule would flip to ad_220.",
+  "source": "agent"
+ }
+}

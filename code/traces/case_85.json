@@ -1,0 +1,588 @@
+{
+ "case_id": "case_85",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_85",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "arm_01",
+  "arm_02",
+  "campaign_21",
+  "case_85",
+  "delivery_654",
+  "delivery_655",
+  "outcome-report_1364",
+  "outcome-report_1366",
+  "scope_213",
+  "scope_214",
+  "secondary-report_748",
+  "secondary-report_749"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 228,
+    "prompt_tokens": 5910,
+    "total_tokens": 6138,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 119,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1558
+   },
+   "latency_s": 1.153,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks: review A/B report for fulfilled first app orders, can the team apply the proposed creative edit in Colorado before the next flight?\n\nNeed to get_ab_test for ab-test_85. Also get_creative for ad_97 and ad_174. Let me fetch.\n\nBudget $130, baseline funds ad_97 $130 (only fundable). ad_174 pending (secondary until 2026-10-22, after deadline 2026-10-21) so not fundable.\n\nLet me get the A/B test and creatives."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2568,
+    "prompt_tokens": 8194,
+    "total_tokens": 10762,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1892,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6016,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6016,
+    "prompt_cache_miss_tokens": 2178
+   },
+   "latency_s": 9.231,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The A/B test: arm_01 (ad_97, control) 84 outcomes $5.68, secondary 9.47% meets limit. arm_02 (ad_174 treatment) 147 outcomes $3.24, secondary pending, settles 2026-10-22 (after deadline 2026-10-21).\n\nQuestion: \"Can the team apply the proposed creative edit in Colorado before the next flight?\" The proposed creative edit is adding an opening line—the treatment. But the treatment's secondary is pending, settles 2026-10-22, after the decision deadline 2026-10-21. So we can't confirm it in time. We fund ad_97 (fundable, control) $130. And answer: no, cannot apply the edit before the next flight because the treatment's seven-day uninstall rate settles Oct 22, after the Oct 21 deadline.\n\nWait but the creative edit — \"apply the proposed creative edit\" — the edit that improved cost per outcome (arm B opening line). But its secondary is pending. So the answer: hold off; cannot apply before the deadline.\n\nNow funding: baseline funds ad_97 $130. Budget $130, scope cap $130. ad_174 not fundable (pending secondary). So allocation stays ad_97 $130, unallocated 0.\n\nBut wait—the question about \"apply the proposed creative edit\" — should we still fund ad_97 (the control) or the treatment ad_174? Rule 2: fund only confirmed pairs. ad_174 pending, not fundable. So ad_97.\n\nNow, do we need creative recommendation? The request asks \"Can the team apply the proposed creative edit in Colorado before the next flight?\" This is a question about a creative edit. It asks about applying the proposed edit. Should I include a creative recommendation? The request asks to evaluate applying a creative edit but the edit is the treatment already tested. Hmm.\n\nActually re-reading: \"Can the team apply the proposed creative edit in Colorado before the next flight?\" The proposed creative edit is the treatment's opening line. The answer is no because the secondary metric settles after the deadline. But should we recommend a creative edit? The instructions: \"Include a proposed entry whenever the request asks y"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_85"
+   },
+   "result": {
+    "comparison_id": "ab-test_85",
+    "reported_on": "2026-10-15",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_654"
+      ],
+      "ad_id": "ad_97",
+      "scope_ids": [
+       "scope_213"
+      ],
+      "regions": [
+       "Colorado"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Mobile shoppers checking early access in the PUMA app”. PUMA ran this ad in Colorado on 2026-10-02.",
+      "changed_element": "This is the PUMA control in Colorado. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorado on 2026-10-02.",
+      "spend_usd": 476.84,
+      "qualifying_outcomes": 84,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.68,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "seven_day_uninstall_rate",
+       "unit": "percent",
+       "value": 9.47,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       63,
+       665
+      ],
+      "report_ids": [
+       "outcome-report_1364",
+       "secondary-report_748"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_655"
+      ],
+      "ad_id": "ad_174",
+      "scope_ids": [
+       "scope_213"
+      ],
+      "regions": [
+       "Colorado"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Mobile shoppers checking early access in the PUMA app”. PUMA ran this ad in Colorado on 2026-10-02.",
+      "changed_element": "This is the PUMA treatment in Colorado. The caption opens with “Check the PUMA app for products you can order during the drop.” The button reads “Install Now”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA treatment ran on Instagram feed in Colorado on 2026-10-02.",
+      "spend_usd": 476.84,
+      "qualifying_outcomes": 147,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.24,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "seven_day_uninstall_rate",
+       "unit": "percent",
+       "value": null,
+       "status": "pending",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": null
+      },
+      "secondary_counts": null,
+      "report_ids": [
+       "outcome-report_1366",
+       "secondary-report_749"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": {
+    "ad_id": "ad_97",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-early-access-1829335934289583.jpg",
+      "kind": "image",
+      "summary": "Two people wearing red and blue patterned athletic tracksuits pose in a warm-toned room with a wooden bench, a boombox and a shelf unit. A white Puma cat logo floats in the upper-left corner.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "red and blue patterned tracksuit jacket and pants worn by the seated man",
+        "count": 1
+       },
+       {
+        "name": "red sneakers with white soles worn by the seated man (pair)",
+        "count": 2
+       },
+       {
+        "name": "red plaid patterned long skirt",
+        "count": 1
+       },
+       {
+        "name": "blue and red cropped long-sleeve top worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "red and blue patterned pants worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "boombox on a wooden bench",
+        "count": 1
+       },
+       {
+        "name": "desk fan on a three-tier metal cart",
+        "count": 1
+       },
+       {
+        "name": "large red speaker cabinet the seated man is sitting on",
+        "count": 1
+       }
+      ],
+      "people": "two people: one standing against the wall looking forward, one seated on a red speaker cabinet looking at the camera",
+      "setting": "an indoor room with tan/yellow walls and concrete floor, styled with retro props",
+      "brand_elements": [
+       "white Puma leaping cat logo in the upper-left corner",
+       "green painted shapes on the left wall edge",
+       "red, blue and white colors throughout the clothing"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide, full-body shot; the two people fill the center and right, the bench with boombox sits left-of-center, the shelf cart is at the far right; the logo is top-left; framed pictures hang on the back wall above the figures",
+      "notable_details": [
+       "no on-screen text anywhere in the image",
+       "the standing person's top is cropped showing a bare midriff",
+       "framed wall art includes one poster with several faces and one with a face illustration",
+       "the seated person rests one arm on a knee and holds an object loosely in the other hand",
+       "the shelf cart has a yellow object on its top tier beside the fan",
+       "green abstract shapes are painted on the left wall edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_654",
+      "scope_id": "scope_213",
+      "region": "Colorado",
+      "eligible": true,
+      "delivery_date": "2026-10-02",
+      "spend_usd": 476.84,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result": {
+    "ad_id": "ad_174",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Check the PUMA app for products you can order during the drop.\nLooking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-early-access-1829335934289583.jpg",
+      "kind": "image",
+      "summary": "Two people wearing red and blue patterned athletic tracksuits pose in a warm-toned room with a wooden bench, a boombox and a shelf unit. A white Puma cat logo floats in the upper-left corner.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "red and blue patterned tracksuit jacket and pants worn by the seated man",
+        "count": 1
+       },
+       {
+        "name": "red sneakers with white soles worn by the seated man (pair)",
+        "count": 2
+       },
+       {
+        "name": "red plaid patterned long skirt",
+        "count": 1
+       },
+       {
+        "name": "blue and red cropped long-sleeve top worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "red and blue patterned pants worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "boombox on a wooden bench",
+        "count": 1
+       },
+       {
+        "name": "desk fan on a three-tier metal cart",
+        "count": 1
+       },
+       {
+        "name": "large red speaker cabinet the seated man is sitting on",
+        "count": 1
+       }
+      ],
+      "people": "two people: one standing against the wall looking forward, one seated on a red speaker cabinet looking at the camera",
+      "setting": "an indoor room with tan/yellow walls and concrete floor, styled with retro props",
+      "brand_elements": [
+       "white Puma leaping cat logo in the upper-left corner",
+       "green painted shapes on the left wall edge",
+       "red, blue and white colors throughout the clothing"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide, full-body shot; the two people fill the center and right, the bench with boombox sits left-of-center, the shelf cart is at the far right; the logo is top-left; framed pictures hang on the back wall above the figures",
+      "notable_details": [
+       "no on-screen text anywhere in the image",
+       "the standing person's top is cropped showing a bare midriff",
+       "framed wall art includes one poster with several faces and one with a face illustration",
+       "the seated person rests one arm on a knee and holds an object loosely in the other hand",
+       "the shelf cart has a yellow object on its top tier beside the fan",
+       "green abstract shapes are painted on the left wall edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_655",
+      "scope_id": "scope_213",
+      "region": "Colorado",
+      "eligible": true,
+      "delivery_date": "2026-10-02",
+      "spend_usd": 476.84,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_213",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_85",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Control arm_01 (ad_97) delivered 84 fulfilled first app orders from $476.84 at $5.68 per outcome, with a 9.47% seven-day uninstall rate inside the 10% limit. Treatment arm_02 (ad_174) added an opening line and reached 147 orders at $3.24 per outcome, but its uninstall rate is still pending, due Oct 22. Only the opening line changed, so the test isolates one element, but the secondary result is not settled before the Oct 21 deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "element": "opening line of the copy",
+      "proposed_change": "Add the opening line 'Check the PUMA app for products you can order during the drop.' ahead of the current copy.",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "reason": "The added opening cut cost per fulfilled first app order from $5.68 to $3.24, but its seven-day uninstall rate is still pending until Oct 22.",
+      "source_id": "ad_97"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_85",
+      "detail": "Control $5.68 per outcome (84 from $476.84), 9.47% uninstall; treatment $3.24 (147), uninstall pending until 2026-10-22."
+     },
+     {
+      "source_id": "ad_97",
+      "detail": "Funded Colorado control; copy opens 'Looking for early-access drops? Check what’s available in the PUMA app...'"
+     },
+     {
+      "source_id": "ad_174",
+      "detail": "Treatment ad with the added opening line; secondary metric pending, so not fundable on evidence."
+     }
+    ],
+    "rationale": "Fund Colorado ad_97 at $130: $5.68 per fulfilled first app order, 9.47% seven-day uninstall rate inside the 10% limit. The opening-line edit is cheaper at $3.24 but its uninstall rate settles Oct 22, after the Oct 21 deadline, so it cannot be applied before the next flight. ad_174 stays unfunded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_85",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "arm_01",
+  "arm_02",
+  "campaign_21",
+  "case_85",
+  "delivery_654",
+  "delivery_655",
+  "outcome-report_1364",
+  "outcome-report_1366",
+  "scope_213",
+  "scope_214",
+  "secondary-report_748",
+  "secondary-report_749"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.68,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 9.47,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "opening line of the copy",
+    "proposed_change": "Add the opening line 'Check the PUMA app for products you can order during the drop.' ahead of the current copy.",
+    "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "reason": "The added opening cut cost per fulfilled first app order from $5.68 to $3.24, but its seven-day uninstall rate is still pending until Oct 22.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Control arm_01 (ad_97) delivered 84 fulfilled first app orders from $476.84 at $5.68 per outcome, with a 9.47% seven-day uninstall rate inside the 10% limit. Treatment arm_02 (ad_174) added an opening line and reached 147 orders at $3.24 per outcome, but its uninstall rate is still pending, due Oct 22. Only the opening line changed, so the test isolates one element, but the secondary result is not settled before the Oct 21 deadline."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_85",
+    "detail": "Control $5.68 per outcome (84 from $476.84), 9.47% uninstall; treatment $3.24 (147), uninstall pending until 2026-10-22."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Funded Colorado control; copy opens 'Looking for early-access drops? Check what’s available in the PUMA app...'"
+   },
+   {
+    "source_id": "ad_174",
+    "detail": "Treatment ad with the added opening line; secondary metric pending, so not fundable on evidence."
+   },
+   {
+    "source_id": "case_85",
+    "detail": "$130 budget with evidence cut off on Oct 17; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_213",
+    "detail": "Eligible Colorado placement (Instagram, instagram_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_654",
+    "detail": "ad_97 delivery in Colorado on Oct 2: $476.84 spend, 36804 impressions."
+   },
+   {
+    "source_id": "outcome-report_1364",
+    "detail": "ad_97 in Colorado: 84 fulfilled_first_app_order_from_new_install from $476.84 spend (reported Oct 10)."
+   },
+   {
+    "source_id": "secondary-report_748",
+    "detail": "ad_97 in Colorado: seven_day_uninstall_rate 63 of 665 (9.47%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1366",
+    "detail": "ad_174 in Colorado: 147 fulfilled_first_app_order_from_new_install from $476.84 spend (reported Oct 10)."
+   },
+   {
+    "source_id": "secondary-report_749",
+    "detail": "ad_174 in Colorado: seven_day_uninstall_rate still pending at the cutoff; settles Oct 22."
+   }
+  ],
+  "rationale": "Fund Colorado ad_97 at $130: $5.68 per fulfilled first app order, 9.47% seven-day uninstall rate inside the 10% limit. The opening-line edit is cheaper at $3.24 but its uninstall rate settles Oct 22, after the Oct 21 deadline, so it cannot be applied before the next flight. ad_174 stays unfunded.",
+  "source": "agent"
+ }
+}

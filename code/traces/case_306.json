@@ -1,0 +1,301 @@
+{
+ "case_id": "case_306",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_306",
+  "delivery_2169",
+  "delivery_2170",
+  "delivery_2172",
+  "outcome-report_4556",
+  "outcome-report_4558",
+  "scope_1231",
+  "scope_1232",
+  "scope_1233",
+  "secondary-report_2209",
+  "secondary-report_2210"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 308,
+    "prompt_tokens": 6115,
+    "total_tokens": 6423,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 249,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1763
+   },
+   "latency_s": 1.514,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. The question asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2172 as the reference extract for this review.\"\n\nSo I need to look at delivery_2172. Wait, delivery_2172 isn't in the candidates (candidates have delivery_2169, delivery_2170). Let me check. The question asks about a \"past campaign report\" as a benchmark, using delivery_2172 as reference extract. This is separate from the current campaign ads.\n\nLet me fetch get_delivery(2172) to see what it is.\n\nAlso there's no completed comparison. Let me get the delivery_2172 and understand.\n\nLet me call get_delivery(\"delivery_2172\"). Also might want get_peer_ads? No peers. Let me check.\n\nThe key task: benchmark question and where to spend. Let me fetch delivery_2172.\n\nAlso possibly get_creative for ad_63 and ad_64? Not needed unless creative claim. But the question doesn't ask for creative edit.\n\nLet me fetch delivery_2172 first."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1068,
+    "prompt_tokens": 6755,
+    "total_tokens": 7823,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 792,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 355
+   },
+   "latency_s": 4.956,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The delivery_2172 is in scope_1231 which is NOT eligible (eligible: 0). It's a past campaign delivery in an ineligible scope, dated 2026-08-18. It only shows outbound clicks, no first app open outcomes, no secondary metrics. So it's NOT a usable benchmark because: it's in an ineligible scope (designated area A but scope_1231 is eligible 0), and it reports only outbound clicks, not the qualifying outcome (eligible attributed first app open), and no secondary metric. So the \"stronger look\" is just clicks, not the qualifying outcome.\n\nSo the answer on benchmark: delivery_2172 spent $1,220.52 for 4,900 clicks (on ad_63) but has zero qualifying outcomes and no eligibility-rejection data. It can't be a benchmark for cost per first app open because it doesn't measure the qualifying outcome. Also its scope is ineligible.\n\nNow for spending: eligible pairs are ad_63 and ad_64 in scope_1232. Objective cost_per_outcome lower better. ad_63 = $4.86, ad_64 = $6.15. Both confirmed, secondary within limit. Budget $140, scope cap $140. So baseline funds ad_63 at $140. That's the best.\n\nWait, budget is $140 total but brief says total budget USD 600? The request budget_usd is 140. Follow request. Scope cap 140. So all $140 to ad_63.\n\nThe benchmark doesn't change anything - it's not usable. So keep baseline. baseline_deviation not needed.\n\nBut wait — is there any instruction that changes allocation? The question asks \"where should we spend.\" Baseline already funds ad_63 at $140. Keep it.\n\nLet me double check ad_63 pair cap 140, scope cap 140. Yes.\n\nDo I need get_creative? The request doesn't ask for creative edit or test. No completed comparisons. So comparisons [] and creative_recommendations [].\n\nActually wait, \"A past campaign report looks stronger\" — this might reference a comparison? completed_comparisons is empty {}. So no A/B test.\n\nThe benchmark: delivery_2172 gives only clicks. Not usable. Report.\n\nNow let me reconsider whether the benchmark could inform using ad_63. Both candi"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2172"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2172",
+     "scope_id": "scope_1231",
+     "delivery_date": "2026-08-18",
+     "impressions": 89306,
+     "clicks": 4900,
+     "interactions": 6146,
+     "video_starts": null,
+     "spend_usd": 1220.52,
+     "ad_id": "ad_63"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1231",
+     "case_id": "case_306",
+     "eligible": 0,
+     "country": "US",
+     "region": "designated area A",
+     "audience": "Adult football fans checking the fantasy contest format",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4562",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 4900,
+      "reported_on": "2026-08-19",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-08-12 through 2026-08-18."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-19",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1232",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2172",
+      "detail": "Reference extract spent $1,220.52 for 4,900 outbound clicks in ineligible scope_1231, with no first-app-open or eligibility-rejection results."
+     }
+    ],
+    "rationale": "The past report is no benchmark: delivery_2172 recorded only 4,900 clicks in ineligible scope_1231, with no eligible first app opens or rejection rate. Fund ad_63 in scope_1232 at the full $140 budget and scope cap: $4.86 per open and 2.56% rejection. ad_64 at $6.15 stays unfunded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_306",
+  "delivery_2169",
+  "delivery_2170",
+  "delivery_2172",
+  "outcome-report_4556",
+  "outcome-report_4558",
+  "outcome-report_4562",
+  "scope_1231",
+  "scope_1232",
+  "scope_1233",
+  "secondary-report_2209",
+  "secondary-report_2210"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "spend_usd": 1292.2,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "spend_usd": 1292.2,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2172",
+    "detail": "Reference extract spent $1,220.52 for 4,900 outbound clicks in ineligible scope_1231, with no first-app-open or eligibility-rejection results."
+   },
+   {
+    "source_id": "case_306",
+    "detail": "$140 budget with evidence cut off on Sep 19; objective cost_per_outcome; install_eligibility_rejection_rate must be <= 5%."
+   },
+   {
+    "source_id": "scope_1232",
+    "detail": "Eligible designated area A placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_2169",
+    "detail": "ad_63 delivery in designated area A on Sep 8: $1,292.20 spend, 76174 impressions."
+   },
+   {
+    "source_id": "outcome-report_4556",
+    "detail": "ad_63 in designated area A: 266 eligible_attributed_first_app_open from $1,292.20 spend (reported Sep 11)."
+   },
+   {
+    "source_id": "secondary-report_2209",
+    "detail": "ad_63 in designated area A: install_eligibility_rejection_rate 14 of 546 (2.56%), within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_4558",
+    "detail": "ad_64 in designated area A: 210 eligible_attributed_first_app_open from $1,292.20 spend (reported Sep 11)."
+   },
+   {
+    "source_id": "secondary-report_2210",
+    "detail": "ad_64 in designated area A: install_eligibility_rejection_rate 14 of 672 (2.08%), within the 5% limit."
+   }
+  ],
+  "rationale": "The past report is no benchmark: delivery_2172 recorded only 4,900 clicks in ineligible scope_1231, with no eligible first app opens or rejection rate. Fund ad_63 in scope_1232 at the full $140 budget and scope cap: $4.86 per open and 2.56% rejection. ad_64 at $6.15 stays unfunded.",
+  "source": "agent"
+ }
+}

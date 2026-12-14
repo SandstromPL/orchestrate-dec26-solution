@@ -1,0 +1,825 @@
+{
+ "case_id": "case_384",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_384",
+  "delivery_2222",
+  "delivery_2223",
+  "delivery_2225",
+  "outcome-report_4670",
+  "outcome-report_4672",
+  "scope_1271",
+  "scope_1272",
+  "secondary-report_2251",
+  "secondary-report_2252"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 572,
+    "prompt_tokens": 5991,
+    "total_tokens": 6563,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 434,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1639
+   },
+   "latency_s": 2.653,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_peer_ads",
+    "get_delivery",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nThe request asks several things:\n1. \"Can we use New Balance to set an engagement target for the next creative test?\" - This mentions New Balance, a peer. Need to look at peer ads.\n2. \"Which client spend still makes sense for retained eligible Air Monarch IV orders?\" - Funding question.\n3. \"Use delivery_2225 as the reference extract for this review.\" - Look at delivery_2225.\n4. \"Suggest one idea from the peer creative and cite the detail that inspired it.\" - Peer creative recommendation.\n5. Air Monarch IV order counts once paid, fulfilled, kept through return window.\n\nBudget $125. Note brief says total budget 540 but request budget_usd is 125. Use the request's 125.\n\nObjective cost_per_outcome, lower better. Secondary eligible_air_monarch_iv_return_rate <= 10%.\n\nCandidates: ad_92 (California, scope_1271): $4.72 per outcome, 6.25% return, confirmed, fundable. ad_93 (California, scope_1271): $6.43, 7.35%, confirmed, fundable.\n\nad_93 in scope_1272 is ineligible (New York, Android). So only ad_92 and ad_93 in scope_1271.\n\nObject: fund best objective. ad_92 is better ($4.72 < $6.43). Budget $125 = scope cap $125. So fund ad_92 at $125.\n\nBaseline already does this. So keep baseline.\n\nBut wait, need to check limits, delivery_2225, peer ads, and creative.\n\nLet me fetch get_peer_ads, get_creative for ad_92 and ad_93, get_delivery for delivery_2225, get_limits.\n\nAlso there are no completed comparisons. The request asks \"Can we use New Balance to set an engagement target for the next creative test?\" I think we need to propose a test based on peer creative idea and set an engagement target. Let me look at peer ads.\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4626,
+    "prompt_tokens": 9967,
+    "total_tokens": 14593,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3980,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 3439
+   },
+   "latency_s": 19.389,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have what I need. Let me submit the plan.",
+   "reasoning": "Now let's understand the request.\n\n\"Can we use New Balance to set an engagement target for the next creative test?\" - The peer delivery_2225 is the reference extract. New Balance had engagement_interaction count and outbound clicks. We can compute engagement rate. But engagement target for next creative test... This is a proposal.\n\n\"Which client spend still makes sense for retained eligible Air Monarch IV orders?\" - Funding. ad_92 at $125 (best $4.72, cap $125, budget $125). Both fundable but budget $125 only allows one. ad_92 is best.\n\n\"Use delivery_2225 as the reference extract for this review.\" - delivery_2225: scope_1270, Air Monarch IV shoppers checking size availability, California, Facebook feed, iOS, en-US. Same audience/placement as scope_1271. Spend $337.85, impressions 23360, clicks 705, interactions 1000. Outbound clicks 705, verified sales 40. So engagement interaction rate = 1000/23360 = 4.28%. Or clicks.\n\n\"Suggest one idea from the peer creative and cite the detail that inspired it.\" - The peer ad_95 creative is a holiday sale ad with \"Up to 40% off select styles\", gift bags, CTA \"Get Directions\". Idea: a discount/offer headline, or an offer with deadline. The detail: \"Up to 40% off select styles\" with offer terms. Hmm. But careful: the peer creative is a sale ad. An idea we could take: lead with a time-boxed offer headline. Actually let me think about what's relevant to Air Monarch IV creative test.\n\nThe question is about \"engagement target for the next creative test.\" So we propose a creative test. The creative change should be based on the ad we keep funding (ad_92). Propose a test changing one element of ad_92 using an idea from peer creative.\n\nPeer ad_95 details: on-screen text \"Up to 40% off / select styles\", three gift bags, CTA \"Get Directions\", offer terms with dates. The idea inspired: lead with an offer/discount headline (e.g., a percentage-off line) above the product, giving a time-bound reason to act.\n\nBut the creative_recommendation must"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_95",
+      "brand": "New Balance",
+      "ad_copy": "Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.",
+      "cta": "Get Directions",
+      "media": [
+       {
+        "path": "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+        "kind": "image",
+        "summary": "A shoe brand's holiday sale ad shows three gift bags against a plain beige background, with a discount headline above them and offer terms below.",
+        "on_screen_text": [
+         "Up to 40% off",
+         "select styles",
+         "new balance",
+         "new balance",
+         "new balance",
+         "Offer is valid on newbalance.com and in participating stores from November 19, 2026 through December 28, 2026. Exclusions apply. Can't be applied to previous purchases or purchase of gift cards and cannot be redeemed for cash or used in combination with any other offer."
+        ],
+        "products": [
+         {
+          "name": "white paper gift bag with red tissue paper",
+          "count": 1
+         },
+         {
+          "name": "red paper gift bag with white tissue paper",
+          "count": 1
+         },
+         {
+          "name": "grey paper gift bag with white tissue paper",
+          "count": 1
+         }
+        ],
+        "people": "none",
+        "setting": "plain studio backdrop with a beige surface and background",
+        "brand_elements": [
+         "black New Balance 'N' logo at top center",
+         "printed brand mark above the headline",
+         "the words ‘new balance’ printed on each of the three bags",
+         "beige background",
+         "red and grey brand bag colours"
+        ],
+        "call_to_action": null,
+        "offer_or_price": "Up to 40% off select styles",
+        "composition": "Centered layout on a beige background: logo at top, two-line headline beneath it, the three bags in the middle sitting on the surface, and a block of small fine print at the bottom.",
+        "notable_details": [
+         "three gift bags of equal width are lined up side by side",
+         "the white bag on the left has red tissue paper",
+         "the red middle bag and grey right bag have white tissue paper",
+         "the headline is split across two lines with ‘Up to 40% off’ above ‘select styles’",
+         "the fine print states offer dates from November 19, 2026 through December 28, 2026",
+         "the fine print says exclusions apply and the offer cannot be combined with other offers"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_738",
+         "scope_id": "scope_275",
+         "delivery_date": "2026-09-17",
+         "impressions": 28559,
+         "clicks": 395,
+         "interactions": 545,
+         "video_starts": null,
+         "spend_usd": 355.1,
+         "ad_id": "ad_95"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_275",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "adults near participating footwear stores",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1077",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 220,
+          "reported_on": "2026-09-20",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1078",
+          "event": "verified_in_store_footwear_sale",
+          "stage": "outcome",
+          "count": 65,
+          "reported_on": "2026-09-20",
+          "settles_on": null,
+          "measurement_definition": "A campaign-linked footwear purchase at a participating store."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_600",
+          "metric": "return_rate",
+          "numerator": 0,
+          "denominator": 105,
+          "window_days": 7,
+          "reported_on": "2026-09-25",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_739",
+         "scope_id": "scope_276",
+         "delivery_date": "2026-09-17",
+         "impressions": 19507,
+         "clicks": 608,
+         "interactions": 732,
+         "video_starts": null,
+         "spend_usd": 309.56,
+         "ad_id": "ad_95"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_276",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "New York",
+         "audience": "adults near participating footwear stores",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1079",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 160,
+          "reported_on": "2026-09-20",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1080",
+          "event": "verified_in_store_footwear_sale",
+          "stage": "outcome",
+          "count": 32,
+          "reported_on": "2026-09-20",
+          "settles_on": null,
+          "measurement_definition": "A campaign-linked footwear purchase at a participating store."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_601",
+          "metric": "return_rate",
+          "numerator": 8,
+          "denominator": 84,
+          "window_days": 7,
+          "reported_on": "2026-09-25",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_1977",
+         "scope_id": "scope_1091",
+         "delivery_date": "2026-09-16",
+         "impressions": 42723,
+         "clicks": 972,
+         "interactions": 1269,
+         "video_starts": null,
+         "spend_usd": 603.54,
+         "ad_id": "ad_95"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1091",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "Air Monarch IV shoppers checking size availability",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4154",
+          "event": "engagement_interaction",
+          "stage": "funnel",
+          "count": 1269,
+          "reported_on": "2026-09-17",
+          "settles_on": null,
+          "measurement_definition": "All counted interactions, including clicks and reactions. Reporting window 2026-09-03 through 2026-09-16."
+         },
+         {
+          "report_id": "outcome-report_4155",
+          "event": "verified_in_store_footwear_sale",
+          "stage": "outcome",
+          "count": 72,
+          "reported_on": "2026-09-19",
+          "settles_on": null,
+          "measurement_definition": "New Balance campaign outcome. A campaign-linked footwear purchase at a participating store."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2225",
+         "scope_id": "scope_1270",
+         "delivery_date": "2026-09-16",
+         "impressions": 23360,
+         "clicks": 705,
+         "interactions": 1000,
+         "video_starts": null,
+         "spend_usd": 337.85,
+         "ad_id": "ad_95"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1270",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "Air Monarch IV shoppers checking size availability",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4676",
+          "event": "outbound_click",
+          "stage": "funnel",
+          "count": 705,
+          "reported_on": "2026-09-17",
+          "settles_on": null,
+          "measurement_definition": "Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16."
+         },
+         {
+          "report_id": "outcome-report_4677",
+          "event": "verified_in_store_footwear_sale",
+          "stage": "outcome",
+          "count": 40,
+          "reported_on": "2026-09-19",
+          "settles_on": null,
+          "measurement_definition": "New Balance campaign outcome. A campaign-linked footwear purchase at a participating store."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2225"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2225",
+     "scope_id": "scope_1270",
+     "delivery_date": "2026-09-16",
+     "impressions": 23360,
+     "clicks": 705,
+     "interactions": 1000,
+     "video_starts": null,
+     "spend_usd": 337.85,
+     "ad_id": "ad_95"
+    },
+    "ad_source": "peer",
+    "scope": {
+     "scope_id": "scope_1270",
+     "case_id": null,
+     "eligible": null,
+     "country": "US",
+     "region": "California",
+     "audience": "Air Monarch IV shoppers checking size availability",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4676",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 705,
+      "reported_on": "2026-09-17",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16."
+     },
+     {
+      "report_id": "outcome-report_4677",
+      "event": "verified_in_store_footwear_sale",
+      "stage": "outcome",
+      "count": 40,
+      "reported_on": "2026-09-19",
+      "settles_on": null,
+      "measurement_definition": "New Balance campaign outcome. A campaign-linked footwear purchase at a participating store."
+     }
+    ],
+    "secondary_metrics": [],
+    "segments": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-27",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": {
+    "ad_id": "ad_92",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2222",
+      "scope_id": "scope_1271",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-09-16",
+      "spend_usd": 1061.7,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": {
+    "ad_id": "ad_93",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+    "cta": "See available sizes",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-work-3422506447952881.jpg",
+      "kind": "image",
+      "summary": "A single all-black sneaker is shown in side profile against a plain white background. The shoe has a chunky sole, a visible swoosh on the side, and a heel pull tab.",
+      "on_screen_text": [
+       "NIKE",
+       "AIR"
+      ],
+      "products": [
+       {
+        "name": "all-black Nike sneaker with chunky sole, side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio product shot on a plain white background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side panel",
+       "NIKE text on the tongue label",
+       "AIR text near the heel of the midsole",
+       "all-black colourway"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up side view of one shoe centred in the frame, toe pointing left, white space around it, faint shadow beneath; no other text or graphics",
+      "notable_details": [
+       "one shoe shown only",
+       "no visible laces detail beyond black laces",
+       "heel pull tab at the back",
+       "layered panels on the upper",
+       "chunky midsole with an 'AIR' label"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2223",
+      "scope_id": "scope_1271",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-09-16",
+      "spend_usd": 1061.7,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2224",
+      "scope_id": "scope_1272",
+      "region": "New York",
+      "eligible": false,
+      "delivery_date": "2026-08-19",
+      "spend_usd": 1250.55,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_1271",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current studio still",
+       "Offer headline still"
+      ],
+      "varied": [
+       "offer headline"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "product image",
+       "copy",
+       "cta",
+       "spend per arm"
+      ],
+      "decision_rule": "Roll out the offer-headline still if it reaches at least a 4.28% engagement rate (New Balance's 1,000 interactions on 23,360 impressions) while cost per retained Air Monarch IV order stays at or below $4.72 and the return rate holds at or below 10%."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "element": "product image headline",
+      "proposed_change": "Add a time-bound offer headline, such as 'Up to 40% off select styles', above the single Air Monarch IV shoe in the still.",
+      "reference": "The New Balance ad leads with the headline 'Up to 40% off select styles' above three gift bags.",
+      "reason": "The New Balance holiday still led with 'Up to 40% off select styles' and drew 1,000 interactions (4.28% of 23,360 impressions) on the same California Air Monarch audience.",
+      "source_id": "ad_95"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2225",
+      "detail": "New Balance logged 1,000 interactions on 23,360 impressions (4.28%) with 705 outbound clicks and 40 verified in-store sales on the matching California Air Monarch audience."
+     },
+     {
+      "source_id": "ad_95",
+      "detail": "The peer holiday ad leads with 'Up to 40% off select styles' above three gift bags."
+     },
+     {
+      "source_id": "ad_92",
+      "detail": "ad_92's current still shows one white and navy Air Monarch IV in side profile with only 'AIR' and 'NIKE' text and no offer."
+     }
+    ],
+    "rationale": "Fund ad_92 in California at $125: $4.72 per retained Air Monarch IV order (225 outcomes from $1,061.70) and a 6.25% return rate, inside the 10% limit. Hold ad_93 ($6.43) back. New Balance's 4.28% engagement rate sets the target for a peer-inspired offer-headline test."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_384",
+  "delivery_1977",
+  "delivery_2222",
+  "delivery_2223",
+  "delivery_2224",
+  "delivery_2225",
+  "delivery_738",
+  "delivery_739",
+  "outcome-report_1077",
+  "outcome-report_1078",
+  "outcome-report_1079",
+  "outcome-report_1080",
+  "outcome-report_4154",
+  "outcome-report_4155",
+  "outcome-report_4670",
+  "outcome-report_4672",
+  "outcome-report_4676",
+  "outcome-report_4677",
+  "scope_1091",
+  "scope_1270",
+  "scope_1271",
+  "scope_1272",
+  "scope_275",
+  "scope_276",
+  "secondary-report_2251",
+  "secondary-report_2252",
+  "secondary-report_600",
+  "secondary-report_601"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "spend_usd": 1061.7,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "spend_usd": 1061.7,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "product image headline",
+    "proposed_change": "Add a time-bound offer headline, such as 'Up to 40% off select styles', above the single Air Monarch IV shoe in the still.",
+    "reference": "The New Balance ad leads with the headline 'Up to 40% off select styles' above three gift bags.",
+    "reason": "The New Balance holiday still led with 'Up to 40% off select styles' and drew 1,000 interactions (4.28% of 23,360 impressions) on the same California Air Monarch audience.",
+    "source_id": "ad_95"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current studio still",
+     "Offer headline still"
+    ],
+    "varied": [
+     "offer headline"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "product image",
+     "copy",
+     "cta",
+     "spend per arm"
+    ],
+    "decision_rule": "Roll out the offer-headline still if it reaches at least a 4.28% engagement rate (New Balance's 1,000 interactions on 23,360 impressions) while cost per retained Air Monarch IV order stays at or below $4.72 and the return rate holds at or below 10%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2225",
+    "detail": "New Balance logged 1,000 interactions on 23,360 impressions (4.28%) with 705 outbound clicks and 40 verified in-store sales on the matching California Air Monarch audience."
+   },
+   {
+    "source_id": "ad_95",
+    "detail": "The peer holiday ad leads with 'Up to 40% off select styles' above three gift bags."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "ad_92's current still shows one white and navy Air Monarch IV in side profile with only 'AIR' and 'NIKE' text and no offer."
+   },
+   {
+    "source_id": "case_384",
+    "detail": "$125 budget with evidence cut off on Sep 27; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1271",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2222",
+    "detail": "ad_92 delivery in California on Sep 16: $1,061.70 spend, 76185 impressions."
+   },
+   {
+    "source_id": "outcome-report_4670",
+    "detail": "ad_92 in California: 225 retained_eligible_air_monarch_iv_order from $1,061.70 spend (reported Sep 24)."
+   },
+   {
+    "source_id": "secondary-report_2251",
+    "detail": "ad_92 in California: eligible_air_monarch_iv_return_rate 30 of 480 (6.25%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4672",
+    "detail": "ad_93 in California: 165 retained_eligible_air_monarch_iv_order from $1,061.70 spend (reported Sep 24)."
+   },
+   {
+    "source_id": "secondary-report_2252",
+    "detail": "ad_93 in California: eligible_air_monarch_iv_return_rate 55 of 748 (7.35%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_92 in California at $125: $4.72 per retained Air Monarch IV order (225 outcomes from $1,061.70) and a 6.25% return rate, inside the 10% limit. Hold ad_93 ($6.43) back. New Balance's 4.28% engagement rate sets the target for a peer-inspired offer-headline test.",
+  "source": "agent"
+ }
+}

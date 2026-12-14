@@ -1,0 +1,476 @@
+{
+ "case_id": "case_543",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_543",
+  "delivery_1841",
+  "delivery_1842",
+  "outcome-report_3870",
+  "outcome-report_3872",
+  "scope_1003",
+  "scope_1004",
+  "scope_1005",
+  "secondary-report_1910",
+  "secondary-report_1911"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 555,
+    "prompt_tokens": 6623,
+    "total_tokens": 7178,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 441,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2271
+   },
+   "latency_s": 2.752,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Only scope_1003 is eligible. Candidates ad_85 ($5.01) and ad_86 ($8.65). Budget $120, scope cap $120. Baseline funds ad_85 at $120. Request asks where next spend backed by most efficient qualified delivery, cost_per_outcome lower better.\n\nad_85 is cheaper and fundable. So fund ad_85 at $120. That matches baseline. No deviation.\n\nQuestion also asks \"Explain which breakdown matters.\" Hmm. Maybe need to look at delivery/funnel? The request mentions breakdown — could be region, audience, platform breakdown. The key point: only scope_1003 is eligible, and within it ad_85 matters. But maybe I should check the creative to distinguish? There are no completed comparisons. The request doesn't ask for a test or creative edit. So comparisons=[], creative_recommendations=[].\n\nBut \"which breakdown matters\" — maybe I should look at delivery to understand funnel steps? The qualifying outcome is first paid delivered eligible app order. Maybe there's a breakdown between \"paid\", \"delivered\", \"eligible\" funnel steps. Let me consider get_delivery for delivery_1841 to see funnel. Actually the question: \"Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.\" This suggests there may be decoy events like \"order placed\" vs \"delivered\". The breakdown that matters is the one by the qualifying outcome, not installs/clicks.\n\nLet me get the delivery record to check funnel events for ad_85 to give a well-grounded explanation. Let me call get_delivery(delivery_1841) and maybe get_delivery(1842), and get_creative(ad_85) to distinguish if needed.\n\nActually funding decision is clear. But to \"explain which breakdown matters\" I should look at deliveries. Let me fetch both deliveries and creative of ad_85 to be safe.\n\nAlso there might be peer ads to consider? Request doesn't mention peers. Skip.\n\nLet me call get_delivery for both."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 606,
+    "prompt_tokens": 8584,
+    "total_tokens": 9190,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 297,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 1416
+   },
+   "latency_s": 2.806,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The key insight: ad_85 has 152 qualifying outcomes from 976 \"first_app_order_started\" — funnel step. The qualifying outcome is the delivered one, not the started one. The breakdown that matters is the qualifying outcome (paid+delivered+eligible), not clicks or order starts. Also only scope_1003 (iOS) is eligible; the Android and Pune scopes are ineligible.\n\nad_85: $5.01/outcome, 152 outcomes, 7.38% failure rate (72/976). ad_86: $8.65, 88 outcomes, 7.32% (39/533). ad_85 dominates.\n\nFund ad_85 at $120 (scope cap = budget = $120). Matches baseline.\n\nNo completed comparisons, no test or creative requested. So comparisons=[], creative_recommendations=[].\n\nEvidence refs: ad_85 creative? I quote delivery funnel. Add delivery records details. Add ad_85 results.\n\nLet me write rationale 30-45 words.\n\nBaseline matches, no deviation needed.\n\nEvidence refs: delivery_1841 (152 outcomes/976 started, $5.01), delivery_1842 (88/533, $8.65), maybe ad_85. Scope eligibility from scopes automatically? Code adds funded pairs' scopes/deliveries/live limits automatically. I'll add deliveries and creative perhaps. Keep concise."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1841"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1841",
+     "scope_id": "scope_1003",
+     "delivery_date": "2026-04-18",
+     "impressions": 144304,
+     "clicks": 4288,
+     "interactions": 4932,
+     "video_starts": null,
+     "spend_usd": 761.2,
+     "ad_id": "ad_85"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1003",
+     "case_id": "case_543",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Hyderabad",
+     "audience": "New app shoppers who saved an eligible clothing item",
+     "platform": "Facebook",
+     "channel": "app_acquisition",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3869",
+      "event": "first_app_order_started",
+      "stage": "funnel",
+      "count": 976,
+      "reported_on": "2026-04-19",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3870",
+      "event": "first_paid_delivered_eligible_app_order",
+      "stage": "outcome",
+      "count": 152,
+      "reported_on": "2026-04-23",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1910",
+      "metric": "first_order_delivery_failure_rate",
+      "numerator": 72,
+      "denominator": 976,
+      "window_days": 3,
+      "reported_on": "2026-04-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1842"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1842",
+     "scope_id": "scope_1003",
+     "delivery_date": "2026-04-18",
+     "impressions": 137809,
+     "clicks": 2099,
+     "interactions": 2636,
+     "video_starts": null,
+     "spend_usd": 761.2,
+     "ad_id": "ad_86"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1003",
+     "case_id": "case_543",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Hyderabad",
+     "audience": "New app shoppers who saved an eligible clothing item",
+     "platform": "Facebook",
+     "channel": "app_acquisition",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3871",
+      "event": "first_app_order_started",
+      "stage": "funnel",
+      "count": 533,
+      "reported_on": "2026-04-20",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3872",
+      "event": "first_paid_delivered_eligible_app_order",
+      "stage": "outcome",
+      "count": 88,
+      "reported_on": "2026-04-23",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1911",
+      "metric": "first_order_delivery_failure_rate",
+      "numerator": 39,
+      "denominator": 533,
+      "window_days": 3,
+      "reported_on": "2026-04-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1841",
+      "scope_id": "scope_1003",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-04-18",
+      "spend_usd": 761.2,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1843",
+      "scope_id": "scope_1004",
+      "region": "Hyderabad",
+      "eligible": false,
+      "delivery_date": "2026-04-18",
+      "spend_usd": 761.2,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1845",
+      "scope_id": "scope_1005",
+      "region": "Pune",
+      "eligible": false,
+      "delivery_date": "2026-04-18",
+      "spend_usd": 2029.84,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1003",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1841",
+      "detail": "ad_85 turned 976 first-order starts into 152 qualifying paid, delivered, eligible orders at $5.01 each."
+     },
+     {
+      "source_id": "delivery_1842",
+      "detail": "ad_86 turned 533 starts into 88 qualifying orders at $8.65 each."
+     }
+    ],
+    "rationale": "Fund ad_85 in scope_1003 at the full $120 cap: $5.01 per first paid delivered eligible order (152 outcomes) beats ad_86's $8.65 (88), and its 7.38% delivery-failure rate is within the 10% limit. Only the iOS Hyderabad scope is eligible, so Android and Pune spend stays unallocated. A cheaper confirmed cost per outcome elsewhere would change this."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_543",
+  "delivery_1841",
+  "delivery_1842",
+  "delivery_1843",
+  "delivery_1845",
+  "outcome-report_3869",
+  "outcome-report_3870",
+  "outcome-report_3871",
+  "outcome-report_3872",
+  "scope_1003",
+  "scope_1004",
+  "scope_1005",
+  "secondary-report_1910",
+  "secondary-report_1911"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.65,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.32,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1841",
+    "detail": "ad_85 turned 976 first-order starts into 152 qualifying paid, delivered, eligible orders at $5.01 each."
+   },
+   {
+    "source_id": "delivery_1842",
+    "detail": "ad_86 turned 533 starts into 88 qualifying orders at $8.65 each."
+   },
+   {
+    "source_id": "case_543",
+    "detail": "$120 budget with evidence cut off on Nov 20; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1003",
+    "detail": "Eligible Hyderabad placement (Facebook, app_acquisition); scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_3870",
+    "detail": "ad_85 in Hyderabad: 152 first_paid_delivered_eligible_app_order from $761.20 spend (reported Apr 23)."
+   },
+   {
+    "source_id": "secondary-report_1910",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 72 of 976 (7.38%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3872",
+    "detail": "ad_86 in Hyderabad: 88 first_paid_delivered_eligible_app_order from $761.20 spend (reported Apr 23)."
+   },
+   {
+    "source_id": "secondary-report_1911",
+    "detail": "ad_86 in Hyderabad: first_order_delivery_failure_rate 39 of 533 (7.32%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_85 in scope_1003 at the full $120 cap: $5.01 per first paid delivered eligible order (152 outcomes) beats ad_86's $8.65 (88), and its 7.38% delivery-failure rate is within the 10% limit. Only the iOS Hyderabad scope is eligible, so Android and Pune spend stays unallocated. A cheaper confirmed cost per outcome elsewhere would change this.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,951 @@
+{
+ "case_id": "case_371",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_371",
+  "delivery_2208",
+  "delivery_2209",
+  "delivery_2211",
+  "outcome-report_4640",
+  "outcome-report_4642",
+  "scope_1261",
+  "scope_1262",
+  "secondary-report_2239",
+  "secondary-report_2240"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 791,
+    "prompt_tokens": 6020,
+    "total_tokens": 6811,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 666,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1668
+   },
+   "latency_s": 3.565,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_peer_ads",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "We need to plan. Let's parse request.\n\nQuestion: \"Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"\n\nHmm mentions Ford Pro UK - peer? and delivery_2211 as reference extract. Need get_delivery(delivery_2211). Peer ads ad_77, ad_78. Need get_peer_ads. Also need creative for ad_75 and ad_76 (tie? not tied). Request asks \"next creative test\" propose? \"Can we use Ford Pro UK to set an engagement target for the next creative test?\" Probably a peer benchmark. \"Suggest one idea from the peer creative and cite the detail that inspired it.\" So creative recommendation maybe from peer ad.\n\n\"Which client spend still makes sense for attended eligible Kangoo E-Tech test drives?\" allocate within budget 155. Scopes: scope_1261 eligible; scope_1262 not eligible. Budget 155. Baseline funds ad_75 at $155. Both ad_75 ($5.01) and ad_76 ($6.83) fundable, scope cap 155 shared. Need choose ad_75. But request says \"Use delivery_2211 as the reference extract for this review.\" Need inspect delivery_2211, possibly a delivery with engagement metrics. Could be a peer? Let's call tools.\n\nAlso \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\" This is qualifying outcome definition, maybe dedup. Fine.\n\nNeed see delivery_2211. Also get creative ad_75, ad_76, peer ads. get_limits maybe limit_records_by_cutoff 0 but request no terms. Could call get_limits anyway? It says limit_records none. Maybe skip but rules say read when request mentions terms - it doesn't. Use reference extract for funnel maybe delivery_2211. Let's call get_delivery, get_peer_ads, get_creative for ad_75 and ad_76, maybe ad_79? Request asks next creative tes"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 9012,
+    "prompt_tokens": 11129,
+    "total_tokens": 20141,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 8372,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 4345
+   },
+   "latency_s": 39.349,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "We need interpret \"Can we use Ford Pro UK to set an engagement target for the next creative test?\" There is delivery_2211, ad_78 Ford Pro UK E-Transit. Scope 1260 same audience/language, but outcome is qualified_e_transit_enquiry, not comparable? Goal differs (E-Transit enquiry vs Kangoo test drive), so can't benchmark outcome, but engagement target maybe engagement rate: 316 interactions / 9000 impressions = 3.51%; clicks 270 = 3.0%. They ask \"Can we use Ford Pro UK to set an engagement target for the next creative test?\" We can use as engagement benchmark but not performance benchmark since outcome differs. Delivery_2211: interactions 316 on 9000 impressions = 3.51%. The peer ad_78 image had 2 people loading van, \"CLOCK IN, FULLY CHARGED\", offer mention £5,000 grant in copy, CTA \"Learn More\". Which is the peer idea to suggest? The request says \"Suggest one idea from the peer creative and cite the detail that inspired it.\" Need creative recommendation. Base edit on ad we keep funding (ad_75). Test a change to current winner. Peer idea: show the van in use with two people loading boxes at rear doors (from ad_78 image) instead of studio shot. Or 72-hour test drive from ad_77. Which is better? \"Can we use Ford Pro UK to set an engagement target for the next creative test?\" Ford Pro UK is ad_77 and ad_78. delivery_2211 reference is ad_78. So likely use ad_78. Peer creative detail: \"two people standing at the back of the van, handing a box to each other\" — workday loading scene. Suggest shift ad_75's static studio shot to a rear-doors-open loading scene with two workers. That aligns with audience owner-operators/small fleets and test drive. Element maybe \"image scene\". Reference: \"The E-Transit Creative shows two people at the open rear doors handing over a box.\" Source ad_78.\n\nNeed proposed test: next creative test comparing current winner ad_75 vs new creative with workday loading scene? But recommendation changes creative element of ad_75? We need test arms names. Pr"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2211"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2211",
+     "scope_id": "scope_1260",
+     "delivery_date": "2026-04-15",
+     "impressions": 9000,
+     "clicks": 270,
+     "interactions": 316,
+     "video_starts": null,
+     "spend_usd": 85.0,
+     "ad_id": "ad_78"
+    },
+    "ad_source": "peer",
+    "scope": {
+     "scope_id": "scope_1260",
+     "case_id": null,
+     "eligible": null,
+     "country": "GB",
+     "region": "Greater London",
+     "audience": "Owner-operators looking up a participating Renault dealer",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4646",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 270,
+      "reported_on": "2026-04-16",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15."
+     },
+     {
+      "report_id": "outcome-report_4647",
+      "event": "qualified_e_transit_enquiry",
+      "stage": "outcome",
+      "count": 8,
+      "reported_on": "2026-04-18",
+      "settles_on": null,
+      "measurement_definition": "Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry."
+     }
+    ],
+    "secondary_metrics": [],
+    "segments": []
+   }
+  },
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_77",
+      "brand": "Ford Pro UK",
+      "ad_copy": "Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.",
+      "cta": "Book Now",
+      "media": [
+       {
+        "path": "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+        "kind": "image",
+        "summary": "A vertical Ford ad showing an orange Ranger plug-in hybrid pickup parked on a wet road in a mountainous landscape, with large blue text inviting a 72-hour test drive below.",
+        "on_screen_text": [
+         "2026",
+         "Pickup of the Year",
+         "4x4 Magazine",
+         "WHAT CAR?",
+         "VAN OF THE YEAR",
+         "2026",
+         "Ford Ranger",
+         "DO MORE. BOOK",
+         "A 72HR TEST DRIVE.",
+         "FORD RANGER®",
+         "PLUG-IN HYBRID",
+         "Colour coded door handles not UK specification.",
+         "READY SET Ford"
+        ],
+        "products": [
+         {
+          "name": "orange Ford Ranger pickup truck",
+          "count": 1
+         }
+        ],
+        "people": "none",
+        "setting": "A wet, reflective road or paved area in front of green mountains under a cloudy sky",
+        "brand_elements": [
+         "Ford (logo and wordmark)",
+         "Ford Ranger nameplate",
+         "What Car? award badge",
+         "4x4 Magazine award badge",
+         "Ford blue used in the headline text"
+        ],
+        "call_to_action": "DO MORE. BOOK A 72HR TEST DRIVE.",
+        "offer_or_price": null,
+        "composition": "The truck sits in the upper-middle of the frame on the wet road with mountains behind. Large blue headline text fills the middle band, and the Ford Ranger plug-in hybrid descriptor and Ford logo sit at the bottom on a black background.",
+        "notable_details": [
+         "the truck is orange with black wheels and black trim",
+         "the wet ground shows a reflection of the truck",
+         "two award badges appear on the left side of the image",
+         "small disclaimer text sits under 'PLUG-IN HYBRID'",
+         "'READY SET Ford' lockup appears at the bottom right"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_730",
+         "scope_id": "scope_267",
+         "delivery_date": "2026-04-16",
+         "impressions": 47616,
+         "clicks": 1010,
+         "interactions": 1460,
+         "video_starts": null,
+         "spend_usd": 516.1,
+         "ad_id": "ad_77"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_267",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "Greater London",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1062",
+          "event": "attended_ranger_test_drive",
+          "stage": "outcome",
+          "count": 50,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "An eligible buyer attended a booked Ranger test drive."
+         },
+         {
+          "report_id": "outcome-report_1061",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 360,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_592",
+          "metric": "test_drive_no_show_rate",
+          "numerator": 40,
+          "denominator": 210,
+          "window_days": 3,
+          "reported_on": "2026-04-20",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_731",
+         "scope_id": "scope_268",
+         "delivery_date": "2026-04-15",
+         "impressions": 34794,
+         "clicks": 830,
+         "interactions": 1145,
+         "video_starts": null,
+         "spend_usd": 441.55,
+         "ad_id": "ad_77"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_268",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "West Midlands",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1064",
+          "event": "attended_ranger_test_drive",
+          "stage": "outcome",
+          "count": 30,
+          "reported_on": "2026-04-18",
+          "settles_on": null,
+          "measurement_definition": "An eligible buyer attended a booked Ranger test drive."
+         },
+         {
+          "report_id": "outcome-report_1063",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 210,
+          "reported_on": "2026-04-18",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_593",
+          "metric": "test_drive_no_show_rate",
+          "numerator": 0,
+          "denominator": 105,
+          "window_days": 3,
+          "reported_on": "2026-04-19",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_78",
+      "brand": "Ford Pro UK",
+      "ad_copy": "The E-Transit Custom is the ultimate electrified workhorse. Eligible for the £5,000 Gov Plug-in Van Grant. Find out more today",
+      "cta": "Learn More",
+      "media": [
+       {
+        "path": "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+        "kind": "image",
+        "summary": "The image shows a white Ford van with its rear doors open at dusk, with two people loading or unloading boxes. Below the photo is a black text panel with a large blue headline and Ford branding.",
+        "on_screen_text": [
+         "CLOCK IN, FULLY CHARGED",
+         "Discover more today",
+         "ALL-ELECTRIC FORD E-TRANSIT® CUSTOM™",
+         "READY SET Ford"
+        ],
+        "products": [
+         {
+          "name": "white all-electric Ford E-Transit Custom van",
+          "count": 1
+         },
+         {
+          "name": "boxes in the van cargo area",
+          "count": "unclear"
+         }
+        ],
+        "people": "2 people standing at the back of the van, handing a box to each other",
+        "setting": "a city street at dusk, beside a building, with the van parked at the curb",
+        "brand_elements": [
+         "Ford oval logo in 'READY SET Ford'",
+         "Ford wordmark in 'READY SET Ford'",
+         "Ford logo on the van rear"
+        ],
+        "call_to_action": "Discover more today",
+        "offer_or_price": null,
+        "composition": "photo in the top about two-thirds of the image with text on a black panel below; the van's open rear doors and the two people are centered; the headline is large blue text at the top of the dark panel, with smaller white text below",
+        "notable_details": [
+         "rear doors of the van are open",
+         "two people handling a box",
+         "red tail light is on",
+         "headline is in large blue uppercase letters"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_732",
+         "scope_id": "scope_269",
+         "delivery_date": "2026-04-13",
+         "impressions": 8709,
+         "clicks": 102,
+         "interactions": 154,
+         "video_starts": null,
+         "spend_usd": 77.0,
+         "ad_id": "ad_78"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_269",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "Greater London",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1065",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 59,
+          "reported_on": "2026-04-16",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1066",
+          "event": "qualified_e_transit_enquiry",
+          "stage": "outcome",
+          "count": 6,
+          "reported_on": "2026-04-16",
+          "settles_on": null,
+          "measurement_definition": "A company submitted an eligible E-Transit quote enquiry."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_594",
+          "metric": "invalid_enquiry_rate",
+          "numerator": 4,
+          "denominator": 21,
+          "window_days": 3,
+          "reported_on": "2026-04-17",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_733",
+         "scope_id": "scope_270",
+         "delivery_date": "2026-04-16",
+         "impressions": 38112,
+         "clicks": 1024,
+         "interactions": 1472,
+         "video_starts": null,
+         "spend_usd": 566.08,
+         "ad_id": "ad_78"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_270",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "West Midlands",
+         "audience": "eligible owner-operators and small fleets",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1067",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 376,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1068",
+          "event": "qualified_e_transit_enquiry",
+          "stage": "outcome",
+          "count": 144,
+          "reported_on": "2026-04-19",
+          "settles_on": null,
+          "measurement_definition": "A company submitted an eligible E-Transit quote enquiry."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_595",
+          "metric": "invalid_enquiry_rate",
+          "numerator": 32,
+          "denominator": 168,
+          "window_days": 3,
+          "reported_on": "2026-04-20",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2211",
+         "scope_id": "scope_1260",
+         "delivery_date": "2026-04-15",
+         "impressions": 9000,
+         "clicks": 270,
+         "interactions": 316,
+         "video_starts": null,
+         "spend_usd": 85.0,
+         "ad_id": "ad_78"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1260",
+         "case_id": null,
+         "eligible": null,
+         "country": "GB",
+         "region": "Greater London",
+         "audience": "Owner-operators looking up a participating Renault dealer",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-GB",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4646",
+          "event": "outbound_click",
+          "stage": "funnel",
+          "count": 270,
+          "reported_on": "2026-04-16",
+          "settles_on": null,
+          "measurement_definition": "Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15."
+         },
+         {
+          "report_id": "outcome-report_4647",
+          "event": "qualified_e_transit_enquiry",
+          "stage": "outcome",
+          "count": 8,
+          "reported_on": "2026-04-18",
+          "settles_on": null,
+          "measurement_definition": "Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": {
+    "ad_id": "ad_75",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "kind": "image",
+      "summary": "A studio-style image of a white Renault Kangoo van shown against a plain light grey gradient background, with the model name in text at the top left and a large logo at the bottom right.",
+      "on_screen_text": [
+       "RENAULT",
+       "KANGOO VAN",
+       "KANGOO VAN"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain studio-style gradient background, light grey",
+      "brand_elements": [
+       "RENAULT wordmark",
+       "Renault diamond logo on the grille",
+       "large white Renault diamond logo bottom right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up three-quarter front view of the van centred in the frame; headline text 'RENAULT KANGOO VAN' sits top left; large logo at lower right; plain gradient backdrop behind and below the vehicle.",
+      "notable_details": [
+       "single van shown",
+       "front license plate area reads KANGOO VAN",
+       "black lower bumper and wheel arch trim",
+       "roof antenna visible",
+       "large outlined diamond logo at bottom right"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2208",
+      "scope_id": "scope_1261",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-04-15",
+      "spend_usd": 600.88,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": {
+    "ad_id": "ad_76",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+    "cta": "Book Now",
+    "media": [
+     {
+      "path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+      "kind": "image",
+      "summary": "A white Renault Kangoo E-Tech Electric van is parked on a paved surface in front of a blue building and a green wall, with the Renault diamond logo shown below the vehicle against a dark foreground.",
+      "on_screen_text": [
+       "RENAULT KANGOO",
+       "E-TECH ELECTRIC"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo E-Tech Electric van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "outdoors on a paved driveway or lot beside a blue-clad building and a green wall, clear sky above",
+      "brand_elements": [
+       "RENAULT wordmark in the headline",
+       "Renault diamond logo in white",
+       "Renault nameplate on the van's front"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "The van is shown from a front three-quarter angle in the middle of the frame. Headline text sits upper-left over the sky. A large white Renault diamond logo sits lower-right over a dark foreground. Buildings are behind the van.",
+      "notable_details": [
+       "one van shown",
+       "large white Renault diamond logo on dark background",
+       "blue building with a striped awning on the right",
+       "plain green wall on the left",
+       "low camera angle looking slightly up at the van"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2209",
+      "scope_id": "scope_1261",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-04-15",
+      "spend_usd": 600.88,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2210",
+      "scope_id": "scope_1262",
+      "region": "West Midlands",
+      "eligible": false,
+      "delivery_date": "2026-03-18",
+      "spend_usd": 707.68,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_1261",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Studio van",
+       "Workday loading scene"
+      ],
+      "varied": [
+       "image scene"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "ad copy",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the workday loading scene lowers cost per attended eligible test drive and dealer no-show rate stays at or below 18% after both arms settle, while interaction rate reaches the 3.51% Ford Pro UK target."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "image scene",
+      "proposed_change": "Replace the studio van shot in ad_75 with a city-kerb scene of two workers loading boxes at the open rear doors.",
+      "reference": "The peer creative shows two people standing at the back of the van, handing a box to each other.",
+      "reason": "The Ford Pro UK ad with this loading detail drew 316 interactions on 9,000 impressions, a 3.51% engagement benchmark.",
+      "source_id": "ad_78"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2211",
+      "detail": "Ford Pro UK delivery_2211 drew 316 interactions and 270 clicks on 9,000 impressions for $85, a 3.51% interaction rate."
+     },
+     {
+      "source_id": "ad_78",
+      "detail": "The Ford Pro UK E-Transit image shows two people at the open rear doors handing over a box."
+     },
+     {
+      "source_id": "ad_75",
+      "detail": "ad_75 delivered 120 outcomes from $600.88 spend at $5.01 per outcome."
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "ad_76 delivered 88 outcomes at $6.83 per outcome, higher than ad_75's $5.01."
+     },
+     {
+      "source_id": "scope_1262",
+      "detail": "scope_1262 in West Midlands is ineligible, so no West Midlands allocation."
+     }
+    ],
+    "rationale": "Fund ad_75 at the $155 cap: $5.01 per attended test drive and 14.29% dealer no-shows, under 18%. Ad_76 is $6.83 and West Midlands ineligible. A cheaper confirmed London outcome would change the plan; Ford Pro UK's 3.51% interaction rate is the creative target."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_371",
+  "delivery_2208",
+  "delivery_2209",
+  "delivery_2210",
+  "delivery_2211",
+  "delivery_730",
+  "delivery_731",
+  "delivery_732",
+  "delivery_733",
+  "outcome-report_1061",
+  "outcome-report_1062",
+  "outcome-report_1063",
+  "outcome-report_1064",
+  "outcome-report_1065",
+  "outcome-report_1066",
+  "outcome-report_1067",
+  "outcome-report_1068",
+  "outcome-report_4640",
+  "outcome-report_4642",
+  "outcome-report_4646",
+  "outcome-report_4647",
+  "scope_1260",
+  "scope_1261",
+  "scope_1262",
+  "scope_267",
+  "scope_268",
+  "scope_269",
+  "scope_270",
+  "secondary-report_2239",
+  "secondary-report_2240",
+  "secondary-report_592",
+  "secondary-report_593",
+  "secondary-report_594",
+  "secondary-report_595"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 14.29,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 14.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image scene",
+    "proposed_change": "Replace the studio van shot in ad_75 with a city-kerb scene of two workers loading boxes at the open rear doors.",
+    "reference": "The peer creative shows two people standing at the back of the van, handing a box to each other.",
+    "reason": "The Ford Pro UK ad with this loading detail drew 316 interactions on 9,000 impressions, a 3.51% engagement benchmark.",
+    "source_id": "ad_78"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Studio van",
+     "Workday loading scene"
+    ],
+    "varied": [
+     "image scene"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "ad copy",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the workday loading scene lowers cost per attended eligible test drive and dealer no-show rate stays at or below 18% after both arms settle, while interaction rate reaches the 3.51% Ford Pro UK target."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2211",
+    "detail": "Ford Pro UK delivery_2211 drew 316 interactions and 270 clicks on 9,000 impressions for $85, a 3.51% interaction rate."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "The Ford Pro UK E-Transit image shows two people at the open rear doors handing over a box."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "ad_75 delivered 120 outcomes from $600.88 spend at $5.01 per outcome."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "ad_76 delivered 88 outcomes at $6.83 per outcome, higher than ad_75's $5.01."
+   },
+   {
+    "source_id": "scope_1262",
+    "detail": "scope_1262 in West Midlands is ineligible, so no West Midlands allocation."
+   },
+   {
+    "source_id": "case_371",
+    "detail": "$155 budget with evidence cut off on Apr 26; objective cost_per_outcome; dealer_no_show_rate must be <= 18%."
+   },
+   {
+    "source_id": "scope_1261",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_2208",
+    "detail": "ad_75 delivery in Greater London on Apr 15: $600.88 spend, 55760 impressions."
+   },
+   {
+    "source_id": "outcome-report_4640",
+    "detail": "ad_75 in Greater London: 120 attended_eligible_kangoo_e_tech_test_drive from $600.88 spend (reported Apr 21)."
+   },
+   {
+    "source_id": "secondary-report_2239",
+    "detail": "ad_75 in Greater London: dealer_no_show_rate 25 of 175 (14.29%), within the 18% limit."
+   },
+   {
+    "source_id": "outcome-report_4642",
+    "detail": "ad_76 in Greater London: 88 attended_eligible_kangoo_e_tech_test_drive from $600.88 spend (reported Apr 21)."
+   },
+   {
+    "source_id": "secondary-report_2240",
+    "detail": "ad_76 in Greater London: dealer_no_show_rate 27 of 192 (14.06%), within the 18% limit."
+   }
+  ],
+  "rationale": "Fund ad_75 at the $155 cap: $5.01 per attended test drive and 14.29% dealer no-shows, under 18%. Ad_76 is $6.83 and West Midlands ineligible. A cheaper confirmed London outcome would change the plan; Ford Pro UK's 3.51% interaction rate is the creative target.",
+  "source": "agent"
+ }
+}

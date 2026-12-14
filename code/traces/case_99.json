@@ -1,0 +1,315 @@
+{
+ "case_id": "case_99",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_99",
+  "delivery_2001",
+  "delivery_2002",
+  "delivery_2004",
+  "outcome-report_4204",
+  "outcome-report_4206",
+  "scope_1110",
+  "scope_1111",
+  "scope_1112",
+  "secondary-report_2065",
+  "secondary-report_2066"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 429,
+    "prompt_tokens": 6026,
+    "total_tokens": 6455,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 370,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1674
+   },
+   "latency_s": 2.037,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The client asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review.\"\n\nSo I need to look at delivery_2004. Also note budget_usd in request is 145.0 (not 720 from brief). The budget is 145. Objective cost_per_outcome, lower is better. Secondary: stock_related_cancellation_rate <= 8%.\n\nCandidates: ad_67 in scope_1111, cost per outcome 5.58, secondary 4.44% confirmed, fundable. ad_68 in scope_1111, 7.18, 6.38% confirmed. Scope 1111 cap $145. Budget $145.\n\nBaseline funds ad_67 at $145.\n\nThe request asks about delivery_2004 as reference extract — a past campaign report that \"looks stronger.\" I need to check it to see if it's a usable benchmark. Let me get_delivery(2004). Also get_limits (0 records but let me check), get_peer_ads? Peer ads id list empty. Let me call get_delivery.\n\nLet me fetch delivery_2004 and get_limits. Also maybe get_creative for ad_67 (the funded ad) since request asks \"where should we spend\" - not necessarily a creative edit. The request asks about benchmark and where to spend. No explicit creative edit request. Actually \"Does it give us a usable benchmark for this client\" — analysis of past report. Let me look at delivery_2004.\n\nLet me call get_delivery(\"delivery_2004\") and get_limits()."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1554,
+    "prompt_tokens": 6870,
+    "total_tokens": 8424,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1285,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 470
+   },
+   "latency_s": 6.421,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The delivery_2004 is in scope_1110 which is eligible=0 (not eligible). It's ad_67, but the events are only funnel events (landing_engaged_session, landing_page_session), no qualifying outcome fulfilled_featured_multipack_order. So this past report does NOT show fulfilled orders — it lacks the qualifying outcome. It's from a non-eligible scope, and no fulfilled order data. So it's not a usable benchmark.\n\nWait, but the question says \"A past campaign report looks stronger.\" Let me think. delivery_2004 spend $1328.46, clicks 2338, funnel events. But no qualifying outcome (fulfilled order). So its \"strong\" appearance is from clicks/sessions, not fulfilled orders. It cannot be a usable benchmark because it doesn't measure the qualifying outcome and is in an ineligible scope.\n\nHmm, but maybe I should get more detail. The events shown only have funnel stage events. There's no qualifying outcome. So the benchmark is not usable — it measures landing page sessions/clicks, not fulfilled featured multipack orders, and it's from a non-eligible scope (scope_1110).\n\nActually let me re-read: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review.\"\n\nSo we report that this past report is not usable as a benchmark: it's from an ineligible scope and reports only funnel events (sessions), not fulfilled orders. So we fall back to the confirmed candidate data.\n\nNow funding: ad_67 in scope_1111 at $5.58/outcome vs ad_68 at $7.18. Budget $145, scope cap $145. Baseline funds ad_67 at $145. That matches objective (lowest cost per outcome). So keep baseline.\n\nWait — but delivery_2004's spend was $1328.46 for ad_67 in scope_1110. And candidate ad_67 in scope_1111 has spend 1406.72 and 252 outcomes. Interesting—these seem to be separate deliveries. delivery_2001 is the candidate delivery. delivery_2004 is a different delivery (Nov 18) "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2004"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2004",
+     "scope_id": "scope_1110",
+     "delivery_date": "2026-11-18",
+     "impressions": 112336,
+     "clicks": 2338,
+     "interactions": 4620,
+     "video_starts": 32228,
+     "spend_usd": 1328.46,
+     "ad_id": "ad_67"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1110",
+     "case_id": "case_99",
+     "eligible": 0,
+     "country": "GB",
+     "region": "Greater London",
+     "audience": "Hosts checking multipack stock at participating retailers",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4210",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 322,
+      "reported_on": "2026-11-19",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-11-12 through 2026-11-18."
+     },
+     {
+      "report_id": "outcome-report_4211",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 9492,
+      "reported_on": "2026-11-19",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-20",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1111",
+      "allocation_usd": 145.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2004",
+      "detail": "Past report from ad_67 in ineligible scope_1110 records only 9,492 landing sessions and 322 engaged sessions, with no fulfilled multipack orders."
+     },
+     {
+      "source_id": "scope_1110",
+      "detail": "scope_1110 is not eligible, so delivery_2004 cannot serve as a benchmark for this booking."
+     }
+    ],
+    "rationale": "The past report is not a usable benchmark: delivery_2004 sits in ineligible scope_1110 and reports only landing sessions, no fulfilled multipack orders. Fund ad_67 in Greater London at $145: $5.58 per fulfilled order and 4.44% stock cancellations, inside the 8% limit; ad_68 costs $7.18."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_99",
+  "delivery_2001",
+  "delivery_2002",
+  "delivery_2004",
+  "outcome-report_4204",
+  "outcome-report_4206",
+  "outcome-report_4210",
+  "outcome-report_4211",
+  "scope_1110",
+  "scope_1111",
+  "scope_1112",
+  "secondary-report_2065",
+  "secondary-report_2066"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 4.44,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2004",
+    "detail": "Past report from ad_67 in ineligible scope_1110 records only 9,492 landing sessions and 322 engaged sessions, with no fulfilled multipack orders."
+   },
+   {
+    "source_id": "scope_1110",
+    "detail": "scope_1110 is not eligible, so delivery_2004 cannot serve as a benchmark for this booking."
+   },
+   {
+    "source_id": "case_99",
+    "detail": "$145 budget with evidence cut off on Dec 20; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1111",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_2001",
+    "detail": "ad_67 delivery in Greater London on Dec 9: $1,406.72 spend, 108052 impressions."
+   },
+   {
+    "source_id": "outcome-report_4204",
+    "detail": "ad_67 in Greater London: 252 fulfilled_featured_multipack_order from $1,406.72 spend (reported Dec 14)."
+   },
+   {
+    "source_id": "secondary-report_2065",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 28 of 630 (4.44%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4206",
+    "detail": "ad_68 in Greater London: 196 fulfilled_featured_multipack_order from $1,406.72 spend (reported Dec 14)."
+   },
+   {
+    "source_id": "secondary-report_2066",
+    "detail": "ad_68 in Greater London: stock_related_cancellation_rate 42 of 658 (6.38%), within the 8% limit."
+   }
+  ],
+  "rationale": "The past report is not a usable benchmark: delivery_2004 sits in ineligible scope_1110 and reports only landing sessions, no fulfilled multipack orders. Fund ad_67 in Greater London at $145: $5.58 per fulfilled order and 4.44% stock cancellations, inside the 8% limit; ad_68 costs $7.18.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,541 @@
+{
+ "case_id": "case_552",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_424",
+  "ad-limit_425",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_552",
+  "delivery_1858",
+  "delivery_1859",
+  "delivery_1860",
+  "outcome-report_3905",
+  "outcome-report_3907",
+  "outcome-report_3909",
+  "scope_1013",
+  "scope_1014",
+  "secondary-report_1927",
+  "secondary-report_1928",
+  "secondary-report_1929"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 2979,
+    "prompt_tokens": 6457,
+    "total_tokens": 9436,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2892,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2105
+   },
+   "latency_s": 12.595,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The request asks: \"The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it.\"\n\nObjective: cost_per_outcome (lower is better). Budget $140. Secondary: install_eligibility_rejection_rate <= 5%.\n\nScopes: scope_1013 cap $70 (area A), scope_1014 cap $35 (area B).\n\nCandidates:\n- ad_63 / scope_1013: $5.33 per outcome, secondary 2.56%, pair_cap $70, fundable. Cap sources scope_1013 + ad-limit_424 ($70).\n- ad_64 / scope_1013: $8.88 per outcome, secondary 2.61%, pair_cap $70, fundable.\n- ad_64 / scope_1014: $14.15 per outcome, secondary 1.89%, pair_cap $35, fundable.\n\nBaseline plan funds ad_63 in scope_1013 $70 and ad_64 in scope_1014 $35, leaving $35 unallocated.\n\nThe account note says \"Use the available room in each approved market where the delivery-level results support it.\" So we should use full caps in each market. In area A (scope_1013), the best is ad_63 at $5.33. But there's $70 scope cap shared by all ads in that scope. Baseline funds ad_63 $70 = full scope cap. In area B, ad_64 $35 = full cap.\n\nBudget is $140, baseline uses $105, leaves $35. But wait—scope_1013 cap is $70, and it's fully used by ad_63. Can we also fund ad_64 in scope_1013? The scope cap is shared by all ads in that scope, so scope_1013 cap $70 total. ad_63 already uses $70. So no room for ad_64 in scope_1013.\n\nHmm, but the account note says \"use the available room in each approved market.\" Area A max spend $70, area B $35. Total $105. Budget $140. So $35 unallocated because there's no more room. That matches baseline.\n\nWait—but could we fund ad_64 in scope_1013 instead of / in addition? No, scope cap is $70 total shared.\n\nBut actually, is there a reason to fund ad_64 in scope_1013 at all? It's worse ($8.88 > $5.33). No.\n\nSo baseline seems correct. But the question says \"The latest perfor"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1707,
+    "prompt_tokens": 11341,
+    "total_tokens": 13048,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1370,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9344,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9344,
+    "prompt_cache_miss_tokens": 1997
+   },
+   "latency_s": 6.77,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms, no creative conditions. ad_63 has best cost per outcome. Limits just placement approval.\n\nSo plan = baseline. Allocations: ad_63/scope_1013 $70, ad_64/scope_1014 $35. Unallocated $35.\n\nThe account note asks to use available room in each approved market where delivery results support it. Area A $70, area B $35. Both supported. Total $105 = baseline.\n\nNow, should I consider ad_64 in scope_1013? Scope cap $70 used fully by ad_63. No room.\n\nComparisons: none completed, none requested. = [].\n\nCreative recommendations: not requested. = [].\n\nEvidence refs: cite limits? Code auto-adds funded pairs' live limits. I can add the two limit records details. Actually code automatically adds funded pairs' scopes, deliveries and live limits. I'll add limit records I used. Let me add ad-limit_424 and ad-limit_425 details perhaps. And maybe ad_63/ad_64 creative? I didn't rely on creative for funding (numbers decided). But I did look at creative. The rationale about which creative: ad_63. I could cite the ads? Not necessary. Keep evidence refs minimal but include limits I used.\n\nActually I should be careful: ad_64 in scope_1013 is fundable but not funded because scope cap exhausted. That's the reasoning for unallocated.\n\nLet me write rationale 30-45 words: \"Fund ad_63 in area A at its $70 cap: $5.33 per first app open, 2.56% rejection, the cheapest version. Fund ad_64 in area B at $35: $14.15 per outcome, 1.89% within limit. The other $35 of budget has no room—area A's $70 cap is used and area B caps at $35.\"\n\nThat's about 50 words maybe. Need 30-45. Let me tighten.\n\n\"Fund ad_63 in area A at its $70 cap: $5.33 per first app open and 2.56% rejection, the cheapest version. Fund ad_64 in area B at $35: $14.15 per outcome and 1.89%, within limit. The remaining $35 has no room: scope_1013 is capped at $70 and scope_1014 at $35.\"\n\nCount words: Fund(1) ad_63(2) in(3) area(4) A(5) at(6) its(7) $70(8) cap:(9) $5.33(10) per(11) first(12) app(13) open(14) and(15) 2.56%(16) "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-16",
+    "limits": [
+     {
+      "limit_id": "ad-limit_424",
+      "scope_id": "scope_1013",
+      "ad_id": "ad_63",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-15",
+      "reported_on": "2026-09-15",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_425",
+      "scope_id": "scope_1013",
+      "ad_id": "ad_64",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-15",
+      "reported_on": "2026-09-15",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result": {
+    "ad_id": "ad_63",
+    "brand": "DraftKings",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_14",
+    "ad_copy": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+      "kind": "image",
+      "summary": "A dark, textured promotional graphic with an orange banner reading 'INTRODUCING' above a large 'BATTLE ROYALE' title with a crown icon. Small responsible-gambling text and DraftKings branding sit at the bottom.",
+      "on_screen_text": [
+       "INTRODUCING",
+       "BATTLE",
+       "ROYALE",
+       "GAMBLING PROBLEM? CALL 1-800-GAMBLER",
+       "or 877-8-HOPENY/text HOPENY (467369)",
+       "(NY). Help is available for problem gambling.",
+       "Call (888) 789-7777 or visit ccpg.org (CT).",
+       "18+ in most eligible states, but age varies by jurisdiction.",
+       "Check state availability at draftkings.com/sportsbook.",
+       "DRAFT",
+       "KINGS",
+       "Official Daily Fantasy Partner of the NFL"
+      ],
+      "products": [
+       {
+        "name": "promotional graphic for a 'Battle Royale' promotion",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "not a physical scene; a dark textured background resembling scales",
+      "brand_elements": [
+       "DraftKings logo with 'DRAFT KINGS' text",
+       "NFL shield logo",
+       "orange crown icon",
+       "orange and white colour scheme"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout: orange 'INTRODUCING' band at the top, large 'BATTLE ROYALE' wordmark with crown in the centre, small legal text and partner logos at the bottom, all over a dark scale-textured background.",
+      "notable_details": [
+       "'BATTLE ROYALE' in bold white italic capitals",
+       "orange crown above the wordmark",
+       "orange corner brackets around the title",
+       "two small logos at bottom right (DraftKings and NFL)",
+       "multi-line responsible-gambling fine print at the bottom",
+       "background texture resembles dark overlapping scales"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1858",
+      "scope_id": "scope_1013",
+      "region": "designated area A",
+      "eligible": true,
+      "delivery_date": "2026-05-27",
+      "spend_usd": 1118.74,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result": {
+    "ad_id": "ad_64",
+    "brand": "DraftKings",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_14",
+    "ad_copy": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/draftkings/football-season-app-1321092556798997.jpg",
+      "kind": "image",
+      "summary": "A vertical ad for DraftKings Fantasy Sports, centered on a large '$50,000' headline over a dark football-field background. To the right, a small screenshot shows a winning lineup with player names and fantasy points.",
+      "on_screen_text": [
+       "DRAFT KINGS",
+       "OFFICIAL DAILY FANTASY PARTNER OF THE NFL",
+       "THIS PLAYER WON",
+       "$50,000",
+       "WITH ONE $3 LINEUP",
+       "Could your lineup be next?",
+       "Play for BIG weekly prizes.",
+       "Winning lineup for NFL Play Action contest",
+       "WINNING LINEUP!",
+       "NFL $100K Play-Action Contest",
+       "RANK",
+       "ENTRY",
+       "WINNING",
+       "1",
+       "$3",
+       "$50,000",
+       "PLAYER",
+       "FPTS",
+       "1",
+       "L. Jackson",
+       "29.74",
+       "2",
+       "A. Brown",
+       "22.70",
+       "3",
+       "D. Swift",
+       "17.30",
+       "4",
+       "N. Chubb",
+       "35.30",
+       "5",
+       "D. Adams",
+       "16.52",
+       "6",
+       "D. Montgomery",
+       "16.40",
+       "7",
+       "K. Murray",
+       "22.50",
+       "8",
+       "M. Andrews",
+       "23.30",
+       "FANTASY POINTS 243.64",
+       "GAMBLING PROBLEM? CALL 1-800-GAMBLER or",
+       "877-8-HOPENY/HOPENY (467369) NY. Help is available for",
+       "problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).",
+       "18+ in most eligible states, but age varies by jurisdiction. Eligibility restrictions apply. Void where prohibited.",
+       "*Precise won in an NFL Classic contest on 10/11/20. The average net winnings for NFL Classic contests in 2020 was $5.27. Average reflects all entries that won a prize in any tier (total winnings of $3.07M). Entry fee $3.",
+       "Winnings data includes all entries that won a prize in any tier (total winnings of $3.07M). Entry fee $3.",
+       "Results are not indicative of future performance. See draftkings.com/sportsbook for details on",
+       "average results."
+      ],
+      "products": [
+       {
+        "name": "DraftKings Fantasy Sports app lineup screen",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "A dark, stylized American football field with yard lines and numbers, with a floating app screenshot on the right",
+      "brand_elements": [
+       "DraftKings logo (crown icon with green and orange lettering)",
+       "NFL shield logo",
+       "NFL",
+       "DraftKings",
+       "dark green/black background",
+       "orange and white text"
+      ],
+      "call_to_action": "Play for BIG weekly prizes.",
+      "offer_or_price": "$50,000 prize shown with a '$3 lineup' entry",
+      "composition": "Vertical layout: headline text in the upper-left over a darkened field; a tilted phone-style app screenshot sits at the upper-right with a 'WINNING LINEUP!' badge; fine print occupies the bottom third.",
+      "notable_details": [
+       "Large white '$50,000' figure dominates the upper left",
+       "Headline reads 'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP'",
+       "App screenshot lists eight players with fantasy points",
+       "Fantasy points total shown as 243.64",
+       "App screenshot header says 'NFL $100K Play-Action Contest'",
+       "First ranked entry shows a $3 entry and $50,000 winnings",
+       "Detailed legal and responsible-gambling fine print at the bottom"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1859",
+      "scope_id": "scope_1013",
+      "region": "designated area A",
+      "eligible": true,
+      "delivery_date": "2026-05-27",
+      "spend_usd": 1118.74,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1860",
+      "scope_id": "scope_1014",
+      "region": "designated area B",
+      "eligible": true,
+      "delivery_date": "2026-05-27",
+      "spend_usd": 1188.6,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1013",
+      "allocation_usd": 70.0
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1014",
+      "allocation_usd": 35.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_424",
+      "detail": "Live placement approval caps ad_63 in scope_1013 at $70."
+     },
+     {
+      "source_id": "ad-limit_425",
+      "detail": "Live placement approval caps ad_64 in scope_1013 at $70, but the shared $70 scope cap goes to the cheaper ad_63."
+     }
+    ],
+    "rationale": "Fund ad_63 in area A at its $70 cap: $5.33 per first app open, 2.56% rejection, the cheapest version. Fund ad_64 in area B at $35: $14.15 per outcome, 1.89% within limit. The other $35 has no room—scope_1013 caps at $70 and scope_1014 at $35."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_424",
+  "ad-limit_425",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_552",
+  "delivery_1858",
+  "delivery_1859",
+  "delivery_1860",
+  "outcome-report_3905",
+  "outcome-report_3907",
+  "outcome-report_3909",
+  "scope_1013",
+  "scope_1014",
+  "secondary-report_1927",
+  "secondary-report_1928",
+  "secondary-report_1929"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.61,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "spend_usd": 1188.6,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 14.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 1.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_424",
+    "detail": "Live placement approval caps ad_63 in scope_1013 at $70."
+   },
+   {
+    "source_id": "ad-limit_425",
+    "detail": "Live placement approval caps ad_64 in scope_1013 at $70, but the shared $70 scope cap goes to the cheaper ad_63."
+   },
+   {
+    "source_id": "case_552",
+    "detail": "$140 budget with evidence cut off on Sep 16; objective cost_per_outcome; install_eligibility_rejection_rate must be <= 5%."
+   },
+   {
+    "source_id": "scope_1013",
+    "detail": "Eligible designated area A placement (Facebook, facebook_feed); scope cap $70."
+   },
+   {
+    "source_id": "delivery_1858",
+    "detail": "ad_63 delivery in designated area A on May 27: $1,118.74 spend, 75132 impressions."
+   },
+   {
+    "source_id": "outcome-report_3905",
+    "detail": "ad_63 in designated area A: 210 eligible_attributed_first_app_open from $1,118.74 spend (reported May 30)."
+   },
+   {
+    "source_id": "secondary-report_1927",
+    "detail": "ad_63 in designated area A: install_eligibility_rejection_rate 14 of 546 (2.56%), within the 5% limit."
+   },
+   {
+    "source_id": "scope_1014",
+    "detail": "Eligible designated area B placement (Facebook, facebook_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1860",
+    "detail": "ad_64 delivery in designated area B on May 27: $1,188.60 spend, 104816 impressions."
+   },
+   {
+    "source_id": "outcome-report_3909",
+    "detail": "ad_64 in designated area B: 84 eligible_attributed_first_app_open from $1,188.60 spend (reported May 30)."
+   },
+   {
+    "source_id": "secondary-report_1929",
+    "detail": "ad_64 in designated area B: install_eligibility_rejection_rate 14 of 742 (1.89%), within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_3907",
+    "detail": "ad_64 in designated area A: 126 eligible_attributed_first_app_open from $1,118.74 spend (reported May 30)."
+   },
+   {
+    "source_id": "secondary-report_1928",
+    "detail": "ad_64 in designated area A: install_eligibility_rejection_rate 30 of 1150 (2.61%), within the 5% limit."
+   }
+  ],
+  "rationale": "Fund ad_63 in area A at its $70 cap: $5.33 per first app open, 2.56% rejection, the cheapest version. Fund ad_64 in area B at $35: $14.15 per outcome, 1.89% within limit. The other $35 has no room—scope_1013 caps at $70 and scope_1014 at $35.",
+  "source": "agent"
+ }
+}

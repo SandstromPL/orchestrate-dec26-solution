@@ -1,0 +1,319 @@
+{
+ "case_id": "case_385",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_315",
+  "ad-limit_316",
+  "ad-limit_317",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_385",
+  "delivery_1679",
+  "delivery_1680",
+  "outcome-report_3530",
+  "outcome-report_3532",
+  "scope_890",
+  "scope_891",
+  "secondary-report_1748",
+  "secondary-report_1749"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 294,
+    "prompt_tokens": 6129,
+    "total_tokens": 6423,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 271,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1777
+   },
+   "latency_s": 1.628,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. ad_97 has pair_cap 0 (live_limit max_spend 0), so cannot fund. ad_98 cap $65, fundable. Budget $130. Baseline funds ad_98 with $65. Request asks \"which additional spend can we actually use\" — objective cost_per_outcome lower better.\n\nad_97 cap is $0 — cannot fund despite higher... actually ad_97 is cheaper ($5.70) but cap 0. Its upcoming limit $130 effective 2026-10-20, after cutoff, not in force. So can't fund.\n\nad_98 at $65. So baseline stands. But wait, is there anything else? Budget $130, scope_891 cap $115, pair cap $65. So max ad_98 is $65.\n\nShould I check limits? The upcoming limit for ad_97 is $130 effective Oct 20 — after decision deadline Oct 19. Not in force. So no.\n\nLet me check get_limits to be thorough, and maybe get_creative? Request doesn't ask for creative edit or test. No completed comparisons. So comparisons [] and creative_recommendations [].\n\nActually the question just asks which additional spend we can use. Baseline already answers. Let me verify limits.\n\nLet me call get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 410,
+    "prompt_tokens": 6891,
+    "total_tokens": 7301,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 71,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 491
+   },
+   "latency_s": 1.74,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirms. ad_97 live limit $0, so can't fund. ad_98 capped at $65. Baseline stands.\n\nBudget is $130, but only $65 supportable. Unallocated $65.\n\nNo test/creative requested. Comparisons [], creative_recommendations [].\n\nLet me submit. Evidence refs: limit records."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-15",
+    "limits": [
+     {
+      "limit_id": "ad-limit_314",
+      "scope_id": "scope_890",
+      "ad_id": "ad_97",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-09",
+      "reported_on": "2026-10-09",
+      "reason": "Provisional allocation before review of eligible first-order stock while drop is live.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_315",
+      "scope_id": "scope_890",
+      "ad_id": "ad_97",
+      "max_spend_usd": 0.0,
+      "remaining_capacity": 0,
+      "effective_on": "2026-10-14",
+      "reported_on": "2026-10-14",
+      "reason": "Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_316",
+      "scope_id": "scope_890",
+      "ad_id": "ad_97",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-20",
+      "reported_on": "2026-10-15",
+      "reason": "Next release for eligible first-order stock while drop is live.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_317",
+      "scope_id": "scope_891",
+      "ad_id": "ad_98",
+      "max_spend_usd": 65.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-14",
+      "reported_on": "2026-10-14",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_891",
+      "allocation_usd": 65.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_317",
+      "detail": "Approved local backup capacity caps ad_98 at $65."
+     },
+     {
+      "source_id": "ad-limit_315",
+      "detail": "Live limit for ad_97 is $0 spend with 0 remaining capacity, so it cannot be funded."
+     },
+     {
+      "source_id": "ad-limit_316",
+      "detail": "$130 release for ad_97 is effective 2026-10-20, after the cutoff, so it is not in force today."
+     }
+    ],
+    "rationale": "Fund ad_98 in Texas at $65: $7.98 per fulfilled first app order from 180 outcomes and 6.45% uninstalls, inside the 10% limit. ad_97 is cheaper at $5.70 but its live limit is $0, so $65 of the $130 budget stays unallocated. ad_97's $130 release lands Oct 20, after the cutoff."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_314",
+  "ad-limit_315",
+  "ad-limit_316",
+  "ad-limit_317",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_385",
+  "delivery_1679",
+  "delivery_1680",
+  "outcome-report_3530",
+  "outcome-report_3532",
+  "scope_890",
+  "scope_891",
+  "secondary-report_1748",
+  "secondary-report_1749"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_890"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.7,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.12,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_317",
+    "detail": "Approved local backup capacity caps ad_98 at $65."
+   },
+   {
+    "source_id": "ad-limit_315",
+    "detail": "Live limit for ad_97 is $0 spend with 0 remaining capacity, so it cannot be funded."
+   },
+   {
+    "source_id": "ad-limit_316",
+    "detail": "$130 release for ad_97 is effective 2026-10-20, after the cutoff, so it is not in force today."
+   },
+   {
+    "source_id": "case_385",
+    "detail": "$130 budget with evidence cut off on Oct 15; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_891",
+    "detail": "Eligible Texas placement (Google Ads, google_display); scope cap $115."
+   },
+   {
+    "source_id": "delivery_1680",
+    "detail": "ad_98 delivery in Texas on Jul 22: $1,435.56 spend, 124828 impressions."
+   },
+   {
+    "source_id": "outcome-report_3532",
+    "detail": "ad_98 in Texas: 180 fulfilled_first_app_order_from_new_install from $1,435.56 spend (reported Jul 26)."
+   },
+   {
+    "source_id": "secondary-report_1749",
+    "detail": "ad_98 in Texas: seven_day_uninstall_rate 48 of 744 (6.45%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3530",
+    "detail": "ad_97 in Colorado: 252 fulfilled_first_app_order_from_new_install from $1,435.56 spend (reported Jul 26)."
+   },
+   {
+    "source_id": "secondary-report_1748",
+    "detail": "ad_97 in Colorado: seven_day_uninstall_rate 36 of 588 (6.12%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_98 in Texas at $65: $7.98 per fulfilled first app order from 180 outcomes and 6.45% uninstalls, inside the 10% limit. ad_97 is cheaper at $5.70 but its live limit is $0, so $65 of the $130 budget stays unallocated. ad_97's $130 release lands Oct 20, after the cutoff.",
+  "source": "agent"
+ }
+}

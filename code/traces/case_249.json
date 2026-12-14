@@ -1,0 +1,1170 @@
+{
+ "case_id": "case_249",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_249",
+  "ad-limit_771",
+  "ad-limit_772",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "arm_01",
+  "arm_02",
+  "campaign_03",
+  "case_249",
+  "delivery_1531",
+  "delivery_1532",
+  "outcome-report_5218",
+  "outcome-report_5219",
+  "scope_792",
+  "scope_793",
+  "scope_794",
+  "secondary-report_1600",
+  "secondary-report_1601"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 151,
+    "prompt_tokens": 6602,
+    "total_tokens": 6753,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 29,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2250
+   },
+   "latency_s": 0.837,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me gather the key records: A/B test, creative for both ads, limits, and delivery maybe. Let me call tools in parallel."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 9400,
+    "prompt_tokens": 12977,
+    "total_tokens": 22377,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 8292,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 6321
+   },
+   "latency_s": 39.056,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have what I need. Key finding: the signed handoff limits the slot to 4 seconds and judges the footage that actually played — only ad_192's played cut (3.9 s) fits and shows the order-ahead message; ad_193 played the full 10 s.",
+   "reasoning": "Key facts:\n- Seattle scope_792, only eligible scope. Two ads ad_192 ($21.19, 5.13% uninstall) and ad_193 ($15.62, 6.54%). Both fundable. Objective cost_per_outcome, choose ad_193. Budget $130, scope cap $130, pair cap $130. Baseline funds ad_193 at $130. So allocations = ad_193 $130.\n\n- The completed comparison: ab-test_249. Changed element reports a CTA difference: ad_192 CTA \"Learn More\", ad_193 CTA \"Install Now\". Copy identical. Media same (same file). So the test varied the CTA only? The \"changed element\" says planned comparison changed the presentation, and traffic handoff also reports a CTA difference. Use catalog and playback window to verify. Creatives: same video file path, same copy. Difference: CTA Learn More vs Install Now. Also delivery playback windows differ: arm_01 segments end at 00:03.9 (played portion ~3.9s), arm_02 end 10.005 (full video). But the live limit says max 4-second video slot; played portion must fit the slot and show order-ahead message. So the actual played ad_192 was truncated to first ~3.9 seconds. ad_193 played full 10s — but limit says maximum 4-second slot, apply to footage that actually played. Hmm.\n\nWait: the live limit ad-limit_771/772 max 4-second slot. \"The played portion must fit the slot and show the order-ahead message. Apply the limit to the footage that actually played in this placement.\" So the constraint: the ad that runs next must have its played portion fit 4 seconds and show order-ahead message.\n\nArm_01 (ad_192) delivery segments only go to 3.9s: segments 0–1.247, 1.247–2.768, 2.768–3.9. So played portion was 3.9s, fits 4-second slot. But does it show the order-ahead message? The \"Order ahead in the app\" text appears at 3.03s, within 2.768–3.9 window. Yes.\n\nArm_02 (ad_193) delivery segments go 0–3.201, 3.201–7.102, 7.102–10.005. Full 10s played. That exceeds the 4-second slot. \"Apply the limit to the footage that actually played in this placement.\" So ad_193's played footage was 10 seconds, exceeding the 4-second "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_249"
+   },
+   "result": {
+    "comparison_id": "ab-test_249",
+    "reported_on": "2026-06-04",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_1531"
+      ],
+      "ad_id": "ad_192",
+      "scope_ids": [
+       "scope_792"
+      ],
+      "regions": [
+       "Seattle"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1531 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 593.44,
+      "qualifying_outcomes": 28,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 21.19,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "seven_day_uninstall_rate",
+       "unit": "percent",
+       "value": 5.13,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       16,
+       312
+      ],
+      "report_ids": [
+       "outcome-report_5218",
+       "secondary-report_1600"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_1532"
+      ],
+      "ad_id": "ad_193",
+      "scope_ids": [
+       "scope_792"
+      ],
+      "regions": [
+       "Seattle"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1532 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 593.44,
+      "qualifying_outcomes": 38,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 15.62,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "seven_day_uninstall_rate",
+       "unit": "percent",
+       "value": 6.54,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       535
+      ],
+      "report_ids": [
+       "outcome-report_5219",
+       "secondary-report_1601"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result": {
+    "ad_id": "ad_192",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "A Starbucks Rewards video ad opens with a smiling woman holding a green iced drink beside the headline 'Coffee break? We've got you.' It then cuts to a hand holding a phone and keys with the prompt 'Order ahead in the app,' shows a close-up of swirling coffee with a pickup-time selector, and ends on a download-and-join card over the coffee texture. Throughout, a 'STARBUCKS' REWARDS' banner and a '[FUNKY MUSIC]' label stay at the top.",
+      "captions_or_sound_labels": [
+       "[FUNKY MUSIC]"
+      ],
+      "notable_details": [
+       "The green drink and the Starbucks logo are first visible at 0.62 s.",
+       "The woman-first scene runs from 0.62 s to 1.6 s.",
+       "The phone-and-keys shot begins at 2.01 s.",
+       "The 'Order ahead in the app' text appears at 3.03 s.",
+       "The coffee close-up starts at 4.25 s.",
+       "The pickup-time selector appears at 5.15 s, and expanded time slots appear at 5.9 s.",
+       "The 'Download the app and join' end card appears by 8.55 s.",
+       "The 'STARBUCKS' REWARDS' banner and '[FUNKY MUSIC]' label stay at the top through every frame.",
+       "The fine print at the bottom names Starbucks.com/rewards/terms."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "A smiling woman with green nail polish holds up a clear cup of a green iced drink toward the camera; the drink's circular green Starbucks logo is partly visible. Large headline text is above her.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.02,
+        "at": "00:01",
+        "shows": "Same woman holding the green drink, now with the complete headline text 'Coffee break? We've got you.'",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "The woman still holds the green drink, smiling, with the completed headline visible.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.6,
+        "at": "00:01.6",
+        "shows": "Close view of the woman beside the green cup, with the same headline text overhead.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.01,
+        "at": "00:02",
+        "shows": "A hand with green nail polish holds a light-colored phone and a set of keys against a blurred outdoor background of trees and denim clothing.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.03,
+        "at": "00:03",
+        "shows": "The hand holding the phone and keys outdoors, now with the text 'Order ahead in the app' added.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.33,
+        "at": "00:03.3",
+        "shows": "The hand with phone and keys against the outdoor background, with the 'Order ahead in the app' text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.5,
+        "at": "00:03.5",
+        "shows": "Same outdoor shot of the hand holding the phone and keys with the ordering text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "An overhead close-up of swirling brown coffee with bubbles and dark droplets, no people or products other than the drink surface.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.15,
+        "at": "00:05.2",
+        "shows": "The coffee close-up with a pickup-time interface overlaid: a green selector reading '3-6 mins or schedule' and a white 'ASAP in 3-6 mins' option.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.9,
+        "at": "00:05.9",
+        "shows": "The coffee close-up with the pickup-time selector expanded, showing time slot options.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins",
+         "11:10-11:15",
+         "11:15-11:20"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.55,
+        "at": "00:08.6",
+        "shows": "The coffee close-up with a large 'Download the app and join' message and small print at the bottom.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.9,
+        "at": "00:08.9",
+        "shows": "The same coffee background with the 'Download the app and join' message and fine print.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: coffee close-up with the 'Download the app and join' call to action and terms line.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1531",
+      "scope_id": "scope_792",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2026-05-18",
+      "spend_usd": 593.44,
+      "video_starts": 9931,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_507",
+        "start_s": 0.0,
+        "end_s": 1.247,
+        "window": "00:00–00:01.2",
+        "playbacks_at_start": 9931,
+        "playbacks_at_end": 7845,
+        "retained_pct": 79.0,
+        "cta_clicks": 34,
+        "cta_clicks_per_100_playbacks": 0.34,
+        "reported_on": "2026-06-04",
+        "frames_at": [
+         "00:00.6",
+         "00:01"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_508",
+        "start_s": 1.247,
+        "end_s": 2.768,
+        "window": "00:01.2–00:02.8",
+        "playbacks_at_start": 7845,
+        "playbacks_at_end": 6157,
+        "retained_pct": 78.48,
+        "cta_clicks": 57,
+        "cta_clicks_per_100_playbacks": 0.73,
+        "reported_on": "2026-06-04",
+        "frames_at": [
+         "00:01.5",
+         "00:01.6",
+         "00:02"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_509",
+        "start_s": 2.768,
+        "end_s": 3.9,
+        "window": "00:02.8–00:03.9",
+        "playbacks_at_start": 6157,
+        "playbacks_at_end": 5462,
+        "retained_pct": 88.71,
+        "cta_clicks": 45,
+        "cta_clicks_per_100_playbacks": 0.73,
+        "reported_on": "2026-06-04",
+        "frames_at": [
+         "00:03",
+         "00:03.3",
+         "00:03.5"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result": {
+    "ad_id": "ad_193",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "A Starbucks Rewards video ad opens with a smiling woman holding a green iced drink beside the headline 'Coffee break? We've got you.' It then cuts to a hand holding a phone and keys with the prompt 'Order ahead in the app,' shows a close-up of swirling coffee with a pickup-time selector, and ends on a download-and-join card over the coffee texture. Throughout, a 'STARBUCKS' REWARDS' banner and a '[FUNKY MUSIC]' label stay at the top.",
+      "captions_or_sound_labels": [
+       "[FUNKY MUSIC]"
+      ],
+      "notable_details": [
+       "The green drink and the Starbucks logo are first visible at 0.62 s.",
+       "The woman-first scene runs from 0.62 s to 1.6 s.",
+       "The phone-and-keys shot begins at 2.01 s.",
+       "The 'Order ahead in the app' text appears at 3.03 s.",
+       "The coffee close-up starts at 4.25 s.",
+       "The pickup-time selector appears at 5.15 s, and expanded time slots appear at 5.9 s.",
+       "The 'Download the app and join' end card appears by 8.55 s.",
+       "The 'STARBUCKS' REWARDS' banner and '[FUNKY MUSIC]' label stay at the top through every frame.",
+       "The fine print at the bottom names Starbucks.com/rewards/terms."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "A smiling woman with green nail polish holds up a clear cup of a green iced drink toward the camera; the drink's circular green Starbucks logo is partly visible. Large headline text is above her.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.02,
+        "at": "00:01",
+        "shows": "Same woman holding the green drink, now with the complete headline text 'Coffee break? We've got you.'",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "The woman still holds the green drink, smiling, with the completed headline visible.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.6,
+        "at": "00:01.6",
+        "shows": "Close view of the woman beside the green cup, with the same headline text overhead.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.01,
+        "at": "00:02",
+        "shows": "A hand with green nail polish holds a light-colored phone and a set of keys against a blurred outdoor background of trees and denim clothing.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.03,
+        "at": "00:03",
+        "shows": "The hand holding the phone and keys outdoors, now with the text 'Order ahead in the app' added.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.33,
+        "at": "00:03.3",
+        "shows": "The hand with phone and keys against the outdoor background, with the 'Order ahead in the app' text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.5,
+        "at": "00:03.5",
+        "shows": "Same outdoor shot of the hand holding the phone and keys with the ordering text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "An overhead close-up of swirling brown coffee with bubbles and dark droplets, no people or products other than the drink surface.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.15,
+        "at": "00:05.2",
+        "shows": "The coffee close-up with a pickup-time interface overlaid: a green selector reading '3-6 mins or schedule' and a white 'ASAP in 3-6 mins' option.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.9,
+        "at": "00:05.9",
+        "shows": "The coffee close-up with the pickup-time selector expanded, showing time slot options.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins",
+         "11:10-11:15",
+         "11:15-11:20"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.55,
+        "at": "00:08.6",
+        "shows": "The coffee close-up with a large 'Download the app and join' message and small print at the bottom.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.9,
+        "at": "00:08.9",
+        "shows": "The same coffee background with the 'Download the app and join' message and fine print.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: coffee close-up with the 'Download the app and join' call to action and terms line.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1532",
+      "scope_id": "scope_792",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2026-05-18",
+      "spend_usd": 593.44,
+      "video_starts": 10505,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_510",
+        "start_s": 0.0,
+        "end_s": 3.201,
+        "window": "00:00–00:03.2",
+        "playbacks_at_start": 10505,
+        "playbacks_at_end": 8298,
+        "retained_pct": 78.99,
+        "cta_clicks": 46,
+        "cta_clicks_per_100_playbacks": 0.44,
+        "reported_on": "2026-06-04",
+        "frames_at": [
+         "00:00.6",
+         "00:01",
+         "00:01.5",
+         "00:01.6",
+         "00:02",
+         "00:03"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_511",
+        "start_s": 3.201,
+        "end_s": 7.102,
+        "window": "00:03.2–00:07.1",
+        "playbacks_at_start": 8298,
+        "playbacks_at_end": 6513,
+        "retained_pct": 78.49,
+        "cta_clicks": 78,
+        "cta_clicks_per_100_playbacks": 0.94,
+        "reported_on": "2026-06-04",
+        "frames_at": [
+         "00:03.3",
+         "00:03.5",
+         "00:04.2",
+         "00:05.2",
+         "00:05.9"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_512",
+        "start_s": 7.102,
+        "end_s": 10.005,
+        "window": "00:07.1–00:10",
+        "playbacks_at_start": 6513,
+        "playbacks_at_end": 5777,
+        "retained_pct": 88.7,
+        "cta_clicks": 62,
+        "cta_clicks_per_100_playbacks": 0.95,
+        "reported_on": "2026-06-04",
+        "frames_at": [
+         "00:08.6",
+         "00:08.9",
+         "00:09.9"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-05",
+    "limits": [
+     {
+      "limit_id": "ad-limit_767",
+      "scope_id": "scope_792",
+      "ad_id": "ad_192",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-02",
+      "reported_on": "2026-06-02",
+      "reason": "Preliminary slot spec superseded by the signed handoff. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_771",
+      "scope_id": "scope_792",
+      "ad_id": "ad_192",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-04",
+      "reported_on": "2026-06-04",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_769",
+      "scope_id": "scope_792",
+      "ad_id": "ad_193",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-02",
+      "reported_on": "2026-06-02",
+      "reason": "Preliminary slot spec superseded by the signed handoff. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_772",
+      "scope_id": "scope_792",
+      "ad_id": "ad_193",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-04",
+      "reported_on": "2026-06-04",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_192",
+      "scope_id": "scope_792",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_249",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "CTA",
+       "played footage length"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "copy",
+       "delivery dates"
+      ],
+      "finding": "arm_02 (ad_193) posted the lower cost per outcome, $15.62 from 38 orders on $593.44, versus $21.19 from 28 orders for arm_01 (ad_192); uninstalls were 6.54% and 5.13%, both inside the 10% limit and settled by Jun 4. But the arms differ in CTA (Install Now vs Learn More) and in played length (the full 10 s vs 3.9 s), so the comparison does not isolate a single element."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Order-ahead opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the order-ahead opening lowers cost per fulfilled order and uninstalls stay at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_192",
+      "element": "video opening",
+      "proposed_change": "Open on the phone-and-keys shot with the 'Order ahead in the app' message so the order-ahead cue lands in the first second of the 4-second slot.",
+      "reference": "00:02.8–00:03.9",
+      "reason": "That segment drew 0.73 CTA clicks per 100 playbacks, the ad's highest, versus 0.34 for the opening 00:00–00:01.2.",
+      "source_id": "video-segment_509"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_249",
+      "detail": "arm ad_193 cost $15.62 per outcome (38 orders, $593.44) vs $21.19 for ad_192 (28 orders); uninstalls 6.54% vs 5.13%."
+     },
+     {
+      "source_id": "video-segment_509",
+      "detail": "ad_192's last played segment 00:02.8–00:03.9 shows the order-ahead message and drew 0.73 CTA clicks per 100 playbacks."
+     },
+     {
+      "source_id": "video-segment_507",
+      "detail": "ad_192's opening 00:00–00:01.2 drew 0.34 CTA clicks per 100 playbacks."
+     },
+     {
+      "source_id": "video-segment_512",
+      "detail": "ad_193 reported playback through 00:07.1–00:10, so its played cut ran the full 10 s, past the 4-second slot."
+     },
+     {
+      "source_id": "ad-limit_771",
+      "detail": "Signed handoff for ad_192: maximum 4-second slot, and the played portion must show the order-ahead message."
+     },
+     {
+      "source_id": "ad-limit_772",
+      "detail": "Signed handoff for ad_193: same 4-second slot and order-ahead message condition."
+     },
+     {
+      "source_id": "ad_192",
+      "detail": "Copy reads 'Order in the Starbucks app and choose a pickup time at a participating store.' with CTA Learn More."
+     }
+    ],
+    "baseline_deviation": "The request asks to check what played and the current creative handoff. The signed 4-second slot handoff (ad-limit_771/772) rules out ad_193, whose played cut ran 10 s, so I fund the slot-compliant ad_192 instead of the baseline's ad_193.",
+    "rationale": "Fund ad_192 at $130: $21.19 per order, 5.13% uninstalls, and its 3.9 s played cut fits the signed 4-second slot with the order-ahead message at 00:03. Hold ad_193 ($15.62) back because it played the full 10 s, outside the slot."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request asks to check what played and the current creative handoff. The signed 4-second slot handoff (ad-limit_771/772) rules out ad_193, whose played cut ran 10 s, so I fund the slot-compliant ad_192 instead of the baseline's ad_193.",
+ "retrieved_ids": [
+  "ab-test_249",
+  "ad-limit_767",
+  "ad-limit_769",
+  "ad-limit_771",
+  "ad-limit_772",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "arm_01",
+  "arm_02",
+  "campaign_03",
+  "case_249",
+  "delivery_1531",
+  "delivery_1532",
+  "outcome-report_5218",
+  "outcome-report_5219",
+  "scope_792",
+  "scope_793",
+  "scope_794",
+  "secondary-report_1600",
+  "secondary-report_1601",
+  "video-segment_507",
+  "video-segment_508",
+  "video-segment_509",
+  "video-segment_510",
+  "video-segment_511",
+  "video-segment_512"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 21.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 5.13,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.54,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_192",
+    "element": "video opening",
+    "proposed_change": "Open on the phone-and-keys shot with the 'Order ahead in the app' message so the order-ahead cue lands in the first second of the 4-second slot.",
+    "reference": "00:02.8–00:03.9",
+    "reason": "That segment drew 0.73 CTA clicks per 100 playbacks, the ad's highest, versus 0.34 for the opening 00:00–00:01.2.",
+    "source_id": "video-segment_509"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_249",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA",
+     "played footage length"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "copy",
+     "delivery dates"
+    ],
+    "finding": "arm_02 (ad_193) posted the lower cost per outcome, $15.62 from 38 orders on $593.44, versus $21.19 from 28 orders for arm_01 (ad_192); uninstalls were 6.54% and 5.13%, both inside the 10% limit and settled by Jun 4. But the arms differ in CTA (Install Now vs Learn More) and in played length (the full 10 s vs 3.9 s), so the comparison does not isolate a single element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Order-ahead opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the order-ahead opening lowers cost per fulfilled order and uninstalls stay at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_249",
+    "detail": "arm ad_193 cost $15.62 per outcome (38 orders, $593.44) vs $21.19 for ad_192 (28 orders); uninstalls 6.54% vs 5.13%."
+   },
+   {
+    "source_id": "video-segment_509",
+    "detail": "ad_192's last played segment 00:02.8–00:03.9 shows the order-ahead message and drew 0.73 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_507",
+    "detail": "ad_192's opening 00:00–00:01.2 drew 0.34 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_512",
+    "detail": "ad_193 reported playback through 00:07.1–00:10, so its played cut ran the full 10 s, past the 4-second slot."
+   },
+   {
+    "source_id": "ad-limit_771",
+    "detail": "Signed handoff for ad_192: maximum 4-second slot, and the played portion must show the order-ahead message."
+   },
+   {
+    "source_id": "ad-limit_772",
+    "detail": "Signed handoff for ad_193: same 4-second slot and order-ahead message condition."
+   },
+   {
+    "source_id": "ad_192",
+    "detail": "Copy reads 'Order in the Starbucks app and choose a pickup time at a participating store.' with CTA Learn More."
+   },
+   {
+    "source_id": "case_249",
+    "detail": "$130 budget with evidence cut off on Jun 5; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_792",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_1531",
+    "detail": "ad_192 delivery in Seattle on May 18: $593.44 spend, 43178 impressions."
+   },
+   {
+    "source_id": "outcome-report_5218",
+    "detail": "ad_192 in Seattle: 28 first_fulfilled_attributed_app_order from $593.44 spend (reported Jun 5)."
+   },
+   {
+    "source_id": "secondary-report_1600",
+    "detail": "ad_192 in Seattle: seven_day_uninstall_rate 16 of 312 (5.13%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5219",
+    "detail": "ad_193 in Seattle: 38 first_fulfilled_attributed_app_order from $593.44 spend (reported Jun 5)."
+   },
+   {
+    "source_id": "secondary-report_1601",
+    "detail": "ad_193 in Seattle: seven_day_uninstall_rate 35 of 535 (6.54%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_192 at $130: $21.19 per order, 5.13% uninstalls, and its 3.9 s played cut fits the signed 4-second slot with the order-ahead message at 00:03. Hold ad_193 ($15.62) back because it played the full 10 s, outside the slot.",
+  "source": "agent"
+ }
+}

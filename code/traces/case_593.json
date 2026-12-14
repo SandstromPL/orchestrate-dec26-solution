@@ -1,0 +1,219 @@
+{
+ "case_id": "case_593",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_593",
+  "delivery_1893",
+  "delivery_1894",
+  "outcome-report_3982",
+  "outcome-report_3984",
+  "scope_1041",
+  "scope_1042",
+  "scope_1043",
+  "secondary-report_1962",
+  "secondary-report_1963"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 886,
+    "prompt_tokens": 6146,
+    "total_tokens": 7032,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 523,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1794
+   },
+   "latency_s": 4.317,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. The request: budget_usd 130.0. Only scope_1041 eligible. Candidates ad_139 ($3.76, 66 outcomes) and ad_140 ($5.91, 42 outcomes). Pair cap 130, scope cap 130. Budget 130. So fund ad_139 at 130 (baseline). ad_140 can't be funded because scope cap 130 shared — funding both would exceed scope cap.\n\nObjective cost_per_outcome lower better → ad_139 best.\n\nThe question mentions \"Explain which breakdown matters\" — the scope breakdown (region/audience), and only eligible scope is iOS Northeast. Android/West Coast not eligible.\n\nNo completed comparisons. No creative request? \"Explain which breakdown matters\" — no creative edit asked. Question asks where next spend goes. No test requested. So comparisons []? The request doesn't ask to propose a test. completed_comparisons empty. So comparisons [].\n\nCreative_recommendations: not asked for creative change. Use [].\n\nWait, but let me double check we don't need any tools. Candidates all provided. limit_records 0. Let me just submit.\n\nBut should I check get_limits? limit_records_by_cutoff 0, so no terms. No need.\n\nBaseline allocation matches: ad_139 scope_1041 $130. So baseline_deviation not needed.\n\nLet me consider whether ad_140 should get some. Budget 130, scope cap 130. Fund ad_139 fully at 130 means no room for ad_140. Objective lower cost per outcome, so ad_139.\n\nRationale: fund ad_139 $130, $3.76 per outcome (66 from $248.28), failure rate 10.22% within 12%. ad_140 $5.91 worse. Android/West Coast scopes ineligible. Money fully allocated $130, unallocated 0.\n\nActually the budget is 130 total, scope cap 130, so fully allocated.\n\nEvidence refs: I should add candidates' reports? Code auto-adds outcome and secondary reports of compared pairs and funded pairs' scopes/deliveries/limits. I add ad_140's candidate? Let me add reference to ad_140 primary and secondary reports? The instruction: add other records relied on. I relied on ad_140 comparison. I'll add outcome-report_3984 and secondary-report_1963 maybe. Ac"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_1041",
+      "allocation_usd": 130.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3982",
+      "detail": "ad_139: 66 qualifying workflows from $248.28 spend, $3.76 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1962",
+      "detail": "ad_139 workflow verification failure rate 10.22%, within the 12% limit."
+     },
+     {
+      "source_id": "outcome-report_3984",
+      "detail": "ad_140: 42 qualifying workflows, $5.91 per outcome, costlier than ad_139."
+     },
+     {
+      "source_id": "secondary-report_1963",
+      "detail": "ad_140 workflow verification failure rate 9.7%, within the limit but weaker cost per outcome."
+     }
+    ],
+    "rationale": "Fund ad_139 in scope_1041 at $130: $3.76 per verified workflow (66 from $248.28) with a 10.22% verification failure rate, inside the 12% limit. The scope/placement breakdown matters because scope_1041 (Northeast iOS) is the only eligible scope; Android and West Coast scopes are ineligible. ad_140 is fundable but costs $5.91 per outcome, and the shared $130 scope cap leaves no room for it."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_593",
+  "delivery_1893",
+  "delivery_1894",
+  "outcome-report_3982",
+  "outcome-report_3984",
+  "scope_1041",
+  "scope_1042",
+  "scope_1043",
+  "secondary-report_1962",
+  "secondary-report_1963"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "spend_usd": 248.28,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 10.22,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "spend_usd": 248.28,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 9.7,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3982",
+    "detail": "ad_139: 66 qualifying workflows from $248.28 spend, $3.76 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1962",
+    "detail": "ad_139 workflow verification failure rate 10.22%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3984",
+    "detail": "ad_140: 42 qualifying workflows, $5.91 per outcome, costlier than ad_139."
+   },
+   {
+    "source_id": "secondary-report_1963",
+    "detail": "ad_140 workflow verification failure rate 9.7%, within the limit but weaker cost per outcome."
+   },
+   {
+    "source_id": "case_593",
+    "detail": "$130 budget with evidence cut off on Nov 14; objective cost_per_outcome; workflow_verification_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1041",
+    "detail": "Eligible Northeast placement (Facebook, app_acquisition); scope cap $130."
+   },
+   {
+    "source_id": "delivery_1893",
+    "detail": "ad_139 delivery in Northeast on Oct 26: $248.28 spend, 24255 impressions."
+   }
+  ],
+  "rationale": "Fund ad_139 in scope_1041 at $130: $3.76 per verified workflow (66 from $248.28) with a 10.22% verification failure rate, inside the 12% limit. The scope/placement breakdown matters because scope_1041 (Northeast iOS) is the only eligible scope; Android and West Coast scopes are ineligible. ad_140 is fundable but costs $5.91 per outcome, and the shared $130 scope cap leaves no room for it.",
+  "source": "agent"
+ }
+}

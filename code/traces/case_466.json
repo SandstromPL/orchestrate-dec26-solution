@@ -1,0 +1,215 @@
+{
+ "case_id": "case_466",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_466",
+  "delivery_1169",
+  "delivery_1170",
+  "outcome-report_2443",
+  "outcome-report_2445",
+  "scope_562",
+  "scope_563",
+  "secondary-report_1238",
+  "secondary-report_1239"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 785,
+    "prompt_tokens": 6025,
+    "total_tokens": 6810,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 453,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1673
+   },
+   "latency_s": 3.396,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: which creative earns next $125, optimize net fulfilled featured Apple units, cap late gift fulfillment rate at 6%.\n\nCandidates: ad_09 scope_562: 198 outcomes, secondary 7.0% fails, not fundable. ad_11 scope_562: 153 outcomes, 4.0% meets, fundable. Budget 125. Baseline plan funds ad_11 $125.\n\nScope_563 is ineligible. So only ad_11 fundable. Budget $125, cap? scope_562 max_spend null, pair_cap null. So fund ad_11 $125.\n\nNo completed comparisons. Request doesn't ask for test/creative explicitly? Question: \"Which creative earns the next $125...\" No creative edit asked. So comparisons [], creative recommendations [].\n\nDo I need any tools? Maybe get_creative to confirm, but not needed for funding. The question asks \"which creative\" — ad_11 vs ad_09, both fundable? ad_09 fails secondary, so ad_11. The baseline already does this. So keep baseline, no deviation.\n\nWait, objective max_confirmed_outcomes — lower? No, higher is better. ad_09 has 198 > 153 but fails secondary. So ad_11.\n\nLet me just submit. But evidence_refs needed. I should possibly call get_creative for ad_11? Not necessary. Let me keep it minimal but proper. Actually rules: \"Include an analyzed entry for every completed comparison that bears on...\" none. Creative changes none.\n\nLet me submit with baseline allocation.\n\nbaseline_deviation: not needed since same as baseline.\n\nEvidence refs: just rationale. Let me submit.\n\nActually maybe I should double check limits — limit_records_by_cutoff is 0, no live limits. Fine.\n\nEvidence_refs must have source_id and detail. I'll cite the candidates' reports maybe. Code auto-adds request/outcome/secondary reports of compared pairs and funded pairs' scopes, deliveries, live limits. I can add nothing extra, or cite ad_09 outcome report to justify exclusion. Let me add evidence for ad_09 failure.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_562",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2445",
+      "detail": "ad_11 has 153 confirmed net fulfilled featured Apple units."
+     },
+     {
+      "source_id": "secondary-report_1239",
+      "detail": "ad_11 late gift fulfillment rate is 4.0% (30 of 750), inside the 6% cap."
+     },
+     {
+      "source_id": "secondary-report_1238",
+      "detail": "ad_09 late gift fulfillment rate is 7.0% (49 of 700), over the 6% cap."
+     }
+    ],
+    "rationale": "Fund ad_11 in Twin Cities at $125: 153 confirmed net fulfilled featured Apple units and a 4.0% late gift fulfillment rate, inside the 6% cap. ad_09 leads on units (198) but fails at 7.0% late, so it is held back. Nothing would change while ad_11 stays confirmed and within the cap.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_466",
+  "delivery_1169",
+  "delivery_1170",
+  "outcome-report_2443",
+  "outcome-report_2445",
+  "scope_562",
+  "scope_563",
+  "secondary-report_1238",
+  "secondary-report_1239"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "spend_usd": 809.28,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 198,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 7.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "spend_usd": 809.28,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 153,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 4.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2445",
+    "detail": "ad_11 has 153 confirmed net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "secondary-report_1239",
+    "detail": "ad_11 late gift fulfillment rate is 4.0% (30 of 750), inside the 6% cap."
+   },
+   {
+    "source_id": "secondary-report_1238",
+    "detail": "ad_09 late gift fulfillment rate is 7.0% (49 of 700), over the 6% cap."
+   },
+   {
+    "source_id": "case_466",
+    "detail": "$125 budget with evidence cut off on Dec 20; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_562",
+    "detail": "Eligible Twin Cities placement (Google Ads, google_display); scope cap none."
+   },
+   {
+    "source_id": "delivery_1170",
+    "detail": "ad_11 delivery in Twin Cities on Dec 9: $809.28 spend, 83873 impressions."
+   },
+   {
+    "source_id": "outcome-report_2443",
+    "detail": "ad_09 in Twin Cities: 198 net_fulfilled_featured_apple_unit from $809.28 spend (reported Dec 14)."
+   }
+  ],
+  "rationale": "Fund ad_11 in Twin Cities at $125: 153 confirmed net fulfilled featured Apple units and a 4.0% late gift fulfillment rate, inside the 6% cap. ad_09 leads on units (198) but fails at 7.0% late, so it is held back. Nothing would change while ad_11 stays confirmed and within the cap.",
+  "source": "agent"
+ }
+}

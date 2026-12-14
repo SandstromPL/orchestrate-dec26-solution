@@ -1,0 +1,637 @@
+{
+ "case_id": "case_319",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_534",
+  "ad-limit_535",
+  "ad-limit_536",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_319",
+  "delivery_2407",
+  "delivery_2408",
+  "delivery_2409",
+  "outcome-report_5050",
+  "outcome-report_5052",
+  "outcome-report_5054",
+  "scope_1405",
+  "scope_1406",
+  "secondary-report_2418",
+  "secondary-report_2419",
+  "secondary-report_2420"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 747,
+    "prompt_tokens": 6533,
+    "total_tokens": 7280,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 628,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2181
+   },
+   "latency_s": 3.352,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $155. Two eligible markets: California (scope_1405, cap $155), New York (scope_1406, no scope cap). Candidates:\n- ad_154 CA: not fundable (secondary fails 13.4% > 8%).\n- ad_37 CA: fundable, primary $8.15, secondary 6.25%, pair cap $92.\n- ad_38 NY: fundable, primary $12.91, secondary 5.59%, pair cap $88.\n\nObjective cost_per_outcome lower is better. Rank: ad_37 ($8.15) then ad_38 ($12.91). Caps: ad_37 $92, ad_38 $88. Budget $155.\n\nBaseline: ad_37 $92, ad_38 $63, unallocated $0. That fits budget ($155). ad_37 cap 92, ad_38 cap 88 (63<88). Good.\n\nQuestion: \"How should we split $155 across the two approved markets\". So split across both markets. Baseline does that. But could we allocate more? ad_37 $92 full, then remaining $63 to ad_38 (cap 88, so 63). Total 155. That's the baseline. OK.\n\nNow the creative comparison question: \"would a more explicit model check avoid low-quality starts?\" The test is awaiting approval. Recommend a comparison addressing this. This is a proposed test. Need to include proposed entry.\n\nAlso \"Say whether the proposed creative comparison should affect today's spend.\" Answer: no, it's awaiting approval and shouldn't affect today's spend.\n\nAlso creative recommendation: request asks to recommend a comparison if it addresses the question. It mentions creative comparison about \"more explicit model check avoid low-quality starts\". This calls for a creative edit? The proposed test changes a creative element, so I need a creative_recommendation describing the same change.\n\nThe change: more explicit model check in opening. Let me look at ad_37 creative (the winner in CA) to base edit. ad_38 is NY winner. Which ad to base on? \"Base the edit on the ad you keep funding (or the ad the request names); test a change to the current winner rather than redesigning the loser.\"\n\nCurrent winner: ad_37 at $8.15 vs ad_38 $12.91. ad_37 is the better. But the question is about \"more explicit model check avoid low-quality starts\" — relates to inval"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2910,
+    "prompt_tokens": 9006,
+    "total_tokens": 11916,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2215,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 1838
+   },
+   "latency_s": 12.348,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the primary objective is cost_per_outcome. Rank: ad_37 $8.15 (cap 92), ad_38 $12.91 (cap 88). Budget 155.\n\nHow to split $155 across two markets? Baseline: ad_37 92, ad_38 63. That's optimal — fund the cheapest fully to cap, then the next. Both markets get funding. This matches budget exactly and respects caps and scope cap 155 on CA (but ad_37's own limit 92 is tighter).\n\nWait, scope_1405 max_spend 155, but ad_37 pair_cap 92 (ad-limit_534). ad_154 in same scope not fundable. So CA max funding 92. NY 63 remaining. Good.\n\nThe baseline already yields optimal. So keep baseline. Good, no deviation.\n\nNow proposed comparison. Question: \"would a more explicit model check avoid low-quality starts?\" Test awaiting approval. Recommend a comparison. This is a creative test on the current winner ad_37 (or on the campaign). But ad_37 copy: \"Save on a new iPhone 18 Pro by trading in your Android phone.\" The \"model check\" idea is about checking model before starting estimate (like ad_154/155 did but those failed secondary). The test should compare current ad_37 against a variant with more explicit model check opening.\n\nThe question's \"creative comparison\" — recommend a comparison addressing it. It's a proposed A/B test.\n\nNow creative_recommendation: change an element of ad_37. ad_37 is an image ad with copy \"Save on a new iPhone 18 Pro by trading in your Android phone.\" The proposed change: add explicit model check line before starting, e.g., \"First sentence of the copy\" — reference current line word for word. Reference must quote current line. source_id = ad_37.\n\nActually the request asks \"would a more explicit model check avoid low-quality starts?\" — a model check refers to checking the phone model qualifies. The current copy doesn't mention model check. So proposed change: add opening line \"Check your phone model qualifies before you start.\" \n\nBut wait — ad_154 already did exactly that and its invalid_estimate_rate failed at 13.4%. Hmm. Interesting. Actually ad_154 added \"Che"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result": {
+    "ad_id": "ad_37",
+    "brand": "Apple",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_08",
+    "ad_copy": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+    "cta": "Check trade-in value",
+    "media": [
+     {
+      "path": "media/apple/android-trade-in-1059952120380116.jpg",
+      "kind": "image",
+      "summary": "Two dark grey smartphones are shown side by side against a plain white background: one showing its back with camera lenses and one showing its patterned screen.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "dark grey smartphone shown from the back with a triple-lens camera module",
+        "count": 1
+       },
+       {
+        "name": "dark grey smartphone shown from the front with an abstract curved-line wallpaper",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "Apple logo on the back of the left phone"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot; the back of one phone is in front on the left, partly overlapping the front of a second phone behind it on the right; no text anywhere in the frame",
+      "notable_details": [
+       "two phones shown",
+       "left phone displays a three-lens camera array plus a small flash",
+       "right phone screen shows an abstract wallpaper of stacked curved white lines",
+       "no text or buttons visible on screen"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2407",
+      "scope_id": "scope_1405",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-10-24",
+      "spend_usd": 1084.09,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result": {
+    "ad_id": "ad_38",
+    "brand": "Apple",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_08",
+    "ad_copy": "Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/apple/iphone-trade-in-1446205074020714.jpg",
+      "kind": "image",
+      "summary": "Two views of a silver iPhone are shown side by side on a plain white background: the back with a triple camera module and the front displaying a pattern of nested curved shapes.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "silver iPhone, back view with triple camera module",
+        "count": 1
+       },
+       {
+        "name": "silver iPhone, front view with screen pattern",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "Apple logo on the back of the phone",
+       "silver/white phone colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "product close-up, two phones centred side by side, back view in front on the left and front view slightly behind on the right, lots of empty white space around them, no text in the image",
+      "notable_details": [
+       "triple rear camera lenses in a raised rectangular module",
+       "small flash and sensor dot beside the camera module",
+       "pill-shaped cutout at the top of the front screen",
+       "front screen shows a repeating curved white line pattern rather than a normal interface",
+       "no text, logo wordmark or price anywhere in the image"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2408",
+      "scope_id": "scope_1406",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-10-24",
+      "spend_usd": 1084.09,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_154"
+   },
+   "result": {
+    "ad_id": "ad_154",
+    "brand": "Apple",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_08",
+    "ad_copy": "Check whether your Android model qualifies before starting an estimate.\nSave on a new iPhone 18 Pro by trading in your Android phone.",
+    "cta": "Check trade-in value",
+    "media": [
+     {
+      "path": "media/apple/android-trade-in-1059952120380116.jpg",
+      "kind": "image",
+      "summary": "Two dark grey smartphones are shown side by side against a plain white background: one showing its back with camera lenses and one showing its patterned screen.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "dark grey smartphone shown from the back with a triple-lens camera module",
+        "count": 1
+       },
+       {
+        "name": "dark grey smartphone shown from the front with an abstract curved-line wallpaper",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "Apple logo on the back of the left phone"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot; the back of one phone is in front on the left, partly overlapping the front of a second phone behind it on the right; no text anywhere in the frame",
+      "notable_details": [
+       "two phones shown",
+       "left phone displays a three-lens camera array plus a small flash",
+       "right phone screen shows an abstract wallpaper of stacked curved white lines",
+       "no text or buttons visible on screen"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2409",
+      "scope_id": "scope_1405",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-10-24",
+      "spend_usd": 1084.09,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-04",
+    "limits": [
+     {
+      "limit_id": "ad-limit_533",
+      "scope_id": "scope_1405",
+      "ad_id": "ad_37",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-28",
+      "reported_on": "2026-10-28",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_534",
+      "scope_id": "scope_1405",
+      "ad_id": "ad_37",
+      "max_spend_usd": 92.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-03",
+      "reported_on": "2026-11-03",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_536",
+      "scope_id": "scope_1405",
+      "ad_id": "ad_37",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-09",
+      "reported_on": "2026-11-04",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_535",
+      "scope_id": "scope_1406",
+      "ad_id": "ad_38",
+      "max_spend_usd": 88.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-03",
+      "reported_on": "2026-11-03",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1405",
+      "allocation_usd": 92.0
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1406",
+      "allocation_usd": 63.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current copy",
+       "explicit model check"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "image",
+       "offer",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the explicit model-check opening brings invalid_estimate_rate to 8% or below without lifting cost per outcome above $8.15 after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_37",
+      "element": "first sentence of the copy",
+      "proposed_change": "Add an explicit model-check line before the offer, for example 'Check your phone model qualifies before you start,' so shoppers confirm a supported device first.",
+      "reference": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+      "reason": "ad_37's invalid-estimate rate is 6.25% and ad_154's model-check line produced 13.4%, above the 8% limit, so a clearer check is worth testing.",
+      "source_id": "ad_37"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_37",
+      "detail": "ad_37 is the cheaper fundable California pair at $8.15 per outcome with a 6.25% invalid-estimate rate."
+     },
+     {
+      "source_id": "ad_38",
+      "detail": "ad_38 is fundable in New York at $12.91 per outcome with a 5.59% invalid-estimate rate."
+     },
+     {
+      "source_id": "ad_154",
+      "detail": "ad_154 added a model-check line yet its invalid-estimate rate was 13.4%, above the 8% limit, so it is not fundable."
+     },
+     {
+      "source_id": "ad-limit_534",
+      "detail": "Signed spend clearance caps ad_37 at $92 in California."
+     },
+     {
+      "source_id": "ad-limit_535",
+      "detail": "Signed spend clearance caps ad_38 at $88 in New York."
+     }
+    ],
+    "rationale": "Fund ad_37 in California at $92 ($8.15 per outcome, 6.25% invalid) and ad_38 in New York at $63 ($12.91, 5.59%), filling the $155 budget. ad_154 is cheaper at $5.74 but its 13.4% invalid rate fails the 8% limit. The pending model-check test should not change today's spend; wait for its result."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_533",
+  "ad-limit_534",
+  "ad-limit_535",
+  "ad-limit_536",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_319",
+  "delivery_2407",
+  "delivery_2408",
+  "delivery_2409",
+  "outcome-report_5050",
+  "outcome-report_5052",
+  "outcome-report_5054",
+  "scope_1405",
+  "scope_1406",
+  "secondary-report_2418",
+  "secondary-report_2419",
+  "secondary-report_2420"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1405"
+    },
+    "allocation_usd": 92.0
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1406"
+    },
+    "allocation_usd": 63.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_1405"
+    },
+    "spend_usd": 1084.09,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 13.4,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1405"
+    },
+    "spend_usd": 1084.09,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1406"
+    },
+    "spend_usd": 1084.09,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.59,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "first sentence of the copy",
+    "proposed_change": "Add an explicit model-check line before the offer, for example 'Check your phone model qualifies before you start,' so shoppers confirm a supported device first.",
+    "reference": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+    "reason": "ad_37's invalid-estimate rate is 6.25% and ad_154's model-check line produced 13.4%, above the 8% limit, so a clearer check is worth testing.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current copy",
+     "explicit model check"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "image",
+     "offer",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the explicit model-check opening brings invalid_estimate_rate to 8% or below without lifting cost per outcome above $8.15 after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_37",
+    "detail": "ad_37 is the cheaper fundable California pair at $8.15 per outcome with a 6.25% invalid-estimate rate."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "ad_38 is fundable in New York at $12.91 per outcome with a 5.59% invalid-estimate rate."
+   },
+   {
+    "source_id": "ad_154",
+    "detail": "ad_154 added a model-check line yet its invalid-estimate rate was 13.4%, above the 8% limit, so it is not fundable."
+   },
+   {
+    "source_id": "ad-limit_534",
+    "detail": "Signed spend clearance caps ad_37 at $92 in California."
+   },
+   {
+    "source_id": "ad-limit_535",
+    "detail": "Signed spend clearance caps ad_38 at $88 in New York."
+   },
+   {
+    "source_id": "case_319",
+    "detail": "$155 budget with evidence cut off on Nov 4; objective cost_per_outcome; invalid_estimate_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1405",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_2407",
+    "detail": "ad_37 delivery in California on Oct 24: $1,084.09 spend, 62691 impressions."
+   },
+   {
+    "source_id": "outcome-report_5050",
+    "detail": "ad_37 in California: 133 first_completed_eligible_trade_in_estimate from $1,084.09 spend (reported Oct 27)."
+   },
+   {
+    "source_id": "secondary-report_2418",
+    "detail": "ad_37 in California: invalid_estimate_rate 28 of 448 (6.25%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_1406",
+    "detail": "Eligible New York placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_2408",
+    "detail": "ad_38 delivery in New York on Oct 24: $1,084.09 spend, 71299 impressions."
+   },
+   {
+    "source_id": "outcome-report_5052",
+    "detail": "ad_38 in New York: 84 first_completed_eligible_trade_in_estimate from $1,084.09 spend (reported Oct 27)."
+   },
+   {
+    "source_id": "secondary-report_2419",
+    "detail": "ad_38 in New York: invalid_estimate_rate 63 of 1127 (5.59%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_5054",
+    "detail": "ad_154 in California: 189 first_completed_eligible_trade_in_estimate from $1,084.09 spend (reported Oct 27)."
+   },
+   {
+    "source_id": "secondary-report_2420",
+    "detail": "ad_154 in California: invalid_estimate_rate 91 of 679 (13.4%), outside the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_37 in California at $92 ($8.15 per outcome, 6.25% invalid) and ad_38 in New York at $63 ($12.91, 5.59%), filling the $155 budget. ad_154 is cheaper at $5.74 but its 13.4% invalid rate fails the 8% limit. The pending model-check test should not change today's spend; wait for its result.",
+  "source": "agent"
+ }
+}

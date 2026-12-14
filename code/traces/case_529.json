@@ -1,0 +1,482 @@
+{
+ "case_id": "case_529",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_412",
+  "ad-limit_413",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_529",
+  "delivery_1826",
+  "delivery_1827",
+  "delivery_1828",
+  "outcome-report_3837",
+  "outcome-report_3839",
+  "outcome-report_3841",
+  "scope_994",
+  "scope_995",
+  "secondary-report_1895",
+  "secondary-report_1896",
+  "secondary-report_1897"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1149,
+    "prompt_tokens": 6407,
+    "total_tokens": 7556,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1062,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2055
+   },
+   "latency_s": 5.733,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The question: \"The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it.\"\n\nSo fund the best creative in each market. Baseline already funds ad_93 in both scopes fully (62 + 35 = 97), leaving 28 unallocated.\n\nBut the account note says \"Use the available room in each approved market where the delivery-level results support it.\" That means in California, there are two ads (ad_92, ad_93) each with pair_cap 62, but the scope cap is 62 (shared by all ads in scope). So total for scope_994 is 62, cannot fund both fully. Scope_995 cap is 35.\n\nBudget is 125. Baseline spends 97. Remaining 28.\n\nBut wait: scope_994 cap is 62 shared. So only 62 total in California. ad_93 is best (3.19). So fund ad_93 at 62 in California. New York: ad_93 at 35 (cap). Total 97. That's the baseline. 28 unallocated.\n\nIs there any way to use more? The scope caps limit: California 62, New York 35 = 97 total. Budget 125. So 28 cannot be allocated because scopes cap out. Unless... the \"available room in each approved market\" — room = cap. California has 62 room; if we fund ad_93 at 62, that uses all scope room. NY 35.\n\nWait could we fund ad_92 in California? No, scope cap 62 shared, ad_93 already uses it. Since ad_93 is cheaper per outcome, fund ad_93.\n\nSo baseline is correct. But the question mentions \"the latest performance deck credits one creative\" — perhaps there's an A/B test to analyze. completed_comparisons is empty {}. Hmm, no completed comparisons. But peer_ad_ids ad_95. Let me check.\n\nActually the \"latest performance deck credits one creative for retained eligible Air Monarch IV orders\" — maybe this refers to ad_93 vs ad_92. But no completed comparison. Let me check what tools I need.\n\nThe request asks: \"Which version should we fund, where, and how much?\" It's a funding dec"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1068,
+    "prompt_tokens": 8675,
+    "total_tokens": 9743,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 765,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7552,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7552,
+    "prompt_cache_miss_tokens": 1123
+   },
+   "latency_s": 3.91,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both are images. ad_93 has CTA \"See available sizes\" and copy \"Get the gear not afraid to put in the work.\" ad_92 has CTA \"Shop Now\" and copy \"A trainer for days on and off the field. See available sizes...\"\n\nThe primary metric is cost per outcome. ad_93 is best. The question is which version to fund.\n\nThe \"performance deck credits one creative\" — this is ad_93 with the best cost per outcome. We fund ad_93 in both markets.\n\nNow, is there a creative recommendation? The request doesn't explicitly ask for an edit. It asks which version to fund. Hmm. \"the latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much?\" This is a funding question, not a creative edit request. So creative_recommendations = [].\n\nNo completed comparisons, no proposed test. comparisons = [].\n\nAllocations: ad_93 scope_994 $62, ad_93 scope_995 $35. Same as baseline. No deviation.\n\nLet me verify the scope cap logic: scope_994 max 62 shared. ad_93 pair cap 62. Fund 62. scope_995 max 35. fund 35. Total 97, unallocated 28.\n\nEverything matches baseline. Submit.\n\nWait, do we need an analyzed comparison? completed_comparisons is empty. So none.\n\nLet me construct rationale 30-45 words.\n\nEvidence refs: I should add the creative refs I used (ad_92, ad_93) and limits? Code auto-adds funded pairs' scopes, deliveries, live limits. I should add the creative ads I relied on. Add ad_93 creative detail and ad_92 creative detail showing ad_93 wins.\n\nLet me write evidence_refs:\n- ad_93: \"Ad_93 image shows one all-black Air Monarch IV with CTA See available sizes; $3.19 per retained order.\"\n- ad_92: \"Ad_92 image shows one white/navy Air Monarch IV with Shop Now; $4.55 per retained order, worse than ad_93.\"\n\nActually the detail should support the number. Fine.\n\nRationale: \"Fund ad_93 in California with $62 ($3.19 per retained order, 200 outcomes from $637) and in New York with $35 ($6.15, 110 from $676.80); both returns within 10%. Ad_92'"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-24",
+    "limits": [
+     {
+      "limit_id": "ad-limit_412",
+      "scope_id": "scope_994",
+      "ad_id": "ad_92",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-23",
+      "reported_on": "2026-09-23",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_413",
+      "scope_id": "scope_994",
+      "ad_id": "ad_93",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-23",
+      "reported_on": "2026-09-23",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result": {
+    "ad_id": "ad_93",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+    "cta": "See available sizes",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-work-3422506447952881.jpg",
+      "kind": "image",
+      "summary": "A single all-black sneaker is shown in side profile against a plain white background. The shoe has a chunky sole, a visible swoosh on the side, and a heel pull tab.",
+      "on_screen_text": [
+       "NIKE",
+       "AIR"
+      ],
+      "products": [
+       {
+        "name": "all-black Nike sneaker with chunky sole, side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio product shot on a plain white background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side panel",
+       "NIKE text on the tongue label",
+       "AIR text near the heel of the midsole",
+       "all-black colourway"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up side view of one shoe centred in the frame, toe pointing left, white space around it, faint shadow beneath; no other text or graphics",
+      "notable_details": [
+       "one shoe shown only",
+       "no visible laces detail beyond black laces",
+       "heel pull tab at the back",
+       "layered panels on the upper",
+       "chunky midsole with an 'AIR' label"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1827",
+      "scope_id": "scope_994",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2025-12-21",
+      "spend_usd": 637.0,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1828",
+      "scope_id": "scope_995",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2025-12-21",
+      "spend_usd": 676.8,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": {
+    "ad_id": "ad_92",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1826",
+      "scope_id": "scope_994",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2025-12-21",
+      "spend_usd": 637.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_994",
+      "allocation_usd": 62.0
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_995",
+      "allocation_usd": 35.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_93",
+      "detail": "Ad_93 all-black Air Monarch IV still, CTA See available sizes; $3.19 per retained order on 200 outcomes from $637."
+     },
+     {
+      "source_id": "ad_92",
+      "detail": "Ad_92 white/navy Air Monarch IV still, CTA Shop Now; $4.55 per retained order, worse than ad_93."
+     }
+    ],
+    "rationale": "Fund ad_93 in California with $62 ($3.19 per retained order, 200 outcomes from $637) and in New York with $35 ($6.15, 110 from $676.80); both returns within 10%. Ad_92's $4.55 loses California's shared cap. Scopes cap at $97, so $28 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_412",
+  "ad-limit_413",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_529",
+  "delivery_1826",
+  "delivery_1827",
+  "delivery_1828",
+  "outcome-report_3837",
+  "outcome-report_3839",
+  "outcome-report_3841",
+  "scope_994",
+  "scope_995",
+  "secondary-report_1895",
+  "secondary-report_1896",
+  "secondary-report_1897"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "allocation_usd": 62.0
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "spend_usd": 637.0,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "spend_usd": 637.0,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.5,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "spend_usd": 676.8,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_93",
+    "detail": "Ad_93 all-black Air Monarch IV still, CTA See available sizes; $3.19 per retained order on 200 outcomes from $637."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Ad_92 white/navy Air Monarch IV still, CTA Shop Now; $4.55 per retained order, worse than ad_93."
+   },
+   {
+    "source_id": "case_529",
+    "detail": "$125 budget with evidence cut off on Sep 24; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_994",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $62."
+   },
+   {
+    "source_id": "ad-limit_413",
+    "detail": "Live limit for ad_93 in California: $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1827",
+    "detail": "ad_93 delivery in California on Dec 21: $637 spend, 63342 impressions."
+   },
+   {
+    "source_id": "outcome-report_3839",
+    "detail": "ad_93 in California: 200 retained_eligible_air_monarch_iv_order from $637 spend (reported Dec 29)."
+   },
+   {
+    "source_id": "secondary-report_1896",
+    "detail": "ad_93 in California: eligible_air_monarch_iv_return_rate 69 of 920 (7.5%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_995",
+    "detail": "Eligible New York placement (Facebook, facebook_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1828",
+    "detail": "ad_93 delivery in New York on Dec 21: $676.80 spend, 61550 impressions."
+   },
+   {
+    "source_id": "outcome-report_3841",
+    "detail": "ad_93 in New York: 110 retained_eligible_air_monarch_iv_order from $676.80 spend (reported Dec 29)."
+   },
+   {
+    "source_id": "secondary-report_1897",
+    "detail": "ad_93 in New York: eligible_air_monarch_iv_return_rate 10 of 210 (4.76%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3837",
+    "detail": "ad_92 in California: 140 retained_eligible_air_monarch_iv_order from $637 spend (reported Dec 29)."
+   },
+   {
+    "source_id": "secondary-report_1895",
+    "detail": "ad_92 in California: eligible_air_monarch_iv_return_rate 30 of 450 (6.67%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_93 in California with $62 ($3.19 per retained order, 200 outcomes from $637) and in New York with $35 ($6.15, 110 from $676.80); both returns within 10%. Ad_92's $4.55 loses California's shared cap. Scopes cap at $97, so $28 stays unallocated.",
+  "source": "agent"
+ }
+}

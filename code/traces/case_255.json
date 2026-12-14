@@ -1,0 +1,223 @@
+{
+ "case_id": "case_255",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_255",
+  "delivery_1541",
+  "delivery_1542",
+  "outcome-report_3240",
+  "outcome-report_3242",
+  "scope_797",
+  "scope_798",
+  "scope_799",
+  "secondary-report_1610",
+  "secondary-report_1611"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 675,
+    "prompt_tokens": 6074,
+    "total_tokens": 6749,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 301,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1722
+   },
+   "latency_s": 3.162,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "This case has one eligible scope (scope_798), two fundable ads, and no test or creative ask. The baseline already funds the efficient option. Let me submit.",
+   "reasoning": "Let me analyze. Only scope_798 is eligible. Both ads fundable. ad_61 has lower cost per outcome ($2.79 vs $6.42). Budget $135. Pair cap $135 shared scope cap $135. So we can only fund up to $135 total in scope_798. Best is ad_61 with $135. Baseline already does this.\n\nQuestion: \"Where would the next spend be backed by the most efficient qualified delivery... Explain which breakdown matters.\" This is default objective cost_per_outcome. Baseline is correct. Fund ad_61 $135.\n\nLet me check if there's any creative/test request. The question doesn't ask for a test or creative edit. It asks which breakdown matters — I explain in rationale.\n\nLet me verify candidates. ad_58 $6.42, ad_61 $2.79. Both fundable. Only one can get the $135 cap (pair cap and scope cap both $135). So just fund ad_61.\n\nNo completed comparisons. No creative request. So comparisons [], creative_recommendations [].\n\nLet me check limits maybe. limit_records_by_cutoff: 0, so no limits. No need.\n\nI think I can submit directly. But let me confirm the scope cap: scope_798 max_spend 135. It's shared by all ads. ad_61 pair cap 135. Fund 135.\n\nBaseline matches, so no deviation needed.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_798",
+      "allocation_usd": 135.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_61",
+      "detail": "ad_61 delivers 92 first confirmed two-channel cross-posts from $256.68, a $2.79 cost per outcome with 9.88% failure rate, within the 12% limit."
+     },
+     {
+      "source_id": "ad_58",
+      "detail": "ad_58 costs $6.42 per outcome (40 from $256.68) at 9.38% failure rate, less efficient than ad_61."
+     },
+     {
+      "source_id": "scope_798",
+      "detail": "The dashboard_before_channel_connection scope in US Eastern is the only eligible scope, with a $135 spend cap."
+     }
+    ],
+    "rationale": "Fund ad_61 in scope_798 at the full $135 cap: $2.79 per first confirmed two-channel cross-post (92 outcomes) with a 9.88% publication failure rate, inside the 12% limit. ad_58 is fundable but costs $6.42 per outcome. The placement/channel breakdown matters: only the dashboard_before_channel_connection slot is eligible, so the rest of the budget stays unused."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_255",
+  "delivery_1541",
+  "delivery_1542",
+  "outcome-report_3240",
+  "outcome-report_3242",
+  "scope_797",
+  "scope_798",
+  "scope_799",
+  "secondary-report_1610",
+  "secondary-report_1611"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_61",
+    "detail": "ad_61 delivers 92 first confirmed two-channel cross-posts from $256.68, a $2.79 cost per outcome with 9.88% failure rate, within the 12% limit."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "ad_58 costs $6.42 per outcome (40 from $256.68) at 9.38% failure rate, less efficient than ad_61."
+   },
+   {
+    "source_id": "scope_798",
+    "detail": "The dashboard_before_channel_connection scope in US Eastern is the only eligible scope, with a $135 spend cap."
+   },
+   {
+    "source_id": "case_255",
+    "detail": "$135 budget with evidence cut off on Apr 10; objective cost_per_outcome; two_channel_publication_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "delivery_1542",
+    "detail": "ad_61 delivery in US Eastern on Mar 23: $256.68 spend, 21717 impressions."
+   },
+   {
+    "source_id": "outcome-report_3242",
+    "detail": "ad_61 in US Eastern: 92 first_confirmed_two_channel_cross_post from $256.68 spend (reported Mar 26)."
+   },
+   {
+    "source_id": "secondary-report_1611",
+    "detail": "ad_61 in US Eastern: two_channel_publication_failure_rate 32 of 324 (9.88%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3240",
+    "detail": "ad_58 in US Eastern: 40 first_confirmed_two_channel_cross_post from $256.68 spend (reported Mar 26)."
+   },
+   {
+    "source_id": "secondary-report_1610",
+    "detail": "ad_58 in US Eastern: two_channel_publication_failure_rate 24 of 256 (9.38%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_61 in scope_798 at the full $135 cap: $2.79 per first confirmed two-channel cross-post (92 outcomes) with a 9.88% publication failure rate, inside the 12% limit. ad_58 is fundable but costs $6.42 per outcome. The placement/channel breakdown matters: only the dashboard_before_channel_connection slot is eligible, so the rest of the budget stays unused.",
+  "source": "agent"
+ }
+}

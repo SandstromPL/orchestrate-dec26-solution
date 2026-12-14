@@ -1,0 +1,272 @@
+{
+ "case_id": "case_498",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_115",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_498",
+  "delivery_1201",
+  "delivery_1202",
+  "outcome-report_2513",
+  "outcome-report_2514",
+  "scope_583",
+  "secondary-report_1270",
+  "secondary-report_1271"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 499,
+    "prompt_tokens": 5911,
+    "total_tokens": 6410,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 476,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1559
+   },
+   "latency_s": 2.752,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nClient budget $145, wants fulfilled featured multipack orders, cost per outcome. \"Require at least 11 confirmed outcomes before funding an unproven option.\" Scope cap 145. ad_67 pending (13? no, pending, no outcomes, settles 2026-12-20 after deadline). ad_68 confirmed, 13 outcomes, cost $8.60, secondary 5.41% within limit, pair cap 72 (ad-limit_115). So baseline funds ad_68 at $72.\n\nQuestion: \"Can we commit the last $145 today?\" Budget is $145 total. Baseline allocation $72 to ad_68, $73 unallocated. Can we fund more? ad_68 pair cap is 72, so can't exceed. ad_67 pending, not fundable. So $73 stays unallocated.\n\nThe \"require at least 11 confirmed outcomes before funding an unproven option\" — ad_67 is pending, no confirmed outcomes, so not fundable anyway. ad_68 has 13 ≥ 11. So baseline stands.\n\nLet me check limits. There's limit_records_by_cutoff 1, which is ad-limit_115. Let me fetch get_limits to be safe, and check creative maybe. The request doesn't ask for creative edit or test. So comparisons [], creative_recommendations [].\n\nActually no completed comparisons. No request for test. So comparisons [].\n\nDo I need get_limits? The limit reason for ad_115 is \"Current approved ceiling for this delivery line.\" No contribution terms. There's only 1 limit record. Let me check get_limits to confirm nothing else, but candidates show only that. The limit_records_by_cutoff=1 matches ad-limit_115. I think I can submit without extra tools, but let me verify get_limits for completeness — there might be signed terms. Actually the candidate already shows live_limit reason. But rule says use get_limits when request mentions terms/cap. The request mentions cap implicitly. Let me call get_limits quickly.\n\nAllocation: ad_68 $72. That's it. unallocated $73.\n\nBaseline deviation: none, matches baseline. Good.\n\nLet me verify with get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 434,
+    "prompt_tokens": 6542,
+    "total_tokens": 6976,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 59,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 142
+   },
+   "latency_s": 1.732,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only limit is ad_68's $72 ceiling. Confirmed.\n\nSo the plan: fund ad_68 $72, keep $73 unallocated. ad_67 pending settles 2026-12-20, after deadline 2026-12-19.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-16",
+    "limits": [
+     {
+      "limit_id": "ad-limit_115",
+      "scope_id": "scope_583",
+      "ad_id": "ad_68",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-15",
+      "reported_on": "2026-12-15",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_583",
+      "allocation_usd": 72.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_115",
+      "detail": "Live ceiling of $72 for ad_68 in scope_583, effective 2026-12-15."
+     },
+     {
+      "source_id": "outcome-report_2513",
+      "detail": "ad_68 recorded 13 fulfilled featured multipack orders from $111.76, $8.60 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1271",
+      "detail": "ad_68 stock-related cancellation rate 5.41%, within the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_2514",
+      "detail": "ad_67 primary outcome pending until 2026-12-20, after the deadline."
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "rationale": "Commit $72 to ad_68, the only fundable pair: $8.60 per fulfilled order (13 outcomes), 5.41% stock cancellations within the 8% limit, and its $72 ceiling binds. ad_67 is unproven (pending, settles 2026-12-20) so the 11-outcome rule excludes it; $73 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_115",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_498",
+  "delivery_1201",
+  "delivery_1202",
+  "outcome-report_2513",
+  "outcome-report_2514",
+  "scope_583",
+  "secondary-report_1270",
+  "secondary-report_1271"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72.0
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_115",
+    "detail": "Live ceiling of $72 for ad_68 in scope_583, effective 2026-12-15."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "ad_68 recorded 13 fulfilled featured multipack orders from $111.76, $8.60 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "ad_68 stock-related cancellation rate 5.41%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "ad_67 primary outcome pending until 2026-12-20, after the deadline."
+   },
+   {
+    "source_id": "case_498",
+    "detail": "$145 budget with evidence cut off on Dec 16; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Eligible Greater London placement (Facebook, facebook_stories); scope cap $145."
+   },
+   {
+    "source_id": "delivery_1202",
+    "detail": "ad_68 delivery in Greater London on Dec 5: $111.76 spend, 9518 impressions."
+   },
+   {
+    "source_id": "secondary-report_1270",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 5 of 80 (6.25%), within the 8% limit."
+   }
+  ],
+  "rationale": "Commit $72 to ad_68, the only fundable pair: $8.60 per fulfilled order (13 outcomes), 5.41% stock cancellations within the 8% limit, and its $72 ceiling binds. ad_67 is unproven (pending, settles 2026-12-20) so the 11-outcome rule excludes it; $73 stays unallocated.",
+  "source": "agent"
+ }
+}

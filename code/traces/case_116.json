@@ -1,0 +1,255 @@
+{
+ "case_id": "case_116",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_116",
+  "delivery_882",
+  "delivery_883",
+  "outcome-report_1785",
+  "outcome-report_1787",
+  "scope_373",
+  "scope_374",
+  "scope_375",
+  "secondary-report_951",
+  "secondary-report_952"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 735,
+    "prompt_tokens": 6125,
+    "total_tokens": 6860,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 712,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1773
+   },
+   "latency_s": 3.924,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $150. Two fundable pairs: ad_72 scope_373 at $6.52 per outcome, ad_71 scope_374 at $9.78 per outcome, cap $150. Objective cost_per_outcome lower better. Baseline funds ad_72 with $150 (scope_373 has no cap, so $150 fine). ad_72 is cheaper and fundable. So baseline is correct... but wait, request says \"Which creative earns the next $150\". It asks nothing more. Actually the question mentions no test proposal? Let me re-read: \"Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%?\"\n\nNo test proposal requested, no creative edit. So follow baseline. But there are campaign_ads including ad_73, ad_74, ad_167, ad_188. Hmm, but candidates only include ad_72 and ad_71. The \"creative\" question — which creative earns next $150. ad_72 wins on cost per outcome.\n\nBut wait — there might be consideration of tied ads or language test? There are completed_comparisons = {} empty. Peer empty.\n\nThe client asks which creative earns next $150. Answer: ad_72 in Parbhani. Fund $150. But scope_373 max_spend is null (no cap). ad_72 pair_cap null. Budget 150. So allocate 150 to ad_72 scope_373.\n\nWait, but baseline already does this. So no deviation needed.\n\nBut should we check limits? limit_records_by_cutoff = 0, so no limits. get_limits maybe returns nothing. Let me just check get_limits? It says 0 records. Also the request mentions nothing about tests or creative edits. The creative_recommendations should be [] since no creative change requested.\n\nActually, the question \"Which creative earns the next $150\" — that's asking which creative to fund. So we fund ad_72. \n\nHowever, let me double check the ad_72 secondary: value 10.0, status confirmed, meets_limit true. Limit is <=10%, so 10.0% exactly meets. Good. ad_71 secondary 8.0% also meets.\n\nad_72 cheaper cost per outcome ($6.52 < $9.78). So fund ad_72.\n\nBut should we consider that ad_72 already spent $586.98 and sco"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 375,
+    "prompt_tokens": 6888,
+    "total_tokens": 7263,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 41,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 232
+   },
+   "latency_s": 1.494,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No limits. So baseline stands. ad_72 in scope_373 with $150.\n\nNo test, no creative edit requested. comparisons = [], creative_recommendations = [].\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-23",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_373",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1785",
+      "detail": "ad_72 delivered 90 verified eligible in-store purchases from $586.98, $6.52 per outcome, confirmed."
+     },
+     {
+      "source_id": "secondary-report_951",
+      "detail": "ad_72 invalid campaign-code rate 10.0%, within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_1787",
+      "detail": "ad_71 costs $9.78 per outcome, more expensive than ad_72."
+     }
+    ],
+    "rationale": "Fund ad_72 in Parbhani with the full $150: $6.52 per verified in-store purchase (90 outcomes) and a 10.0% invalid-code rate inside the limit, the cheapest fundable creative. Hold ad_71 back: $9.78 per outcome is dearer. A lower ad_72 cost per outcome or a failing code rate would change the choice."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_116",
+  "delivery_882",
+  "delivery_883",
+  "outcome-report_1785",
+  "outcome-report_1787",
+  "scope_373",
+  "scope_374",
+  "scope_375",
+  "secondary-report_951",
+  "secondary-report_952"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "ad_72 delivered 90 verified eligible in-store purchases from $586.98, $6.52 per outcome, confirmed."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "ad_72 invalid campaign-code rate 10.0%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1787",
+    "detail": "ad_71 costs $9.78 per outcome, more expensive than ad_72."
+   },
+   {
+    "source_id": "case_116",
+    "detail": "$150 budget with evidence cut off on May 23; objective cost_per_outcome; invalid_campaign_code_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Eligible Parbhani placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_882",
+    "detail": "ad_72 delivery in Parbhani on Apr 2: $586.98 spend, 101469 impressions."
+   },
+   {
+    "source_id": "secondary-report_952",
+    "detail": "ad_71 in Nashik: invalid_campaign_code_rate 48 of 600 (8%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani with the full $150: $6.52 per verified in-store purchase (90 outcomes) and a 10.0% invalid-code rate inside the limit, the cheapest fundable creative. Hold ad_71 back: $9.78 per outcome is dearer. A lower ad_72 cost per outcome or a failing code rate would change the choice.",
+  "source": "agent"
+ }
+}

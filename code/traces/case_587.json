@@ -1,0 +1,398 @@
+{
+ "case_id": "case_587",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_587",
+  "delivery_2332",
+  "delivery_2333",
+  "delivery_2335",
+  "outcome-report_4897",
+  "outcome-report_4899",
+  "scope_1350",
+  "scope_1351",
+  "scope_1352",
+  "secondary-report_2347",
+  "secondary-report_2348"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 591,
+    "prompt_tokens": 6080,
+    "total_tokens": 6671,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 468,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1728
+   },
+   "latency_s": 2.85,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me think about this case. The question asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_2335 as the reference extract for this review.\"\n\nSo I need to look at delivery_2335, get_delivery. Also the budget is 135 in the request but the brief says total budget 560, testing allowance 280. Wait, the request budget_usd is 135.0. The scope cap is 135.0. The baseline funds ad_58 $135.\n\nLet me look at delivery_2335 to assess the benchmark. Also get_limits (0 records). No completed comparisons. Need to check whether the \"past campaign report\" is comparable (goal, audience, window). Let me fetch delivery_2335.\n\nAlso should check creative since question about where to spend? Not necessarily creative edit. Actually it asks \"where should we spend for first verified two-channel cross-posts\" - that's allocation. No explicit creative edit request. But \"first verified two-channel cross-post\" — success event requires confirmation on both channels. Maybe creative matters for the benchmark comparison.\n\nLet me fetch delivery_2335, and get_limits, and maybe get_creative for ad_58 and ad_61. Let me start.\n\nActually the baseline funds ad_58 which has lowest cost per outcome ($3.77 vs $5.14). Both in scope_1351 with cap 135 shared? \"scope's cap (shared by all ads in that scope)\". Scope_1351 max_spend 135. Both candidates have pair_cap 135 with cap_sources scope_1351. So total spend in scope_1351 cannot exceed 135. So can only fund one at 135 (or split). Baseline funds ad_58 fully at 135. Good.\n\nBut wait - the request mentions \"a past campaign report looks stronger. Does it give us a usable benchmark?\" delivery_2335 is the reference extract. Need to assess whether comparable. Let me get it.\n\nLet me call get_delivery(2335), get_limits(), get_creative(ad_58), get_creative(ad_61) in parallel."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1626,
+    "prompt_tokens": 7531,
+    "total_tokens": 9157,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1248,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 875
+   },
+   "latency_s": 7.747,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "This case has no completed comparisons, no limits, and no test proposal request. Let me verify my read of the reference extract before submitting.\n\nThe reference extract `delivery_2335` is from `scope_1350` (eligible=0) and reports only funnel events — 4,464 landing sessions and 156 engaged sessions — with a partial final day. It reports no confirmed two-channel cross-posts, so it cannot benchmark the qualifying outcome.",
+   "reasoning": "Let me analyze delivery_2335. It's from scope_1350 which is eligible=0 (not eligible). It reports landing_engaged_session 156 and landing_page_session 4464. No qualifying outcome (first_confirmed_two_channel_cross_post) reported. It's a funnel report, not the qualifying success event. And the scope is not eligible for funding. So the past campaign report does not give a usable benchmark: it measures different funnel events (landing page sessions/engaged sessions), not confirmed two-channel cross-posts, and it's from a non-eligible scope (scope_1350). Also, the final day is a partial/incomplete export. So the benchmark isn't usable.\n\nAlso, delivery_2335's spend $320.04 on ad_58 in scope_1350 which is ineligible. The comparable candidates are in scope_1351 with confirmed outcomes.\n\nSo no usable benchmark. The allocation should follow the confirmed evidence: fund ad_58 in scope_1351 at $135 (best cost per outcome $3.77, secondary 10.42% ≤ 12%). Budget is 135, scope cap 135. So allocate full 135 to ad_58.\n\nWait, but the request budget_usd is 135.0. The scope cap is 135. So $135 to ad_58. That matches baseline.\n\nBut should I consider ad_61? ad_58 is cheaper ($3.77) and lower failure rate. So ad_58.\n\nNow, do I need a creative recommendation? The question doesn't ask for a creative edit. It asks about benchmark and where to spend. So creative_recommendations = [].\n\nComparisons: no completed comparisons, and no request to propose a test. So comparisons = [].\n\nWait — does the request ask to propose a test? \"Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_2335 as the reference extract for this review.\" No test proposal. So comparisons = [].\n\nBut wait, there's a subtlety: the question says use delivery_2335 as reference extract. That's the \"past campaign report looks stronger.\" I need to assess comparability. delivery_2335 is a funnel-only delivery in an ineligible scope. It reports 4464 lan"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2335"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2335",
+     "scope_id": "scope_1350",
+     "delivery_date": "2026-03-10",
+     "impressions": 32898,
+     "clicks": 870,
+     "interactions": 1626,
+     "video_starts": null,
+     "spend_usd": 320.04,
+     "ad_id": "ad_58"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1350",
+     "case_id": "case_587",
+     "eligible": 0,
+     "country": "US",
+     "region": "US Eastern",
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "platform": "Fanout",
+     "channel": "workspace_prompt",
+     "device": "desktop",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4903",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 156,
+      "reported_on": "2026-03-11",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-03-04 through 2026-03-10."
+     },
+     {
+      "report_id": "outcome-report_4904",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 4464,
+      "reported_on": "2026-03-11",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-04-11",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": {
+    "ad_id": "ad_58",
+    "brand": "Fanout",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_13",
+    "ad_copy": "Schedule a test post\nOpen on the calendar",
+    "cta": "Schedule a test post",
+    "media": [],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2335",
+      "scope_id": "scope_1350",
+      "region": "US Eastern",
+      "eligible": false,
+      "delivery_date": "2026-03-10",
+      "spend_usd": 320.04,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2332",
+      "scope_id": "scope_1351",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-03-31",
+      "spend_usd": 338.94,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "result": {
+    "ad_id": "ad_61",
+    "brand": "Fanout",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_13",
+    "ad_copy": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+    "cta": "Schedule a test post",
+    "media": [],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2333",
+      "scope_id": "scope_1351",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-03-31",
+      "spend_usd": 338.94,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2334",
+      "scope_id": "scope_1352",
+      "region": "US Pacific",
+      "eligible": false,
+      "delivery_date": "2026-03-03",
+      "spend_usd": 399.18,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1351",
+      "allocation_usd": 135.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2335",
+      "detail": "Reference extract reports 4,464 landing sessions and 156 engaged sessions, no confirmed cross-posts, and a partial final day."
+     },
+     {
+      "source_id": "scope_1350",
+      "detail": "Scope is eligible=0, so its $320.04 spend cannot serve as a fundable benchmark."
+     }
+    ],
+    "rationale": "Fund ad_58 in US Eastern at $135: $3.77 per confirmed cross-post and 10.42% failure, inside the 12% limit. The past delivery_2335 only reports landing and engaged sessions in an ineligible scope, so it is no usable benchmark. Nothing else is supportable."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_587",
+  "delivery_2332",
+  "delivery_2333",
+  "delivery_2334",
+  "delivery_2335",
+  "outcome-report_4897",
+  "outcome-report_4899",
+  "outcome-report_4903",
+  "outcome-report_4904",
+  "scope_1350",
+  "scope_1351",
+  "scope_1352",
+  "secondary-report_2347",
+  "secondary-report_2348"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.77,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 10.42,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.8,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2335",
+    "detail": "Reference extract reports 4,464 landing sessions and 156 engaged sessions, no confirmed cross-posts, and a partial final day."
+   },
+   {
+    "source_id": "scope_1350",
+    "detail": "Scope is eligible=0, so its $320.04 spend cannot serve as a fundable benchmark."
+   },
+   {
+    "source_id": "case_587",
+    "detail": "$135 budget with evidence cut off on Apr 11; objective cost_per_outcome; two_channel_publication_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1351",
+    "detail": "Eligible US Eastern placement (Fanout, workspace_prompt); scope cap $135."
+   },
+   {
+    "source_id": "delivery_2332",
+    "detail": "ad_58 delivery in US Eastern on Mar 31: $338.94 spend, 31644 impressions."
+   },
+   {
+    "source_id": "outcome-report_4897",
+    "detail": "ad_58 in US Eastern: 90 first_confirmed_two_channel_cross_post from $338.94 spend (reported Apr 3)."
+   },
+   {
+    "source_id": "secondary-report_2347",
+    "detail": "ad_58 in US Eastern: two_channel_publication_failure_rate 30 of 288 (10.42%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4899",
+    "detail": "ad_61 in US Eastern: 66 first_confirmed_two_channel_cross_post from $338.94 spend (reported Apr 3)."
+   },
+   {
+    "source_id": "secondary-report_2348",
+    "detail": "ad_61 in US Eastern: two_channel_publication_failure_rate 30 of 306 (9.8%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at $135: $3.77 per confirmed cross-post and 10.42% failure, inside the 12% limit. The past delivery_2335 only reports landing and engaged sessions in an ineligible scope, so it is no usable benchmark. Nothing else is supportable.",
+  "source": "agent"
+ }
+}

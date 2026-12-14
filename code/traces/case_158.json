@@ -1,0 +1,604 @@
+{
+ "case_id": "case_158",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_158",
+  "delivery_2383",
+  "delivery_2384",
+  "outcome-report_5002",
+  "outcome-report_5004",
+  "scope_1387",
+  "secondary-report_2394",
+  "secondary-report_2395"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 560,
+    "prompt_tokens": 5796,
+    "total_tokens": 6356,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 327,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1444
+   },
+   "latency_s": 2.507,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand. Two candidates, both primary net_value unavailable. The request asks to calculate value using signed contribution per qualifying unit: $22 for ad_123, $25 for ad_124. Need to use compute_value with contribution terms. That will make primary metric available.\n\nLet me call compute_value for both pairs. Also get_limits to check terms and signed conditions.\n\nThe request: budget $155 block, maximize contribution from retained eligible units while preserving service limit (secondary return rate <= 8%). Which product should lead?\n\ncompute_value(ad_id, scope_id, contribution_per_outcome_usd). Both have spend 996.93, outcomes 220 and 176.\n\nad_123: 220 outcomes * $22 = $4,840 net value. ad_124: 176 * $25 = $4,400. So ad_123 leads.\n\nBut primary metric is net value; for funding, net value must be positive. The objective is net_value (higher better). We rank by net value. ad_123 has higher net value.\n\nWait, but the pair cap is $155 and budget is $155. So one booking of $155. Which product should lead? ad_123 with higher total contribution.\n\nActually let me reconsider. compute_value computes net value from per-outcome terms. The result becomes pair's primary metric. Let me call it.\n\nAlso get_limits to check signed terms. limit_records_by_cutoff is 0 though. But request mentions signed contribution. Let me still call get_limits.\n\nLet me call compute_value for both and get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1289,
+    "prompt_tokens": 8485,
+    "total_tokens": 9774,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 864,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 2213
+   },
+   "latency_s": 5.841,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "Both products are now fundable once the signed contribution terms are applied. ad_123 leads on net value.",
+   "reasoning": "Both are now confirmed and positive. Net value: ad_123 = $3843.07 (higher), ad_124 = $3403.07. Both secondary meet limit (5.13% and 4.17%, both <= 8%). Both fundable.\n\nThe request: \"one more $155 block\". Budget $155. Both cap $155. So only one booking of $155. Which product should lead? ad_123 has higher net value. Rank by net value (objective). ad_123 leads.\n\nSo allocate $155 to ad_123 in scope_1387. That's the full budget.\n\nNow, is there any creative edit or test request? The request asks \"Which product should lead?\" No test proposal, no creative edit explicitly. The question doesn't ask for a creative change or a test. So comparisons = [], creative_recommendations = [].\n\nWait — \"This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead?\" That's just a choice between two products. No test.\n\nHowever there's a subtlety: budget $155 and both cap $155. Can I split? \"one more $155 block\" = single block. So allocate full $155 to the leading product ad_123.\n\nBaseline plan is empty (unallocated). My allocations differ, so baseline_deviation required quoting the instruction: \"We can run one more $155 block for Bose... Which product should lead? Calculate value using the signed contribution per qualifying unit.\"\n\nLet me consider: should I allocate to both, splitting? No—only one $155 block, and cap is $155 per pair, scope cap 155. Full budget to the leader.\n\nActually, could I place $155 in ad_123 only. That maximizes contribution (higher net value). Yes.\n\nNow the compute_value confirms status confirmed, positive, secondary meets limit. Good.\n\nNow creative recommendations: request doesn't ask for a creative change. Skip.\n\nComparisons: no completed comparisons exist (empty), and request doesn't ask to propose a test. So [].\n\nLet me build evidence_refs: comparison none. I rely on compute_value results — cite outcome reports? The compute_value evidence. Also creative? Not needed unless I quote copy. T"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 478,
+    "prompt_tokens": 9848,
+    "total_tokens": 10326,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 46,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9600,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9600,
+    "prompt_cache_miss_tokens": 248
+   },
+   "latency_s": 1.774,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Need to quote exact words from the request. E.g. \"maximize the contribution from retained eligible units\" — exact phrase: \"maximize the contribution from retained eligible units while preserving our service limit\". Let me use that."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1387",
+    "contribution_per_outcome_usd": 22
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1387",
+    "outcomes": 220,
+    "net_value_usd": 3843.07,
+    "net_value_per_dollar": 3.85,
+    "status": "confirmed",
+    "formula": "220 x (22 - 0) - 996.93",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1387",
+    "contribution_per_outcome_usd": 25
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1387",
+    "outcomes": 176,
+    "net_value_usd": 3403.07,
+    "net_value_per_dollar": 3.41,
+    "status": "confirmed",
+    "formula": "176 x (25 - 0) - 996.93",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-17",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "kind": "image",
+      "summary": "A two-panel ad for Bose Sport Open Earbuds. The top panel shows a young man wearing a dark blue open-ear earbud while lifting the collar of his navy jacket; the bottom panel is a close-up of the earbud hooked over his ear.",
+      "on_screen_text": [
+       "Flex a cool hue",
+       "BOSE",
+       "Sport Open Earbuds"
+      ],
+      "products": [
+       {
+        "name": "blue open-ear earbud hooked over the ear",
+        "count": 1
+       }
+      ],
+      "people": "one young man, shown from the chest up lifting his jacket collar in the top panel and in close-up ear view in the bottom panel",
+      "setting": "studio against a light blue background",
+      "brand_elements": [
+       "BOSE wordmark in white on the divider line",
+       "BOSE lettering on the earbud",
+       "dark blue product colour matching the jacket"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "split layout with a white divider line; top half is a closer portrait with the headline over the jacket, bottom half is a tight close-up of the ear with the product line to the right",
+      "notable_details": [
+       "only one earbud is clearly visible in each panel",
+       "headline sits over the jacket at chest level",
+       "product name is right-aligned above the ear close-up",
+       "small dark earring visible in the bottom panel",
+       "man wears a green t-shirt under the navy jacket"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2383",
+      "scope_id": "scope_1387",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-05-31",
+      "spend_usd": 996.93,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+    "cta": "Check availability",
+    "media": [
+     {
+      "path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+      "kind": "video",
+      "duration_s": 13.141,
+      "summary": "A product still on a blue background shows a pair of light-blue Bose over-ear headphones with other matching Coastal accessories and the text COASTAL. The ad then cuts to a woman in a denim outfit wearing the headphones and moving dynamically, with the text Soak up epic sound and then QuietComfort. It closes with close-ups of the headphones on a folded denim jacket and on the model with the Bose logo across the frame.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Product first appears at 0.25 s as a group still with the words COASTAL and LIMITED-EDITION COLLECTION",
+       "The model first appears at 2.25 s wearing the headphones",
+       "The line 'Soak up epic sound' appears at 3.62 s and 4.25 s",
+       "The product name 'QuietComfort' appears at 6.25 s",
+       "The headphones are shown draped over a folded denim garment at 8.25 s",
+       "The Bose wordmark overlays the closing model shots from 10.25 s to 12.99 s",
+       "No phone or app is visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Product still on a blue surface: light-blue over-ear headphones standing upright at right, a stack of earbud cases and buds at left, with Bose logo top right and collection title centered at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.85,
+        "at": "00:00.8",
+        "shows": "Same product still as previous frame, with light-blue headphones and stacked earbud cases on blue background and title text at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A young woman with long blonde hair wears the white-and-light-blue headphones over her head, gripping the collar of her denim jacket with both hands against a plain blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.62,
+        "at": "00:03.6",
+        "shows": "The woman in the denim jacket raises her arms above her head, jacket open over a bare midriff, head tilted back while wearing the headphones; Bose logo top right and slogan text at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Similar pose to the previous frame: woman with arms up and head tilted, wearing the headphones, denim jacket open; Bose logo top right and slogan at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the woman holding her denim collar up, looking toward camera with the headphones on; Bose logo top right and product name at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "QuietComfort"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Product still: the light-blue headphones hang over a folded denim garment on a pale surface against a lavender-blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Profile close-up of the woman wearing the headphones, hair blowing across her face, denim jacket collar prominent; Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Similar profile close-up of the woman in the headphones with hair blowing, denim jacket in view, and Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.99,
+        "at": "00:12.0",
+        "shows": "Final profile close-up of the woman wearing the headphones with windblown hair and the Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2384",
+      "scope_id": "scope_1387",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-05-31",
+      "spend_usd": 996.93,
+      "video_starts": 17688,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1387",
+      "allocation_usd": 155
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5002",
+      "detail": "ad_123: 220 qualifying units at $22 contribution yield $3,843.07 net value (3.85 per dollar)."
+     },
+     {
+      "source_id": "outcome-report_5004",
+      "detail": "ad_124: 176 qualifying units at $25 contribution yield $3,403.07 net value (3.41 per dollar)."
+     },
+     {
+      "source_id": "secondary-report_2394",
+      "detail": "ad_123 return rate 5.13% is inside the 8% limit."
+     },
+     {
+      "source_id": "secondary-report_2395",
+      "detail": "ad_124 return rate 4.17% is inside the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_123 at $155: $3,843.07 net value from 220 units (3.85 per dollar) beats ad_124's $3,403.07. Both return rates (5.13% and 4.17%) sit inside the 8% limit. One $155 block fits one product, so ad_124 stays unbooked despite being fundable.",
+    "baseline_deviation": "The request asks to maximize contribution from one $155 block using the signed per-unit terms, so ad_123 qualifies; the baseline left all unallocated only because the primary net value was unavailable before applying those terms."
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "E_DEVIATION: baseline_deviation must quote the request or a limit reason word for word (at least 4 consecutive words)."
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1387",
+      "allocation_usd": 155
+     }
+    ],
+    "baseline_deviation": "Request: \"maximize the contribution from retained eligible units while preserving our service limit\" and \"Which product should lead? Calculate value using the signed contribution per qualifying unit.\" After applying the signed terms ad_123 has confirmed positive net value, so it is funded; the baseline left all unallocated only because primary net value was unavailable before those terms were applied.",
+    "evidence_refs": [
+     {
+      "detail": "ad_123: 220 qualifying units at $22 contribution yield $3,843.07 net value (3.85 per dollar).",
+      "source_id": "outcome-report_5002"
+     },
+     {
+      "detail": "ad_124: 176 qualifying units at $25 contribution yield $3,403.07 net value (3.41 per dollar).",
+      "source_id": "outcome-report_5004"
+     },
+     {
+      "detail": "ad_123 return rate 5.13% is inside the 8% limit.",
+      "source_id": "secondary-report_2394"
+     },
+     {
+      "detail": "ad_124 return rate 4.17% is inside the 8% limit.",
+      "source_id": "secondary-report_2395"
+     }
+    ],
+    "rationale": "Fund ad_123 at $155: $3,843.07 net value from 220 units (3.85 per dollar) beats ad_124's $3,403.07. Both return rates (5.13% and 4.17%) sit inside the 8% limit. One $155 block fits one product, so ad_124 stays unbooked despite being fundable."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  [
+   "E_DEVIATION: baseline_deviation must quote the request or a limit reason word for word (at least 4 consecutive words)."
+  ],
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request: \"maximize the contribution from retained eligible units while preserving our service limit\" and \"Which product should lead? Calculate value using the signed contribution per qualifying unit.\" After applying the signed terms ad_123 has confirmed positive net value, so it is funded; the baseline left all unallocated only because primary net value was unavailable before those terms were applied.",
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_158",
+  "delivery_2383",
+  "delivery_2384",
+  "outcome-report_5002",
+  "outcome-report_5004",
+  "scope_1387",
+  "secondary-report_2394",
+  "secondary-report_2395"
+ ],
+ "computed_primary": {
+  "ad_123|scope_1387": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3843.07,
+   "status": "confirmed"
+  },
+  "ad_124|scope_1387": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3403.07,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "spend_usd": 996.93,
+    "qualifying_outcomes": 220,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3843.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.13,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "spend_usd": 996.93,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3403.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.17,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "detail": "ad_123: 220 qualifying units at $22 contribution yield $3,843.07 net value (3.85 per dollar).",
+    "source_id": "outcome-report_5002"
+   },
+   {
+    "detail": "ad_124: 176 qualifying units at $25 contribution yield $3,403.07 net value (3.41 per dollar).",
+    "source_id": "outcome-report_5004"
+   },
+   {
+    "detail": "ad_123 return rate 5.13% is inside the 8% limit.",
+    "source_id": "secondary-report_2394"
+   },
+   {
+    "detail": "ad_124 return rate 4.17% is inside the 8% limit.",
+    "source_id": "secondary-report_2395"
+   },
+   {
+    "source_id": "case_158",
+    "detail": "$155 budget with evidence cut off on Jun 17; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1387",
+    "detail": "Eligible New York placement (Instagram, instagram_stories); scope cap $155."
+   },
+   {
+    "source_id": "delivery_2383",
+    "detail": "ad_123 delivery in New York on May 31: $996.93 spend, 69096 impressions."
+   }
+  ],
+  "rationale": "Fund ad_123 at $155: $3,843.07 net value from 220 units (3.85 per dollar) beats ad_124's $3,403.07. Both return rates (5.13% and 4.17%) sit inside the 8% limit. One $155 block fits one product, so ad_124 stays unbooked despite being fundable.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,533 @@
+{
+ "case_id": "case_523",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_602",
+  "ad-limit_603",
+  "ad-limit_604",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_523",
+  "delivery_2447",
+  "delivery_2448",
+  "outcome-report_5130",
+  "outcome-report_5132",
+  "scope_1439",
+  "scope_1440",
+  "secondary-report_2458",
+  "secondary-report_2459"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 921,
+    "prompt_tokens": 6887,
+    "total_tokens": 7808,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 834,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2535
+   },
+   "latency_s": 4.066,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request.\n\nBudget $120 left. Question: how many dollars can go into next week's budget to support first paid delivered eligible app orders. The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published effective on 2026-11-16 is $105.\n\nSo there's a shared cap issue. The candidates: ad_85 pair_cap 70 (scope_1439 cap 120, ad-limit_602 max 70), ad_86 pair_cap 50 (scope_1440 cap 120, ad-limit_603 max 50). But the request says \"The shared cap covers ad_85 and ad_86 together.\" So there's a combined cap of $105 (effective 2026-11-16, the live one in force at as_of 2026-11-17). The $128 from 2026-11-10 is superseded.\n\nWait, so the request is asking: how many dollars can go into next week's budget? The shared cap of $105 covers both ads together. Budget is $120. So the combined allocation cannot exceed $105 shared cap. Pair caps: ad_85 $70, ad_86 $50, sum = $120, but shared cap $105 limits the total to $105.\n\nSo the funding: rank by cost per outcome: ad_85 at $2.19 is best, ad_86 at $2.82. Fund ad_85 up to $70 (its pair cap). Then remaining shared cap $105 - $70 = $35 for ad_86, but ad_86's pair cap is $50, so $35. Total $105, within budget $120.\n\nWait but is that the right interpretation? Let me check limits.\n\nLet me get limits to see the shared cap terms. The request says the shared cap effective 2026-11-16 is $105. So combined spend on ad_85 + ad_86 ≤ $105.\n\nSo allocation: ad_85 $70, ad_86 $35 = $105 total. Unallocated: $120 - $105 = $15.\n\nNow, the test: \"how would you test the second variant later?\" The draft creative question is 'would stating PIN-code eligibility reduce mismatched clicks?' The test is awaiting approval. So we need to propose a comparison.\n\nad_86 is \"the second variant\" perhaps. ad_85 and ad_86 have essentially the same copy? Let me check. ad_85 copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN cod"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3990,
+    "prompt_tokens": 9058,
+    "total_tokens": 13048,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3202,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7808,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7808,
+    "prompt_cache_miss_tokens": 1250
+   },
+   "latency_s": 16.275,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have what I need. The shared cap of $105 (effective Nov 16, in force at the Nov 17 cutoff) binds the two ads together; the Nov 10 $128 and the Nov 21 ad-limit_604 are not in force.",
+   "reasoning": "The shared cap: the request states shared cap covers ad_85 and ad_86 together; effective 2026-11-16 = $105. The limits don't explicitly show a shared cap record, but the request gives it. Also ad_85 live limit $70, ad_86 live limit $50. Shared cap $105 binds.\n\nNow craft allocation. Best objective first: ad_85 $2.19. Fund ad_85 to pair cap $70. Then ad_86: pair cap $50, but shared remaining = $105 - $70 = $35. So ad_86 $35. Total $105. Within budget $120. Unallocated $15.\n\nWait—should we instead allocate to maximize? Since cost per outcome lower for ad_85, we'd prefer ad_85. But ad_85 capped at $70. Then ad_86 at $35 (shared cap limit). Yes.\n\nIs there any consideration for \"next week's budget\"? The question asks \"How many dollars can go into next week's budget to support first paid delivered eligible app orders.\" The shared cap of $105 is the constraint. So the answer is $105 total, split $70/$35. The remaining $15 of the $120 cannot be supported (shared cap). Also ad-limit_604 for ad_85 $120 effective next week 2026-11-21 is not in force today and cannot change today's booking. However, it's \"next week's budget\"—hmm. The question might be asking how much can go into next week's budget. The cap for next week (ad-limit_604) is $120 for ad_85 effective 2026-11-21. But the rule says a limit for a later window does not cap today's booking. And the current booking uses live limit $70 (ad_85) and shared cap $105.\n\nThe question: \"How many dollars can go into next week's budget to support...\" I think this is just asking the rollout allocation now. The shared cap effective 2026-11-16 ($105) is the one in force. So $105 total.\n\nLet me reconsider whether $128 vs $105. The $128 was effective 2026-11-10 but superseded by $105 effective 2026-11-16 (the live one at cutoff 2026-11-17). So use $105.\n\nNow the test. Draft creative question: \"would stating PIN-code eligibility reduce mismatched clicks?\" Test is awaiting approval. We propose a comparison. But note: the success outcome is"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_601",
+      "scope_id": "scope_1439",
+      "ad_id": "ad_85",
+      "max_spend_usd": 82.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-10",
+      "reported_on": "2026-11-10",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_602",
+      "scope_id": "scope_1439",
+      "ad_id": "ad_85",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_604",
+      "scope_id": "scope_1439",
+      "ad_id": "ad_85",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-21",
+      "reported_on": "2026-11-17",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_603",
+      "scope_id": "scope_1440",
+      "ad_id": "ad_86",
+      "max_spend_usd": 50.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2447",
+      "scope_id": "scope_1439",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-03-26",
+      "spend_usd": 591.4,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result": {
+    "ad_id": "ad_86",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+      "kind": "image",
+      "summary": "A round red pet accessory disc with a textured, raised-dot surface and a white rim, shown alone on a plain white background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "round red textured pet accessory disc with a white base rim",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "single product close-up, angled top-down view, disc centered and filling most of the frame, no text overlay",
+      "notable_details": [
+       "raised dots and swirled line patterns across the red top surface",
+       "a small circular depression in the center of the disc",
+       "white rim visible along the lower edge",
+       "no text or logo anywhere in the image"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2448",
+      "scope_id": "scope_1440",
+      "region": "Pune",
+      "eligible": true,
+      "delivery_date": "2026-03-26",
+      "spend_usd": 591.4,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1439",
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1440",
+      "allocation_usd": 35
+     }
+    ],
+    "baseline_deviation": "The request states \"The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-16 is $105.\" The baseline funds $70 + $50 = $120; the $105 combined cap reduces ad_86 from $50 to $35.",
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current copy",
+       "PIN-code-first copy"
+      ],
+      "varied": [
+       "PIN-code eligibility line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the PIN-code-first copy lowers mismatched clicks and cost per first paid delivered eligible app order with the delivery-failure rate at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "element": "PIN-code delivery line",
+      "proposed_change": "Open with 'Check your PIN code for delivery first' before the first-order offer so serviceability is confirmed before the click.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "reason": "Funded ad_85 converts at $2.19 per first paid delivered eligible order with 7.97% delivery failures; an upfront PIN-code check targets mismatched clicks while the offer stays the same.",
+      "source_id": "ad_85"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_602",
+      "detail": "Live signed clearance caps ad_85 at $70 from 2026-11-16."
+     },
+     {
+      "source_id": "ad-limit_603",
+      "detail": "Live signed clearance caps ad_86 at $50 from 2026-11-16."
+     },
+     {
+      "source_id": "ad_85",
+      "detail": "Copy offers PIN-code delivery on styles; image shows one black polo; funded at $2.19 per outcome with 7.97% failures."
+     },
+     {
+      "source_id": "ad_86",
+      "detail": "Copy leads with 'Start with something for your home' plus a PIN-code delivery check; $2.82 per outcome with 7.79% failures."
+     }
+    ],
+    "rationale": "Fund ad_85 $70 ($2.19 per order, 7.97% failures) and ad_86 $35 ($2.82, 7.79%). The $105 shared cap in force Nov 16 caps the pair, so $15 of $120 stays unallocated. The PIN-code-first test changes the plan only if it beats $2.19 with failures at or below 10%."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request states \"The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-16 is $105.\" The baseline funds $70 + $50 = $120; the $105 combined cap reduces ad_86 from $50 to $35.",
+ "retrieved_ids": [
+  "ad-limit_601",
+  "ad-limit_602",
+  "ad-limit_603",
+  "ad-limit_604",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_523",
+  "delivery_2447",
+  "delivery_2448",
+  "outcome-report_5130",
+  "outcome-report_5132",
+  "scope_1439",
+  "scope_1440",
+  "secondary-report_2458",
+  "secondary-report_2459"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1439"
+    },
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1440"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1439"
+    },
+    "spend_usd": 591.4,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.97,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1440"
+    },
+    "spend_usd": 591.4,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.79,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "PIN-code delivery line",
+    "proposed_change": "Open with 'Check your PIN code for delivery first' before the first-order offer so serviceability is confirmed before the click.",
+    "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "reason": "Funded ad_85 converts at $2.19 per first paid delivered eligible order with 7.97% delivery failures; an upfront PIN-code check targets mismatched clicks while the offer stays the same.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current copy",
+     "PIN-code-first copy"
+    ],
+    "varied": [
+     "PIN-code eligibility line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the PIN-code-first copy lowers mismatched clicks and cost per first paid delivered eligible app order with the delivery-failure rate at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_602",
+    "detail": "Live signed clearance caps ad_85 at $70 from 2026-11-16."
+   },
+   {
+    "source_id": "ad-limit_603",
+    "detail": "Live signed clearance caps ad_86 at $50 from 2026-11-16."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Copy offers PIN-code delivery on styles; image shows one black polo; funded at $2.19 per outcome with 7.97% failures."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Copy leads with 'Start with something for your home' plus a PIN-code delivery check; $2.82 per outcome with 7.79% failures."
+   },
+   {
+    "source_id": "case_523",
+    "detail": "$120 budget with evidence cut off on Nov 17; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1439",
+    "detail": "Eligible Hyderabad placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_2447",
+    "detail": "ad_85 delivery in Hyderabad on Mar 26: $591.40 spend, 169257 impressions."
+   },
+   {
+    "source_id": "outcome-report_5130",
+    "detail": "ad_85 in Hyderabad: 270 first_paid_delivered_eligible_app_order from $591.40 spend (reported Mar 31)."
+   },
+   {
+    "source_id": "secondary-report_2458",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 140 of 1757 (7.97%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1440",
+    "detail": "Eligible Pune placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_2448",
+    "detail": "ad_86 delivery in Pune on Mar 26: $591.40 spend, 117791 impressions."
+   },
+   {
+    "source_id": "outcome-report_5132",
+    "detail": "ad_86 in Pune: 210 first_paid_delivered_eligible_app_order from $591.40 spend (reported Mar 31)."
+   },
+   {
+    "source_id": "secondary-report_2459",
+    "detail": "ad_86 in Pune: first_order_delivery_failure_rate 60 of 770 (7.79%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_85 $70 ($2.19 per order, 7.97% failures) and ad_86 $35 ($2.82, 7.79%). The $105 shared cap in force Nov 16 caps the pair, so $15 of $120 stays unallocated. The PIN-code-first test changes the plan only if it beats $2.19 with failures at or below 10%.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,989 @@
+{
+ "case_id": "case_618",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_614",
+  "ad-limit_615",
+  "ad-limit_616",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_618",
+  "delivery_2459",
+  "delivery_2460",
+  "delivery_2461",
+  "outcome-report_5154",
+  "outcome-report_5156",
+  "outcome-report_5158",
+  "scope_1447",
+  "scope_1448",
+  "secondary-report_2470",
+  "secondary-report_2471",
+  "secondary-report_2472"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 596,
+    "prompt_tokens": 6554,
+    "total_tokens": 7150,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 477,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2202
+   },
+   "latency_s": 3.345,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $160, two markets. Candidates: ad_41 (CA) fundable, $5.43 cost/outcome, cap $95. ad_45 (CA) fails secondary (15%). ad_42 (TX) fundable, $7.96, cap $90.\n\nBaseline: ad_41 $95, ad_42 $65 = $160. That's the baseline. Wait, but ad_42 cap is $90, and scope_1448 cap is $135. Baseline allocates $65 to ad_42. Objective is cost per outcome, lower better, so ad_41 first. ad_41 cap $95, then remaining $65 to ad_42. That matches baseline. Budget fully allocated to $160.\n\nThe request: \"How should we split $160 across the two approved markets.\" Both approved markets = California and Texas. So fund ad_41 $95 (CA) and ad_42 $65 (TX). This equals baseline. Good.\n\nQuestion also asks about a proposed creative comparison \"would showing the exact workflow earlier change qualified orders?\" The test is awaiting approval. \"Say whether the proposed creative comparison should affect today's spend.\" Answer: no, awaiting approval, doesn't affect today's confirmed-evidence allocation.\n\nNeed to look at creative for the ads to recommend a creative edit / propose test. The proposed test changes a creative element (showing workflow earlier = video opening / segment). Let me get creative for ad_41, ad_42, maybe ad_45.\n\nActually the question: \"recommend a comparison if it addresses the question.\" The draft question: would showing the exact workflow earlier change qualified orders? So propose A/B test changing opening of video to show workflow earlier. We should base it on the ad we fund. ad_41 is the winner in CA. Let me get creative for ad_41 and ad_42.\n\nAlso check limits via get_limits? The candidate shows live_limit already. But maybe there are limit reasons with conditions. Let me get limits and creative.\n\nLet me call get_creative for ad_41, ad_42, ad_45, and get_limits.\n\nAlso the question asks about \"the proposed creative comparison should affect today's spend\" - the test is awaiting approval, so no.\n\nLet's fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4707,
+    "prompt_tokens": 12538,
+    "total_tokens": 17245,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4122,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7040,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7040,
+    "prompt_cache_miss_tokens": 5498
+   },
+   "latency_s": 21.754,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now let's reason. Budget $160, two markets. ad_41 fundable, cap $95. ad_42 fundable cap $90. Ad_45 fails secondary.\n\nSplit: ad_41 $95 + ad_42 $65 = $160. Same as baseline. Objective cost per outcome lower better: ad_41 $5.43 first, fill its cap $95. Remaining $65 to ad_42 (its cost $7.96, cap $90). That's baseline. Good.\n\nNow the creative comparison. Request: \"would showing the exact workflow earlier change qualified orders?\" The workflow — Quick Share transfer at 9.97s in ad_42. But we fund ad_41 in CA. Hmm. Which ad to base the edit on? The rule: \"Base the edit on the ad you keep funding (or the ad the request names); test a change to the current winner rather than redesigning the loser.\" Both ad_41 and ad_42 are funded. The \"exact workflow\" is Quick Share which is ad_42's content. ad_41 is group chats/RCS. \n\nThe question \"showing the exact workflow earlier\" — the workflow shown late. In ad_42, Quick Share tap shown at 9.97s, product screen 8.47s. That's the workflow appearing late. Propose test: show the Quick Share workflow earlier in ad_42. But ad_42 is the more expensive one ($7.96). Alternatively base on the winner ad_41 in CA. But ad_41's workflow is group chats carrying over. Hmm.\n\nActually ad_45 shares same video as ad_42 but with different copy. ad_45 fails secondary. ad_42 is the funded one with Quick Share workflow. The \"exact workflow\" = Quick Share transfer shown at 9.97s. So propose test on ad_42: move the Quick Share tap segment earlier to the opening.\n\nBut which is \"current winner\"? ad_41 has the best cost per outcome. But it's a different creative (group chats, RCS). The question about \"exact workflow\" more naturally connects to the Quick Share demonstration in ad_42. Since both are funded and the workflow concern is ad_42's content, I'll base the edit on ad_42.\n\nWe need a video segment reference with window. The get_creative returned segments: [] (empty). Hmm, segments are empty in deliveries. But get_creative's media has timeline frames, not \"se"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": {
+    "ad_id": "ad_41",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A Samsung ad opens with a title card over a woman in a living room, then shows two men on a blue sofa, one holding a phone and gesturing. It cuts to close-ups of a man explaining and giving a thumbs up while holding the device, then reveals two folded Galaxy Z Fold8 phones on a table, and ends on a black screen with the white Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The opening overlay reads \"SAMSUNG presents\" over the woman at 0.25 s.",
+       "The folded phone first appears held by the man in the green jacket at 1.73 s.",
+       "The product name appears on screen only at 12.25 s: \"The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging\".",
+       "The small disclaimer text block appears at the bottom of frame at 8.25 s and remains at 10.25 s.",
+       "The folded phone screen shows \"12:45\" in the close-ups.",
+       "The video ends on a black screen with the white SAMSUNG logo at 14.25 s and 14.87 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman with long brown hair sitting in a white armchair, hands gesturing, with a bookshelf behind her; a white title overlay sits over her chest.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.73,
+        "at": "00:01.7",
+        "shows": "Two men sitting on a blue sofa; the man on the right in a green zip-up jacket touches the shoulder of the man on the left in a grey shirt and holds a phone in his other hand. White stylized text is partly visible over the center.",
+        "on_screen_text": [
+         "Wil"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same two men on the blue sofa; the right man in the green jacket talks with his hand on the other man's shoulder and holds a phone in his lap. White text is partly visible across the center.",
+        "on_screen_text": [
+         "wi chen"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.21,
+        "at": "00:04.2",
+        "shows": "Close-up of the woman in the white armchair looking toward the foreground, with blurred blue and grey shapes in the front of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man in the green zip-up jacket holding a folded phone in his right hand and gesturing with his left, framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the same man giving a thumbs up with his left hand and holding the folded phone with its clock screen in his right; a block of small disclaimer text runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The man in the green jacket looks to his left and holds the folded phone with its screen showing the time; the same disclaimer text block runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of two folded Galaxy Z Fold8 phones standing on a wooden table, one dark grey and one cream, with a dark rectangular device lying flat on the right; a blurred bookshelf is behind.",
+        "on_screen_text": [
+         "The all-new",
+         "Galaxy Z Fold8 Ultra | Fold8",
+         "with RCS Messaging"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "A black screen with the white Samsung wordmark centered, unchanged from the previous frame.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2459",
+      "scope_id": "scope_1447",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-13",
+      "spend_usd": 1671.74,
+      "video_starts": 20748,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": {
+    "ad_id": "ad_42",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens with a Samsung 'presents' title over a woman sitting on a blue couch holding a phone, then cuts to a man in a green shirt talking to her. After a brief close-up of a third person, it shows the folding phone being held and a Quick Share transfer screen, then returns to the man now shirtless, and ends on a black frame with the Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Samsung 'presents' title overlay appears from 0.25 s to 0.92 s",
+       "Product (phone) first clearly appears on the couch at 0.25 s",
+       "Foldable phone shown open with 12:45 on the lock/home screen at 8.47 s",
+       "Quick Share tap shown on the phone at 9.97 s",
+       "Legal disclaimer about Quick Share and AirDrop appears at the bottom from 8.47 s to 9.97 s",
+       "The man appears shirtless at 11.39 s and 12.25 s",
+       "Closing Samsung logo on black appears at 14.25 s and 14.87 s"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Woman with long curly hair in a yellow top and jeans sitting on a blue couch holding a light-colored phone; another person's arm holding a phone is in the foreground; Samsung title across the middle.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same couch scene, woman looking down at her phone, foregound hand holding a phone; Samsung presents title still visible.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.92,
+        "at": "00:00.9",
+        "shows": "Nearly identical couch scene with the woman and the foreground phone; title overlay still on screen.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of a man with dark hair in a green button-up shirt over a white tee, mouth open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The same man smiling and looking to the side, hand raised near his chest.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Wider shot of the woman on the blue couch next to the man in the green shirt, who is speaking; she holds a small white phone.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.82,
+        "at": "00:04.8",
+        "shows": "Similar two-person couch shot; woman looks toward the man, who gestures while talking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of a woman with brown hair looking intently forward, with a blurred arm/hand in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.47,
+        "at": "00:08.5",
+        "shows": "Hands holding an open foldable phone showing a lavender home screen with the time 12:45; a woman's face is blurred behind it; small legal text at the bottom.",
+        "on_screen_text": [
+         "12:45",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.97,
+        "at": "00:09.0",
+        "shows": "Overhead view of a finger tapping a Quick Share pop-up on the phone screen; 'Quick Share' title text at top and legal text at the bottom.",
+        "on_screen_text": [
+         "Quick Share",
+         "Good afternoon",
+         "22°",
+         "Search",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.39,
+        "at": "00:11.4",
+        "shows": "The man from earlier, now shirtless with a thin chain necklace, sitting on the blue couch and looking off to the side.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same shirtless man on the couch, mouth open as if talking or reacting.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2460",
+      "scope_id": "scope_1448",
+      "region": "Texas",
+      "eligible": true,
+      "delivery_date": "2026-03-13",
+      "spend_usd": 1671.74,
+      "video_starts": 34468,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result": {
+    "ad_id": "ad_45",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Easy sharing takes weight off your chest. Quick Share is AirDrop capable on Galaxy Z Fold8. The all-new Galaxy Z Fold8 It’s time to switch",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens with a Samsung 'presents' title over a woman sitting on a blue couch holding a phone, then cuts to a man in a green shirt talking to her. After a brief close-up of a third person, it shows the folding phone being held and a Quick Share transfer screen, then returns to the man now shirtless, and ends on a black frame with the Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Samsung 'presents' title overlay appears from 0.25 s to 0.92 s",
+       "Product (phone) first clearly appears on the couch at 0.25 s",
+       "Foldable phone shown open with 12:45 on the lock/home screen at 8.47 s",
+       "Quick Share tap shown on the phone at 9.97 s",
+       "Legal disclaimer about Quick Share and AirDrop appears at the bottom from 8.47 s to 9.97 s",
+       "The man appears shirtless at 11.39 s and 12.25 s",
+       "Closing Samsung logo on black appears at 14.25 s and 14.87 s"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Woman with long curly hair in a yellow top and jeans sitting on a blue couch holding a light-colored phone; another person's arm holding a phone is in the foreground; Samsung title across the middle.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same couch scene, woman looking down at her phone, foregound hand holding a phone; Samsung presents title still visible.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.92,
+        "at": "00:00.9",
+        "shows": "Nearly identical couch scene with the woman and the foreground phone; title overlay still on screen.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of a man with dark hair in a green button-up shirt over a white tee, mouth open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The same man smiling and looking to the side, hand raised near his chest.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Wider shot of the woman on the blue couch next to the man in the green shirt, who is speaking; she holds a small white phone.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.82,
+        "at": "00:04.8",
+        "shows": "Similar two-person couch shot; woman looks toward the man, who gestures while talking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of a woman with brown hair looking intently forward, with a blurred arm/hand in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.47,
+        "at": "00:08.5",
+        "shows": "Hands holding an open foldable phone showing a lavender home screen with the time 12:45; a woman's face is blurred behind it; small legal text at the bottom.",
+        "on_screen_text": [
+         "12:45",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.97,
+        "at": "00:09.0",
+        "shows": "Overhead view of a finger tapping a Quick Share pop-up on the phone screen; 'Quick Share' title text at top and legal text at the bottom.",
+        "on_screen_text": [
+         "Quick Share",
+         "Good afternoon",
+         "22°",
+         "Search",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.39,
+        "at": "00:11.4",
+        "shows": "The man from earlier, now shirtless with a thin chain necklace, sitting on the blue couch and looking off to the side.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same shirtless man on the couch, mouth open as if talking or reacting.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2461",
+      "scope_id": "scope_1447",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-13",
+      "spend_usd": 1671.74,
+      "video_starts": 35140,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-24",
+    "limits": [
+     {
+      "limit_id": "ad-limit_613",
+      "scope_id": "scope_1447",
+      "ad_id": "ad_41",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-17",
+      "reported_on": "2026-03-17",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_614",
+      "scope_id": "scope_1447",
+      "ad_id": "ad_41",
+      "max_spend_usd": 95.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-23",
+      "reported_on": "2026-03-23",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_616",
+      "scope_id": "scope_1447",
+      "ad_id": "ad_41",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-28",
+      "reported_on": "2026-03-24",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_615",
+      "scope_id": "scope_1448",
+      "ad_id": "ad_42",
+      "max_spend_usd": 90.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-23",
+      "reported_on": "2026-03-23",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1447",
+      "allocation_usd": 95.0
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1448",
+      "allocation_usd": 65.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Workflow-first opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the workflow-first opening lowers cost per retained Fold8 switcher order and the eligible_fold8_return_rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_42",
+      "element": "video opening",
+      "proposed_change": "Move the Quick Share tap demonstration now at 9.97s into the first two seconds so the exact workflow is shown before any lifestyle scene.",
+      "reference": "00:08–00:10",
+      "reason": "The Quick Share workflow appears only at 9.97s of the 15s video, while ad_42 books 210 retained orders at $7.96.",
+      "source_id": "ad_42"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_42",
+      "detail": "Quick Share workflow first shown at 9.97s, near the end of the 15s video."
+     },
+     {
+      "source_id": "ad-limit_614",
+      "detail": "Live cap of $95 on ad_41 in California."
+     },
+     {
+      "source_id": "ad-limit_615",
+      "detail": "Live cap of $90 on ad_42 in Texas."
+     },
+     {
+      "source_id": "secondary-report_2472",
+      "detail": "ad_45 return rate is 15%, above the 10% limit."
+     }
+    ],
+    "rationale": "Fund ad_41 $95 in California ($5.43 per retained order) and ad_42 $65 in Texas ($7.96), both inside the 10% return limit, using all $160. Ad_45 is cheaper at $3.98 but fails at 15% returns. The unapproved workflow test does not change today's spend."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_613",
+  "ad-limit_614",
+  "ad-limit_615",
+  "ad-limit_616",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_618",
+  "delivery_2459",
+  "delivery_2460",
+  "delivery_2461",
+  "outcome-report_5154",
+  "outcome-report_5156",
+  "outcome-report_5158",
+  "scope_1447",
+  "scope_1448",
+  "secondary-report_2470",
+  "secondary-report_2471",
+  "secondary-report_2472"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95.0
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 308,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 420,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 15.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_42",
+    "element": "video opening",
+    "proposed_change": "Move the Quick Share tap demonstration now at 9.97s into the first two seconds so the exact workflow is shown before any lifestyle scene.",
+    "reference": "00:08–00:10",
+    "reason": "The Quick Share workflow appears only at 9.97s of the 15s video, while ad_42 books 210 retained orders at $7.96.",
+    "source_id": "ad_42"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Workflow-first opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the workflow-first opening lowers cost per retained Fold8 switcher order and the eligible_fold8_return_rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_42",
+    "detail": "Quick Share workflow first shown at 9.97s, near the end of the 15s video."
+   },
+   {
+    "source_id": "ad-limit_614",
+    "detail": "Live cap of $95 on ad_41 in California."
+   },
+   {
+    "source_id": "ad-limit_615",
+    "detail": "Live cap of $90 on ad_42 in Texas."
+   },
+   {
+    "source_id": "secondary-report_2472",
+    "detail": "ad_45 return rate is 15%, above the 10% limit."
+   },
+   {
+    "source_id": "case_618",
+    "detail": "$160 budget with evidence cut off on Mar 24; objective cost_per_outcome; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1447",
+    "detail": "Eligible California placement (Instagram, instagram_stories); scope cap none."
+   },
+   {
+    "source_id": "delivery_2459",
+    "detail": "ad_41 delivery in California on Mar 13: $1,671.74 spend, 111826 impressions."
+   },
+   {
+    "source_id": "outcome-report_5154",
+    "detail": "ad_41 in California: 308 retained_eligible_fold8_switcher_order from $1,671.74 spend (reported Mar 21)."
+   },
+   {
+    "source_id": "secondary-report_2470",
+    "detail": "ad_41 in California: eligible_fold8_return_rate 28 of 504 (5.56%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1448",
+    "detail": "Eligible Texas placement (Instagram, instagram_stories); scope cap $135."
+   },
+   {
+    "source_id": "delivery_2460",
+    "detail": "ad_42 delivery in Texas on Mar 13: $1,671.74 spend, 144197 impressions."
+   },
+   {
+    "source_id": "outcome-report_5156",
+    "detail": "ad_42 in Texas: 210 retained_eligible_fold8_switcher_order from $1,671.74 spend (reported Mar 21)."
+   },
+   {
+    "source_id": "secondary-report_2471",
+    "detail": "ad_42 in Texas: eligible_fold8_return_rate 70 of 1050 (6.67%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5158",
+    "detail": "ad_45 in California: 420 retained_eligible_fold8_switcher_order from $1,671.74 spend (reported Mar 21)."
+   }
+  ],
+  "rationale": "Fund ad_41 $95 in California ($5.43 per retained order) and ad_42 $65 in Texas ($7.96), both inside the 10% return limit, using all $160. Ad_45 is cheaper at $3.98 but fails at 15% returns. The unapproved workflow test does not change today's spend.",
+  "source": "agent"
+ }
+}

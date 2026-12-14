@@ -1,0 +1,293 @@
+{
+ "case_id": "case_289",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_289",
+  "delivery_1576",
+  "delivery_1577",
+  "delivery_1578",
+  "delivery_1579",
+  "outcome-report_3317",
+  "outcome-report_3319",
+  "outcome-report_3321",
+  "outcome-report_3323",
+  "scope_821",
+  "scope_822",
+  "scope_823",
+  "secondary-report_1645",
+  "secondary-report_1646",
+  "secondary-report_1647",
+  "secondary-report_1648"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 2346,
+    "prompt_tokens": 6611,
+    "total_tokens": 8957,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2024,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2259
+   },
+   "latency_s": 9.222,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The question asks: \"Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes? Explain which breakdown matters.\"\n\nSo the objective is cost_per_outcome, lowest is best. We need to fund the most efficient pair. The baseline already funds ad_136 in scope_822 at $125 (cap). That's the best at $3.11 per outcome.\n\nBut there's scope_821 which has max_spend_usd 0.0, so pair cap 0.0 — cannot fund there. So the only fundable scope is scope_822 with cap $125. ad_136 has $3.11, ad_135 has $6.78. So fund ad_136 at $125.\n\nWait, the question says \"which breakdown matters\" — the breakdown being device/OS? scope_821 is mobile iOS, scope_822 is desktop web. Same audience, same region, same ad. ad_136 in scope_822 (desktop) = $3.11, ad_136 in scope_821 (mobile) = $6.22. So the device/placement breakdown matters. But scope_821 has a cap of 0, so can't fund it anyway.\n\nBudget is $125 here (not the $660 in brief — the request budget_usd is 125.0). So budget = $125. Baseline allocates all $125 to ad_136 scope_822.\n\nLet me check: scope_822 max spend $125. ad_136 pair cap $125. So allocation $125 fits.\n\nIs there any tie or comparison? completed_comparisons empty. No creative change asked? The question doesn't ask for a test or creative edit. It asks \"where would next spend be backed by most efficient... Explain which breakdown matters.\" So just allocation + rationale.\n\nLet me consider whether I need to call tools. There are no completed comparisons, no peer ads, no limit records. Do I need get_creative? The request doesn't ask for a creative claim. But maybe to explain which breakdown matters, I just use candidate data. The device/OS breakdown is the one that matters: same ad, same region/audience, mobile vs desktop.\n\nActually, let me think about what \"breakdown matters\" means. The breakdown between scope_821 (mobile iOS) and scope_822 (desktop web). ad_136 costs $6.22 on mobile vs $3.11 "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_822",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3323",
+      "detail": "ad_136 in scope_822: $3.11 per outcome from 96 outcomes."
+     },
+     {
+      "source_id": "secondary-report_1648",
+      "detail": "ad_136 scope_822 test-failure rate 9.41%, within the 12% limit."
+     },
+     {
+      "source_id": "outcome-report_3319",
+      "detail": "ad_136 on mobile scope_821 costs $6.22 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_136 in scope_822 at $125: $3.11 per first submitted review from 96 outcomes, 9.41% test-failure rate inside 12%. The device/OS breakdown decides it: the same ad costs $6.22 on mobile iOS, and that scope's cap is $0. No other pair is supportable."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_289",
+  "delivery_1576",
+  "delivery_1577",
+  "delivery_1578",
+  "delivery_1579",
+  "outcome-report_3317",
+  "outcome-report_3319",
+  "outcome-report_3321",
+  "outcome-report_3323",
+  "scope_821",
+  "scope_822",
+  "scope_823",
+  "secondary-report_1645",
+  "secondary-report_1646",
+  "secondary-report_1647",
+  "secondary-report_1648"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_821"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.34,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_821"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.22,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3323",
+    "detail": "ad_136 in scope_822: $3.11 per outcome from 96 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1648",
+    "detail": "ad_136 scope_822 test-failure rate 9.41%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3319",
+    "detail": "ad_136 on mobile scope_821 costs $6.22 per outcome."
+   },
+   {
+    "source_id": "case_289",
+    "detail": "$125 budget with evidence cut off on Oct 9; objective cost_per_outcome; first_exercise_test_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_822",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1579",
+    "detail": "ad_136 delivery in Northeast on Mar 29: $298.44 spend, 24800 impressions."
+   },
+   {
+    "source_id": "outcome-report_3317",
+    "detail": "ad_135 in Northeast: 80 first_submitted_review_of_passing_agent_change from $298.44 spend (reported Apr 2)."
+   },
+   {
+    "source_id": "secondary-report_1645",
+    "detail": "ad_135 in Northeast: first_exercise_test_failure_rate 12 of 116 (10.34%), within the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_1646",
+    "detail": "ad_136 in Northeast: first_exercise_test_failure_rate 32 of 336 (9.52%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3321",
+    "detail": "ad_135 in Northeast: 44 first_submitted_review_of_passing_agent_change from $298.44 spend (reported Apr 2)."
+   },
+   {
+    "source_id": "secondary-report_1647",
+    "detail": "ad_135 in Northeast: first_exercise_test_failure_rate 24 of 244 (9.84%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_136 in scope_822 at $125: $3.11 per first submitted review from 96 outcomes, 9.41% test-failure rate inside 12%. The device/OS breakdown decides it: the same ad costs $6.22 on mobile iOS, and that scope's cap is $0. No other pair is supportable.",
+  "source": "agent"
+ }
+}

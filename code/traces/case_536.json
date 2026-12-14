@@ -1,0 +1,1390 @@
+{
+ "case_id": "case_536",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_536",
+  "ad-limit_849",
+  "ad-limit_850",
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "arm_01",
+  "arm_02",
+  "campaign_23",
+  "case_536",
+  "delivery_2309",
+  "delivery_2310",
+  "outcome-report_5244",
+  "outcome-report_5245",
+  "scope_1333",
+  "scope_1334",
+  "secondary-report_2326",
+  "secondary-report_2327"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 268,
+    "prompt_tokens": 6521,
+    "total_tokens": 6789,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 146,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2169
+   },
+   "latency_s": 1.397,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Need to look at A/B test, creative for ads 204, 205, limits. Also budget is 140.0 here (request budget 140) while brief says 620. Use request budget 140. Baseline funds ad_205 at 140.\n\nLet me fetch tools: get_ab_test(\"ab-test_536\"), get_creative(\"ad_204\"), get_creative(\"ad_205\"), get_limits().\n\nAlso possibly get_peer_ads since request mentions \"video viewers received with the current account clearance\" — hmm. \"Compare the video viewers received with the current account clearance\" — likely the completed comparison arms: video vs account clearance. Let's fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 12000,
+    "prompt_tokens": 14262,
+    "total_tokens": 26262,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 12000,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 7478
+   },
+   "latency_s": 54.08,
+   "cached": false,
+   "finish_reason": "length",
+   "tools": [],
+   "text": "",
+   "reasoning": "Now let me understand. The A/B test: arm_01 = ad_204 (Learn More CTA, purple animated video), arm_02 = ad_205 (Sign Up CTA, man speaking video). Results: ad_204 $10.65 per outcome (34 outcomes, $362.20), ad_205 $7.87 (46 outcomes, $362.20). Both secondary 0% misrouting, within 2% limit.\n\nThe comparison changed more than one element: presentation (video creative) AND CTA (Learn More vs Sign Up). So the test does NOT isolate one element. The request asks \"separate the A/B result from the effect of any single element.\" So we must say two things changed: the creative/video and the CTA. Cannot credit one element.\n\nRequest wording: \"Compare the video viewers received with the current account clearance\" — hmm. \"the video viewers received\" = ad_204 (animated purple video? viewers received). \"current account clearance\"? Odd phrasing, likely just the two arms. Let's not over-read.\n\nNow creative: The signed handoff (ad-limit_849/850) requires the purple Payment Links title card readable; \"A checkout capture cannot fill this slot.\" Both ads apply. Actually the reason says \"Apply the limit to the footage that actually played in this placement.\"\n\nWait — the two ads in question. ad_204 is an animated purple video with the \"Start selling in minutes with payment links\" title card and purple background. ad_205 is a man speaking with captions — a checkout capture? The signed handoff says \"The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot.\" ad_205's video contains a lot of checkout captures but also the purple stripe logo. Hmm.\n\nBut candidates say both fundable_on_evidence: true with live_limit ad-limit_849/850 both max $140. Both eligible.\n\nWe must decide funding. Baseline funds ad_205 at $140. Objective cost per outcome lower is better: ad_205 at $7.87 is better than ad_204 $10.65. So fund ad_205 at $140. Budget is $140 total — only one allocation possible at $140. So baseline holds: ad_205 $140. \n\nWait but re"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 967,
+    "prompt_tokens": 26281,
+    "total_tokens": 27248,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 26112,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 26112,
+    "prompt_cache_miss_tokens": 169
+   },
+   "latency_s": 12.286,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me submit the plan."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_536"
+   },
+   "result": {
+    "comparison_id": "ab-test_536",
+    "reported_on": "2026-10-22",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2310"
+      ],
+      "ad_id": "ad_204",
+      "scope_ids": [
+       "scope_1333"
+      ],
+      "regions": [
+       "US Eastern"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2310 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 362.2,
+      "qualifying_outcomes": 34,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 10.65,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "live_mode_misrouting_rate",
+       "unit": "percent",
+       "value": 0.0,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 2.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       0,
+       275
+      ],
+      "report_ids": [
+       "outcome-report_5245",
+       "secondary-report_2327"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2309"
+      ],
+      "ad_id": "ad_205",
+      "scope_ids": [
+       "scope_1333"
+      ],
+      "regions": [
+       "US Eastern"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2309 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 362.2,
+      "qualifying_outcomes": 46,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.87,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "live_mode_misrouting_rate",
+       "unit": "percent",
+       "value": 0.0,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 2.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       0,
+       220
+      ],
+      "report_ids": [
+       "outcome-report_5244",
+       "secondary-report_2326"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_204"
+   },
+   "result": {
+    "ad_id": "ad_204",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+      "kind": "video",
+      "duration_s": 25.92,
+      "summary": "This is a short animated ad on a purple background introducing Stripe payment links. It opens with a kinetic text sequence (\"Now that you can build faster\" / \"Launch sooner with Stripe\"), then shows a product demo of a Stripe dashboard creating a $15.00 product for Lora.app and generating a payment link. It transitions to a chat message asking for a shareable link, then a stack of \"Payment Received!\" notifications, and closes with the call to action \"Start selling in minutes with payment links\" and the Stripe logo with \"Get started today.\"",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "All frames use a solid purple background with white text.",
+       "Headline text reads 'Now that you can build faster' and then 'Launch sooner with Stripe'.",
+       "A white dot moving along a line appears at 4.25 s and curves upward by 5.12 s.",
+       "A white dashboard panel slides in from the right edge between 6.25 s and 8.25 s.",
+       "Product demo shows 'Lora.app' priced at '$15.00 USD' at 12.25 s.",
+       "A 'Create link' button with a checkmark appears at 14.25 s.",
+       "A chat bubble asks 'do we have a link to share?' at 16.25 s.",
+       "'Payment Received!' notifications stack at 18.25 s.",
+       "Closing text 'Start selling in minutes with payment links' appears from 20.25 s to 23.95 s.",
+       "Final frame shows the 'stripe' wordmark with 'Get started today' at 25.77 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Purple background with partial white text and faint white curved lines appearing.",
+        "on_screen_text": [
+         "Now that you can"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.98,
+        "at": "00:01.0",
+        "shows": "Purple background with full headline text and concentric white circles in the center.",
+        "on_screen_text": [
+         "Now that you can build faster"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Purple background with headline text and a white dot on a horizontal white line at the bottom.",
+        "on_screen_text": [
+         "Launch sooner with Stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.12,
+        "at": "00:05.1",
+        "shows": "Purple background with the headline text and the white dot now on an upward-curving line.",
+        "on_screen_text": [
+         "Launch sooner with Stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Headline text on purple; a white panel begins sliding in from the right edge.",
+        "on_screen_text": [
+         "Launch sooner with Stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "White dashboard panel with icon row (grid, help, bell, gear, purple plus) and an \"Invoice\" card with a mouse cursor.",
+        "on_screen_text": [
+         "Invoice"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Dashboard panel with \"Payment page\" and \"After payment\" tabs, a \"Product\" heading, and a \"Choose existing or add new\" input field with a cursor.",
+        "on_screen_text": [
+         "Payment page",
+         "After payment",
+         "Product",
+         "Choose existing or add new"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same panel with an \"Add new product\" row highlighted: \"Lora.app\" at \"$15.00 USD\".",
+        "on_screen_text": [
+         "Payment page",
+         "After payment",
+         "Product",
+         "Choose existing or add new",
+         "Add new product",
+         "Lora.app",
+         "$15.00 USD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A product card with a purple waveform icon, \"Lora.app\", \"$15.00\", a dark \"Buy\" button, card logos, and a purple \"Create link\" button with cursor.",
+        "on_screen_text": [
+         "Lora.app",
+         "$15.00",
+         "Buy",
+         "Create link"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A purple chat bubble on a pale background reading \"do we have a link to share?\".",
+        "on_screen_text": [
+         "do we have a link to share?"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Purple background with stacked notification cards, the top one reading \"Payment Received! now\", the next \"2 minutes ago\", fading downward.",
+        "on_screen_text": [
+         "Payment Received! now",
+         "Payment Received! 2 minutes ago",
+         "Payment Received! [faded]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Purple background with centered text \"Start selling in minutes with payment links\" (lower line partially faded).",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 21.31,
+        "at": "00:21.3",
+        "shows": "Purple background with the same centered text, more fully visible.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Purple background with the same centered text.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 22.66,
+        "at": "00:22.7",
+        "shows": "Purple background with the same centered text.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 23.95,
+        "at": "00:23.9",
+        "shows": "Purple background with the same centered text.",
+        "on_screen_text": [
+         "Start selling in minutes with payment links"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.77,
+        "at": "00:25.8",
+        "shows": "Purple background with the Stripe logo wordmark and a call to action beneath it.",
+        "on_screen_text": [
+         "stripe",
+         "Get started today"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2310",
+      "scope_id": "scope_1333",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-10-09",
+      "spend_usd": 362.2,
+      "video_starts": 5434,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_585",
+        "start_s": 20.7,
+        "end_s": 21.915,
+        "window": "00:20.7–00:21.9",
+        "playbacks_at_start": 5434,
+        "playbacks_at_end": 4292,
+        "retained_pct": 78.98,
+        "cta_clicks": 15,
+        "cta_clicks_per_100_playbacks": 0.28,
+        "reported_on": "2026-10-22",
+        "frames_at": [
+         "00:21.3"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_586",
+        "start_s": 21.915,
+        "end_s": 23.397,
+        "window": "00:21.9–00:23.4",
+        "playbacks_at_start": 4292,
+        "playbacks_at_end": 3369,
+        "retained_pct": 78.49,
+        "cta_clicks": 26,
+        "cta_clicks_per_100_playbacks": 0.61,
+        "reported_on": "2026-10-22",
+        "frames_at": [
+         "00:22.2",
+         "00:22.7"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_587",
+        "start_s": 23.397,
+        "end_s": 24.5,
+        "window": "00:23.4–00:24.5",
+        "playbacks_at_start": 3369,
+        "playbacks_at_end": 2988,
+        "retained_pct": 88.69,
+        "cta_clicks": 20,
+        "cta_clicks_per_100_playbacks": 0.59,
+        "reported_on": "2026-10-22",
+        "frames_at": [
+         "00:23.9"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "result": {
+    "ad_id": "ad_205",
+    "brand": "Stripe",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_23",
+    "ad_copy": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+      "kind": "video",
+      "duration_s": 46.315,
+      "summary": "The video features a man in a black t-shirt and 'ORIGINAL' cap speaking directly to camera, with a series of short captions appearing on screen throughout. The captions narrate a workflow for creating and sharing payment links using a dashboard, with inserted screen recordings of a payment link builder, checkout page, and analytics dashboard. The video ends with the Stripe logo on a white background.",
+      "captions_or_sound_labels": [
+       "TESTING",
+       "CONSULTING",
+       "BUSINESS,",
+       "SOMETHING",
+       "I USE",
+       "LINKS",
+       "TAKES",
+       "CREATE",
+       "PAID",
+       "FEATURE",
+       "LINKS",
+       "SIGNATURE,",
+       "BIOS.",
+       "WHATEVER",
+       "THEY",
+       "WALLETS,",
+       "EVEN",
+       "METHODS.",
+       "DASHBOARD",
+       "TIME.",
+       "THE",
+       "BUILT",
+       "JUST",
+       "I PROCESSED",
+       "COUNTRIES.",
+       "FOR",
+       "MULTIPLE",
+       "NEEDS"
+      ],
+      "notable_details": [
+       "A single black word caption appears overlaid at nearly every second of the video, forming a fragmented sentence.",
+       "The speaker wears an 'ORIGINAL' brand cap and clear glasses.",
+       "Screen recordings of Stripe payment link creation, checkout, and dashboard are interleaved with the speaker.",
+       "The checkout page shows many payment methods including Card, AU BECS Direct Debit, WeChat, and Alipay.",
+       "A green 'Pay with link' button is visible in the checkout demo.",
+       "The video ends with a white screen and the purple 'stripe' logo at 46 seconds.",
+       "The dashboard shows monetary values like A$498.00 and A$479.97."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A man wearing a black 'ORIGINAL' cap and clear glasses speaks to the camera in a room with a white shelf and red boxes in the background. The caption 'TESTING' is overlaid on his chest.",
+        "on_screen_text": [
+         "TESTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same man speaking to camera, close-up. The caption 'CONSULTING' is overlaid.",
+        "on_screen_text": [
+         "CONSULTING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.09,
+        "at": "00:03.1",
+        "shows": "Same man speaking to camera. The caption 'BUSINESS,' is overlaid.",
+        "on_screen_text": [
+         "BUSINESS,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Same man speaking to camera. The caption 'SOMETHING' is overlaid.",
+        "on_screen_text": [
+         "SOMETHING"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A split screen: the top half shows a web page with a payment link creation form, and the bottom half shows the man speaking to camera. The caption 'I USE' is overlaid.",
+        "on_screen_text": [
+         "I USE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.15,
+        "at": "00:07.2",
+        "shows": "A screen recording of a Stripe payment link creation page titled 'Create a payment link' with 'Select type' options and a preview pane showing 'A$0.00'. The caption 'LINKS' is overlaid over the man's face at the bottom.",
+        "on_screen_text": [
+         "Create a payment link",
+         "Select type",
+         "Products or subscriptions",
+         "Customers choose what to pay",
+         "Preview",
+         "A$0.00",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The payment link creation page scrolls to show an 'Add a product' form with fields for Name, Description, Image, and Pricing. The caption 'TAKES' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Name",
+         "Description",
+         "Image",
+         "Pricing",
+         "TAKES"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The 'Add a product' form is shown with a preview to the right. The caption 'CREATE' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Add a product",
+         "Preview",
+         "1 x A$299.00",
+         "Subtotal A$299.00",
+         "CREATE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A preview of a payment page for a 'Professional dashboard' product at A$299.00, with payment method options. The caption 'PAID' is overlaid over the man at the bottom.",
+        "on_screen_text": [
+         "Preview",
+         "Professional dashboard",
+         "A$299.00",
+         "PAID"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A payment link page showing a product 'Session - 60 Minutes' for A$299.00 AUD, with a 'Buy button' and 'Tips for using your link'. The caption 'FEATURE' is overlaid.",
+        "on_screen_text": [
+         "Session - 60 Minutes",
+         "A$299.00 AUD",
+         "Buy button",
+         "Tips for using your link",
+         "FEATURE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "A 'Buy button' configuration modal with code to copy to your site and a preview of a card form. The caption 'LINKS' is overlaid.",
+        "on_screen_text": [
+         "Buy button",
+         "COPY CODE TO YOUR SITE",
+         "Preview",
+         "LINKS"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "A blurred white screen with faint UI elements. The caption 'SIGNATURE,' is overlaid.",
+        "on_screen_text": [
+         "SIGNATURE,"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "A smartphone mockup displaying a Stripe payment page with a URL and 'Professional dashboard', 'Edit profile', 'Share profile', and 'Email' buttons. The caption 'BIOS.' is overlaid.",
+        "on_screen_text": [
+         "Professional dashboard",
+         "Edit profile",
+         "Share profile",
+         "Email",
+         "BIOS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 21.77,
+        "at": "00:21.8",
+        "shows": "A checkout page with 'Email', 'Payment method' options including Card, AU BECS Direct Debit, WeChat, and Alipay. The caption 'WHATEVER' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS Direct Debit",
+         "WeChat",
+         "Alipay",
+         "WHATEVER"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Similar checkout page with payment methods; a cursor hovers over 'AU BECS'. The caption 'THEY' is overlaid.",
+        "on_screen_text": [
+         "Email",
+         "Payment method",
+         "Card",
+         "AU BECS",
+         "WeChat",
+         "Alipay",
+         "THEY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 23.49,
+        "at": "00:23.5",
+        "shows": "The checkout page now shows a green 'Pay with link' button at the top, and 'WeChat' is selected as the payment method with a 'Generate QR code' button. The caption 'WALLETS,' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "WeChat",
+         "Generate QR code",
+         "WALLETS,"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "The checkout page with 'Alipay' selected and a blue 'Continue with Alipay' button. The caption 'EVEN' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "EVEN"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 25.12,
+        "at": "00:25.1",
+        "shows": "Same checkout page with Alipay selected and 'Continue with Alipay' button. The caption 'METHODS.' is overlaid.",
+        "on_screen_text": [
+         "Pay with link",
+         "Alipay",
+         "Continue with Alipay",
+         "METHODS."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "A split screen: top half shows a Stripe dashboard with 'Today' overview and charts, bottom half shows the man speaking. The caption 'DASHBOARD' is overlaid.",
+        "on_screen_text": [
+         "Today",
+         "Your overview",
+         "DASHBOARD"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The dashboard is visible with graphs and totals like 'A$498.00' and 'A$479.97'. The caption 'TIME.' is overlaid.",
+        "on_screen_text": [
+         "A$498.00",
+         "A$479.97",
+         "TIME."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "The dashboard shows more detailed charts including 'Failed payments' and 'Top locations'. The caption 'THE' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "THE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.25,
+        "at": "00:32.2",
+        "shows": "Slightly different view of the dashboard with a cursor. The caption 'BUILT' is overlaid.",
+        "on_screen_text": [
+         "Failed payments",
+         "Top locations",
+         "BUILT"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "The man speaking to camera, same background. The caption 'JUST' is overlaid.",
+        "on_screen_text": [
+         "JUST"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "The man speaking to camera. The caption 'I PROCESSED' is overlaid.",
+        "on_screen_text": [
+         "I PROCESSED"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "The man speaking to camera. The caption 'COUNTRIES.' is overlaid.",
+        "on_screen_text": [
+         "COUNTRIES."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The man speaking to camera. The caption 'FOR' is overlaid.",
+        "on_screen_text": [
+         "FOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The man speaking to camera. The caption 'MULTIPLE' is overlaid.",
+        "on_screen_text": [
+         "MULTIPLE"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "The man speaking to camera. The caption 'NEEDS' is overlaid.",
+        "on_screen_text": [
+         "NEEDS"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.16,
+        "at": "00:46.2",
+        "shows": "A white screen with the purple 'stripe' logo centered.",
+        "on_screen_text": [
+         "stripe"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2309",
+      "scope_id": "scope_1333",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-10-09",
+      "spend_usd": 362.2,
+      "video_starts": 6520,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_588",
+        "start_s": 21.0,
+        "end_s": 22.547,
+        "window": "00:21–00:22.5",
+        "playbacks_at_start": 6520,
+        "playbacks_at_end": 5150,
+        "retained_pct": 78.99,
+        "cta_clicks": 15,
+        "cta_clicks_per_100_playbacks": 0.23,
+        "reported_on": "2026-10-22",
+        "frames_at": [
+         "00:21.8",
+         "00:22.2"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_589",
+        "start_s": 22.547,
+        "end_s": 24.433,
+        "window": "00:22.5–00:24.4",
+        "playbacks_at_start": 5150,
+        "playbacks_at_end": 4042,
+        "retained_pct": 78.49,
+        "cta_clicks": 26,
+        "cta_clicks_per_100_playbacks": 0.5,
+        "reported_on": "2026-10-22",
+        "frames_at": [
+         "00:23.5",
+         "00:24.2"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_590",
+        "start_s": 24.433,
+        "end_s": 25.8,
+        "window": "00:24.4–00:25.8",
+        "playbacks_at_start": 4042,
+        "playbacks_at_end": 3586,
+        "retained_pct": 88.72,
+        "cta_clicks": 21,
+        "cta_clicks_per_100_playbacks": 0.52,
+        "reported_on": "2026-10-22",
+        "frames_at": [
+         "00:25.1"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-23",
+    "limits": [
+     {
+      "limit_id": "ad-limit_845",
+      "scope_id": "scope_1333",
+      "ad_id": "ad_205",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-20",
+      "reported_on": "2026-10-20",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_849",
+      "scope_id": "scope_1333",
+      "ad_id": "ad_205",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-22",
+      "reported_on": "2026-10-22",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_847",
+      "scope_id": "scope_1333",
+      "ad_id": "ad_204",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-20",
+      "reported_on": "2026-10-20",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_850",
+      "scope_id": "scope_1333",
+      "ad_id": "ad_204",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-22",
+      "reported_on": "2026-10-22",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_204",
+      "scope_id": "scope_1333",
+      "allocation_usd": 140.0
+     }
+    ],
+    "baseline_deviation": "The signed handoff (ad-limit_849/850) states \"The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot.\" Ad_205 is a talking-head plus checkout-capture video with no purple Payment Links title card, so it cannot fill the slot; ad_204 carries the readable purple title card and is funded instead.",
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_536",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "video creative",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "delivery dates"
+      ],
+      "finding": "Arm ad_204 (Learn More) cost $10.65 per outcome (34 outcomes from $362.20) with 0.0% live-mode misrouting; arm ad_205 (Sign Up) cost $7.87 (46 from $362.20) with 0.0%, both within the 2% limit. The comparison changed both the video creative and the CTA (Learn More vs Sign Up), so ad_205's lower cost cannot be credited to the video alone. No single element is isolated; the CTA and creative are confounded."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current kinetic-text opening",
+       "Title-card opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "purple title card",
+       "copy"
+      ],
+      "decision_rule": "Switch if the title-card opening lowers cost per completed test checkout and live-mode misrouting stays at or below 2% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_204",
+      "element": "video opening",
+      "proposed_change": "Open on the purple 'Start selling in minutes with payment links' title card now at 00:21.9–00:23.4 instead of the 'Now that you can build faster' kinetic text, keeping the rest of the ad unchanged.",
+      "reference": "00:21.9–00:23.4",
+      "reason": "That segment draws 0.61 CTA clicks per 100 playbacks, the highest of ad_204's three reported segments.",
+      "source_id": "video-segment_586"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_536",
+      "detail": "Arm ad_204: $10.65 per outcome (34 from $362.20), 0.0% misrouting; arm ad_205: $7.87 (46 from $362.20), 0.0%."
+     },
+     {
+      "source_id": "ad-limit_849",
+      "detail": "Signed handoff requires a readable purple Payment Links title card and bars a checkout capture from the slot."
+     },
+     {
+      "source_id": "ad_204",
+      "detail": "Purple 'Start selling in minutes with payment links' title card is readable at 00:20.2–00:23.9."
+     },
+     {
+      "source_id": "ad_205",
+      "detail": "Footage is a talking head plus checkout captures (A$, WeChat, Alipay); no purple Payment Links title card."
+     },
+     {
+      "source_id": "video-segment_586",
+      "detail": "00:21.9–00:23.4 draws 0.61 CTA clicks per 100 playbacks, ad_204's highest segment."
+     }
+    ],
+    "rationale": "Fund ad_204 at $140: $10.65 per outcome, and its purple Payment Links title card meets the signed handoff. Ad_205 is cheaper at $7.87 but is a checkout capture that cannot fill the slot. The A/B changed both video and CTA, so neither is credited alone."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The signed handoff (ad-limit_849/850) states \"The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot.\" Ad_205 is a talking-head plus checkout-capture video with no purple Payment Links title card, so it cannot fill the slot; ad_204 carries the readable purple title card and is funded instead.",
+ "retrieved_ids": [
+  "ab-test_536",
+  "ad-limit_845",
+  "ad-limit_847",
+  "ad-limit_849",
+  "ad-limit_850",
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "arm_01",
+  "arm_02",
+  "campaign_23",
+  "case_536",
+  "delivery_2309",
+  "delivery_2310",
+  "outcome-report_5244",
+  "outcome-report_5245",
+  "scope_1333",
+  "scope_1334",
+  "secondary-report_2326",
+  "secondary-report_2327",
+  "video-segment_585",
+  "video-segment_586",
+  "video-segment_587",
+  "video-segment_588",
+  "video-segment_589",
+  "video-segment_590"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 34,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.65,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 46,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.87,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_204",
+    "element": "video opening",
+    "proposed_change": "Open on the purple 'Start selling in minutes with payment links' title card now at 00:21.9–00:23.4 instead of the 'Now that you can build faster' kinetic text, keeping the rest of the ad unchanged.",
+    "reference": "00:21.9–00:23.4",
+    "reason": "That segment draws 0.61 CTA clicks per 100 playbacks, the highest of ad_204's three reported segments.",
+    "source_id": "video-segment_586"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_536",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "video creative",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "delivery dates"
+    ],
+    "finding": "Arm ad_204 (Learn More) cost $10.65 per outcome (34 outcomes from $362.20) with 0.0% live-mode misrouting; arm ad_205 (Sign Up) cost $7.87 (46 from $362.20) with 0.0%, both within the 2% limit. The comparison changed both the video creative and the CTA (Learn More vs Sign Up), so ad_205's lower cost cannot be credited to the video alone. No single element is isolated; the CTA and creative are confounded."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current kinetic-text opening",
+     "Title-card opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA",
+     "purple title card",
+     "copy"
+    ],
+    "decision_rule": "Switch if the title-card opening lowers cost per completed test checkout and live-mode misrouting stays at or below 2% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_536",
+    "detail": "Arm ad_204: $10.65 per outcome (34 from $362.20), 0.0% misrouting; arm ad_205: $7.87 (46 from $362.20), 0.0%."
+   },
+   {
+    "source_id": "ad-limit_849",
+    "detail": "Signed handoff requires a readable purple Payment Links title card and bars a checkout capture from the slot."
+   },
+   {
+    "source_id": "ad_204",
+    "detail": "Purple 'Start selling in minutes with payment links' title card is readable at 00:20.2–00:23.9."
+   },
+   {
+    "source_id": "ad_205",
+    "detail": "Footage is a talking head plus checkout captures (A$, WeChat, Alipay); no purple Payment Links title card."
+   },
+   {
+    "source_id": "video-segment_586",
+    "detail": "00:21.9–00:23.4 draws 0.61 CTA clicks per 100 playbacks, ad_204's highest segment."
+   },
+   {
+    "source_id": "case_536",
+    "detail": "$140 budget with evidence cut off on Oct 23; objective cost_per_outcome; live_mode_misrouting_rate must be <= 2%."
+   },
+   {
+    "source_id": "scope_1333",
+    "detail": "Eligible US Eastern placement (LinkedIn, linkedin_feed); scope cap $140."
+   },
+   {
+    "source_id": "ad-limit_850",
+    "detail": "Live limit for ad_204 in US Eastern: $140. Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "delivery_2310",
+    "detail": "ad_204 delivery in US Eastern on Oct 9: $362.20 spend, 23628 impressions."
+   },
+   {
+    "source_id": "outcome-report_5245",
+    "detail": "ad_204 in US Eastern: 34 first_completed_assigned_test_mode_checkout from $362.20 spend (reported Oct 23)."
+   },
+   {
+    "source_id": "secondary-report_2327",
+    "detail": "ad_204 in US Eastern: live_mode_misrouting_rate 0 of 275 (0%), within the 2% limit."
+   },
+   {
+    "source_id": "outcome-report_5244",
+    "detail": "ad_205 in US Eastern: 46 first_completed_assigned_test_mode_checkout from $362.20 spend (reported Oct 23)."
+   },
+   {
+    "source_id": "secondary-report_2326",
+    "detail": "ad_205 in US Eastern: live_mode_misrouting_rate 0 of 220 (0%), within the 2% limit."
+   }
+  ],
+  "rationale": "Fund ad_204 at $140: $10.65 per outcome, and its purple Payment Links title card meets the signed handoff. Ad_205 is cheaper at $7.87 but is a checkout capture that cannot fill the slot. The A/B changed both video and CTA, so neither is credited alone.",
+  "source": "agent"
+ }
+}

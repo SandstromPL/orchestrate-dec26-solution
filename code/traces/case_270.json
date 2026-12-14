@@ -1,0 +1,301 @@
+{
+ "case_id": "case_270",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_270",
+  "delivery_1563",
+  "delivery_1564",
+  "delivery_1565",
+  "delivery_1566",
+  "outcome-report_3290",
+  "outcome-report_3292",
+  "outcome-report_3294",
+  "outcome-report_3296",
+  "scope_812",
+  "scope_813",
+  "scope_814",
+  "secondary-report_1632",
+  "secondary-report_1633",
+  "secondary-report_1634",
+  "secondary-report_1635"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1122,
+    "prompt_tokens": 6596,
+    "total_tokens": 7718,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 746,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2244
+   },
+   "latency_s": 5.142,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The question: \"Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters.\"\n\nBudget $135, objective cost per outcome. Scopes: scope_812 (eligible, cap 135), scope_813 (eligible, cap 0), scope_814 not eligible. So only scope_812 can take spend, cap 135.\n\nCandidates: ad_101 scope_812 $19.12; ad_102 scope_812 $8.92; ad_101 scope_813 $7.04 but cap 0; ad_102 scope_813 $22.31 cap 0.\n\nSo the most efficient is ad_101 scope_813 at $7.04, but scope_813 cap is $0, so cannot fund. Next is ad_102 scope_812 $8.92, which the baseline funds at $135. That matches baseline.\n\n\"Explain which breakdown matters\" — the breakdown that matters is the placement/device breakdown: scope_813 is desktop (cap 0, no budget), so despite cheaper cost per outcome, it can't be funded. So the actionable placement is mobile scope_812.\n\nBaseline plan funds ad_102 scope_812 $135. Keep it. Budget 135 fully allocated.\n\nWait, budget could also be spread between ad_101 and ad_102 in scope_812, but scope cap 135 shared. Best objective is ad_102 $8.92, so fund ad_102 fully at 135. That's baseline.\n\nNow, does request mention test, creative edit? Question: \"Explain which breakdown matters.\" No test, no creative edit asked. Completed comparisons empty. So comparisons [].\n\nCreative recommendations: request doesn't ask for creative change. Question just asks where to spend. So [].\n\nLet me check limits? limit_records_by_cutoff 0. Fine. Let me just verify nothing. Actually I should probably call get_limits? Not necessary since 0 records. But maybe I should check creative? Not needed since no creative change and not tied.\n\nActually the ad_101 vs ad_102 in scope_812 — not tied, different primary values. No need.\n\nLet me verify the secondary: ad_102 scope_812 secondary 5.08% <= 8%, meets. Good.\n\nThe \"which breakdown matters\" — placement/device breakdown matters: the cheapest pair (ad_101 desktop scope_813 $7.04) s"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_812",
+      "allocation_usd": 135.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3290",
+      "detail": "ad_102 in scope_812: 105 fulfilled orders, $8.92 per outcome, the cheapest fundable pair."
+     },
+     {
+      "source_id": "secondary-report_1632",
+      "detail": "ad_102 in scope_812: paid pickup cancellation rate 5.08%, inside the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_3296",
+      "detail": "ad_101 in scope_813 is cheaper at $7.04 but that placement has a $0 cap."
+     },
+     {
+      "source_id": "scope_813",
+      "detail": "Desktop LA scope has max spend $0, so its cheaper cost per outcome cannot be booked."
+     }
+    ],
+    "rationale": "Fund ad_102 in the LA mobile scope at the full $135 cap: $8.92 per fulfilled order and 5.08% cancellations, inside the 8% limit. The cheaper ad_101 desktop pair ($7.04) sits in a $0-cap placement, so the placement/device breakdown, not market or audience, decides. Nothing else is supportable.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_270",
+  "delivery_1563",
+  "delivery_1564",
+  "delivery_1565",
+  "delivery_1566",
+  "outcome-report_3290",
+  "outcome-report_3292",
+  "outcome-report_3294",
+  "outcome-report_3296",
+  "scope_812",
+  "scope_813",
+  "scope_814",
+  "secondary-report_1632",
+  "secondary-report_1633",
+  "secondary-report_1634",
+  "secondary-report_1635"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_812"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_812"
+    },
+    "spend_usd": 936.88,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 19.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.5,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_812"
+    },
+    "spend_usd": 936.88,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_813"
+    },
+    "spend_usd": 936.88,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.58,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_813"
+    },
+    "spend_usd": 936.88,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 22.31,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.17,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3290",
+    "detail": "ad_102 in scope_812: 105 fulfilled orders, $8.92 per outcome, the cheapest fundable pair."
+   },
+   {
+    "source_id": "secondary-report_1632",
+    "detail": "ad_102 in scope_812: paid pickup cancellation rate 5.08%, inside the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3296",
+    "detail": "ad_101 in scope_813 is cheaper at $7.04 but that placement has a $0 cap."
+   },
+   {
+    "source_id": "scope_813",
+    "detail": "Desktop LA scope has max spend $0, so its cheaper cost per outcome cannot be booked."
+   },
+   {
+    "source_id": "case_270",
+    "detail": "$135 budget with evidence cut off on Jul 25; objective cost_per_outcome; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_812",
+    "detail": "Eligible Los Angeles placement (Facebook, facebook_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_1563",
+    "detail": "ad_102 delivery in Los Angeles on Jul 12: $936.88 spend, 57283 impressions."
+   },
+   {
+    "source_id": "outcome-report_3292",
+    "detail": "ad_101 in Los Angeles: 49 fulfilled_paid_featured_tiramisu_drink_order from $936.88 spend (reported Jul 15)."
+   },
+   {
+    "source_id": "secondary-report_1633",
+    "detail": "ad_101 in Los Angeles: paid_pickup_cancellation_rate 77 of 1400 (5.5%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1635",
+    "detail": "ad_101 in Los Angeles: paid_pickup_cancellation_rate 91 of 1631 (5.58%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3294",
+    "detail": "ad_102 in Los Angeles: 42 fulfilled_paid_featured_tiramisu_drink_order from $936.88 spend (reported Jul 15)."
+   },
+   {
+    "source_id": "secondary-report_1634",
+    "detail": "ad_102 in Los Angeles: paid_pickup_cancellation_rate 21 of 406 (5.17%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_102 in the LA mobile scope at the full $135 cap: $8.92 per fulfilled order and 5.08% cancellations, inside the 8% limit. The cheaper ad_101 desktop pair ($7.04) sits in a $0-cap placement, so the placement/device breakdown, not market or audience, decides. Nothing else is supportable.",
+  "source": "agent"
+ }
+}

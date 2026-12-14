@@ -1,0 +1,321 @@
+{
+ "case_id": "case_335",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_283",
+  "ad-limit_284",
+  "ad-limit_285",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_335",
+  "delivery_1619",
+  "delivery_1620",
+  "outcome-report_3406",
+  "outcome-report_3408",
+  "scope_852",
+  "scope_853",
+  "secondary-report_1688",
+  "secondary-report_1689"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 312,
+    "prompt_tokens": 6223,
+    "total_tokens": 6535,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 289,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1871
+   },
+   "latency_s": 1.899,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand. Budget $150. Candidates: ad_33 in scope_852 with pair_cap_usd 0.0 (cap sources: scope_852 and ad-limit_283 with max_spend 0), so no room — cannot fund. ad_34 in scope_853 cap $75, fundable, cost $6.89. Baseline funds $75 on ad_34, leaves $75 unallocated.\n\nQuestion: \"Which additional spend can we actually use for retained eligible case orders before the next operating cutoff?\" Budget $150 requested? Actually budget_usd 150. Baseline allocates 75. Should we check limits for anything more? ad_33 has cap 0 now, upcoming limit effective 2026-05-17 (after cutoff) with max 150 — not in force today. So no additional spend for ad_33.\n\nNeed to check get_limits. Possibly ad-limit_283 says availability local can't be transferred, zero remaining capacity. So indeed only ad_34 $75 fundable.\n\nLet me fetch limits and maybe creative for ad_33/ad_34 — no creative edit requested. The question is about additional spend. No test mentioned, no creative edit. So comparisons [] and creative_recommendations [].\n\nLet's call get_limits to confirm, perhaps also get_ab_test not needed (no comparisons). Let me call get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 491,
+    "prompt_tokens": 7003,
+    "total_tokens": 7494,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 153,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 475
+   },
+   "latency_s": 2.012,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirm: ad_33 cap 0 in force, next release 2026-05-17 after cutoff/deadline. ad_34 cap $75. Budget 150, so alloc 75, unallocated 75. Same as baseline. No deviation.\n\nQuestion: \"Which additional spend can we actually use... before the next operating cutoff?\" The answer: only $75 on ad_34. ad_33's $150 release is effective May 17, after deadline (May 16), so cannot use it now. Baseline matches.\n\nSubmit plan with no comparisons, no creative recs. Evidence refs: limits ad-limit_283, ad-limit_284, ad-limit_285. Also maybe candidate reports auto added."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-14",
+    "limits": [
+     {
+      "limit_id": "ad-limit_282",
+      "scope_id": "scope_852",
+      "ad_id": "ad_33",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-08",
+      "reported_on": "2026-05-08",
+      "reason": "Provisional allocation before review of compatible case models in serviceable pin codes.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_283",
+      "scope_id": "scope_852",
+      "ad_id": "ad_33",
+      "max_spend_usd": 0.0,
+      "remaining_capacity": 0,
+      "effective_on": "2026-05-13",
+      "reported_on": "2026-05-13",
+      "reason": "Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_284",
+      "scope_id": "scope_852",
+      "ad_id": "ad_33",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-17",
+      "reported_on": "2026-05-14",
+      "reason": "Next release for compatible case models in serviceable pin codes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_285",
+      "scope_id": "scope_853",
+      "ad_id": "ad_34",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-13",
+      "reported_on": "2026-05-13",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_853",
+      "allocation_usd": 75.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_285",
+      "detail": "Live cap for ad_34 in scope_853 is $75 under approved local backup capacity."
+     },
+     {
+      "source_id": "ad-limit_283",
+      "detail": "ad_33 in scope_852 has a live cap of $0 and zero remaining capacity as of May 13."
+     },
+     {
+      "source_id": "ad-limit_284",
+      "detail": "The $150 release for ad_33 is effective May 17, after the May 16 decision deadline, so it cannot be booked today."
+     }
+    ],
+    "rationale": "Only $75 of additional spend is usable today: ad_34 in Delhi NCR at $6.89 per outcome and 7.14% return rate, within the 10% limit and its $75 cap. ad_33 has a live $0 cap with its $150 release due May 17, after the deadline. The other $75 stays unallocated.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_282",
+  "ad-limit_283",
+  "ad-limit_284",
+  "ad-limit_285",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_335",
+  "delivery_1619",
+  "delivery_1620",
+  "outcome-report_3406",
+  "outcome-report_3408",
+  "scope_852",
+  "scope_853",
+  "secondary-report_1688",
+  "secondary-report_1689"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_853"
+    },
+    "allocation_usd": 75.0
+   }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_852"
+    },
+    "spend_usd": 530.74,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 5.71,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_853"
+    },
+    "spend_usd": 530.74,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.89,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_285",
+    "detail": "Live cap for ad_34 in scope_853 is $75 under approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_283",
+    "detail": "ad_33 in scope_852 has a live cap of $0 and zero remaining capacity as of May 13."
+   },
+   {
+    "source_id": "ad-limit_284",
+    "detail": "The $150 release for ad_33 is effective May 17, after the May 16 decision deadline, so it cannot be booked today."
+   },
+   {
+    "source_id": "case_335",
+    "detail": "$150 budget with evidence cut off on May 14; objective cost_per_outcome; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_853",
+    "detail": "Eligible Delhi NCR placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_1620",
+    "detail": "ad_34 delivery in Delhi NCR on Feb 21: $530.74 spend, 122540 impressions."
+   },
+   {
+    "source_id": "outcome-report_3408",
+    "detail": "ad_34 in Delhi NCR: 77 retained_eligible_stack_case_order from $530.74 spend (reported Feb 28)."
+   },
+   {
+    "source_id": "secondary-report_1689",
+    "detail": "ad_34 in Delhi NCR: eligible_case_return_rate 35 of 490 (7.14%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3406",
+    "detail": "ad_33 in Mumbai: 119 retained_eligible_stack_case_order from $530.74 spend (reported Feb 28)."
+   },
+   {
+    "source_id": "secondary-report_1688",
+    "detail": "ad_33 in Mumbai: eligible_case_return_rate 14 of 245 (5.71%), within the 10% limit."
+   }
+  ],
+  "rationale": "Only $75 of additional spend is usable today: ad_34 in Delhi NCR at $6.89 per outcome and 7.14% return rate, within the 10% limit and its $75 cap. ad_33 has a live $0 cap with its $150 release due May 17, after the deadline. The other $75 stays unallocated.",
+  "source": "agent"
+ }
+}

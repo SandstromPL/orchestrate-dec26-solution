@@ -1,0 +1,1072 @@
+{
+ "case_id": "case_246",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_246",
+  "ad-limit_855",
+  "ad-limit_856",
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "arm_01",
+  "arm_02",
+  "campaign_29",
+  "case_246",
+  "delivery_2113",
+  "delivery_2114",
+  "outcome-report_5246",
+  "outcome-report_5247",
+  "scope_1190",
+  "scope_1191",
+  "secondary-report_2161",
+  "secondary-report_2162"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 223,
+    "prompt_tokens": 6497,
+    "total_tokens": 6720,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 101,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2145
+   },
+   "latency_s": 1.279,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Need to check A/B test, creative for ad_206, ad_207, limits. Request asks interpret existing experiment, propose one change, creative recommendation with specific timestamp/image/line. Let me fetch.\n\nBudget 125, scope cap 125, candidates both fundable but only $125 budget. Baseline funds ad_207 (best cost per outcome). Need to check the completed comparison ab-test_246 and creative details. Also limits (4 records).\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 8231,
+    "prompt_tokens": 12626,
+    "total_tokens": 20857,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 7052,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 5970
+   },
+   "latency_s": 33.836,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have what I need. The signed handoff requires the green-sweater discussion shot with the laptop out of frame; ad_206's opening matches it, ad_207's does not, despite ad_207's cheaper outcome. I'll fund ad_206 and base the follow-up and creative edit on its segment data.",
+   "reasoning": "Let me carefully reason.\n\nThe request: \"The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative.\"\n\nKey twist: There's a signed limit reason with a condition: \"The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.\" Both ad_206 and ad_207 have this live limit. We need to check which ad actually played the green-sweater discussion shot with laptop out of frame in the opening.\n\nThe condition applies to \"the footage that actually played in this placement.\"\n\nad_206 opens with green-sweater man at desk, but is the laptop in frame? The timeline for ad_206 at 0.47: \"A man with light brown hair in a green crew-neck sweater sits at a wooden desk... framed print... chalkboard\". No laptop visible (product_visible false). So green-sweater shot with laptop out of frame. Good — ad_206 matches the required green-sweater discussion shot with laptop out of frame.\n\nad_207 opens with a man in a navy sweater at a desk behind a closed Apple laptop (product visible). Not green sweater, laptop in frame. So ad_207 FAILS the signed condition.\n\nWait but the request says \"which starter exercise promo can be booked\" and \"current production clearance\" and \"same green-sweater discussion shot with the laptop out of frame.\" So the signed condition requires the green-sweater shot. ad_206 has it, ad_207 does not.\n\nBut wait — ad_206 has CTA \"Open the starter exercise\", ad_207 CTA \"Sign Up\". The comparison's changed_eleme"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_246"
+   },
+   "result": {
+    "comparison_id": "ab-test_246",
+    "reported_on": "2026-10-07",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2114"
+      ],
+      "ad_id": "ad_207",
+      "scope_ids": [
+       "scope_1190"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2114 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 473.16,
+      "qualifying_outcomes": 42,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 11.27,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_exercise_test_failure_rate",
+       "unit": "percent",
+       "value": 8.7,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 12.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       36,
+       414
+      ],
+      "report_ids": [
+       "outcome-report_5247",
+       "secondary-report_2162"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2113"
+      ],
+      "ad_id": "ad_206",
+      "scope_ids": [
+       "scope_1190"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2113 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 473.16,
+      "qualifying_outcomes": 31,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 15.26,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_exercise_test_failure_rate",
+       "unit": "percent",
+       "value": 8.96,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 12.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       36,
+       402
+      ],
+      "report_ids": [
+       "outcome-report_5246",
+       "secondary-report_2161"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result": {
+    "ad_id": "ad_207",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Open the assigned starter repository, run the tests, then submit your first review.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/cursor/demo-first-review-1533986461599660.mp4",
+      "kind": "video",
+      "duration_s": 26.368,
+      "summary": "The video shows a man in a navy sweater sitting at a wooden desk with a closed Apple laptop, speaking to camera in a room with a chalkboard and framed art. The shots alternate between medium shots including the laptop and close-ups of his face, then the video ends with a white screen showing the Cursor logo and wordmark.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Apple logo visible on the closed laptop in the medium shots at 0.48-2.57 s, 10.25 s, 12.25 s, and 14.25 s.",
+       "The laptop remains closed in every shot where it appears.",
+       "A chalkboard with white writing and drawings is visible behind the man in the medium shots.",
+       "Framed grid artwork is visible at the left edge in the close-ups at 4.25 s and 6.25 s.",
+       "The Cursor logo is fully revealed with the wordmark 'CURSOR' at 26.22 s.",
+       "No captions or sound labels appear in any frame."
+      ],
+      "timeline": [
+       {
+        "t": 0.48,
+        "at": "00:00.5",
+        "shows": "A man in a dark navy crewneck sweater sits at a wooden desk behind a closed dark Apple laptop, looking down toward the laptop; behind him are a chalkboard with writing, framed artwork, a small plant, and a plant on the right.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.55,
+        "at": "00:01.6",
+        "shows": "Same medium shot; the man looks down toward the closed Apple laptop, mouth slightly open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.86,
+        "at": "00:01.9",
+        "shows": "Same framing; the man looks slightly downward, lips together, with the closed laptop in the foreground.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.57,
+        "at": "00:02.6",
+        "shows": "Same setup; the man looks forward with mouth open, speaking, the Apple laptop lid still closed in front of him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Close-up of the man's head and shoulders against a light wall; a framed grid artwork is partly visible on the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man looking slightly to his left, mouth slightly open; framed grid artwork visible at the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.99,
+        "at": "00:06.0",
+        "shows": "Close-up of the man speaking, head tilted slightly, with a hand gesture starting at the bottom right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the man looking down and slightly to his right, mouth open mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Medium shot again; the man behind the closed Apple laptop has both hands raised in a gesture, looking forward.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Medium shot; the man looks forward and gestures with his right hand, palm up, beside the laptop.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Medium shot; the man sits up straighter behind the closed laptop, looking slightly to his left.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Close-up of the man looking down and to his left, speaking, with a hand partly visible at the bottom.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the man looking down, brow slightly furrowed, mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the man looking slightly down and to his left, gesturing with his right hand in the lower part of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Close-up of the man in profile, looking to his left, mouth slightly open.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "A plain white screen with a small dark geometric logo shape in the center.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.22,
+        "at": "00:26.2",
+        "shows": "White screen with the black cube-style logo and the wordmark 'CURSOR' to its right.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2114",
+      "scope_id": "scope_1190",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-09-18",
+      "spend_usd": 473.16,
+      "video_starts": 8375,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_591",
+        "start_s": 0.0,
+        "end_s": 0.96,
+        "window": "00:00–00:00.0",
+        "playbacks_at_start": 8375,
+        "playbacks_at_end": 6616,
+        "retained_pct": 79.0,
+        "cta_clicks": 28,
+        "cta_clicks_per_100_playbacks": 0.33,
+        "reported_on": "2026-10-07",
+        "frames_at": [
+         "00:00.5"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_592",
+        "start_s": 0.96,
+        "end_s": 2.131,
+        "window": "00:00.0–00:02.1",
+        "playbacks_at_start": 6616,
+        "playbacks_at_end": 5192,
+        "retained_pct": 78.48,
+        "cta_clicks": 48,
+        "cta_clicks_per_100_playbacks": 0.73,
+        "reported_on": "2026-10-07",
+        "frames_at": [
+         "00:01.6",
+         "00:01.9"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_593",
+        "start_s": 2.131,
+        "end_s": 3.0,
+        "window": "00:02.1–00:03",
+        "playbacks_at_start": 5192,
+        "playbacks_at_end": 4606,
+        "retained_pct": 88.71,
+        "cta_clicks": 38,
+        "cta_clicks_per_100_playbacks": 0.73,
+        "reported_on": "2026-10-07",
+        "frames_at": [
+         "00:02.6"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result": {
+    "ad_id": "ad_206",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Open the assigned starter repository, run the tests, then submit your first review.",
+    "cta": "Open the starter exercise",
+    "media": [
+     {
+      "path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+      "kind": "video",
+      "duration_s": 27.861,
+      "summary": "The video opens on a man in a green sweater looking down at a desk, then cuts to a close-up of a second man in a dark navy sweater speaking to camera. He alternates between talking-head close-ups and wider shots seated behind an open Apple laptop on a wooden desk, and the ad ends on a white screen with a dark cube logo and the word CURSOR.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Two different men appear: a light-haired man in a green sweater in the opening frames, and a curly-haired man in a navy sweater from about 4.25 s onward.",
+       "The green-sweater man is shown only from about 0.5 s to 2.5 s and does not appear in the laptop shots.",
+       "Product/brand logo first becomes visible at about 8.25 s on the open Apple laptop lid, and the Apple logo recurs in the later desk shots (14.25 s, 16.25 s, 22.25 s, 24.25 s).",
+       "The laptop is open and being looked at by the speaker in the desk shots, but no app UI or screen content is visible from the camera angle.",
+       "The CURSOR cube logo appears alone at 26.25 s and with the word CURSOR at 27.71 s on the final end card.",
+       "No text or captions appear in any of the live-action frames; on-screen text is limited to the CURSOR wordmark at 27.71 s.",
+       "Background in the opening frames includes a framed map-like print and a dark chalkboard with faint diagrams; the close-up frames use a plain grey wall."
+      ],
+      "timeline": [
+       {
+        "t": 0.47,
+        "at": "00:00.5",
+        "shows": "A man with light brown hair in a green crew-neck sweater sits at a wooden desk, looking down and slightly to his right; behind him is a framed print of a map-like image and a dark chalkboard with faint diagrams.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "Same man in the green sweater at the desk, head tilted, looking down to his right with a slight smile; the framed print and chalkboard remain in the background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Nearly identical framing to the previous frame: the man in green at the desk, gaze lowered to his right, framed print and chalkboard behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.49,
+        "at": "00:02.5",
+        "shows": "The man in the green sweater at the desk again, looking to his right, lips slightly parted; same background with framed map print and chalkboard.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Cut to a close-up of a different man with curly dark hair in a dark navy sweater, facing camera and speaking, his hands raised near the bottom of the frame; plain grey wall behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.17,
+        "at": "00:05.2",
+        "shows": "Tight head-and-shoulders close-up of the curly-haired man in the navy sweater speaking, mouth open, against a plain light grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Same close-up of the curly-haired man in navy, speaking, eyes slightly lowered, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Wider shot of the curly-haired man in navy seated at a wooden desk behind an open dark-grey Apple laptop, its logo facing the camera; he gestures with one hand and looks down at the screen, chalkboard and framed prints on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Close-up of the curly-haired man in the navy sweater, speaking toward camera, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close-up of the curly-haired man in navy, mouth open mid-sentence, looking slightly off to his right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Wider shot of the curly-haired man in navy at the wooden desk behind the open Apple laptop, looking up toward the viewer; chalkboard and framed pictures on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Wide shot of the man in navy at the desk with the open Apple laptop, looking down toward the screen and appearing to speak; chalkboard and framed art in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the curly-haired man in navy looking off to his left, speaking, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the curly-haired man in navy speaking directly toward the camera, mouth open, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Wide shot of the man in navy at the wooden desk behind the open Apple laptop, gesturing with one hand and looking down at the screen; chalkboard and framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Wide shot of the man in navy at the desk looking sharply to his left with his mouth open, the Apple laptop in the foreground on the wooden desk.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Cut to a plain off-white screen with a small black cube logo with a white angular cutout at the centre.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 27.71,
+        "at": "00:27.7",
+        "shows": "End card on an off-white background: the black cube logo at left with the word CURSOR in bold black capitals beside it.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2113",
+      "scope_id": "scope_1190",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-09-18",
+      "spend_usd": 473.16,
+      "video_starts": 7363,
+      "segments": [
+       {
+        "segment_report_id": "video-segment_594",
+        "start_s": 0.0,
+        "end_s": 0.933,
+        "window": "00:00–00:00.9",
+        "playbacks_at_start": 7363,
+        "playbacks_at_end": 5816,
+        "retained_pct": 78.99,
+        "cta_clicks": 21,
+        "cta_clicks_per_100_playbacks": 0.29,
+        "reported_on": "2026-10-07",
+        "frames_at": [
+         "00:00.5"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_595",
+        "start_s": 0.933,
+        "end_s": 2.071,
+        "window": "00:00.9–00:02.1",
+        "playbacks_at_start": 5816,
+        "playbacks_at_end": 4565,
+        "retained_pct": 78.49,
+        "cta_clicks": 35,
+        "cta_clicks_per_100_playbacks": 0.6,
+        "reported_on": "2026-10-07",
+        "frames_at": [
+         "00:01.5",
+         "00:01.6"
+        ]
+       },
+       {
+        "segment_report_id": "video-segment_596",
+        "start_s": 2.071,
+        "end_s": 2.9,
+        "window": "00:02.1–00:02.9",
+        "playbacks_at_start": 4565,
+        "playbacks_at_end": 4049,
+        "retained_pct": 88.7,
+        "cta_clicks": 28,
+        "cta_clicks_per_100_playbacks": 0.61,
+        "reported_on": "2026-10-07",
+        "frames_at": [
+         "00:02.5"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-08",
+    "limits": [
+     {
+      "limit_id": "ad-limit_851",
+      "scope_id": "scope_1190",
+      "ad_id": "ad_206",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-05",
+      "reported_on": "2026-10-05",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_855",
+      "scope_id": "scope_1190",
+      "ad_id": "ad_206",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-07",
+      "reported_on": "2026-10-07",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_853",
+      "scope_id": "scope_1190",
+      "ad_id": "ad_207",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-05",
+      "reported_on": "2026-10-05",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_856",
+      "scope_id": "scope_1190",
+      "ad_id": "ad_207",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-07",
+      "reported_on": "2026-10-07",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_206",
+      "scope_id": "scope_1190",
+      "allocation_usd": 125.0
+     }
+    ],
+    "baseline_deviation": "The request asks to check current production clearance and decide what can go live today. The signed handoff (ad-limit_855) requires the green-sweater discussion shot with the laptop out of frame; ad_206's opening at 00:00.5 shows that, while ad_207 opens at 00:00.5 on a navy presenter behind a closed laptop. So ad_206 is the compliant buy, not the cheaper ad_207.",
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_246",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "presentation footage",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "delivery dates",
+       "qualifying cohort"
+      ],
+      "finding": "arm_01 (ad_207) delivered 42 qualifying outcomes at $11.27 each with an 8.7% first-exercise-test failure rate; arm_02 (ad_206) delivered 31 at $15.26 with 8.96%. Both arms met the 12% secondary limit and were settled by the cutoff. The test changed both the presentation footage and the CTA, so it does not isolate a single element."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Green-sweater opening reorder",
+       "Current opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "green-sweater cue",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA"
+      ],
+      "decision_rule": "Switch if moving the 00:02.1–00:02.9 green-sweater moment to the opening lowers cost per first submitted review and the first-exercise-test failure rate stays at or below 12% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_206",
+      "element": "video opening",
+      "proposed_change": "Move the green-sweater moment now at 00:02.1–00:02.9 into the first second, before the current 00:00–00:00.9 opening, keeping the laptop out of frame and the CTA unchanged.",
+      "reference": "00:02.1–00:02.9",
+      "reason": "That green-sweater moment earns 0.61 CTA clicks per 100 playbacks versus 0.29 for the current opening segment.",
+      "source_id": "video-segment_596"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_246",
+      "detail": "arm_01 (ad_207) $11.27 per outcome, 42 outcomes, 8.7% failure; arm_02 (ad_206) $15.26, 31 outcomes, 8.96%; both under 12%."
+     },
+     {
+      "source_id": "ad-limit_855",
+      "detail": "Signed handoff requires the green-sweater discussion shot with the laptop out of frame; ad_206's 00:00.5 opening shows the green sweater and no laptop."
+     },
+     {
+      "source_id": "ad-limit_856",
+      "detail": "Same signed handoff applies to ad_207, whose 00:00.5 footage shows a navy presenter behind a closed laptop, not the green-sweater shot."
+     },
+     {
+      "source_id": "video-segment_596",
+      "detail": "The 00:02.1–00:02.9 segment drew 0.61 CTA clicks per 100 playbacks and 88.7% retention."
+     },
+     {
+      "source_id": "video-segment_594",
+      "detail": "The 00:00–00:00.9 opening drew 0.29 CTA clicks per 100 playbacks."
+     },
+     {
+      "source_id": "ad_206",
+      "detail": "ad_206 opens on the green-sweater man at 00:00.5 with no laptop visible, clearing the signed cue."
+     },
+     {
+      "source_id": "ad_207",
+      "detail": "ad_207 opens on a navy-sweater man behind a closed Apple laptop at 00:00.5, outside the signed cue."
+     }
+    ],
+    "rationale": "Fund ad_206 at $125: $15.26 per outcome and 8.96% failure, inside the 12% limit. Its 00:00.5 green-sweater opening with the laptop out of frame meets the signed handoff; ad_207 is cheaper at $11.27 but opens navy behind a closed laptop, outside clearance. Hold ad_207."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request asks to check current production clearance and decide what can go live today. The signed handoff (ad-limit_855) requires the green-sweater discussion shot with the laptop out of frame; ad_206's opening at 00:00.5 shows that, while ad_207 opens at 00:00.5 on a navy presenter behind a closed laptop. So ad_206 is the compliant buy, not the cheaper ad_207.",
+ "retrieved_ids": [
+  "ab-test_246",
+  "ad-limit_851",
+  "ad-limit_853",
+  "ad-limit_855",
+  "ad-limit_856",
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "arm_01",
+  "arm_02",
+  "campaign_29",
+  "case_246",
+  "delivery_2113",
+  "delivery_2114",
+  "outcome-report_5246",
+  "outcome-report_5247",
+  "scope_1190",
+  "scope_1191",
+  "secondary-report_2161",
+  "secondary-report_2162",
+  "video-segment_591",
+  "video-segment_592",
+  "video-segment_593",
+  "video-segment_594",
+  "video-segment_595",
+  "video-segment_596"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 8.96,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 8.7,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_206",
+    "element": "video opening",
+    "proposed_change": "Move the green-sweater moment now at 00:02.1–00:02.9 into the first second, before the current 00:00–00:00.9 opening, keeping the laptop out of frame and the CTA unchanged.",
+    "reference": "00:02.1–00:02.9",
+    "reason": "That green-sweater moment earns 0.61 CTA clicks per 100 playbacks versus 0.29 for the current opening segment.",
+    "source_id": "video-segment_596"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_246",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation footage",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_207) delivered 42 qualifying outcomes at $11.27 each with an 8.7% first-exercise-test failure rate; arm_02 (ad_206) delivered 31 at $15.26 with 8.96%. Both arms met the 12% secondary limit and were settled by the cutoff. The test changed both the presentation footage and the CTA, so it does not isolate a single element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Green-sweater opening reorder",
+     "Current opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "green-sweater cue",
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if moving the 00:02.1–00:02.9 green-sweater moment to the opening lowers cost per first submitted review and the first-exercise-test failure rate stays at or below 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_246",
+    "detail": "arm_01 (ad_207) $11.27 per outcome, 42 outcomes, 8.7% failure; arm_02 (ad_206) $15.26, 31 outcomes, 8.96%; both under 12%."
+   },
+   {
+    "source_id": "ad-limit_855",
+    "detail": "Signed handoff requires the green-sweater discussion shot with the laptop out of frame; ad_206's 00:00.5 opening shows the green sweater and no laptop."
+   },
+   {
+    "source_id": "ad-limit_856",
+    "detail": "Same signed handoff applies to ad_207, whose 00:00.5 footage shows a navy presenter behind a closed laptop, not the green-sweater shot."
+   },
+   {
+    "source_id": "video-segment_596",
+    "detail": "The 00:02.1–00:02.9 segment drew 0.61 CTA clicks per 100 playbacks and 88.7% retention."
+   },
+   {
+    "source_id": "video-segment_594",
+    "detail": "The 00:00–00:00.9 opening drew 0.29 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "ad_206",
+    "detail": "ad_206 opens on the green-sweater man at 00:00.5 with no laptop visible, clearing the signed cue."
+   },
+   {
+    "source_id": "ad_207",
+    "detail": "ad_207 opens on a navy-sweater man behind a closed Apple laptop at 00:00.5, outside the signed cue."
+   },
+   {
+    "source_id": "case_246",
+    "detail": "$125 budget with evidence cut off on Oct 8; objective cost_per_outcome; first_exercise_test_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1190",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2113",
+    "detail": "ad_206 delivery in Northeast on Sep 18: $473.16 spend, 32013 impressions."
+   },
+   {
+    "source_id": "outcome-report_5246",
+    "detail": "ad_206 in Northeast: 31 first_submitted_review_of_passing_agent_change from $473.16 spend (reported Oct 8)."
+   },
+   {
+    "source_id": "secondary-report_2161",
+    "detail": "ad_206 in Northeast: first_exercise_test_failure_rate 36 of 402 (8.96%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_5247",
+    "detail": "ad_207 in Northeast: 42 first_submitted_review_of_passing_agent_change from $473.16 spend (reported Oct 8)."
+   },
+   {
+    "source_id": "secondary-report_2162",
+    "detail": "ad_207 in Northeast: first_exercise_test_failure_rate 36 of 414 (8.7%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_206 at $125: $15.26 per outcome and 8.96% failure, inside the 12% limit. Its 00:00.5 green-sweater opening with the laptop out of frame meets the signed handoff; ad_207 is cheaper at $11.27 but opens navy behind a closed laptop, outside clearance. Hold ad_207.",
+  "source": "agent"
+ }
+}

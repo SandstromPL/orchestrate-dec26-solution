@@ -1,0 +1,711 @@
+{
+ "case_id": "case_134",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_134",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "arm_01",
+  "arm_02",
+  "campaign_04",
+  "case_134",
+  "delivery_546",
+  "delivery_547",
+  "outcome-report_1148",
+  "outcome-report_1150",
+  "scope_142",
+  "scope_143",
+  "secondary-report_636",
+  "secondary-report_637"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 277,
+    "prompt_tokens": 6137,
+    "total_tokens": 6414,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 168,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1785
+   },
+   "latency_s": 1.429,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks: \"The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it?\"\n\nWe have a completed comparison ab-test_134 with arms arm_01, arm_02. Need to fetch it. Also need creative for ad_148 and ad_21 (and maybe ad_147). The tied_with? None. Candidates ad_148 ($3.37) and ad_21 ($7.67) both fundable. Baseline funds ad_148 in scope_142 at $135 (cap). Budget 135 total, so all to ad_148.\n\nBut the question is about analyzing the A/B test's single creative edit claim. Need get_ab_test, get_creative for relevant ads.\n\nLet me fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3447,
+    "prompt_tokens": 10307,
+    "total_tokens": 13754,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2841,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 3907
+   },
+   "latency_s": 14.707,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The A/B test changed two elements together, so I'll report that honestly rather than credit one edit, and keep the baseline winner.",
+   "reasoning": "The comparison: arm_01 (ad_21, control, cost per outcome $7.67, 66 outcomes, secondary 7.27%) vs arm_02 (ad_148, treatment, $3.37, 150 outcomes, secondary 6.54%). Both met the limit.\n\nBut the \"single creative edit\" claim: the test changed TWO things: added an opening line to the copy AND changed the CTA from \"Learn More\" to \"See Details\". So it does NOT isolate a single element. We cannot credit a single creative edit. That's the key answer.\n\nSo finding: cannot credit a single element; both copy opening line and CTA changed together.\n\nWhere could we repeat it? Repeat in scope_143 (West Midlands) which is eligible=0, so not eligible. Actually only scope_142 is eligible. So the only place to repeat is... scope_142 itself? The question \"where could we repeat it?\" — the eligible scope is only scope_142. scope_143 is not eligible. So we can't expand to West Midlands. We can only repeat in Greater London, and the treatment ad_148 is already the winner there.\n\nFunding: baseline funds ad_148 at $135 in scope_142. That's the fundable winner ($3.37 per outcome). Budget is $135, cap $135. So allocate ad_148 $135.\n\nWait, budget_usd 135 while brief says total budget 640, but case request budget is 135. Use 135.\n\nNow proposed test: request asks \"What can we claim and where could we repeat it?\" This is asking to analyse the test and where to repeat. Does it ask to propose a test? \"where could we repeat it\" - repeat the creative edit. Hmm. The instructions say include proposed entry whenever the request asks to propose, recommend, design, draft, sketch, price or evaluate a test or an edit to try. Here the question asks \"What can we claim and where could we repeat it?\" This could call for a proposed test to isolate the single element, since we can't claim a single element. But we don't have test prices. Actually maybe propose a test to isolate the copy change from the CTA change.\n\nBut creative_recommendations: add one whenever the request asks for a creative edit... \"where could we "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_134"
+   },
+   "result": {
+    "comparison_id": "ab-test_134",
+    "reported_on": "2026-12-04",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_546"
+      ],
+      "ad_id": "ad_21",
+      "scope_ids": [
+       "scope_142"
+      ],
+      "regions": [
+       "Greater London"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Adults near participating Secret Santa posters”. Cadbury ran this ad in Greater London on 2026-11-25.",
+      "changed_element": "This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-25.",
+      "spend_usd": 506.16,
+      "qualifying_outcomes": 66,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.67,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "rejected_eligible_area_claim_rate",
+       "unit": "percent",
+       "value": 7.27,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       48,
+       660
+      ],
+      "report_ids": [
+       "outcome-report_1148",
+       "secondary-report_636"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_547"
+      ],
+      "ad_id": "ad_148",
+      "scope_ids": [
+       "scope_142"
+      ],
+      "regions": [
+       "Greater London"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Adults near participating Secret Santa posters”. Cadbury ran this ad in Greater London on 2026-11-25.",
+      "changed_element": "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-25.",
+      "spend_usd": 506.16,
+      "qualifying_outcomes": 150,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.37,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "rejected_eligible_area_claim_rate",
+       "unit": "percent",
+       "value": 6.54,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       42,
+       642
+      ],
+      "report_ids": [
+       "outcome-report_1150",
+       "secondary-report_637"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_148"
+   },
+   "result": {
+    "ad_id": "ad_148",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "Find a participating Secret Santa poster to start your gift claim.\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "See Details",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_547",
+      "scope_id": "scope_142",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-25",
+      "spend_usd": 506.16,
+      "video_starts": 4512,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": {
+    "ad_id": "ad_21",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_546",
+      "scope_id": "scope_142",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-25",
+      "spend_usd": 506.16,
+      "video_starts": 4332,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_148",
+      "scope_id": "scope_142",
+      "allocation_usd": 135.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_134",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line",
+       "CTA button"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "spend per arm"
+      ],
+      "finding": "Arm B (ad_148) reached $3.37 per confirmed gift claim with 150 claims from $506.16, versus Arm A (ad_21) at $7.67 with 66 claims from $506.16. Both met the 8% rejected-eligible-area limit (6.54% vs 7.27%) and all results are confirmed as of the Dec 4 report. The test added an opening copy line and changed the CTA from Learn More to See Details together, so it does not isolate one element; no single-edit credit is supportable."
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_134",
+      "detail": "Arm A ad_21 $7.67 per claim (66 from $506.16), Arm B ad_148 $3.37 (150 from $506.16), both against the 8% limit."
+     },
+     {
+      "source_id": "ad_148",
+      "detail": "Treatment copy opens 'Find a participating Secret Santa poster to start your gift claim.' with CTA 'See Details'."
+     },
+     {
+      "source_id": "ad_21",
+      "detail": "Control opens 'What if you could send a free gift, in secret...' with CTA 'Learn More'."
+     },
+     {
+      "source_id": "scope_143",
+      "detail": "West Midlands scope_143 is not eligible, so the treatment cannot be repeated there."
+     }
+    ],
+    "rationale": "Fund ad_148 in Greater London at $135: $3.37 per confirmed claim, 6.54% rejected rate, inside the 8% limit. No single-edit credit is supportable because the opening copy line and CTA changed together. West Midlands is ineligible, so repetition stays in Greater London; the full $135 is deployed."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_134",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "arm_01",
+  "arm_02",
+  "campaign_04",
+  "case_134",
+  "delivery_546",
+  "delivery_547",
+  "outcome-report_1148",
+  "outcome-report_1150",
+  "scope_142",
+  "scope_143",
+  "secondary-report_636",
+  "secondary-report_637"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.54,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 7.27,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_134",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line",
+     "CTA button"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "spend per arm"
+    ],
+    "finding": "Arm B (ad_148) reached $3.37 per confirmed gift claim with 150 claims from $506.16, versus Arm A (ad_21) at $7.67 with 66 claims from $506.16. Both met the 8% rejected-eligible-area limit (6.54% vs 7.27%) and all results are confirmed as of the Dec 4 report. The test added an opening copy line and changed the CTA from Learn More to See Details together, so it does not isolate one element; no single-edit credit is supportable."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_134",
+    "detail": "Arm A ad_21 $7.67 per claim (66 from $506.16), Arm B ad_148 $3.37 (150 from $506.16), both against the 8% limit."
+   },
+   {
+    "source_id": "ad_148",
+    "detail": "Treatment copy opens 'Find a participating Secret Santa poster to start your gift claim.' with CTA 'See Details'."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Control opens 'What if you could send a free gift, in secret...' with CTA 'Learn More'."
+   },
+   {
+    "source_id": "scope_143",
+    "detail": "West Midlands scope_143 is not eligible, so the treatment cannot be repeated there."
+   },
+   {
+    "source_id": "case_134",
+    "detail": "$135 budget with evidence cut off on Dec 12; objective cost_per_outcome; rejected_eligible_area_claim_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_142",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_547",
+    "detail": "ad_148 delivery in Greater London on Nov 25: $506.16 spend, 41060 impressions."
+   },
+   {
+    "source_id": "outcome-report_1150",
+    "detail": "ad_148 in Greater London: 150 confirmed_eligible_gift_claim from $506.16 spend (reported Nov 28)."
+   },
+   {
+    "source_id": "secondary-report_637",
+    "detail": "ad_148 in Greater London: rejected_eligible_area_claim_rate 42 of 642 (6.54%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1148",
+    "detail": "ad_21 in Greater London: 66 confirmed_eligible_gift_claim from $506.16 spend (reported Nov 28)."
+   },
+   {
+    "source_id": "secondary-report_636",
+    "detail": "ad_21 in Greater London: rejected_eligible_area_claim_rate 48 of 660 (7.27%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_148 in Greater London at $135: $3.37 per confirmed claim, 6.54% rejected rate, inside the 8% limit. No single-edit credit is supportable because the opening copy line and CTA changed together. West Midlands is ineligible, so repetition stays in Greater London; the full $135 is deployed.",
+  "source": "agent"
+ }
+}

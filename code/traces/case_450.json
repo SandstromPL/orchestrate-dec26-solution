@@ -1,0 +1,576 @@
+{
+ "case_id": "case_450",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_450",
+  "delivery_1739",
+  "delivery_1740",
+  "delivery_1741",
+  "delivery_1742",
+  "outcome-report_3656",
+  "outcome-report_3658",
+  "outcome-report_3660",
+  "outcome-report_3662",
+  "scope_932",
+  "scope_933",
+  "scope_934",
+  "secondary-report_1808",
+  "secondary-report_1809",
+  "secondary-report_1810",
+  "secondary-report_1811"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 558,
+    "prompt_tokens": 6558,
+    "total_tokens": 7116,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 442,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2206
+   },
+   "latency_s": 3.029,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "I'll pull the winner's creative, its delivery funnel, and any limit terms, since the request also asks which breakdown matters.",
+   "reasoning": "Let me analyze. Budget $160 (request budget_usd 160, though brief says 620 total — use request's 160). Fund best cost_per_outcome: ad_128 in scope_933 at $4.99, cap $160, so allocate $160. That matches baseline.\n\nScope_932 has cap 0, so nothing there. scope_934 ineligible.\n\nBut request asks \"Explain which breakdown matters.\" Maybe need to consider breakdown? The question asks where next spend backed by most efficient qualified delivery for retained orders containing featured Creme Bar, and which breakdown matters. Hmm.\n\nIs there any creative recommendation or test request? The question doesn't explicitly ask for A/B test or creative edit. \"Explain which breakdown matters.\" That could be a copy-claim issue: ad copy says \"Salted Caramel or Affogato\" — the success event requires featured Creme Bar. Perhaps some ads mention both but breakdown... Let me think. The request seems like a straightforward best-objective question with an explanation part. No test requested, no creative edit requested. So comparisons [] and creative_recommendations [].\n\nBut \"which breakdown matters\" — maybe we should look at creative/deliveries to explain? Let me check creative for ad_128 and maybe delivery to see funnel breakdown. Actually the rule: judge funding on qualifying outcome. ad_128 scope_933 $4.99 confirmed, secondary 8.33% within 10%.\n\nLet me verify caps: pair cap for ad_128/scope_933 is 160, scope cap 160. Budget 160. So allocate 160.\n\nBaseline already same. So no deviation needed.\n\nShould I fetch anything? The question mentions \"which breakdown matters\" - could be about the funnel breakdown: paid vs fulfilled, returns/substitutions. Perhaps need to inspect delivery to explain. Let me get delivery_1742 and creative ad_128 to give a solid rationale. Also maybe get_limits to check no conditions.\n\nActually the instructions say call tools for what needed. To explain breakdown, get_delivery(1742) shows funnel events. Let me fetch creative and delivery and limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 889,
+    "prompt_tokens": 8940,
+    "total_tokens": 9829,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 496,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7040,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7040,
+    "prompt_cache_miss_tokens": 1900
+   },
+   "latency_s": 4.264,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The winner is clear: ad_128 in scope_933 (desktop, Northeast). The funnel shows 420 paid orders containing a featured Creme Bar collapsing to 105 retained ones — retention after returns/substitutions is the breakdown that matters. That matches the baseline exactly, no deviation needed.",
+   "reasoning": "Interesting: delivery_1742 events: featured_bar_order_placed 420, retained_order 105. So the funnel: of 420 paid orders containing featured bar, only 105 retained after returns/substitutions. That's the breakdown that matters — retention after returns/substitutions, not just paid orders.\n\nad_128 scope_933 is the winner at $4.99. Baseline already funds it at $160. No deviation.\n\nNow the question asks \"Explain which breakdown matters.\" That's just rationale/explanation. No test or creative edit requested. So comparisons [], creative_recommendations [].\n\nWait—does the question ask for creative? No. \"Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar? Explain which breakdown matters.\" No creative edit, no test. So creative [].\n\nBut do I have a fundable pair within cap and budget? ad_128/scope_933, cap 160, budget 160. Allocate 160.\n\nScope_932 cap 0 → ad_127 also $6.16 but cap 0, can't fund. Scope_933 ad_127 $13.09 less efficient.\n\nAllocate $160 to ad_128 scope_933.\n\nEvidence refs: delivery_1742 funnel showing order placed 420 vs retained 105, secondary report. The instructions say code auto-adds funded pairs' scopes, deliveries, live limits. But I should add delivery I looked up and creative. Add delivery_1742 detail, secondary report? Code adds outcome and secondary reports of compared pairs. Hmm it adds those automatically. I'll add delivery_1742 and creative ad_128 maybe.\n\nLet me write rationale: Fund ad_128 in scope_933 (Northeast desktop) at $160: $4.99 per retained order (105 from $523.80 / 420 placed), substitution 8.33% within 10%. Other placements: scope_932 cap $0, scope_933 ad_127 $13.09. The breakdown that matters is retention: 420 paid orders containing a Creme Bar collapse to 105 after returns/substitutions, so judge on retained orders, not placed ones. Hold nothing—budget fully used.\n\nWait budget 160 fully used. Good.\n\nNo baseline deviation since same as baseline.\n\nShould I add"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": {
+    "ad_id": "ad_128",
+    "brand": "Hershey’s",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_27",
+    "ad_copy": "Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+      "kind": "video",
+      "duration_s": 6.057,
+      "summary": "The video opens with close-up shots of hands holding Hershey's Creme Bars (Salted Caramel Creme and Affogato King Size) against a blurred outdoor background. It then cuts to three women dancing and posing on a subway car as the on-screen title 'NEW HERSHEY'S Creme Bars' appears. The ad ends on the group together in the subway car with the title still on screen.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Salted Caramel Creme bar shown at 0.5 s",
+       "Affogato King Size bar shown from 1.38 s to 2.66 s",
+       "Scene changes from product close-up to subway car at 3.48 s",
+       "Title 'NEW HERSHEY'S Creme Bars' appears at 4.25 s and remains at 5.91 s",
+       "No phone or app is visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "A hand with long pink-and-black nails holds a Hershey's Salted Caramel Creme bar in front of a blurred, moving outdoor background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Salted Caramel Creme",
+         "milk chocolate with salted caramel creme filling"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.38,
+        "at": "00:01.4",
+        "shows": "A hand holds a purple-wrapped Hershey's Affogato King Size bar, wrapper art showing a coffee cup and chocolate, blurred background behind.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Same Affogato King Size bar held horizontally, fingers pointing, blurred background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "The Affogato bar still held up, hand lifting it slightly, blurred outdoor background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.66,
+        "at": "00:02.7",
+        "shows": "Close view of the Affogato King Size wrapper with a finger raised beside it, blurred background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.48,
+        "at": "00:03.5",
+        "shows": "Interior of a subway car; three women in dark outfits dance and hold the overhead bars.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The three women continue dancing in the subway car, with large title text overlaid across the center.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "Three women grouped together in the subway car, posing and dancing, with the title text overlaid.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1740",
+      "scope_id": "scope_932",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-04-23",
+      "spend_usd": 523.8,
+      "video_starts": 8850,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1742",
+      "scope_id": "scope_933",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-04-23",
+      "spend_usd": 523.8,
+      "video_starts": 11260,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1744",
+      "scope_id": "scope_934",
+      "region": "Midwest",
+      "eligible": false,
+      "delivery_date": "2026-04-23",
+      "spend_usd": 989.4,
+      "video_starts": 15795,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1742"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1742",
+     "scope_id": "scope_933",
+     "delivery_date": "2026-04-23",
+     "impressions": 41084,
+     "clicks": 1640,
+     "interactions": 2112,
+     "video_starts": 11260,
+     "spend_usd": 523.8,
+     "ad_id": "ad_128"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_933",
+     "case_id": "case_450",
+     "eligible": 1,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Chocolate shoppers who used the Creme Bars store finder",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "desktop",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3661",
+      "event": "featured_bar_order_placed",
+      "stage": "funnel",
+      "count": 420,
+      "reported_on": "2026-04-25",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3662",
+      "event": "retained_order_with_featured_creme_bar",
+      "stage": "outcome",
+      "count": 105,
+      "reported_on": "2026-04-28",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1811",
+      "metric": "featured_bar_substitution_rate",
+      "numerator": 35,
+      "denominator": 420,
+      "window_days": 3,
+      "reported_on": "2026-04-29",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-08",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_933",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1742",
+      "detail": "420 featured-bar orders placed, only 105 retained after returns/substitutions, so retention is the breakdown that matters."
+     },
+     {
+      "source_id": "secondary-report_1811",
+      "detail": "35 substitutions of 420 orders, 8.33%, inside the 10% limit."
+     },
+     {
+      "source_id": "ad_128",
+      "detail": "Creative shows both Salted Caramel and Affogato Creme Bars with a Shop Now CTA."
+     }
+    ],
+    "rationale": "Fund ad_128 in scope_933 at $160: $4.99 per retained order (105 of 420 placed) and 8.33% substitution, inside the 10% limit. Scope_932 is capped at $0 and ad_127 in scope_933 costs $13.09 per outcome, so both stay unfunded. Retention after returns/substitutions, not placements, drives the pick."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_450",
+  "delivery_1739",
+  "delivery_1740",
+  "delivery_1741",
+  "delivery_1742",
+  "delivery_1744",
+  "outcome-report_3656",
+  "outcome-report_3658",
+  "outcome-report_3660",
+  "outcome-report_3661",
+  "outcome-report_3662",
+  "scope_932",
+  "scope_933",
+  "scope_934",
+  "secondary-report_1808",
+  "secondary-report_1809",
+  "secondary-report_1810",
+  "secondary-report_1811"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_932"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 8.21,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_932"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 6.94,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.99,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1742",
+    "detail": "420 featured-bar orders placed, only 105 retained after returns/substitutions, so retention is the breakdown that matters."
+   },
+   {
+    "source_id": "secondary-report_1811",
+    "detail": "35 substitutions of 420 orders, 8.33%, inside the 10% limit."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Creative shows both Salted Caramel and Affogato Creme Bars with a Shop Now CTA."
+   },
+   {
+    "source_id": "case_450",
+    "detail": "$160 budget with evidence cut off on May 8; objective cost_per_outcome; featured_bar_substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_933",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "outcome-report_3662",
+    "detail": "ad_128 in Northeast: 105 retained_order_with_featured_creme_bar from $523.80 spend (reported Apr 28)."
+   },
+   {
+    "source_id": "outcome-report_3656",
+    "detail": "ad_127 in Northeast: 85 retained_order_with_featured_creme_bar from $523.80 spend (reported Apr 28)."
+   },
+   {
+    "source_id": "secondary-report_1808",
+    "detail": "ad_127 in Northeast: featured_bar_substitution_rate 44 of 536 (8.21%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3658",
+    "detail": "ad_128 in Northeast: 45 retained_order_with_featured_creme_bar from $523.80 spend (reported Apr 28)."
+   },
+   {
+    "source_id": "secondary-report_1809",
+    "detail": "ad_128 in Northeast: featured_bar_substitution_rate 30 of 420 (7.14%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3660",
+    "detail": "ad_127 in Northeast: 40 retained_order_with_featured_creme_bar from $523.80 spend (reported Apr 28)."
+   },
+   {
+    "source_id": "secondary-report_1810",
+    "detail": "ad_127 in Northeast: featured_bar_substitution_rate 25 of 360 (6.94%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_128 in scope_933 at $160: $4.99 per retained order (105 of 420 placed) and 8.33% substitution, inside the 10% limit. Scope_932 is capped at $0 and ad_127 in scope_933 costs $13.09 per outcome, so both stay unfunded. Retention after returns/substitutions, not placements, drives the pick.",
+  "source": "agent"
+ }
+}

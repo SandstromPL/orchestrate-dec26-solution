@@ -1,0 +1,1019 @@
+{
+ "case_id": "case_195",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_506",
+  "ad-limit_507",
+  "ad-limit_508",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_195",
+  "delivery_2387",
+  "delivery_2388",
+  "delivery_2389",
+  "outcome-report_5010",
+  "outcome-report_5012",
+  "outcome-report_5014",
+  "scope_1390",
+  "scope_1391",
+  "secondary-report_2398",
+  "secondary-report_2399",
+  "secondary-report_2400"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 773,
+    "prompt_tokens": 6611,
+    "total_tokens": 7384,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 686,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2259
+   },
+   "latency_s": 3.553,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. Budget $160 across two approved markets. Baseline: ad_127 Northeast $60, ad_128 Midwest $90 = $150, $10 unallocated.\n\nThe question asks how to split $160 across the two approved markets for retained orders. It also asks about a proposed creative comparison: \"could an isolated first-flavor shot improve qualified orders?\" The test is awaiting approval. Also asks \"Say whether the proposed creative comparison should affect today's spend.\"\n\nLet me check the limits and creative for the ads. Also need get_creative for the creative recommendation since we're proposing a test on creative opening.\n\nLet me look at the data. ad_127 fundable $60 cap, ad_128 fundable $90 cap. ad_129 cheaper ($3.56) but secondary fails 15.38%.\n\nBaseline uses $150. Total budget $160. The question asks to split $160 across two markets. But caps: ad_127 cap $60, ad_128 cap $90. Could we add more in scope_1390? Only ad_127 and ad_129 delivered in scope_1390. ad_129 not fundable. So Northeast max fundable is $60 (ad_127). Midwest max is $90 (ad_128). Total $150. $10 unallocated.\n\nWait, but could we fund ad_127 and ad_128 up to caps. That's baseline. The question \"How should we split $160 across the two approved markets\" — the answer is $60 Northeast, $90 Midwest, $10 can't be supported. So baseline holds.\n\nThe creative comparison should not affect today's spend because the test is awaiting approval (proposed, not completed). So it doesn't change allocation.\n\nNow let's fetch limits and creative. Need get_limits to check terms. Need get_creative for ad_127 or ad_128 (the ad we keep funding / current winner) to base the creative edit on. The proposed test is about \"isolated first-flavor shot\" — an opening change. We propose a test changing the video opening.\n\nWhich ad is the winner? ad_127 has lower cost per outcome ($4.98 vs $7.66) but lower outcomes in different market. Actually they're different markets/scopes. The ad we keep funding... both are funded. The creative edit sh"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 990,
+    "prompt_tokens": 10451,
+    "total_tokens": 11441,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 912,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 3155
+   },
+   "latency_s": 5.227,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Now I need segment results to base creative recommendation on. The creatives didn't return segment results (segments empty). The task mentions video segment results via get_creative. Here segments are empty. So I don't have segment windows. Hmm.\n\nFor the creative recommendation, I need a reference. For video, use the reported segment `window` from get_creative. But no segments reported. I could use the creative timeline frames? No, \"never use frame times.\" \n\nLet me reconsider. The proposed test is about \"isolated first-flavor shot.\" ad_127's video opens with blonde influencer eating a bar (not an isolated product shot). ad_128 opens with close-up of hands holding two bars (product shots). \n\nActually the request: \"The draft creative question is 'could an isolated first-flavor shot improve qualified orders?'\" So propose a test changing the video opening to an isolated first-flavor shot.\n\nThe ad we keep funding — both are funded. Which to base the test on? The \"first-flavor shot\" — ad_127 opens with the influencer, not a product/flavor shot. ad_128 opens with Salted Caramel bar close-up (already a flavor shot). Hmm.\n\nActually the current winner on cost per outcome is ad_127 at $4.98. ad_127's opening is the influencer on the train eating the bar. An isolated first-flavor shot as opening would be a change. So base the test on ad_127.\n\nBut I need a reference and source_id. For video the reference uses segment window from get_creative and source_id that segment's ID. But no segment IDs here. Let me check if there are segment results. The delivered creatives show \"segments\": []. Maybe I need get_delivery to get segment-level data? No, the task says video segment results are in get_creative. Here there are none reported.\n\nHmm. Maybe there's a differently delivered ad with segments. ad_129 is in scope_1390 too and might have segments. But ad_129 isn't fundable. The creative recommendation should be based on the ad we keep funding. \n\nGiven no segment windows, I could still re"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 5240,
+    "prompt_tokens": 13096,
+    "total_tokens": 18336,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4583,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 11392,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 11392,
+    "prompt_cache_miss_tokens": 1704
+   },
+   "latency_s": 20.501,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have the data I need. Both live caps bind (ad_127 $60, ad_128 $90), ad_129 fails the 10% substitution limit, and the first-flavor test is only awaiting approval, so today's spend stays at the confirmed baseline.",
+   "reasoning": "No video segment results reported anywhere. So for the creative recommendation, I can't use segment window. But the task wants a creative recommendation when the request asks for a creative edit. Does this request ask for a creative edit? Let me re-read.\n\n\"The draft creative question is 'could an isolated first-flavor shot improve qualified orders?' The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question.\"\n\nSo the request asks to recommend a comparison (a test). And \"recommend a comparison if it addresses the question.\" The creative question is about isolated first-flavor shot. So the proposed test changes the video opening to an isolated first-flavor shot. Since the proposed test changes a creative element, I need a creative recommendation describing the same change.\n\nNow for the reference. The rule says for video use reported segment window; but there are none. Hmm. In this case maybe I should use the creative timeline. But \"never use frame times.\" \n\nWait, maybe ad_127's opening: the \"first-flavor shot\" concept. Currently ad_127 opens with the influencer holding the bar (product first appears at 0.5s). An isolated first-flavor shot of one flavor at the opening. The reference should be the moment we build around. Actually the reference is \"the evidence that motivated the change, exactly... where the shot or moment you build the change around plays now.\"\n\nSince no segments exist, I'll reference the current opening from the creative catalog. I can quote the timeline frame description but not the time. Hmm, for source_id I should use the ad id (ad_127). Actually the source_id for video = segment's ID; if no segment, use ad id. But rule says \"never use frame times\" — I can avoid mentioning times and describe the shot.\n\nActually the safest: use source_id = ad_127, reference describing the current opening shot. But the instructions strongly say use segment window. Given none exist, this is a limitation. L"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-05",
+    "limits": [
+     {
+      "limit_id": "ad-limit_505",
+      "scope_id": "scope_1390",
+      "ad_id": "ad_127",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-28",
+      "reported_on": "2026-04-28",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_506",
+      "scope_id": "scope_1390",
+      "ad_id": "ad_127",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-04",
+      "reported_on": "2026-05-04",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_508",
+      "scope_id": "scope_1390",
+      "ad_id": "ad_127",
+      "max_spend_usd": 160.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-10",
+      "reported_on": "2026-05-05",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_507",
+      "scope_id": "scope_1391",
+      "ad_id": "ad_128",
+      "max_spend_usd": 90.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-04",
+      "reported_on": "2026-05-04",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result": {
+    "ad_id": "ad_127",
+    "brand": "Hershey’s",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_27",
+    "ad_copy": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+      "kind": "video",
+      "duration_s": 15.017,
+      "summary": "The video ad opens with a blonde influencer eating a Hershey's bar on a moving train, followed by quick cuts of various passengers, including a woman holding the product. It ends with a title card for \"NEW HERSHEY'S Creme Bars\" featuring two hands holding the bars. The sequence is set entirely in a subway/train environment, with a strong emphasis on the new product varieties.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The product first appears at 0.5 s, held by the main actor.",
+       "The actor bites into the product at 1.27 s.",
+       "The title card appears at 12.25 s and remains through the end.",
+       "Two different bars are shown in the title card, one white/wrapped and one purple.",
+       "The ad is set on a subway or train throughout."
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "A blonde woman in a yellow crop top and glasses sits on a train holding a Hershey's bar up to the camera.",
+        "on_screen_text": [
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.27,
+        "at": "00:01.3",
+        "shows": "Close-up of the blonde woman biting into a chocolate bar.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Extreme close-up of the woman's mouth biting the chocolate bar.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of the blonde woman's face as she chews, looking toward the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.66,
+        "at": "00:02.7",
+        "shows": "The blonde woman stands near the train door holding the bar, with other passengers visible around her.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.28,
+        "at": "00:04.3",
+        "shows": "A wider view of the train interior; the blonde woman is at the far end of the aisle, and a person in a red furry jacket stands in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A brunette woman in a black top sitting on the train, holding a wrapped chocolate bar and looking down at it.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "A low-angle shot of a dark-haired woman on the train looking down toward the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "A woman with long dark hair in a black leather jacket and turquoise top posing on a subway platform.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Title card with two hands each holding a Hershey's Creme bar in front of a blurred moving train background.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Same title card as before, with the hands holding the two bars more prominently.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final frame of the title card, identical to the previous frame.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars",
+         "HERSHEY'S",
+         "HERSHEY'S"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2387",
+      "scope_id": "scope_1390",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-04-24",
+      "spend_usd": 1593.44,
+      "video_starts": 28208,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result": {
+    "ad_id": "ad_128",
+    "brand": "Hershey’s",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_27",
+    "ad_copy": "Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+      "kind": "video",
+      "duration_s": 6.057,
+      "summary": "The video opens with close-up shots of hands holding Hershey's Creme Bars (Salted Caramel Creme and Affogato King Size) against a blurred outdoor background. It then cuts to three women dancing and posing on a subway car as the on-screen title 'NEW HERSHEY'S Creme Bars' appears. The ad ends on the group together in the subway car with the title still on screen.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Salted Caramel Creme bar shown at 0.5 s",
+       "Affogato King Size bar shown from 1.38 s to 2.66 s",
+       "Scene changes from product close-up to subway car at 3.48 s",
+       "Title 'NEW HERSHEY'S Creme Bars' appears at 4.25 s and remains at 5.91 s",
+       "No phone or app is visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "A hand with long pink-and-black nails holds a Hershey's Salted Caramel Creme bar in front of a blurred, moving outdoor background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Salted Caramel Creme",
+         "milk chocolate with salted caramel creme filling"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.38,
+        "at": "00:01.4",
+        "shows": "A hand holds a purple-wrapped Hershey's Affogato King Size bar, wrapper art showing a coffee cup and chocolate, blurred background behind.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Same Affogato King Size bar held horizontally, fingers pointing, blurred background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "The Affogato bar still held up, hand lifting it slightly, blurred outdoor background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.66,
+        "at": "00:02.7",
+        "shows": "Close view of the Affogato King Size wrapper with a finger raised beside it, blurred background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.48,
+        "at": "00:03.5",
+        "shows": "Interior of a subway car; three women in dark outfits dance and hold the overhead bars.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The three women continue dancing in the subway car, with large title text overlaid across the center.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "Three women grouped together in the subway car, posing and dancing, with the title text overlaid.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2388",
+      "scope_id": "scope_1391",
+      "region": "Midwest",
+      "eligible": true,
+      "delivery_date": "2026-04-24",
+      "spend_usd": 1593.44,
+      "video_starts": 45120,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2387"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2387",
+     "scope_id": "scope_1390",
+     "delivery_date": "2026-04-24",
+     "impressions": 132355,
+     "clicks": 5550,
+     "interactions": 7465,
+     "video_starts": 28208,
+     "spend_usd": 1593.44,
+     "ad_id": "ad_127"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1390",
+     "case_id": "case_195",
+     "eligible": 1,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Shoppers browsing both featured Creme Bar flavors",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5009",
+      "event": "featured_bar_order_placed",
+      "stage": "funnel",
+      "count": 1793,
+      "reported_on": "2026-04-25",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_5010",
+      "event": "retained_order_with_featured_creme_bar",
+      "stage": "outcome",
+      "count": 320,
+      "reported_on": "2026-04-29",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2398",
+      "metric": "featured_bar_substitution_rate",
+      "numerator": 143,
+      "denominator": 1793,
+      "window_days": 3,
+      "reported_on": "2026-04-27",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result": {
+    "ad_id": "ad_129",
+    "brand": "Hershey’s",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_27",
+    "ad_copy": "Salted Caramel or Affogato? Take your pick. New HERSHEY’S Creme Bars, available now.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+      "kind": "video",
+      "duration_s": 6.057,
+      "summary": "The video opens with close-up shots of hands holding Hershey's Creme Bars (Salted Caramel Creme and Affogato King Size) against a blurred outdoor background. It then cuts to three women dancing and posing on a subway car as the on-screen title 'NEW HERSHEY'S Creme Bars' appears. The ad ends on the group together in the subway car with the title still on screen.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Salted Caramel Creme bar shown at 0.5 s",
+       "Affogato King Size bar shown from 1.38 s to 2.66 s",
+       "Scene changes from product close-up to subway car at 3.48 s",
+       "Title 'NEW HERSHEY'S Creme Bars' appears at 4.25 s and remains at 5.91 s",
+       "No phone or app is visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.5,
+        "at": "00:00.5",
+        "shows": "A hand with long pink-and-black nails holds a Hershey's Salted Caramel Creme bar in front of a blurred, moving outdoor background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Salted Caramel Creme",
+         "milk chocolate with salted caramel creme filling"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.38,
+        "at": "00:01.4",
+        "shows": "A hand holds a purple-wrapped Hershey's Affogato King Size bar, wrapper art showing a coffee cup and chocolate, blurred background behind.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Same Affogato King Size bar held horizontally, fingers pointing, blurred background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "The Affogato bar still held up, hand lifting it slightly, blurred outdoor background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.66,
+        "at": "00:02.7",
+        "shows": "Close view of the Affogato King Size wrapper with a finger raised beside it, blurred background.",
+        "on_screen_text": [
+         "HERSHEY'S",
+         "Affogato",
+         "KING SIZE",
+         "with chocolate with espresso flavored creme filling and vanilla creme filling",
+         "hersheys.com"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.48,
+        "at": "00:03.5",
+        "shows": "Interior of a subway car; three women in dark outfits dance and hold the overhead bars.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The three women continue dancing in the subway car, with large title text overlaid across the center.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "Three women grouped together in the subway car, posing and dancing, with the title text overlaid.",
+        "on_screen_text": [
+         "NEW",
+         "HERSHEY'S",
+         "Creme Bars"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2389",
+      "scope_id": "scope_1390",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-04-24",
+      "spend_usd": 1593.44,
+      "video_starts": 28528,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_1390",
+      "allocation_usd": 60.0
+     },
+     {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_1391",
+      "allocation_usd": 90.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Isolated first-flavor opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the isolated first-flavor opening lowers cost per retained order and featured_bar_substitution_rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "video opening",
+      "proposed_change": "Open on an isolated close-up of a single featured Creme Bar flavor before any talent or scene appears.",
+      "reference": "The current opening shows a blonde woman on a train holding a Hershey's bar up to the camera.",
+      "reason": "ad_127 converts at $4.98 per retained order with 7.98% substitution, so front-loading one isolated flavor shot is worth testing.",
+      "source_id": "ad_127"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_508",
+      "detail": "Next-window $160 clearance for ad_127 is effective May 10, not in force at cutoff; today's cap stays $60."
+     },
+     {
+      "source_id": "ad_127",
+      "detail": "ad_127 opens with a blonde influencer holding the bar on a train, not an isolated flavor shot."
+     },
+     {
+      "source_id": "secondary-report_2400",
+      "detail": "ad_129 substitution rate is 15.38% (194 of 1261), above the 10% limit, so it is unfunded."
+     }
+    ],
+    "rationale": "Fund ad_127 Northeast $60 ($4.98 per order, 7.98% substitution) and ad_128 Midwest $90 ($7.66, 7.62%), both within 10% limit; caps cap total at $150, leaving $10 unallocated. ad_129 fails at 15.38%. The first-flavor test is awaiting approval and does not change today's spend."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_505",
+  "ad-limit_506",
+  "ad-limit_507",
+  "ad-limit_508",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "ad_130",
+  "ad_183",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "case_195",
+  "delivery_2387",
+  "delivery_2388",
+  "delivery_2389",
+  "outcome-report_5009",
+  "outcome-report_5010",
+  "outcome-report_5012",
+  "outcome-report_5014",
+  "scope_1390",
+  "scope_1391",
+  "secondary-report_2398",
+  "secondary-report_2399",
+  "secondary-report_2400"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "allocation_usd": 90.0
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.98,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 448,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 15.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.66,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.62,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "video opening",
+    "proposed_change": "Open on an isolated close-up of a single featured Creme Bar flavor before any talent or scene appears.",
+    "reference": "The current opening shows a blonde woman on a train holding a Hershey's bar up to the camera.",
+    "reason": "ad_127 converts at $4.98 per retained order with 7.98% substitution, so front-loading one isolated flavor shot is worth testing.",
+    "source_id": "ad_127"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Isolated first-flavor opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the isolated first-flavor opening lowers cost per retained order and featured_bar_substitution_rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_508",
+    "detail": "Next-window $160 clearance for ad_127 is effective May 10, not in force at cutoff; today's cap stays $60."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "ad_127 opens with a blonde influencer holding the bar on a train, not an isolated flavor shot."
+   },
+   {
+    "source_id": "secondary-report_2400",
+    "detail": "ad_129 substitution rate is 15.38% (194 of 1261), above the 10% limit, so it is unfunded."
+   },
+   {
+    "source_id": "case_195",
+    "detail": "$160 budget with evidence cut off on May 5; objective cost_per_outcome; featured_bar_substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1390",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "ad-limit_506",
+    "detail": "Live limit for ad_127 in Northeast: $60. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2387",
+    "detail": "ad_127 delivery in Northeast on Apr 24: $1,593.44 spend, 132355 impressions."
+   },
+   {
+    "source_id": "outcome-report_5010",
+    "detail": "ad_127 in Northeast: 320 retained_order_with_featured_creme_bar from $1,593.44 spend (reported Apr 29)."
+   },
+   {
+    "source_id": "secondary-report_2398",
+    "detail": "ad_127 in Northeast: featured_bar_substitution_rate 143 of 1793 (7.98%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1391",
+    "detail": "Eligible Midwest placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "ad-limit_507",
+    "detail": "Live limit for ad_128 in Midwest: $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2388",
+    "detail": "ad_128 delivery in Midwest on Apr 24: $1,593.44 spend, 157171 impressions."
+   },
+   {
+    "source_id": "outcome-report_5012",
+    "detail": "ad_128 in Midwest: 208 retained_order_with_featured_creme_bar from $1,593.44 spend (reported Apr 29)."
+   },
+   {
+    "source_id": "secondary-report_2399",
+    "detail": "ad_128 in Midwest: featured_bar_substitution_rate 136 of 1785 (7.62%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5014",
+    "detail": "ad_129 in Northeast: 448 retained_order_with_featured_creme_bar from $1,593.44 spend (reported Apr 29)."
+   }
+  ],
+  "rationale": "Fund ad_127 Northeast $60 ($4.98 per order, 7.98% substitution) and ad_128 Midwest $90 ($7.66, 7.62%), both within 10% limit; caps cap total at $150, leaving $10 unallocated. ad_129 fails at 15.38%. The first-flavor test is awaiting approval and does not change today's spend.",
+  "source": "agent"
+ }
+}

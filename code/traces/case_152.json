@@ -1,0 +1,315 @@
+{
+ "case_id": "case_152",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_152",
+  "delivery_2040",
+  "delivery_2041",
+  "delivery_2043",
+  "outcome-report_4287",
+  "outcome-report_4289",
+  "scope_1138",
+  "scope_1139",
+  "scope_1140",
+  "secondary-report_2098",
+  "secondary-report_2099"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 352,
+    "prompt_tokens": 6112,
+    "total_tokens": 6464,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 278,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1760
+   },
+   "latency_s": 2.136,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_peer_ads",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. It asks: (1) a past campaign report looks stronger — does it give a usable benchmark for this client? Use delivery_2043 as the reference extract. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window. (2) Where should we spend for retained eligible case orders?\n\nSo I need to look at delivery_2043, possibly peer ads? The \"past campaign report\" — use get_delivery(delivery_2043) and get_peer_ads maybe. Let's fetch.\n\nBudget is 150 USD in the request (case budget), not the brief's 460. Use request budget 150. Baseline funds ad_33 at $150, cap $150.\n\nBut candidate ad_33 spend already 328.55 > cap 150 — cap limits only new booking, so fine.\n\nNeed to check delivery_2043 reference extract. Also possibly peers. Let me call get_delivery(\"delivery_2043\"), get_peer_ads(), get_limits(), and maybe get_creative for ad_33 if creative claims needed. The request is about benchmark — mention the past campaign report. Also the request doesn't ask for creative edit or test. So comparisons = [] likely, creative_recommendations = [].\n\nLet me fetch tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 704,
+    "prompt_tokens": 6808,
+    "total_tokens": 7512,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 424,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 408
+   },
+   "latency_s": 3.245,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "delivery_2043 is in scope_1138, which is NOT eligible (eligible: 0). It reports only outbound clicks (2165) — no retained-order outcome. So it can't give a usable benchmark for retained eligible case orders: it's in an ineligible scope and only measures outbound clicks, not the qualifying outcome. So \"does it give us a usable benchmark?\" Answer: no — the extract has only outbound clicks, no paid/fulfilled/kept order count, and its scope is ineligible. So it cannot benchmark the retained eligible order cost.\n\nFunding: baseline ad_33 in scope_1139 at $150, cap $150. Objective cost per outcome lower is better. ad_33 $3.29 vs ad_34 $4.11. Fund ad_33 at $150 (cap). Budget 150. Unallocated 0.\n\nSecondary metrics both confirmed within 10%. Fine.\n\nShould I fund ad_34 too? Budget is exactly 150, and scope_1139 cap is 150 shared. So only $150 total in that scope. Fund ad_33 only.\n\nBaseline matches, no deviation needed.\n\nNeed evidence_refs: delivery_2043 (its record showing only outbound clicks, no retained outcome), scope_1138 ineligible maybe source. The schema wants source_id + detail. Delivery record shown via tool; can cite delivery_2043. Also outcome-report_4293. Also maybe candidate reports are auto-added. Add delivery_2043 and outcome-report_4293.\n\nLet me submit. Rationale: fund ad_33 at $150 in Mumbai, $3.29/outcome, 6.06% return rate. delivery_2043 is not a usable benchmark: ineligible scope and only outbound clicks. ad_34 $4.11 held back.\n\nNo creative, no comparisons.\n\nCreative recommendation? Request doesn't ask creative edit. So [].\n\nCheck: objective cost per outcome, but outcome_value null, incentive null — no compute_value needed.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2043"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2043",
+     "scope_id": "scope_1138",
+     "delivery_date": "2026-04-15",
+     "impressions": 74380,
+     "clicks": 2165,
+     "interactions": 2885,
+     "video_starts": null,
+     "spend_usd": 310.3,
+     "ad_id": "ad_33"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1138",
+     "case_id": "case_152",
+     "eligible": 0,
+     "country": "IN",
+     "region": "Mumbai",
+     "audience": "Compatible iPhone owners checking delivery by PIN code",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4293",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 2165,
+      "reported_on": "2026-04-16",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-17",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_1139",
+      "allocation_usd": 150.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2043",
+      "detail": "Reference extract for the past campaign sits in ineligible scope_1138 and reports only 2,165 outbound clicks from $310.30, with no paid-fulfilled-kept order count."
+     },
+     {
+      "source_id": "outcome-report_4293",
+      "detail": "Its only reported event is 2,165 outbound clicks, so it cannot benchmark cost per retained eligible case order."
+     }
+    ],
+    "rationale": "The past report is not a usable benchmark: delivery_2043 is in an ineligible scope and reports only outbound clicks, not retained eligible case orders. Fund ad_33 in Mumbai at $150 for $3.29 per outcome with a 6.06% return rate; ad_34 is pricier at $4.11 and the scope cap is met."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_152",
+  "delivery_2040",
+  "delivery_2041",
+  "delivery_2043",
+  "outcome-report_4287",
+  "outcome-report_4289",
+  "outcome-report_4293",
+  "scope_1138",
+  "scope_1139",
+  "scope_1140",
+  "secondary-report_2098",
+  "secondary-report_2099"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "spend_usd": 328.55,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 6.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "spend_usd": 328.55,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 6.82,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2043",
+    "detail": "Reference extract for the past campaign sits in ineligible scope_1138 and reports only 2,165 outbound clicks from $310.30, with no paid-fulfilled-kept order count."
+   },
+   {
+    "source_id": "outcome-report_4293",
+    "detail": "Its only reported event is 2,165 outbound clicks, so it cannot benchmark cost per retained eligible case order."
+   },
+   {
+    "source_id": "case_152",
+    "detail": "$150 budget with evidence cut off on May 17; objective cost_per_outcome; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1139",
+    "detail": "Eligible Mumbai placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_2040",
+    "detail": "ad_33 delivery in Mumbai on May 6: $328.55 spend, 67845 impressions."
+   },
+   {
+    "source_id": "outcome-report_4287",
+    "detail": "ad_33 in Mumbai: 100 retained_eligible_stack_case_order from $328.55 spend (reported May 13)."
+   },
+   {
+    "source_id": "secondary-report_2098",
+    "detail": "ad_33 in Mumbai: eligible_case_return_rate 10 of 165 (6.06%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4289",
+    "detail": "ad_34 in Mumbai: 80 retained_eligible_stack_case_order from $328.55 spend (reported May 13)."
+   },
+   {
+    "source_id": "secondary-report_2099",
+    "detail": "ad_34 in Mumbai: eligible_case_return_rate 15 of 220 (6.82%), within the 10% limit."
+   }
+  ],
+  "rationale": "The past report is not a usable benchmark: delivery_2043 is in an ineligible scope and reports only outbound clicks, not retained eligible case orders. Fund ad_33 in Mumbai at $150 for $3.29 per outcome with a 6.06% return rate; ad_34 is pricier at $4.11 and the scope cap is met.",
+  "source": "agent"
+ }
+}

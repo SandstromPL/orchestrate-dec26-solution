@@ -1,0 +1,621 @@
+{
+ "case_id": "case_161",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_161",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "arm_01",
+  "arm_02",
+  "campaign_20",
+  "case_161",
+  "delivery_647",
+  "delivery_648",
+  "delivery_649",
+  "outcome-report_1350",
+  "outcome-report_1352",
+  "outcome-report_5217",
+  "scope_208",
+  "scope_209",
+  "scope_210",
+  "secondary-report_2500",
+  "secondary-report_741",
+  "secondary-report_742"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 6116,
+    "total_tokens": 6250,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 12,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1764
+   },
+   "latency_s": 0.877,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me fetch the A/B test, creative, limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2356,
+    "prompt_tokens": 7746,
+    "total_tokens": 10102,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1609,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6144,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 1602
+   },
+   "latency_s": 10.654,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request references \"latest returns review\" — maybe in delivery records or candidate secondary_counts. The comparison's arm_02 has 7 added returns removed from retained-order count. Hmm \"latest returns review\" might be a report note. Let me check deliveries to find the returns review. Actually the request says \"use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship.\"\n\nad_173 (treatment) has better cost per outcome ($5.65) but return rate 10.46% exceeds 10%. So it cannot go live. ad_92 is fundable at 9.35%.\n\nBut wait — \"latest returns review\" possibly says that after latest returns review, ad_173's return rate settled... The seven returns were added; that's the latest review. The candidate shows confirmed 10.46% fails. So ad_173 cannot be funded.\n\nAlso spec: \"Include an analyzed entry for every completed comparison that bears on the ads.\" ab-test_161.\n\nPropose one way to reduce return risk in a follow-up: a test of a size-guidance change (e.g., add true-to-size fit guidance / exchange offer) to the current winner ad_92's copy. But note creative recommendation must be based on the ad we keep funding: ad_92. The reference for copy must quote the current line word for word, source_id = ad_92.\n\nThe proposed test: change the copy of ad_92 to include fit/size guidance that reduces returns. E.g., \"Fits true to size\" line. Varied: one thing — a fit-guidance line. Held fixed: audience, placement, offer, media, spend per arm.\n\nNeed plan_test with per-arm cost. Request doesn't give test prices. So no estimated_cost needed. But maybe we should compute? The guideline: \"When the request gives test prices, add estimated_cost_usd...\" Not given, so skip. Could still call plan_test without prices? Not necessary.\n\nBudget: $125, only scope_208 eligible. ad_92 fundable. Allocate $125 to ad_92 (cap 125). Baseline already that. So no deviation needed.\n\nWait: \"say what the test suppor"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_161"
+   },
+   "result": {
+    "comparison_id": "ab-test_161",
+    "reported_on": "2026-09-26",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_647"
+      ],
+      "ad_id": "ad_92",
+      "scope_ids": [
+       "scope_208"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Main control delivery. The returns team added seven returns for the second treatment block. Those orders were removed from the retained-order count. The assignment roster passed deduplication and no replacements joined it.",
+      "changed_element": "The incumbent retains the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 638.85,
+      "qualifying_outcomes": 65,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 9.83,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_air_monarch_iv_return_rate",
+       "unit": "percent",
+       "value": 9.35,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       50,
+       535
+      ],
+      "report_ids": [
+       "outcome-report_1350",
+       "secondary-report_741"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_648",
+       "delivery_649"
+      ],
+      "ad_id": "ad_173",
+      "scope_ids": [
+       "scope_208"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "First treatment delivery. The returns team added seven returns for the second treatment block. Those orders were removed from the retained-order count. The assignment roster passed deduplication and no replacements joined it.",
+      "changed_element": "The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 638.85,
+      "qualifying_outcomes": 113,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.65,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "eligible_air_monarch_iv_return_rate",
+       "unit": "percent",
+       "value": 10.46,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": false
+      },
+      "secondary_counts": [
+       57,
+       545
+      ],
+      "report_ids": [
+       "outcome-report_1352",
+       "outcome-report_5217",
+       "secondary-report_742",
+       "secondary-report_2500"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result": {
+    "ad_id": "ad_173",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "Check available Air Monarch IV sizes before ordering.\nA trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_648",
+      "scope_id": "scope_208",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-09-06",
+      "spend_usd": 383.35,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_649",
+      "scope_id": "scope_208",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-09-06",
+      "spend_usd": 255.5,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": {
+    "ad_id": "ad_92",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_647",
+      "scope_id": "scope_208",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-09-06",
+      "spend_usd": 638.85,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-26",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_208",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_161",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening"
+      ],
+      "held_fixed": [
+       "offer",
+       "CTA",
+       "media",
+       "market",
+       "channel",
+       "delivery dates"
+      ],
+      "finding": "The size-check opening (ad_173) cut cost per retained order to $5.65 (113 outcomes from $638.85) against $9.83 for the incumbent (65 outcomes). Its return rate is 10.46% (57 of 545), over the 10% limit, while ad_92 holds 9.35% (50 of 535). Only the added caption sentence changed, with offer, CTA, media, market and window held fixed, so the test isolates the size-check message; the better sales result cannot ship because returns breach the limit."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "fit-confidence opening",
+       "incumbent opening"
+      ],
+      "varied": [
+       "first sentence of the copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "CTA",
+       "media",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the fit-confidence opening holds cost per retained order at or below $9.83 and pulls the return rate safely under 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "element": "first sentence of the copy",
+      "proposed_change": "Replace the opening with a fit-confidence line: \"Fits true to size — free exchanges if it doesn't.\"",
+      "reference": "A trainer for days on and off the field.",
+      "reason": "ad_92 returns 9.35%, only 0.65 points inside the 10% limit, so proof of fit targets the remaining return risk.",
+      "source_id": "ad_92"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_161",
+      "detail": "arm_02 reached $5.65 per retained order on 113 outcomes but a 10.46% return rate; arm_01 stayed at 9.35%."
+     },
+     {
+      "source_id": "ad_173",
+      "detail": "Treatment caption adds \"Check available Air Monarch IV sizes before ordering.\" before the original sentence."
+     },
+     {
+      "source_id": "ad_92",
+      "detail": "Incumbent opens \"A trainer for days on and off the field.\" and clears the limit at 9.35%."
+     }
+    ],
+    "rationale": "Fund ad_92 in California at its $125 cap: $9.83 per retained order with a 9.35% return rate, inside the 10% limit. The size-check ad_173 sells better at $5.65 but returns 10.46%, so it cannot go live. A fit-confidence opening on ad_92 is the follow-up test."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_161",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "arm_01",
+  "arm_02",
+  "campaign_20",
+  "case_161",
+  "delivery_647",
+  "delivery_648",
+  "delivery_649",
+  "outcome-report_1350",
+  "outcome-report_1352",
+  "outcome-report_5217",
+  "scope_208",
+  "scope_209",
+  "scope_210",
+  "secondary-report_2500",
+  "secondary-report_741",
+  "secondary-report_742"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 113,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.65,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 10.46,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 9.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "first sentence of the copy",
+    "proposed_change": "Replace the opening with a fit-confidence line: \"Fits true to size — free exchanges if it doesn't.\"",
+    "reference": "A trainer for days on and off the field.",
+    "reason": "ad_92 returns 9.35%, only 0.65 points inside the 10% limit, so proof of fit targets the remaining return risk.",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_161",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "media",
+     "market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "The size-check opening (ad_173) cut cost per retained order to $5.65 (113 outcomes from $638.85) against $9.83 for the incumbent (65 outcomes). Its return rate is 10.46% (57 of 545), over the 10% limit, while ad_92 holds 9.35% (50 of 535). Only the added caption sentence changed, with offer, CTA, media, market and window held fixed, so the test isolates the size-check message; the better sales result cannot ship because returns breach the limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "fit-confidence opening",
+     "incumbent opening"
+    ],
+    "varied": [
+     "first sentence of the copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "CTA",
+     "media",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the fit-confidence opening holds cost per retained order at or below $9.83 and pulls the return rate safely under 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_161",
+    "detail": "arm_02 reached $5.65 per retained order on 113 outcomes but a 10.46% return rate; arm_01 stayed at 9.35%."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "Treatment caption adds \"Check available Air Monarch IV sizes before ordering.\" before the original sentence."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Incumbent opens \"A trainer for days on and off the field.\" and clears the limit at 9.35%."
+   },
+   {
+    "source_id": "case_161",
+    "detail": "$125 budget with evidence cut off on Sep 26; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_208",
+    "detail": "Eligible California placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_647",
+    "detail": "ad_92 delivery in California on Sep 6: $638.85 spend, 46312 impressions."
+   },
+   {
+    "source_id": "outcome-report_1350",
+    "detail": "ad_92 in California: 65 retained_eligible_air_monarch_iv_order from $638.85 spend (reported Sep 14)."
+   },
+   {
+    "source_id": "secondary-report_741",
+    "detail": "ad_92 in California: eligible_air_monarch_iv_return_rate 50 of 535 (9.35%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1352",
+    "detail": "ad_173 in California: 30 retained_eligible_air_monarch_iv_order from $638.85 spend (reported Sep 14)."
+   },
+   {
+    "source_id": "secondary-report_742",
+    "detail": "ad_173 in California: eligible_air_monarch_iv_return_rate 30 of 330 (9.09%), outside the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5217",
+    "detail": "ad_173 in California: 83 retained_eligible_air_monarch_iv_order from $638.85 spend (reported Sep 25)."
+   },
+   {
+    "source_id": "secondary-report_2500",
+    "detail": "ad_173 in California: eligible_air_monarch_iv_return_rate 27 of 215 (12.56%), outside the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_92 in California at its $125 cap: $9.83 per retained order with a 9.35% return rate, inside the 10% limit. The size-check ad_173 sells better at $5.65 but returns 10.46%, so it cannot go live. A fit-confidence opening on ad_92 is the follow-up test.",
+  "source": "agent"
+ }
+}

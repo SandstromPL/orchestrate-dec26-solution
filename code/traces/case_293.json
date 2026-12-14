@@ -1,0 +1,349 @@
+{
+ "case_id": "case_293",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_16",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_293",
+  "delivery_756",
+  "delivery_757",
+  "delivery_758",
+  "outcome-report_1511",
+  "outcome-report_1513",
+  "outcome-report_1515",
+  "scope_291",
+  "scope_292",
+  "secondary-report_825",
+  "secondary-report_826",
+  "secondary-report_827"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 3971,
+    "prompt_tokens": 6617,
+    "total_tokens": 10588,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3948,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2265
+   },
+   "latency_s": 17.329,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request carefully.\n\nThe request is a fixed booking options problem. Three options:\n1. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\n2. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\n3. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. Bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\n\nBuy each option at most once. Bundle overlaps both standalone buys. Fixed counts, cannot be prorated. Use SQLite scope and current ad caps. Apply 10% secondary limit using combined projected uninstall and install counts. State planned counts and which option to book.\n\nBudget $120. Each option at most once. Bundle overlaps both standalone buys.\n\nWe want to maximize expected first fulfilled app orders.\n\nLet me evaluate the options.\n\nOptions:\n- Seattle standalone: $60, 12 orders, 20 installs, 3 uninstalls. Uninstall rate = 3/20 = 15% > 10%. Fails secondary limit!\n- Boston standalone: $60, 8 orders, 20 installs, 1 uninstall. Uninstall rate = 1/20 = 5% ≤ 10%. Passes.\n- Bundle: $42 Seattle (10 orders, 12 installs, 1 uninstall) + $58 Boston (7 orders, 18 installs, 1 uninstall). Combined: orders = 17, installs = 30, uninstalls = 2. Rate = 2/30 = 6.67% ≤ 10%. Passes.\n\nWait, but the request says \"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts.\" So for each option, compute combined uninstall/install.\n\nSeattle standalone: 3/20 = 15% > 10%. Fails.\nBoston standalone: 1/20 = 5%. Passes.\nBundle: 2/30 = 6.67%. Passes.\n\nNow we need to fund using the ad caps. Let me check caps.\n\nad_13 in scope_291: pair_cap_usd = 62.0 (scope cap 80, ad-limit_16 = 62). Live limit ad-limit_16 max_spend_usd 62.\nad_12 in scope_292: pair_cap_usd = 64.0 (scope cap 64).\n\nBudget $120.\n\nOptions:\n- Seattle standalone: $60 on ad_13 scope_291. "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1486,
+    "prompt_tokens": 10825,
+    "total_tokens": 12311,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 959,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 10496,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 10496,
+    "prompt_cache_miss_tokens": 329
+   },
+   "latency_s": 6.146,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The records confirm the live cap for ad_13 is the signed $62 clearance (ad-limit_16); the older $72 is provisional and superseded. Now I'll settle the option comparison and submit.\n\nEvaluating the three fixed options on projected counts with the 10% combined-uninstall limit:\n- Seattle standalone: 12 orders, 3/20 = 15% uninstalls → fails limit.\n- Boston standalone: 8 orders, 1/20 = 5% → passes.\n- Bundle: 17 orders, 2/30 = 6.67% → passes, most orders.",
+   "reasoning": "So ad-limit_15 is provisional (older, $72), ad-limit_16 is the live limit ($62, signed clearance). The candidate already uses 62 as pair cap. Good.\n\nNow everything checks out. Let me finalize.\n\nAllocations: ad_13 scope_291 $42, ad_12 scope_292 $58. Total $100. Unallocated $20.\n\nWait, budget is $120 but bundle costs $100. Unallocated = $20. The comment \"Money you cannot support stays unallocated.\" Fine.\n\nNow, do I want to reconsider whether I should top up to caps? No—the booking options are fixed and cannot be prorated. The bundle amounts are fixed at $42 and $58. So allocate exactly those.\n\nHmm, but could I add extra spend beyond fixed option? \"The booking options and projected counts are fixed and cannot be prorated.\" So no. Allocate $42 and $58.\n\nNow the rationale: max order. Bundle = 17 orders (10 Seattle + 7 Boston), combined 2 uninstalls/30 installs = 6.67% ≤ 10%. Boston standalone only 8. Seattle standalone fails at 15%. So book bundle.\n\nBaseline deviation quote: the bundle fixed amounts instruction: \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7\" and \"The booking options and projected counts are fixed and cannot be prorated.\"\n\nNow comparisons: [] (no test asked, none completed). Actually \"Include an analyzed entry for every completed comparison that bears on the ads...\" there are none. And no propose requested. So [].\n\ncreative_recommendations: [] (no creative edit requested).\n\nevidence_refs: add ad-limit_16 detail (signed placement clearance $62 live cap). Maybe also note ad-limit_15 not live. And the pair secondary reports? Code auto-adds funded pairs' reports. I'll add ad-limit_16 and the pair caps.\n\nLet me construct:\n\nevidence_refs:\n- {\"source_id\": \"ad-limit_16\", \"detail\": \"Live signed placement clearance caps ad_13 to $62, above the $42 bundle spend.\"}\n- {\"source_id\": \"ad-limit_15\", \"detail\": \"Provisional $72 limit was superseded by the live $62 clearance.\"}\n\nMaybe also I should reference the second"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-02",
+    "limits": [
+     {
+      "limit_id": "ad-limit_15",
+      "scope_id": "scope_291",
+      "ad_id": "ad_13",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-28",
+      "reported_on": "2026-05-28",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_16",
+      "scope_id": "scope_291",
+      "ad_id": "ad_13",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-01",
+      "reported_on": "2026-06-01",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_291",
+      "allocation_usd": 42
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_292",
+      "allocation_usd": 58
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "baseline_deviation": "Request fixes the signed two-market bundle: \"spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7,\" and \"The booking options and projected counts are fixed and cannot be prorated.\" The baseline instead maxed Seattle at $62; the bundle's fixed $42 Seattle leg is required.",
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_16",
+      "detail": "Live signed placement clearance caps ad_13 at $62, above the $42 bundle spend."
+     },
+     {
+      "source_id": "ad-limit_15",
+      "detail": "Provisional $72 limit was superseded by the live $62 clearance."
+     }
+    ],
+    "rationale": "Book the two-market bundle: 17 fulfilled orders (10 Seattle, 7 Boston) for $100, with combined uninstalls 2 of 30 = 6.67%, inside the 10% limit. The $60 Seattle standalone fails at 15%; Boston alone yields only 8 orders. Caps are clear; the remaining $20 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request fixes the signed two-market bundle: \"spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7,\" and \"The booking options and projected counts are fixed and cannot be prorated.\" The baseline instead maxed Seattle at $62; the bundle's fixed $42 Seattle leg is required.",
+ "retrieved_ids": [
+  "ad-limit_15",
+  "ad-limit_16",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_293",
+  "delivery_756",
+  "delivery_757",
+  "delivery_758",
+  "outcome-report_1511",
+  "outcome-report_1513",
+  "outcome-report_1515",
+  "scope_291",
+  "scope_292",
+  "secondary-report_825",
+  "secondary-report_826",
+  "secondary-report_827"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 42.0
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 58.0
+   }
+  ],
+  "unallocated_budget_usd": 20.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 30,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 12.07,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_16",
+    "detail": "Live signed placement clearance caps ad_13 at $62, above the $42 bundle spend."
+   },
+   {
+    "source_id": "ad-limit_15",
+    "detail": "Provisional $72 limit was superseded by the live $62 clearance."
+   },
+   {
+    "source_id": "case_293",
+    "detail": "$120 budget with evidence cut off on Jun 2; objective max_confirmed_outcomes; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_291",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $80."
+   },
+   {
+    "source_id": "delivery_756",
+    "detail": "ad_13 delivery in Seattle on May 22: $105 spend, 5795 impressions."
+   },
+   {
+    "source_id": "outcome-report_1511",
+    "detail": "ad_13 in Seattle: 23 first_fulfilled_attributed_app_order from $105 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_825",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 4 of 50 (8%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_292",
+    "detail": "Eligible Boston placement (Facebook, facebook_feed); scope cap $64."
+   },
+   {
+    "source_id": "delivery_757",
+    "detail": "ad_12 delivery in Boston on May 22: $105 spend, 6205 impressions."
+   },
+   {
+    "source_id": "outcome-report_1513",
+    "detail": "ad_12 in Boston: 18 first_fulfilled_attributed_app_order from $105 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_826",
+    "detail": "ad_12 in Boston: seven_day_uninstall_rate 4 of 48 (8.33%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1515",
+    "detail": "ad_12 in Seattle: 30 first_fulfilled_attributed_app_order from $105 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_827",
+    "detail": "ad_12 in Seattle: seven_day_uninstall_rate 7 of 58 (12.07%), outside the 10% limit."
+   }
+  ],
+  "rationale": "Book the two-market bundle: 17 fulfilled orders (10 Seattle, 7 Boston) for $100, with combined uninstalls 2 of 30 = 6.67%, inside the 10% limit. The $60 Seattle standalone fails at 15%; Boston alone yields only 8 orders. Caps are clear; the remaining $20 stays unallocated.",
+  "source": "agent"
+ }
+}

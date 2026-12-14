@@ -1,0 +1,656 @@
+{
+ "case_id": "case_364",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_364",
+  "delivery_2204",
+  "delivery_2205",
+  "delivery_2207",
+  "outcome-report_4631",
+  "outcome-report_4633",
+  "scope_1257",
+  "scope_1258",
+  "scope_1259",
+  "secondary-report_2236",
+  "secondary-report_2237"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 614,
+    "prompt_tokens": 6014,
+    "total_tokens": 6628,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 491,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1662
+   },
+   "latency_s": 2.715,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The client asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2207 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n\nSo there's a reference to delivery_2207 — need to look it up. Also \"past campaign report looks stronger\" — benchmark question.\n\nCandidates: ad_123 and ad_124 both in scope_1258 (NY, iOS), both fundable. ad_123 net value 10023.72, 266 outcomes, return rate 4.55%. ad_124 net value 7671.72, 210 outcomes, return rate 6.35%. Budget 155. Scope cap 155. pair caps 155 each. Since scope cap is 155 shared, we can only allocate 155 total in scope_1258. Both fundable. ad_123 higher net value → fund ad_123 $155.\n\nBut the question also asks about benchmark from delivery_2207, and contribution/net value. Let me get delivery_2207, get_limits, get_creative for the ads maybe.\n\nLet me fetch: get_delivery(\"delivery_2207\"), get_limits(), and maybe get_creative for ad_123 and ad_124.\n\nAlso the question says \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\" That's the qualifying outcome definition. objective net_value. outcome_value_usd 42.\n\nLet me think about baseline: baseline funds ad_123 $155. That matches what I'd do. But maybe delivery_2207 changes things? Let me look.\n\nActually delivery_2207 might be a past campaign delivery showing stronger results, and the question is whether it's a usable benchmark (comparable goal, audience, measurement window). Peer ads? peer_ad_ids is empty. Delivery_2207 could be a peer or past delivery. Let me call.\n\nAlso there might be a benchmark analysis and possibly a proposed test or creative recommendation. The question doesn't explicitly ask for a test. It asks \"Does it give us a usable benchmark for this client, and w"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 802,
+    "prompt_tokens": 9095,
+    "total_tokens": 9897,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 646,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 2567
+   },
+   "latency_s": 3.882,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Delivery_2207 is in scope_1257 which is ineligible. It's a past delivery of ad_123 in an ineligible scope. The report only shows funnel events (landing sessions), no outcome/qualifying or secondary metrics. It \"looks stronger\" perhaps because landing page sessions high, but it lacks the qualifying outcome and return-rate data. So it's not a usable benchmark: different scope (ineligible), different measurement window (May 14-20), no qualifying outcome or return data, incomplete final day. So answer: not usable.\n\nLet me consider the benchmark question. The delivery_2207 report shows only funnel events, no retained-eligible-order counts and no return rate. So not usable as a benchmark for net contribution. It's in an ineligible scope (scope_1257), final day partial export, no secondary metrics. So no.\n\nAllocation: budget $155, scope_1258 cap $155. ad_123 net value 10023.72 (higher) vs ad_124 7671.72. Fund ad_123 $155. Baseline matches. No deviation needed.\n\nBut wait — objective is net_value. The request says \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\" The candidates' primary net_value already computed. Both confirmed, return rates within 8%. ad_123 better.\n\nShould I compute_value? The contribution comes from the question (outcome_value_usd 42) or limit reasons. There's no incentive. But the candidates already give net_value as primary. Rule says \"Call it for every pair you compare on net value when the contribution comes from the question or from limit reasons.\" The outcome_value_usd = 42. Should I use compute_value? The candidate primary already net_value confirmed = 10023.72. Hmm. The compute_value result becomes the pair's primary metric. But candidates already provide net_value. Let me think: the request outcome_value_usd 42, incentive null. Maybe contribution_per_outcome from question = outcome_value_usd 42. But the candidate primary net_value might already incorporate that. Actually net value from 266 outco"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 773,
+    "prompt_tokens": 10095,
+    "total_tokens": 10868,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 430,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9856,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9856,
+    "prompt_cache_miss_tokens": 239
+   },
+   "latency_s": 3.316,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both confirmed. ad_123 higher net value. Fund ad_123 $155 (matches baseline). Scope cap 155 shared, so only one can be funded fully.\n\nNow benchmark: delivery_2207 not usable — it's in ineligible scope_1257, only funnel events (landing sessions), no qualifying outcome or return rate, partial final day. Report it.\n\nNo creative recommendation needed (request doesn't ask for creative edit). No test asked. No completed comparisons.\n\nWait, should I propose a test? The request doesn't ask. Comparisons = [].\n\nEvidence refs: delivery_2207, the funnel reports, ads copy maybe. Let me include get_delivery record, compute_value? evidence_refs are records. Include delivery_2207 and its reports, ad_123/ad_124 creative? Keep it minimal but sufficient: delivery_2207 detail, outcome-report_4637/4638 maybe, and the funded pair's stats are auto-added.\n\nLet me write rationale.\n\nBaseline matches so no baseline_deviation.\n\nEvidence refs:\n- delivery_2207: \"Spent $1,084.44 in ineligible scope_1257; only funnel events, no qualifying orders or return rate.\"\n- outcome-report_4637: \"728 engaged sessions; final day partial, no order or return data.\"\n- Possibly ad_123, ad_124 creatives? Not needed.\n\nActually the benchmark answer: I should mention delivery_2207 is ad_123 in scope_1257 (ineligible), May 20, only landing sessions, incomplete final day. So not comparable.\n\nLet me submit.\n\nRationale 30-45 words: \"Fund ad_123 in New York with $155: $10,023.72 net value at $8.73 per dollar and 4.55% returns, inside the 8% limit. ad_124 is also confirmed but lower ($7,671.72). delivery_2207 is no benchmark: ineligible scope, funnel-only, no order or return data.\"\n\nLet me count words ~ around 45. Fine."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2207"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2207",
+     "scope_id": "scope_1257",
+     "delivery_date": "2026-05-20",
+     "impressions": 101402,
+     "clicks": 2842,
+     "interactions": 4634,
+     "video_starts": null,
+     "spend_usd": 1084.44,
+     "ad_id": "ad_123"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1257",
+     "case_id": "case_364",
+     "eligible": 0,
+     "country": "US",
+     "region": "New York",
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4637",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 728,
+      "reported_on": "2026-05-21",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-05-14 through 2026-05-20."
+     },
+     {
+      "report_id": "outcome-report_4638",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 13566,
+      "reported_on": "2026-05-21",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-21",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "kind": "image",
+      "summary": "A two-panel ad for Bose Sport Open Earbuds. The top panel shows a young man wearing a dark blue open-ear earbud while lifting the collar of his navy jacket; the bottom panel is a close-up of the earbud hooked over his ear.",
+      "on_screen_text": [
+       "Flex a cool hue",
+       "BOSE",
+       "Sport Open Earbuds"
+      ],
+      "products": [
+       {
+        "name": "blue open-ear earbud hooked over the ear",
+        "count": 1
+       }
+      ],
+      "people": "one young man, shown from the chest up lifting his jacket collar in the top panel and in close-up ear view in the bottom panel",
+      "setting": "studio against a light blue background",
+      "brand_elements": [
+       "BOSE wordmark in white on the divider line",
+       "BOSE lettering on the earbud",
+       "dark blue product colour matching the jacket"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "split layout with a white divider line; top half is a closer portrait with the headline over the jacket, bottom half is a tight close-up of the ear with the product line to the right",
+      "notable_details": [
+       "only one earbud is clearly visible in each panel",
+       "headline sits over the jacket at chest level",
+       "product name is right-aligned above the ear close-up",
+       "small dark earring visible in the bottom panel",
+       "man wears a green t-shirt under the navy jacket"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2207",
+      "scope_id": "scope_1257",
+      "region": "New York",
+      "eligible": false,
+      "delivery_date": "2026-05-20",
+      "spend_usd": 1084.44,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2204",
+      "scope_id": "scope_1258",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-10",
+      "spend_usd": 1148.28,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+    "cta": "Check availability",
+    "media": [
+     {
+      "path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+      "kind": "video",
+      "duration_s": 13.141,
+      "summary": "A product still on a blue background shows a pair of light-blue Bose over-ear headphones with other matching Coastal accessories and the text COASTAL. The ad then cuts to a woman in a denim outfit wearing the headphones and moving dynamically, with the text Soak up epic sound and then QuietComfort. It closes with close-ups of the headphones on a folded denim jacket and on the model with the Bose logo across the frame.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Product first appears at 0.25 s as a group still with the words COASTAL and LIMITED-EDITION COLLECTION",
+       "The model first appears at 2.25 s wearing the headphones",
+       "The line 'Soak up epic sound' appears at 3.62 s and 4.25 s",
+       "The product name 'QuietComfort' appears at 6.25 s",
+       "The headphones are shown draped over a folded denim garment at 8.25 s",
+       "The Bose wordmark overlays the closing model shots from 10.25 s to 12.99 s",
+       "No phone or app is visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Product still on a blue surface: light-blue over-ear headphones standing upright at right, a stack of earbud cases and buds at left, with Bose logo top right and collection title centered at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.85,
+        "at": "00:00.8",
+        "shows": "Same product still as previous frame, with light-blue headphones and stacked earbud cases on blue background and title text at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A young woman with long blonde hair wears the white-and-light-blue headphones over her head, gripping the collar of her denim jacket with both hands against a plain blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.62,
+        "at": "00:03.6",
+        "shows": "The woman in the denim jacket raises her arms above her head, jacket open over a bare midriff, head tilted back while wearing the headphones; Bose logo top right and slogan text at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Similar pose to the previous frame: woman with arms up and head tilted, wearing the headphones, denim jacket open; Bose logo top right and slogan at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the woman holding her denim collar up, looking toward camera with the headphones on; Bose logo top right and product name at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "QuietComfort"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Product still: the light-blue headphones hang over a folded denim garment on a pale surface against a lavender-blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Profile close-up of the woman wearing the headphones, hair blowing across her face, denim jacket collar prominent; Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Similar profile close-up of the woman in the headphones with hair blowing, denim jacket in view, and Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.99,
+        "at": "00:12.0",
+        "shows": "Final profile close-up of the woman wearing the headphones with windblown hair and the Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2205",
+      "scope_id": "scope_1258",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-10",
+      "spend_usd": 1148.28,
+      "video_starts": 16534,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2206",
+      "scope_id": "scope_1259",
+      "region": "Massachusetts",
+      "eligible": false,
+      "delivery_date": "2026-05-13",
+      "spend_usd": 1352.4,
+      "video_starts": 34468,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1258",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1258",
+    "outcomes": 266,
+    "net_value_usd": 10023.72,
+    "net_value_per_dollar": 8.73,
+    "status": "confirmed",
+    "formula": "266 x (42 - 0) - 1148.28",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1258",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1258",
+    "outcomes": 210,
+    "net_value_usd": 7671.72,
+    "net_value_per_dollar": 6.68,
+    "status": "confirmed",
+    "formula": "210 x (42 - 0) - 1148.28",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1258",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2207",
+      "detail": "Past ad_123 delivery in ineligible scope_1257, spent $1,084.44, with only funnel events and no qualifying orders or return rate."
+     },
+     {
+      "source_id": "outcome-report_4637",
+      "detail": "728 engaged sessions from an incomplete final-day export, no retained-order or return data."
+     },
+     {
+      "source_id": "outcome-report_4638",
+      "detail": "13,566 landing sessions as dashboard denominator with an incomplete final day; no net-contribution or return metric."
+     }
+    ],
+    "rationale": "Fund ad_123 in New York with $155: $10,023.72 net value at $8.73 per dollar and 4.55% returns, inside the 8% limit. ad_124 also qualifies but is lower at $7,671.72. delivery_2207 is no usable benchmark: ineligible scope, funnel-only, no order or return data."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_364",
+  "delivery_2204",
+  "delivery_2205",
+  "delivery_2206",
+  "delivery_2207",
+  "outcome-report_4631",
+  "outcome-report_4633",
+  "outcome-report_4637",
+  "outcome-report_4638",
+  "scope_1257",
+  "scope_1258",
+  "scope_1259",
+  "secondary-report_2236",
+  "secondary-report_2237"
+ ],
+ "computed_primary": {
+  "ad_123|scope_1258": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 10023.72,
+   "status": "confirmed"
+  },
+  "ad_124|scope_1258": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 7671.72,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 10023.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7671.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2207",
+    "detail": "Past ad_123 delivery in ineligible scope_1257, spent $1,084.44, with only funnel events and no qualifying orders or return rate."
+   },
+   {
+    "source_id": "outcome-report_4637",
+    "detail": "728 engaged sessions from an incomplete final-day export, no retained-order or return data."
+   },
+   {
+    "source_id": "outcome-report_4638",
+    "detail": "13,566 landing sessions as dashboard denominator with an incomplete final day; no net-contribution or return metric."
+   },
+   {
+    "source_id": "case_364",
+    "detail": "$155 budget with evidence cut off on Jun 21; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1258",
+    "detail": "Eligible New York placement (Facebook, facebook_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_2204",
+    "detail": "ad_123 delivery in New York on Jun 10: $1,148.28 spend, 86590 impressions."
+   },
+   {
+    "source_id": "outcome-report_4631",
+    "detail": "ad_123 in New York: 266 retained_eligible_coastal_collection_order from $1,148.28 spend (reported Jun 18)."
+   },
+   {
+    "source_id": "secondary-report_2236",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 25 of 550 (4.55%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4633",
+    "detail": "ad_124 in New York: 210 retained_eligible_coastal_collection_order from $1,148.28 spend (reported Jun 18)."
+   },
+   {
+    "source_id": "secondary-report_2237",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 40 of 630 (6.35%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_123 in New York with $155: $10,023.72 net value at $8.73 per dollar and 4.55% returns, inside the 8% limit. ad_124 also qualifies but is lower at $7,671.72. delivery_2207 is no usable benchmark: ineligible scope, funnel-only, no order or return data.",
+  "source": "agent"
+ }
+}

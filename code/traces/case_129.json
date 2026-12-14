@@ -1,0 +1,278 @@
+{
+ "case_id": "case_129",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_84",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_129",
+  "delivery_896",
+  "delivery_897",
+  "outcome-report_1819",
+  "outcome-report_1820",
+  "scope_383",
+  "secondary-report_965",
+  "secondary-report_966"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 505,
+    "prompt_tokens": 6125,
+    "total_tokens": 6630,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 482,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1773
+   },
+   "latency_s": 2.522,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $140. Only one scope, two candidates. ad_24 pending primary (until 2026-02-22, after deadline), not fundable. ad_25 confirmed, $9.84 per outcome, 11 outcomes, secondary 5.83% within 8%, cap $70. So fund $70. That matches baseline.\n\nWait, question: \"Can we commit the last $140 today?\" Wants a plan before booking deadline. \"Require at least 9 confirmed outcomes before funding an unproven option.\" ad_24 has 0 confirmed outcomes (primary pending), so not fundable. ad_25 has 11 confirmed, fundable.\n\nBut ad_25 cap is $70 (ad-limit_84). So max allocation $70. Unallocated $70.\n\nHmm, but the question asks to commit the last $140. The budget is $140. Only ad_25 fundable with cap $70. So allocate $70 to ad_25, $70 unallocated.\n\nWait, is there room to allocate more? The pair cap is $70 due to ad-limit_84. So no.\n\nad_25 already spent $108.27 but cap limits only new booking. So new booking max $70.\n\nBaseline plan is exactly this. No deviation needed.\n\nLet me check if there's a creative request. The question doesn't ask for creative edit or test. completed_comparisons empty. So comparisons = [], creative_recommendations = [].\n\nWait, but there's no mention of test. \"wants a plan before the booking deadline.\" No test. So we don't propose.\n\nShould I get_limits to verify? The candidate already shows live_limit. But limit_records_by_cutoff is 1. The reason \"Current approved ceiling for this delivery line.\" Fine. Let me maybe check get_limits to be thorough? The rule says read them whenever request mentions terms/cap. The request mentions \"commit last $140\" and the cap. I think it's fine but let me fetch limits to confirm no signed conditions.\n\nActually let me just fetch get_limits to be safe. And maybe get_creative for ad_25? Creative recommendation only needed if request asks for creative edit. It doesn't. So no.\n\nLet me get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 465,
+    "prompt_tokens": 6762,
+    "total_tokens": 7227,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 93,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 234
+   },
+   "latency_s": 1.911,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_25 cap $70. Fund $70. ad_24 pending until Feb 22, deadline Feb 21, can't fund.\n\nBaseline is same. So no deviation. evidence_refs: limit record ad-limit_84. comparison none. Actually evidence_refs code auto-adds funded pairs' scopes, deliveries, live limits. So I add ad-limit_84 detail. Maybe delivery? Auto added. \n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-18",
+    "limits": [
+     {
+      "limit_id": "ad-limit_84",
+      "scope_id": "scope_383",
+      "ad_id": "ad_25",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-17",
+      "reported_on": "2026-02-17",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_383",
+      "allocation_usd": 70.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_84",
+      "detail": "Live ad limit caps ad_25 at $70, so only $70 of the $140 can be booked."
+     },
+     {
+      "source_id": "outcome-report_1819",
+      "detail": "ad_25 confirmed 11 qualifying downloads at $9.84 per outcome."
+     },
+     {
+      "source_id": "secondary-report_966",
+      "detail": "ad_25 failed_guide_delivery_rate 5.83% within the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_1820",
+      "detail": "ad_24 primary result is pending until 2026-02-22, after the Feb 21 deadline."
+     }
+    ],
+    "rationale": "Fund ad_25 in the US scope at $70: $9.84 per confirmed download (11 outcomes) and 5.83% failed delivery, inside the 8% limit. It is the only proven option; ad_24's result settles Feb 22, after the deadline, so its $70 share stays unallocated. An earlier settled ad_24 result could free more spend.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_84",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_129",
+  "delivery_896",
+  "delivery_897",
+  "outcome-report_1819",
+  "outcome-report_1820",
+  "scope_383",
+  "secondary-report_965",
+  "secondary-report_966"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "allocation_usd": 70.0
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_84",
+    "detail": "Live ad limit caps ad_25 at $70, so only $70 of the $140 can be booked."
+   },
+   {
+    "source_id": "outcome-report_1819",
+    "detail": "ad_25 confirmed 11 qualifying downloads at $9.84 per outcome."
+   },
+   {
+    "source_id": "secondary-report_966",
+    "detail": "ad_25 failed_guide_delivery_rate 5.83% within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1820",
+    "detail": "ad_24 primary result is pending until 2026-02-22, after the Feb 21 deadline."
+   },
+   {
+    "source_id": "case_129",
+    "detail": "$140 budget with evidence cut off on Feb 18; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_383",
+    "detail": "Eligible United States placement (Instagram, instagram_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_897",
+    "detail": "ad_25 delivery in United States on Feb 7: $108.27 spend, 8490 impressions."
+   },
+   {
+    "source_id": "secondary-report_965",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 7 of 120 (5.83%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_25 in the US scope at $70: $9.84 per confirmed download (11 outcomes) and 5.83% failed delivery, inside the 8% limit. It is the only proven option; ad_24's result settles Feb 22, after the deadline, so its $70 share stays unallocated. An earlier settled ad_24 result could free more spend.",
+  "source": "agent"
+ }
+}

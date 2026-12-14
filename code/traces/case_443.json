@@ -1,0 +1,231 @@
+{
+ "case_id": "case_443",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_347",
+  "ad-limit_348",
+  "ad-limit_349",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_443",
+  "delivery_1725",
+  "delivery_1726",
+  "outcome-report_3626",
+  "outcome-report_3628",
+  "scope_923",
+  "scope_924",
+  "secondary-report_1794",
+  "secondary-report_1795"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1140,
+    "prompt_tokens": 6197,
+    "total_tokens": 7337,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 771,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1845
+   },
+   "latency_s": 4.727,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nRequest: which additional spend can we actually use for eligible attributed first app opens before next operating cutoff. Budget $140. Objective cost_per_outcome, lower better. Secondary limit rejection rate <=5%.\n\nCandidates:\n- ad_63 scope_923: $4.27/outcome, 2.54% rejection, cap $140. fundable.\n- ad_64 scope_924: $5.98/outcome, 1.92% rejection, pair_cap $70 (scope_924 cap is $140 but ad-limit_349 is $70). fundable.\n\nBudget $140. Baseline funds ad_63 $140 in scope_923, unallocated $0.\n\nCost per outcome: ad_63 is cheaper. Budget $140. Baseline allocates all $140 to ad_63 at $140 cap. That's it.\n\nWait, the request asks \"which additional spend can we actually use\". Budget is $140. The baseline is to fund ad_63 at $140. That's the cheapest. Should we consider ad_64? Budget is exactly $140, cap on ad_63 is $140, so funding ad_63 with $140 exhausts budget. ad_64 is worse cost per outcome. So baseline plan stands.\n\nBut wait—the question says \"additional spend we can actually use... before the next operating cutoff.\" There's an upcoming limit ad-limit_348 effective 2026-09-19, but that's after cutoff and not in force. The live limit is ad-limit_347 $140.\n\nSo the answer: fund ad_63 $140 in scope_923. Unallocated $0.\n\nIs there any reason to deviate? The question adds nothing beyond \"which additional spend can we use\" — keep baseline. No completed comparisons, no peers, no creative edits, no test proposal. So comparisons [], creative_recommendations [].\n\nLet me think whether we should look at limits. ad_63 live limit reason: \"Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\" No contribution terms. Fine.\n\nDo we need compute_value? Request gives no contribution terms (outcome_value_usd null, incentive null). Objective is cost_per_outcome. No, don't need compute_value.\n\nSo the plan is straightforward: fund ad_63 $140 scope_923. Evidence refs: ad-limit_347, maybe deliver"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_923",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_63",
+      "detail": "Cheapest confirmed pair: $4.27 per eligible first app open from 231 outcomes on $986.15 spend, 2.54% rejection within the 5% limit."
+     },
+     {
+      "source_id": "ad_64",
+      "detail": "Costlier pair at $5.98 per outcome with 1.92% rejection, so held back while the budget fits ad_63."
+     },
+     {
+      "source_id": "ad-limit_347",
+      "detail": "Live cap of $140 in force from Sep 15 for ad_63 in designated area A; the Sep 19 limit is not in force."
+     }
+    ],
+    "rationale": "Fund ad_63 in scope_923 with the full $140: it is the cheapest confirmed pair at $4.27 per eligible first app open and 2.54% rejection, inside the 5% limit and its $140 cap. ad_64 is supportable but costs $5.98 per outcome, so with a $140 budget nothing is left for it. All budget is used and nothing is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_347",
+  "ad-limit_348",
+  "ad-limit_349",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_443",
+  "delivery_1725",
+  "delivery_1726",
+  "outcome-report_3626",
+  "outcome-report_3628",
+  "scope_923",
+  "scope_924",
+  "secondary-report_1794",
+  "secondary-report_1795"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_923"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_923"
+    },
+    "spend_usd": 986.15,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.54,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_924"
+    },
+    "spend_usd": 986.15,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 1.92,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_63",
+    "detail": "Cheapest confirmed pair: $4.27 per eligible first app open from 231 outcomes on $986.15 spend, 2.54% rejection within the 5% limit."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Costlier pair at $5.98 per outcome with 1.92% rejection, so held back while the budget fits ad_63."
+   },
+   {
+    "source_id": "ad-limit_347",
+    "detail": "Live cap of $140 in force from Sep 15 for ad_63 in designated area A; the Sep 19 limit is not in force."
+   },
+   {
+    "source_id": "case_443",
+    "detail": "$140 budget with evidence cut off on Sep 16; objective cost_per_outcome; install_eligibility_rejection_rate must be <= 5%."
+   },
+   {
+    "source_id": "scope_923",
+    "detail": "Eligible designated area A placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_1725",
+    "detail": "ad_63 delivery in designated area A on Aug 30: $986.15 spend, 68726 impressions."
+   },
+   {
+    "source_id": "outcome-report_3626",
+    "detail": "ad_63 in designated area A: 231 eligible_attributed_first_app_open from $986.15 spend (reported Sep 2)."
+   },
+   {
+    "source_id": "secondary-report_1794",
+    "detail": "ad_63 in designated area A: install_eligibility_rejection_rate 18 of 708 (2.54%), within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_3628",
+    "detail": "ad_64 in designated area B: 165 eligible_attributed_first_app_open from $986.15 spend (reported Sep 2)."
+   },
+   {
+    "source_id": "secondary-report_1795",
+    "detail": "ad_64 in designated area B: install_eligibility_rejection_rate 18 of 936 (1.92%), within the 5% limit."
+   }
+  ],
+  "rationale": "Fund ad_63 in scope_923 with the full $140: it is the cheapest confirmed pair at $4.27 per eligible first app open and 2.54% rejection, inside the 5% limit and its $140 cap. ad_64 is supportable but costs $5.98 per outcome, so with a $140 budget nothing is left for it. All budget is used and nothing is held back.",
+  "source": "agent"
+ }
+}

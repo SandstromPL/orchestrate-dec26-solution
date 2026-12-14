@@ -1,0 +1,829 @@
+{
+ "case_id": "case_131",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_131",
+  "delivery_2021",
+  "delivery_2022",
+  "delivery_2024",
+  "outcome-report_4246",
+  "outcome-report_4248",
+  "scope_1125",
+  "scope_1126",
+  "secondary-report_2083",
+  "secondary-report_2084"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 619,
+    "prompt_tokens": 6059,
+    "total_tokens": 6678,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 481,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1707
+   },
+   "latency_s": 2.607,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_peer_ads",
+    "get_delivery",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. Let me identify what's needed.\n\nThe request asks:\n1. Can we use Best Buy to set an engagement target for the next creative test? (Best Buy is a peer - need get_peer_ads)\n2. Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as reference extract (need get_delivery)\n3. Suggest one idea from peer creative, cite detail.\n4. Count individual featured Apple units paid+fulfilled, canceled/returned deducted.\n\nBudget $125, objective max_confirmed_outcomes, success_event net_fulfilled_featured_apple_unit, secondary late_gift_fulfillment_rate <= 6%.\n\nScopes: scope_1125 eligible, cap $125. scope_1126 not eligible.\n\nCandidates: ad_09 (200 outcomes, secondary 2.7%, fundable), ad_11 (160 outcomes, secondary 4.0%, fundable).\n\nBaseline funds ad_09 at $125. That's max cap and full budget. So baseline is ad_09 $125.\n\nObjective max_confirmed_outcomes: ad_09 has 200 > ad_11 160. So ad_09 leads. Fund ad_09 $125? But budget is only $125, and cap $125.\n\nNow let me think about the question parts. The question mentions \"net fulfilled featured Apple units\" - the qualifying outcome. There's no contribution terms. objective is max_confirmed_outcomes. So fund the best.\n\nWait - but the request says \"Can we use Best Buy to set an engagement target for the next creative test?\" This is about a peer benchmark and proposing a test. Also \"Suggest one idea from the peer creative and cite the detail that inspired it.\" So creative recommendation grounded in peer.\n\nLet me fetch tools: get_peer_ads, get_delivery(delivery_2024), get_creative for ad_09 (funded ad) and peer ad_10. Also get_limits (none but let me check), maybe get_creative for ad_11.\n\nLet me call these in parallel.\n\ndelivery_2024 - is this a delivery? It's \"reference extract\". Let me get it. It may be a peer delivery or client delivery. Let me get it.\n\nLet me start."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4639,
+    "prompt_tokens": 10209,
+    "total_tokens": 14848,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4035,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 3553
+   },
+   "latency_s": 20.169,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have everything I need. Let me submit the plan.",
+   "reasoning": "Now let me work through the request carefully.\n\nThe question: \"Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it.\"\n\nSo multiple parts:\n1. Can Best Buy (peer) set an engagement target? Use delivery_2024 as reference extract. delivery_2024: Best Buy peer, Garmin, scope_1124 (Twin Cities, same audience as scope_1125), spend $618.31, 63 fulfilled Garmin units, 1792 outbound clicks, 2331 interactions. Engagement: interactions 2331. But it's a Garmin product (different product), and fulfillment is Garmin. Can we use it to set an engagement target? The peer is Best Buy selling Garmin, not Apple. Goal/audience: audience same (Twin Cities gift buyers checking local pickup dates for Apple products). But the product differs (Garmin vs Apple) and the peer has no official engagement target for Apple. Hmm.\n\nThe question asks whether we can use Best Buy to set an engagement target for the next creative test. The guidance: \"Use peers as ideas, and as a benchmark only when goal, audience and measurement window are comparable.\" Delivery_2024: audience is comparable (same Twin Cities pickup audience), window comparable (Dec window). But the goal differs - it's Garmin units, not Apple. Engagement (interactions) — interactions 2331 on delivery_2024. Actually there are multiple peer deliveries. delivery_2290 in scope_1317 has engagement_interaction 3072 with spend $908.16 and 108 fulfilled Garmin units.\n\nBut the request specifically says use delivery_2024 as the reference extract. So the analysis part is: can Best Buy set an engagement target? We answer as analysis, not funding. The peer is a different product (Garmin vs Apple) and a different brand's campaign; its engagement isn't a valid target for our Apple creative test because the goal differs (Ga"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_10",
+      "brand": "Best Buy",
+      "ad_copy": "When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy. Garmin fēnix 8 Smartwatch.",
+      "cta": "Shop Now",
+      "media": [
+       {
+        "path": "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+        "kind": "image",
+        "summary": "A promotional image showing a black Garmin Fenix smartwatch on its side against a yellow price-tag shape, with two yellow ornaments hanging and a discount headline on a blue patterned background.",
+        "on_screen_text": [
+         "Save $250",
+         "GARMIN",
+         "FENIX",
+         "10",
+         "10",
+         "2.5k",
+         "6004",
+         "3428",
+         "52",
+         "1019",
+         "82",
+         "AUG 01",
+         "SEC",
+         "38",
+         "S",
+         "M",
+         "T",
+         "W",
+         "T",
+         "F",
+         "S"
+        ],
+        "products": [
+         {
+          "name": "black Garmin Fenix smartwatch with dark strap and digital watch face",
+          "count": 1
+         }
+        ],
+        "people": "none",
+        "setting": "studio product shot on a blue patterned background",
+        "brand_elements": [
+         "Garmin logo text on watch face",
+         "GARMIN and FENIX text",
+         "yellow tag shape",
+         "blue background"
+        ],
+        "call_to_action": null,
+        "offer_or_price": "Save $250",
+        "composition": "The watch is centered in a close-up, overlapping a yellow horizontal tag shape; text is top-left, ornaments are top-right, and the blue patterned backdrop fills the frame.",
+        "notable_details": [
+         "one smartwatch shown",
+         "yellow price-tag shape with a hole on the left",
+         "two yellow hanging ornaments",
+         "blue background with faint circular icons and line patterns",
+         "watch face shows 10:10, 2.5k steps, 6004 and AUG 01"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_722",
+         "scope_id": "scope_259",
+         "delivery_date": "2026-12-08",
+         "impressions": 64100,
+         "clicks": 1404,
+         "interactions": 2016,
+         "video_starts": null,
+         "spend_usd": 915.48,
+         "ad_id": "ad_10"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_259",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Twin Cities",
+         "audience": "eligible holiday gift shoppers",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1046",
+          "event": "fulfilled_garmin_unit",
+          "stage": "outcome",
+          "count": 168,
+          "reported_on": "2026-12-11",
+          "settles_on": null,
+          "measurement_definition": "One paid Garmin unit fulfilled before the promised date."
+         },
+         {
+          "report_id": "outcome-report_1045",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 444,
+          "reported_on": "2026-12-11",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_584",
+          "metric": "late_fulfillment_rate",
+          "numerator": 48,
+          "denominator": 252,
+          "window_days": 3,
+          "reported_on": "2026-12-12",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_723",
+         "scope_id": "scope_260",
+         "delivery_date": "2026-12-08",
+         "impressions": 53193,
+         "clicks": 864,
+         "interactions": 1035,
+         "video_starts": null,
+         "spend_usd": 611.28,
+         "ad_id": "ad_10"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_260",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Chicago",
+         "audience": "eligible holiday gift shoppers",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1048",
+          "event": "fulfilled_garmin_unit",
+          "stage": "outcome",
+          "count": 81,
+          "reported_on": "2026-12-11",
+          "settles_on": null,
+          "measurement_definition": "One paid Garmin unit fulfilled before the promised date."
+         },
+         {
+          "report_id": "outcome-report_1047",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 576,
+          "reported_on": "2026-12-11",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_585",
+          "metric": "late_fulfillment_rate",
+          "numerator": 9,
+          "denominator": 189,
+          "window_days": 3,
+          "reported_on": "2026-12-12",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2024",
+         "scope_id": "scope_1124",
+         "delivery_date": "2026-12-09",
+         "impressions": 39837,
+         "clicks": 1792,
+         "interactions": 2331,
+         "video_starts": null,
+         "spend_usd": 618.31,
+         "ad_id": "ad_10"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1124",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Twin Cities",
+         "audience": "Gift buyers checking local pickup dates for Apple products",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4253",
+          "event": "fulfilled_garmin_unit",
+          "stage": "outcome",
+          "count": 63,
+          "reported_on": "2026-12-12",
+          "settles_on": null,
+          "measurement_definition": "Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date."
+         },
+         {
+          "report_id": "outcome-report_4252",
+          "event": "outbound_click",
+          "stage": "funnel",
+          "count": 1792,
+          "reported_on": "2026-12-10",
+          "settles_on": null,
+          "measurement_definition": "Paid outbound clicks. Reporting window 2026-12-03 through 2026-12-09."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2290",
+         "scope_id": "scope_1317",
+         "delivery_date": "2026-12-09",
+         "impressions": 90480,
+         "clicks": 1740,
+         "interactions": 3072,
+         "video_starts": null,
+         "spend_usd": 908.16,
+         "ad_id": "ad_10"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1317",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Twin Cities",
+         "audience": "Gift buyers checking local pickup dates for Apple products",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4809",
+          "event": "engagement_interaction",
+          "stage": "funnel",
+          "count": 3072,
+          "reported_on": "2026-12-10",
+          "settles_on": null,
+          "measurement_definition": "All counted interactions, including clicks and reactions. Reporting window 2026-11-26 through 2026-12-09."
+         },
+         {
+          "report_id": "outcome-report_4810",
+          "event": "fulfilled_garmin_unit",
+          "stage": "outcome",
+          "count": 108,
+          "reported_on": "2026-12-12",
+          "settles_on": null,
+          "measurement_definition": "Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2024"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2024",
+     "scope_id": "scope_1124",
+     "delivery_date": "2026-12-09",
+     "impressions": 39837,
+     "clicks": 1792,
+     "interactions": 2331,
+     "video_starts": null,
+     "spend_usd": 618.31,
+     "ad_id": "ad_10"
+    },
+    "ad_source": "peer",
+    "scope": {
+     "scope_id": "scope_1124",
+     "case_id": null,
+     "eligible": null,
+     "country": "US",
+     "region": "Twin Cities",
+     "audience": "Gift buyers checking local pickup dates for Apple products",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4253",
+      "event": "fulfilled_garmin_unit",
+      "stage": "outcome",
+      "count": 63,
+      "reported_on": "2026-12-12",
+      "settles_on": null,
+      "measurement_definition": "Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date."
+     },
+     {
+      "report_id": "outcome-report_4252",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 1792,
+      "reported_on": "2026-12-10",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-12-03 through 2026-12-09."
+     }
+    ],
+    "secondary_metrics": [],
+    "segments": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-20",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": {
+    "ad_id": "ad_09",
+    "brand": "Target",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_02",
+    "ad_copy": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "kind": "image",
+      "summary": "A product ad for the Apple Watch Series 12 showing two watches with woven bands arranged with overlapping faces against a plain off-white background, with a red 'New' badge at the top and feature text above.",
+      "on_screen_text": [
+       "New",
+       "The most accurate heart rate sensing in a wearable.",
+       "WATCH SERIES 12",
+       "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+      ],
+      "products": [
+       {
+        "name": "Apple Watch Series 12 in dark finish with a woven/braided band",
+        "count": 2
+       }
+      ],
+      "people": "none",
+      "setting": "plain off-white studio background with no visible environment",
+      "brand_elements": [
+       "Apple logo beside 'WATCH SERIES 12'",
+       "Apple Watch product design",
+       "red 'New' badge"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Red 'New' badge top centre, headline below it, two watches centred in the middle, product name beneath, small footnote at the bottom.",
+      "notable_details": [
+       "two watches shown overlapping",
+       "one watch face shows a heart rate reading of 62",
+       "watch face includes a heart icon",
+       "green sensor light visible on the back of one watch",
+       "bands are dark woven/braided style",
+       "footnote cites a 2026 heart rate accuracy study"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2021",
+      "scope_id": "scope_1125",
+      "region": "Twin Cities",
+      "eligible": true,
+      "delivery_date": "2026-12-09",
+      "spend_usd": 815.2,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result": {
+    "ad_id": "ad_11",
+    "brand": "Target",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_02",
+    "ad_copy": "Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+      "kind": "image",
+      "summary": "A product ad for Apple AirPods Max 2 on a plain light background, showing the front pair of over-ear headphones in a cream colour with stylized internal sound-wave arcs behind it.",
+      "on_screen_text": [
+       "AirPods Max 2"
+      ],
+      "products": [
+       {
+        "name": "over-ear headphones in cream/beige colour (front pair)",
+        "count": 1
+       },
+       {
+        "name": "concentric semicircular arc lines in peach, grey and dark grey representing sound waves",
+        "count": 3
+       }
+      ],
+      "people": "none",
+      "setting": "plain studio-like background with no visible environment",
+      "brand_elements": [
+       "Apple logo (small black apple silhouette)",
+       "AirPods Max 2 product name"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Centred vertical composition on a light grey-to-white gradient background; the product name sits at the top centre, with the headphone drawing centred below it and concentric arcs framing the earcups.",
+      "notable_details": [
+       "Front-facing cream headphones with silver telescoping stems",
+       "Three nested sound-wave arcs behind the earcups",
+       "No price or call to action shown",
+       "Headphones appear to be floating with no stand or surface"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2022",
+      "scope_id": "scope_1125",
+      "region": "Twin Cities",
+      "eligible": true,
+      "delivery_date": "2026-12-09",
+      "spend_usd": 815.2,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2023",
+      "scope_id": "scope_1126",
+      "region": "Chicago",
+      "eligible": false,
+      "delivery_date": "2026-11-11",
+      "spend_usd": 960.2,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1125",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current watch image",
+       "price-tag savings image"
+      ],
+      "varied": [
+       "savings callout"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the price-tag creative if it lowers cost per net fulfilled featured Apple unit and the late gift fulfillment rate stays at or below 6% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "element": "image savings callout",
+      "proposed_change": "Add a yellow price-tag overlay with a clear 'Save 5%' savings headline to the Apple Watch Series 12 image so the discount is unmissable.",
+      "reference": "The Best Buy ad shows a black Garmin watch on a yellow price-tag shape with a bold 'Save $250' headline.",
+      "reason": "The peer price-tag creative drew 2,331 interactions (5.9% of 39,837 impressions) in the same Twin Cities pickup audience.",
+      "source_id": "ad_10"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2024",
+      "detail": "Peer Best Buy Garmin delivery: $618.31 spend, 2,331 interactions (5.9% of 39,837 impressions), 1,792 clicks, 63 fulfilled Garmin units."
+     },
+     {
+      "source_id": "ad_10",
+      "detail": "Peer creative centers a black Garmin watch on a yellow price-tag shape with a 'Save $250' headline and yellow ornaments."
+     },
+     {
+      "source_id": "ad_09",
+      "detail": "Funded Apple Watch Series 12 image shows two watches on a plain background with no price or savings callout."
+     }
+    ],
+    "rationale": "Fund ad_09 in Twin Cities at $125: 200 net fulfilled featured Apple units and 2.7% late gift fulfillment, within the 6% limit; ad_11 trails at 160. Best Buy's Garmin ads inspire a price-tag creative but not a valid engagement target since the product differs."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_131",
+  "delivery_2021",
+  "delivery_2022",
+  "delivery_2023",
+  "delivery_2024",
+  "delivery_2290",
+  "delivery_722",
+  "delivery_723",
+  "outcome-report_1045",
+  "outcome-report_1046",
+  "outcome-report_1047",
+  "outcome-report_1048",
+  "outcome-report_4246",
+  "outcome-report_4248",
+  "outcome-report_4252",
+  "outcome-report_4253",
+  "outcome-report_4809",
+  "outcome-report_4810",
+  "scope_1124",
+  "scope_1125",
+  "scope_1126",
+  "scope_1317",
+  "scope_259",
+  "scope_260",
+  "secondary-report_2083",
+  "secondary-report_2084",
+  "secondary-report_584",
+  "secondary-report_585"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 200,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 2.7,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 160,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 4.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "image savings callout",
+    "proposed_change": "Add a yellow price-tag overlay with a clear 'Save 5%' savings headline to the Apple Watch Series 12 image so the discount is unmissable.",
+    "reference": "The Best Buy ad shows a black Garmin watch on a yellow price-tag shape with a bold 'Save $250' headline.",
+    "reason": "The peer price-tag creative drew 2,331 interactions (5.9% of 39,837 impressions) in the same Twin Cities pickup audience.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current watch image",
+     "price-tag savings image"
+    ],
+    "varied": [
+     "savings callout"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the price-tag creative if it lowers cost per net fulfilled featured Apple unit and the late gift fulfillment rate stays at or below 6% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2024",
+    "detail": "Peer Best Buy Garmin delivery: $618.31 spend, 2,331 interactions (5.9% of 39,837 impressions), 1,792 clicks, 63 fulfilled Garmin units."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Peer creative centers a black Garmin watch on a yellow price-tag shape with a 'Save $250' headline and yellow ornaments."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Funded Apple Watch Series 12 image shows two watches on a plain background with no price or savings callout."
+   },
+   {
+    "source_id": "case_131",
+    "detail": "$125 budget with evidence cut off on Dec 20; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_1125",
+    "detail": "Eligible Twin Cities placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2021",
+    "detail": "ad_09 delivery in Twin Cities on Dec 9: $815.20 spend, 63340 impressions."
+   },
+   {
+    "source_id": "outcome-report_4246",
+    "detail": "ad_09 in Twin Cities: 200 net_fulfilled_featured_apple_unit from $815.20 spend (reported Dec 14)."
+   },
+   {
+    "source_id": "secondary-report_2083",
+    "detail": "ad_09 in Twin Cities: late_gift_fulfillment_rate 10 of 370 (2.7%), within the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_4248",
+    "detail": "ad_11 in Twin Cities: 160 net_fulfilled_featured_apple_unit from $815.20 spend (reported Dec 14)."
+   },
+   {
+    "source_id": "secondary-report_2084",
+    "detail": "ad_11 in Twin Cities: late_gift_fulfillment_rate 20 of 500 (4%), within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities at $125: 200 net fulfilled featured Apple units and 2.7% late gift fulfillment, within the 6% limit; ad_11 trails at 160. Best Buy's Garmin ads inspire a price-tag creative but not a valid engagement target since the product differs.",
+  "source": "agent"
+ }
+}

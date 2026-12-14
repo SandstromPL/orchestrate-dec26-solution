@@ -1,0 +1,325 @@
+{
+ "case_id": "case_436",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_341",
+  "ad-limit_342",
+  "ad-limit_343",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_436",
+  "delivery_1720",
+  "delivery_1721",
+  "outcome-report_3615",
+  "outcome-report_3617",
+  "scope_919",
+  "scope_920",
+  "secondary-report_1789",
+  "secondary-report_1790"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 295,
+    "prompt_tokens": 6141,
+    "total_tokens": 6436,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 272,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1789
+   },
+   "latency_s": 1.927,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $145. Two candidates: ad_67 in scope_919 has pair cap 0 and live limit max_spend 0, so cannot fund. ad_68 in scope_920 has cap $72, fundable. Baseline funds ad_68 at $72.\n\nQuestion: \"Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff?\" The next cutoff - upcoming limit ad-limit_342 max $145 effective 2026-12-21, after decision deadline 2026-12-20. But that's \"next release\" not in force. Today's booking uses live_limit in force. So we can only use ad_68's $72. Allocate $72, unallocated $73.\n\nThe request doesn't ask for creative change or tests. completed_comparisons empty. So no comparisons.\n\nLet me check limits to be thorough perhaps. But limit reasons could matter. Let me call get_limits and maybe get_creative? The request only asks which additional spend we can use. No creative claim. Baseline keep. I think just submit.\n\nBut let me check limits to be safe. Actually the candidate already gives limits. I could just submit. But evidence_refs should include limit records used. Let me call get_limits for the limit details."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 434,
+    "prompt_tokens": 6904,
+    "total_tokens": 7338,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 62,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 504
+   },
+   "latency_s": 1.983,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_67 has live limit 0, so cannot fund today. ad-limit_342 ($145) effective 2026-12-21, after cutoff, not in force. So $72 only.\n\nBaseline is same, so no deviation. No comparisons, no creative. Submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_340",
+      "scope_id": "scope_919",
+      "ad_id": "ad_67",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-11",
+      "reported_on": "2026-12-11",
+      "reason": "Provisional allocation before review of featured multipacks in the local fulfillment window.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_341",
+      "scope_id": "scope_919",
+      "ad_id": "ad_67",
+      "max_spend_usd": 0.0,
+      "remaining_capacity": 0,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_342",
+      "scope_id": "scope_919",
+      "ad_id": "ad_67",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-21",
+      "reported_on": "2026-12-17",
+      "reason": "Next release for featured multipacks in the local fulfillment window.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_343",
+      "scope_id": "scope_920",
+      "ad_id": "ad_68",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_920",
+      "allocation_usd": 72
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_343",
+      "detail": "Approved local backup capacity of $72 in force for ad_68."
+     },
+     {
+      "source_id": "ad-limit_341",
+      "detail": "Live limit for ad_67 set to $0 with no remaining capacity, reported Dec 16."
+     },
+     {
+      "source_id": "ad-limit_342",
+      "detail": "Next release of $145 for ad_67 effective Dec 21, after the Dec 20 cutoff, so not usable today."
+     },
+     {
+      "source_id": "outcome-report_3617",
+      "detail": "ad_68 delivered 156 fulfilled multipack orders from $1,344.72, $8.62 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1790",
+      "detail": "ad_68 stock_related_cancellation_rate 6.35% within the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_68 in West Midlands with $72, its full approved capacity: $8.62 per fulfilled multipack order and 6.35% stock cancellations, inside the 8% limit. ad_67 cannot be funded today: its live limit is $0 and the $145 release only takes effect Dec 21, after the cutoff. The remaining $73 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_340",
+  "ad-limit_341",
+  "ad-limit_342",
+  "ad-limit_343",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_436",
+  "delivery_1720",
+  "delivery_1721",
+  "outcome-report_3615",
+  "outcome-report_3617",
+  "scope_919",
+  "scope_920",
+  "secondary-report_1789",
+  "secondary-report_1790"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_920"
+    },
+    "allocation_usd": 72.0
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_919"
+    },
+    "spend_usd": 1344.72,
+    "qualifying_outcomes": 234,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_920"
+    },
+    "spend_usd": 1344.72,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_343",
+    "detail": "Approved local backup capacity of $72 in force for ad_68."
+   },
+   {
+    "source_id": "ad-limit_341",
+    "detail": "Live limit for ad_67 set to $0 with no remaining capacity, reported Dec 16."
+   },
+   {
+    "source_id": "ad-limit_342",
+    "detail": "Next release of $145 for ad_67 effective Dec 21, after the Dec 20 cutoff, so not usable today."
+   },
+   {
+    "source_id": "outcome-report_3617",
+    "detail": "ad_68 delivered 156 fulfilled multipack orders from $1,344.72, $8.62 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1790",
+    "detail": "ad_68 stock_related_cancellation_rate 6.35% within the 8% limit."
+   },
+   {
+    "source_id": "case_436",
+    "detail": "$145 budget with evidence cut off on Dec 17; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_920",
+    "detail": "Eligible West Midlands placement (YouTube, youtube_in_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1721",
+    "detail": "ad_68 delivery in West Midlands on Nov 8: $1,344.72 spend, 122242 impressions."
+   },
+   {
+    "source_id": "outcome-report_3615",
+    "detail": "ad_67 in Greater London: 234 fulfilled_featured_multipack_order from $1,344.72 spend (reported Nov 13)."
+   },
+   {
+    "source_id": "secondary-report_1789",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 41 of 738 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_68 in West Midlands with $72, its full approved capacity: $8.62 per fulfilled multipack order and 6.35% stock cancellations, inside the 8% limit. ad_67 cannot be funded today: its live limit is $0 and the $145 release only takes effect Dec 21, after the cutoff. The remaining $73 stays unallocated.",
+  "source": "agent"
+ }
+}

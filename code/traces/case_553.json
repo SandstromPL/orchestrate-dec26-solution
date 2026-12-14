@@ -1,0 +1,213 @@
+{
+ "case_id": "case_553",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_553",
+  "delivery_1251",
+  "delivery_1252",
+  "outcome-report_2624",
+  "outcome-report_2626",
+  "scope_615",
+  "scope_616",
+  "secondary-report_1320",
+  "secondary-report_1321"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 707,
+    "prompt_tokens": 6025,
+    "total_tokens": 6732,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 369,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1673
+   },
+   "latency_s": 3.364,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: next $130, optimize cost per outcome, cap failure rate at 12%. Only scope_615 eligible. Candidates ad_139 ($4.60, 12.0% meets limit) and ad_140 ($6.03, 10.0%). ad_139 is best and fundable. Budget $130, scope cap $130, pair cap $130. Baseline funds ad_139 $130.\n\nsecondary counts: ad_139 [45,375] -> 45/375 = 12.0%. Meets limit exactly. ad_140 39/390 = 10.0%.\n\nNo completed comparisons, no test request. Question asks \"Which creative earns the next $130\" - so fund ad_139 at $130. No creative edit asked. \n\nDo I need any tool calls? The candidates give everything. No test, no competitive, no limits (0 records). The answer is baseline. Let me just submit with rationale.\n\nActually should I verify creative? Not needed for the decision. But maybe worth checking to distinguish... no tie. Just submit.\n\nBut evidence_refs: add records relied on. Candidates already added by code (outcome and secondary reports of compared pairs, funded pairs' scopes, deliveries, live limits). I could cite the ad copy. Keep minimal. Let me add evidence for nothing extra? Rules say add other records I relied on. I relied on candidate reports which code auto-adds. I'll keep evidence minimal but valid.\n\nActually I should provide at least some evidence_refs. Let me reference outcome-report_2624 and secondary-report_1320 details. These are auto-added though (\"the outcome and secondary reports of every compared pair\"). Adding duplicates might be fine. I'll add a couple details.\n\nLet me just submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_615",
+      "allocation_usd": 130.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2624",
+      "detail": "ad_139 in scope_615: 84 first verified assigned workflows from $386.16, $4.60 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1320",
+      "detail": "ad_139 workflow_verification_failure_rate 12.0% (45 of 375), within the 12% limit."
+     },
+     {
+      "source_id": "outcome-report_2626",
+      "detail": "ad_140 in scope_615: 64 outcomes from $386.16, $6.03 per outcome, more expensive than ad_139."
+     }
+    ],
+    "rationale": "Fund ad_139 in Northeast scope_615 at the full $130: $4.60 per first verified workflow and a 12.0% failure rate, inside the 12% limit and under the $130 pair/scope cap. ad_140 is also fundable but costs more at $6.03 per outcome, so it stays out. No more money is supportable here; ad_139 would only lose its slot if its failure rate rose above 12%."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_553",
+  "delivery_1251",
+  "delivery_1252",
+  "outcome-report_2624",
+  "outcome-report_2626",
+  "scope_615",
+  "scope_616",
+  "secondary-report_1320",
+  "secondary-report_1321"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "spend_usd": 386.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 12.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_615"
+    },
+    "spend_usd": 386.16,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.03,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2624",
+    "detail": "ad_139 in scope_615: 84 first verified assigned workflows from $386.16, $4.60 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1320",
+    "detail": "ad_139 workflow_verification_failure_rate 12.0% (45 of 375), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_2626",
+    "detail": "ad_140 in scope_615: 64 outcomes from $386.16, $6.03 per outcome, more expensive than ad_139."
+   },
+   {
+    "source_id": "case_553",
+    "detail": "$130 budget with evidence cut off on Nov 15; objective cost_per_outcome; workflow_verification_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_615",
+    "detail": "Eligible Northeast placement (YouTube, youtube_in_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_1251",
+    "detail": "ad_139 delivery in Northeast on Sep 25: $386.16 spend, 36715 impressions."
+   },
+   {
+    "source_id": "secondary-report_1321",
+    "detail": "ad_140 in Northeast: workflow_verification_failure_rate 39 of 390 (10%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_139 in Northeast scope_615 at the full $130: $4.60 per first verified workflow and a 12.0% failure rate, inside the 12% limit and under the $130 pair/scope cap. ad_140 is also fundable but costs more at $6.03 per outcome, so it stays out. No more money is supportable here; ad_139 would only lose its slot if its failure rate rose above 12%.",
+  "source": "agent"
+ }
+}

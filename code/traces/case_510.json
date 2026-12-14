@@ -1,0 +1,207 @@
+{
+ "case_id": "case_510",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_510",
+  "delivery_1212",
+  "delivery_1213",
+  "outcome-report_2536",
+  "outcome-report_2538",
+  "scope_590",
+  "scope_591",
+  "secondary-report_1281",
+  "secondary-report_1282"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1447,
+    "prompt_tokens": 5910,
+    "total_tokens": 7357,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1149,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1558
+   },
+   "latency_s": 5.627,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: which creative earns next $120, optimizing cost per outcome, secondary failure rate <=10%.\n\nCandidates: ad_131 (fails secondary 11% > 10%, not fundable), ad_132 (fundable, $6.05, 8% within limit). Baseline funds ad_132 $120 in scope_590. That matches objective. Budget $120, scope cap $120.\n\nNeed creative recommendation? The request asks \"which creative earns the next $120\" — no explicit creative edit. Hmm. It's just about funding. No proposed test. No completed comparisons.\n\nBut wait — need to check whether the question asks for creative edit. It doesn't. So creative_recommendations = [] and comparisons = [].\n\nBut let me consider: should I call tools? Maybe get_creative to distinguish? ad_131 and ad_132 aren't tied, so not needed. The baseline already funds ad_132. Nothing changes. But let me consider whether ad_131 is excluded correctly - yes secondary fails.\n\nActually, is there any nuance? \"Count each eligible organization once when its first campaign is verified as published.\" Fine.\n\nLet me just check requirements. The rules say fund only confirmed primary and secondary. ad_132 confirmed primary and secondary meets limit. Net value? objective is cost_per_outcome, not net value, so no compute_value needed.\n\nSo plan: allocate ad_132 scope_590 $120. Budget $120. Unallocated $0.\n\nNo baseline deviation needed since matches baseline.\n\nShould I call get_creative? Request doesn't ask for creative analysis. But \"which creative earns the next $120\" — creative is being chosen. That's just funding decision. I think no creative rec needed.\n\nBut wait, the instructions: \"Include an analyzed entry for every completed comparison...\" none. \"Include a proposed entry whenever the request asks you to propose...\" doesn't. So [].\n\nLet me still call get_limits to check for any signed terms? There are 0 limit records by cutoff (limit_records_by_cutoff: 0). live_limit null. So no.\n\nI should maybe verify via tools minimally. Let me just submit. But tools could "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_590",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_1281",
+      "detail": "ad_131 first_sandbox_publish_failure_rate is 11.0% (11 of 100), above the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_2536",
+      "detail": "ad_131 costs $4.54 per verified first campaign published (60 outcomes) but fails the secondary limit."
+     }
+    ],
+    "rationale": "Fund ad_132 in Texas at $120: $6.05 per verified first campaign published (45 outcomes) and an 8.0% failure rate, inside the 10% limit. ad_131 is cheaper at $4.54 but its 11.0% failure rate breaches the limit, and New York is ineligible.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_510",
+  "delivery_1212",
+  "delivery_1213",
+  "outcome-report_2536",
+  "outcome-report_2538",
+  "scope_590",
+  "scope_591",
+  "secondary-report_1281",
+  "secondary-report_1282"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_590"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_590"
+    },
+    "spend_usd": 272.1,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.54,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 11.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_590"
+    },
+    "spend_usd": 272.1,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_1281",
+    "detail": "ad_131 first_sandbox_publish_failure_rate is 11.0% (11 of 100), above the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2536",
+    "detail": "ad_131 costs $4.54 per verified first campaign published (60 outcomes) but fails the secondary limit."
+   },
+   {
+    "source_id": "case_510",
+    "detail": "$120 budget with evidence cut off on Aug 29; objective cost_per_outcome; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_590",
+    "detail": "Eligible Texas placement (LinkedIn, linkedin_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1213",
+    "detail": "ad_132 delivery in Texas on Aug 14: $272.10 spend, 17858 impressions."
+   },
+   {
+    "source_id": "outcome-report_2538",
+    "detail": "ad_132 in Texas: 45 verified_first_sandbox_campaign_published from $272.10 spend (reported Aug 18)."
+   },
+   {
+    "source_id": "secondary-report_1282",
+    "detail": "ad_132 in Texas: first_sandbox_publish_failure_rate 20 of 250 (8%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_132 in Texas at $120: $6.05 per verified first campaign published (45 outcomes) and an 8.0% failure rate, inside the 10% limit. ad_131 is cheaper at $4.54 but its 11.0% failure rate breaches the limit, and New York is ineligible.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "case_id": "case_70",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_73",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_70",
+  "delivery_846",
+  "delivery_847",
+  "outcome-report_1701",
+  "outcome-report_1703",
+  "scope_351",
+  "secondary-report_915",
+  "secondary-report_916"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 538,
+    "prompt_tokens": 5926,
+    "total_tokens": 6464,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 515,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1574
+   },
+   "latency_s": 2.605,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $125. Candidates: ad_92 cost per outcome $4.18, 19 outcomes, secondary 7.89% confirmed. ad_93 $7.95, 10 outcomes, cap $62, secondary 7.69%.\n\nRequest: \"Require at least 8 confirmed outcomes before funding an unproven option.\" Both have ≥8. ad_92 has 19, ad_93 has 10.\n\nObjective cost_per_outcome lower is better → ad_92 is best. Baseline funds ad_92 $125. Keep baseline unless instruction changes.\n\nLet me check limits for terms. The limit record ad-limit_73 for ad_93. Also there may be more limit records. Let me get limits and creative? Request doesn't explicitly ask for creative edit or test? Let me re-read.\n\n\"Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option.\"\n\nNo test proposed, no creative edit. So comparisons = [], creative_recommendations = [].\n\nBut \"unproven option\" — both ads are proven (fundable on evidence). ad_92 has no cap (pair_cap_usd null, scope cap null). ad_93 cap $62.\n\nSince it's cost per outcome, ad_92 wins at $4.18. Fund $125 to ad_92. Baseline matches.\n\nLet me check limits to be safe. Actually the request says nothing about terms/contribution. But get_limits might reveal something relevant. Let me call get_limits. Also maybe get_creative not needed since no creative claims.\n\nThe candidate ad_93 has live_limit ad-limit_73 reason \"Current approved ceiling for this delivery line.\" Fine.\n\nThe instruction \"at least 8 confirmed outcomes\" both qualify. So fund ad_92 fully $125.\n\nLet me just get limits to check any conditions. Actually keep reasoning brief. Let me call get_limits.\n\nAlso should I consider funding both? Budget $125. ad_92 $4.18 better, ad_93 $7.95 worse. Fund best first. Baseline says fund ad_92 $125. Keep.\n\nBut wait—is there a cap on ad_92? pair_cap_usd null, cap_sources scope_351 with max_spend null. So no cap. Good.\n\nLet me get limits quickly to verify nothing "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 653,
+    "prompt_tokens": 6596,
+    "total_tokens": 7249,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 328,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 196
+   },
+   "latency_s": 2.873,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only limit is ad_93 cap $62. No terms affecting ad_92. \n\nSo baseline stands. Fund ad_92 $125. No comparisons, no creative recommendations.\n\nEvidence refs: I should add limit record? I relied on candidate data. Code automatically adds funded pairs' scopes, deliveries, live limits. The request/outcome/secondary reports of compared pairs auto-added? \"Code automatically adds the request, the outcome and secondary reports of every compared pair\". Hmm, but funded pairs' scopes/deliveries/live limits auto. Let me add the ad-limit record as evidence since I used it. Actually I didn't need it (funded ad_92, cap on ad_93). I can add a couple evidence refs.\n\nLet me include evidence_refs for the candidates' outcome reports maybe. But those are auto for compared pairs. Since no comparisons, maybe add outcome-report_1703 and secondary-report_915 to support ad_92 numbers. The rule: \"You add the other records you relied on: comparisons, video segments, ads whose copy or media you quote, limit records whose terms you used, deliveries you looked up.\" Reports are auto for compared pairs. I'll add the ad-limit record and the funded ad's reports perhaps. Keep minimal.\n\nLet me add evidence_refs: outcome-report_1703 ($4.18 from 19 outcomes), secondary-report_915 (7.89% returns). That's reasonable.\n\nRationale 30-45 words.\n\nBaseline deviation: none needed since same as baseline. Don't include.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-23",
+    "limits": [
+     {
+      "limit_id": "ad-limit_73",
+      "scope_id": "scope_351",
+      "ad_id": "ad_93",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-22",
+      "reported_on": "2026-09-22",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_351",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1703",
+      "detail": "ad_92: 19 retained orders from $79.45 gives $4.18 per outcome."
+     },
+     {
+      "source_id": "secondary-report_915",
+      "detail": "ad_92 return rate 7.89%, within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_73",
+      "detail": "ad_93 capped at $62 and costs $7.95 per outcome, well above ad_92."
+     }
+    ],
+    "rationale": "Fund ad_92 with the full $125: $4.18 per retained order (19 outcomes) and 7.89% returns, inside the 10% limit and past the 8-outcome bar. ad_93 is proven but at $7.95 per outcome costs nearly twice as much, so its $62 cap goes unused. Nothing is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_73",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_70",
+  "delivery_846",
+  "delivery_847",
+  "outcome-report_1701",
+  "outcome-report_1703",
+  "scope_351",
+  "secondary-report_915",
+  "secondary-report_916"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1703",
+    "detail": "ad_92: 19 retained orders from $79.45 gives $4.18 per outcome."
+   },
+   {
+    "source_id": "secondary-report_915",
+    "detail": "ad_92 return rate 7.89%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_73",
+    "detail": "ad_93 capped at $62 and costs $7.95 per outcome, well above ad_92."
+   },
+   {
+    "source_id": "case_70",
+    "detail": "$125 budget with evidence cut off on Sep 23; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_351",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_846",
+    "detail": "ad_92 delivery in California on Sep 12: $79.45 spend, 5725 impressions."
+   },
+   {
+    "source_id": "outcome-report_1701",
+    "detail": "ad_93 in California: 10 retained_eligible_air_monarch_iv_order from $79.45 spend (reported Sep 20)."
+   },
+   {
+    "source_id": "secondary-report_916",
+    "detail": "ad_93 in California: eligible_air_monarch_iv_return_rate 3 of 39 (7.69%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_92 with the full $125: $4.18 per retained order (19 outcomes) and 7.89% returns, inside the 10% limit and past the 8-outcome bar. ad_93 is proven but at $7.95 per outcome costs nearly twice as much, so its $62 cap goes unused. Nothing is held back.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "case_id": "case_606",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_606",
+  "delivery_2349",
+  "delivery_2350",
+  "delivery_2352",
+  "outcome-report_4933",
+  "outcome-report_4935",
+  "scope_1363",
+  "scope_1364",
+  "scope_1365",
+  "secondary-report_2362",
+  "secondary-report_2363"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 717,
+    "prompt_tokens": 6082,
+    "total_tokens": 6799,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 658,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1730
+   },
+   "latency_s": 3.312,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nThe question: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2352 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n\nSo I need to look at delivery_2352. There's no peers (peer_ad_ids empty). No completed comparisons. Let me get the delivery record.\n\nBudget is 125.0 (but brief says 440 total... the request budget is 125). Wait, request budget_usd is 125.0. So we use 125.\n\nLet me look at candidates:\n- ad_50 scope_1364: net_value 3359.5 confirmed, secondary 4.44% confirmed meets limit, fundable, pair_cap 125, scope cap 125.\n- ad_51 scope_1364: net_value 2319.5 confirmed, secondary 6.52% confirmed meets limit, fundable, pair_cap 125, scope cap 125.\n\nBoth in same scope_1364 with scope cap 125. So combined they cannot exceed 125. Budget 125.\n\nThe objective is net_value, higher is better. ad_50 has higher net value (3359.5 vs 2319.5). Baseline funds ad_50 at $125.\n\nThe question asks about a \"past campaign report\" as a benchmark, using delivery_2352 as reference extract. Let me get delivery_2352. Also need to check what \"retained eligible playsets\" means — the success event is retained_eligible_playset_order.\n\nLet me fetch delivery_2352, and also get_creative for ad_50 and ad_51 maybe to see creative, and get_limits (0 limit records but let's check). Actually limit_records_by_cutoff is 0, so get_limits may return nothing.\n\nThe question asks whether a past campaign report gives a usable benchmark. delivery_2352 — I need to look at it. It may be a delivery outside this campaign/scope, perhaps from a different (past) campaign. The point might be that the benchmark is not comparable (different goal, audience, window). Let me get it.\n\nLet me also check creative for the ads since I may need creative edit. The request doesn't "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2079,
+    "prompt_tokens": 7133,
+    "total_tokens": 9212,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1763,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 349
+   },
+   "latency_s": 12.949,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "delivery_2352 is in scope_1363, which is INELIGIBLE (eligible: 0). It's ad_50 in the Northeast but the non-eligible scope. It only reports outbound_click funnel event — no qualifying outcome (retained playset orders), no secondary metrics. So this past campaign report shows clicks only, not the qualifying outcome. It's a different scope (ineligible), and doesn't report the qualifying outcome. So it does NOT give a usable benchmark for net contribution from retained playsets.\n\nKey point: delivery_2352 reports only outbound_click (2130 clicks, $1247.20 spend), no fulfilled/retained orders, no secondary metric. Goal (clicks vs retained orders) and window differ, and the scope is ineligible. So not a usable benchmark.\n\nTherefore, funding follows the confirmed evidence at cutoff. Fund ad_50 in scope_1364 at $125 (highest net value, 3359.5, 180 outcomes, 4.44% secondary within 8% limit). Budget 125. ad_51 also fundable but scope cap 125 shared and budget 125, so only ad_50 gets $125.\n\nBaseline plan already funds ad_50 at 125. So no baseline_deviation needed.\n\nThe question \"where should we spend for net contribution\" — ad_50, highest net value. Same as baseline.\n\nNow the answer. Let me construct.\n\nallocations: [{\"ad_variant_id\":\"ad_50\",\"scope_id\":\"scope_1364\",\"allocation_usd\":125.0}]\n\ncomparisons: []. No completed comparisons, no test requested.\n\ncreative_recommendations: [] — no creative edit requested.\n\nevidence_refs:\n- delivery_2352: \"The reference extract, delivery_2352, reports only 2,130 outbound clicks on $1,247.20 spend in ineligible scope_1363, with no retained-orders or secondary metric.\"\n- Maybe scope_1363 ineligibility. Cite scope? Actually code adds funded pairs' scopes. But I could add.\n- Candidates ad_50 scope_1364 metrics — code auto-adds outcome/secondary reports of compared pairs? \"Code automatically adds the request, the outcome and secondary reports of every compared pair, and the funded pairs' scopes, deliveries and live limits.\" So ad_50's scope, deli"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2352"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2352",
+     "scope_id": "scope_1363",
+     "delivery_date": "2026-11-18",
+     "impressions": 83690,
+     "clicks": 2130,
+     "interactions": 2760,
+     "video_starts": 24240,
+     "spend_usd": 1247.2,
+     "ad_id": "ad_50"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1363",
+     "case_id": "case_606",
+     "eligible": 0,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Playset shoppers checking delivery before the holiday",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4939",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 2130,
+      "reported_on": "2026-11-19",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-11-12 through 2026-11-18."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-20",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1364",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2352",
+      "detail": "The reference extract delivered ad_50 in ineligible scope_1363, reporting only 2,130 outbound clicks on $1,247.20 spend with no retained-play set orders or secondary metric."
+     },
+     {
+      "source_id": "scope_1363",
+      "detail": "scope_1363 is marked eligible 0, so its delivery cannot benchmark the eligible buy."
+     }
+    ],
+    "rationale": "Fund ad_50 in scope_1364 at $125: $3,359.50 net value from 180 retained playset orders, late-gift rate 4.44% inside the 8% limit. Ad_51 is lower at $2,319.50 and the shared cap buys one. Delivery_2352 reports only clicks, no retained orders, so not a usable benchmark."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_606",
+  "delivery_2349",
+  "delivery_2350",
+  "delivery_2352",
+  "outcome-report_4933",
+  "outcome-report_4935",
+  "outcome-report_4939",
+  "scope_1363",
+  "scope_1364",
+  "scope_1365",
+  "secondary-report_2362",
+  "secondary-report_2363"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "spend_usd": 1320.5,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3359.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.44,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "spend_usd": 1320.5,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 2319.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2352",
+    "detail": "The reference extract delivered ad_50 in ineligible scope_1363, reporting only 2,130 outbound clicks on $1,247.20 spend with no retained-play set orders or secondary metric."
+   },
+   {
+    "source_id": "scope_1363",
+    "detail": "scope_1363 is marked eligible 0, so its delivery cannot benchmark the eligible buy."
+   },
+   {
+    "source_id": "case_606",
+    "detail": "$125 budget with evidence cut off on Dec 20; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1364",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2349",
+    "detail": "ad_50 delivery in Northeast on Dec 9: $1,320.50 spend, 82030 impressions."
+   },
+   {
+    "source_id": "outcome-report_4933",
+    "detail": "ad_50 in Northeast: 180 retained_eligible_playset_order from $1,320.50 spend (reported Dec 16)."
+   },
+   {
+    "source_id": "secondary-report_2362",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 12 of 270 (4.44%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4935",
+    "detail": "ad_51 in Northeast: 140 retained_eligible_playset_order from $1,320.50 spend (reported Dec 16)."
+   },
+   {
+    "source_id": "secondary-report_2363",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 27 of 414 (6.52%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_50 in scope_1364 at $125: $3,359.50 net value from 180 retained playset orders, late-gift rate 4.44% inside the 8% limit. Ad_51 is lower at $2,319.50 and the shared cap buys one. Delivery_2352 reports only clicks, no retained orders, so not a usable benchmark.",
+  "source": "agent"
+ }
+}

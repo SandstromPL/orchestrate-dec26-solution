@@ -1,0 +1,280 @@
+{
+ "case_id": "case_327",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_104",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_327",
+  "delivery_1064",
+  "delivery_1065",
+  "outcome-report_2205",
+  "outcome-report_2206",
+  "scope_492",
+  "secondary-report_1133",
+  "secondary-report_1134"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 697,
+    "prompt_tokens": 6518,
+    "total_tokens": 7215,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 674,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2166
+   },
+   "latency_s": 3.507,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nRequest: commit the last $120 today. Budget $120. Require at least 11 confirmed outcomes before funding an unproven option.\n\nCandidates:\n- ad_85: primary pending (settles 2026-11-21, after deadline 2026-11-20), not fundable, has 0 confirmed outcomes shown? qualifying_outcomes null. Not fundable.\n- ad_86: 13 confirmed outcomes, cost per outcome $6.33, secondary 8.22% within limit, pair cap $60 (ad-limit_104). Fundable.\n\nBaseline funds ad_86 at $60. Budget $120. The request says commit the last $120 - wants to allocate all $120? But ad_86 cap is $60. ad_85 is pending, not fundable, and also has <11 confirmed outcomes (pending). So only ad_86 at $60.\n\nThe requirement \"at least 11 confirmed outcomes before funding an unproven option\" - ad_85 is unproven/pending, so can't fund. ad_86 has 13.\n\nSo we can only fund ad_86 at $60. The scope cap is $120 but the pair cap for ad_86 is $60 due to ad-limit_104. Money unallocated $60.\n\nWait, but is there another ad that could be funded? Only ad_85 and ad_86 delivered in scope. ad_85 pending and <11. So no.\n\nShould we check limits? Let me call get_limits to confirm terms. And get_ab_test? completed_comparisons is empty. So no completed tests. The request doesn't mention a test or A/B test. It's about committing budget. No creative edit requested. Actually \"The client needs first paid delivered eligible app orders and wants a plan before the booking deadline.\" Nothing about creative.\n\nWait, is there a proposed test needed? The question doesn't ask to propose a test. So no.\n\nLet me check limits to confirm ad-limit_104 and whether any signed condition restricts creative. Let me call get_limits.\n\nAlso should I consider whether ad_85 could be funded? No, pending until 2026-11-21, after deadline.\n\nThe request \"Can we commit the last $120 today?\" So they want to know if all $120 can be committed. Answer: only $60 can be committed to ad_86; $60 stays unallocated because ad_85's result is pending until Nov 21, past"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1525,
+    "prompt_tokens": 7347,
+    "total_tokens": 8872,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1233,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 179
+   },
+   "latency_s": 5.159,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_86 cap $60. ad_85 pending until 2026-11-21.\n\nSo allocation: ad_86 $60. Unallocated $60.\n\nThe request wants last $120 committed but can't - only $60 supportable. That matches baseline. No deviation.\n\nNow comparisons: no completed comparisons. Request doesn't ask to propose a test. So comparisons [].\n\nCreative recommendations: none requested. [].\n\nEvidence refs: include ad-limit_104, and maybe the pending outcome report for ad_85? Code auto-adds funded pairs' scopes, deliveries, live limits and outcome/secondary reports. I should add ad-limit_104 limit record detail and ad_85's pending info perhaps.\n\nLet me add:\n- ad-limit_104: \"Caps ad_86 at $60 for the current delivery line.\"\n- ad_85 outcome-report? The code auto-adds for compared pairs. ad_85 is a compared pair? \"every compared pair\" — I judge both. Let me add ad_85's pending report detail to be safe: source_id \"outcome-report_2206\" detail \"ad_85 primary result pending until 2026-11-21, after the Nov 20 deadline.\" Actually ad_85 has no confirmed outcomes and settles after deadline.\n\nLet me write rationale.\n\nRationale: Fund ad_86 at $60: $6.33 per first paid delivered eligible app order (13 outcomes from $82.23), 8.22% delivery-failure rate within the 10% limit, and its live cap is $60. Hold the other $60 unallocated: ad_85's result is pending until Nov 21, after the Nov 20 deadline, and has no confirmed outcomes, so the 11-outcome bar isn't met. Releasing ad_85 earlier would change the plan.\n\nNeed 30-45 words. Let me count roughly.\n\n\"Fund ad_86 at $60: $6.33 per first-order outcome (13 from $82.23) and 8.22% delivery failures, inside the 10% limit; its live cap is $60. The other $60 stays unallocated because ad_85's result is pending until Nov 21, after the Nov 20 deadline, with no confirmed outcomes.\" ~50 words. Trim.\n\nLet me aim 30-45.\n\n\"Fund ad_86 at $60: $6.33 per outcome (13 from $82.23) with 8.22% delivery failures, inside the 10% limit, under its $60 cap. The other $60 stays unallocated: ad_85 "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_104",
+      "scope_id": "scope_492",
+      "ad_id": "ad_86",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_492",
+      "allocation_usd": 60.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_104",
+      "detail": "Live cap sets ad_86's current approved ceiling at $60."
+     },
+     {
+      "source_id": "outcome-report_2206",
+      "detail": "ad_85's primary result is pending until 2026-11-21, after the Nov 20 deadline, with no confirmed outcomes."
+     }
+    ],
+    "rationale": "Fund ad_86 at $60: $6.33 per outcome (13 from $82.23), 8.22% delivery failures inside the 10% limit, under its $60 cap. The other $60 stays unallocated: ad_85's result is pending until Nov 21, after the Nov 20 deadline, with no confirmed outcomes.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_104",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_327",
+  "delivery_1064",
+  "delivery_1065",
+  "outcome-report_2205",
+  "outcome-report_2206",
+  "scope_492",
+  "secondary-report_1133",
+  "secondary-report_1134"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 8.22,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_104",
+    "detail": "Live cap sets ad_86's current approved ceiling at $60."
+   },
+   {
+    "source_id": "outcome-report_2206",
+    "detail": "ad_85's primary result is pending until 2026-11-21, after the Nov 20 deadline, with no confirmed outcomes."
+   },
+   {
+    "source_id": "case_327",
+    "detail": "$120 budget with evidence cut off on Nov 17; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_492",
+    "detail": "Eligible Hyderabad placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1065",
+    "detail": "ad_86 delivery in Hyderabad on Nov 6: $82.23 spend, 12154 impressions."
+   },
+   {
+    "source_id": "outcome-report_2205",
+    "detail": "ad_86 in Hyderabad: 13 first_paid_delivered_eligible_app_order from $82.23 spend (reported Nov 11)."
+   },
+   {
+    "source_id": "secondary-report_1134",
+    "detail": "ad_86 in Hyderabad: first_order_delivery_failure_rate 6 of 73 (8.22%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1133",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 8 of 113 (7.08%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_86 at $60: $6.33 per outcome (13 from $82.23), 8.22% delivery failures inside the 10% limit, under its $60 cap. The other $60 stays unallocated: ad_85's result is pending until Nov 21, after the Nov 20 deadline, with no confirmed outcomes.",
+  "source": "agent"
+ }
+}

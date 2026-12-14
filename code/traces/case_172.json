@@ -1,0 +1,628 @@
+{
+ "case_id": "case_172",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_88",
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_172",
+  "delivery_932",
+  "delivery_933",
+  "outcome-report_1901",
+  "outcome-report_1903",
+  "scope_406",
+  "scope_407",
+  "secondary-report_1001",
+  "secondary-report_1002"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 530,
+    "prompt_tokens": 6116,
+    "total_tokens": 6646,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 373,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1764
+   },
+   "latency_s": 2.273,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_limits",
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. Budget $155, objective cost_per_outcome. Scope_406 eligible. ad_75 has 0 qualifying outcomes, primary unavailable — not fundable. ad_76 fundable, $12.11 per outcome, secondary 15.93% within 18% limit, cap $77.\n\nRequest: \"The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"\n\nad_75 has qualifying_outcomes: 0, primary status \"unavailable\", settled count zero? Hmm. The note says recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. ad_75 has 0 qualifying outcomes. Is that settled? Primary is unavailable. Let me check ad_75's delivery/creative and the limits.\n\nLet me fetch: get_creative(ad_75), get_creative(ad_76), get_limits(), get_delivery(932), get_delivery(933), maybe get_ab_test none. Let's do parallel calls.\n\nActually let me think about funding. Baseline funds ad_76 at $77. The request doesn't change funding objective. So keep baseline allocation: ad_76 $77 in scope_406. Unallocated $78.\n\nNow the creative recommendation: request asks whether to revise the next creative after disappointing launch. ad_75 has zero settled outcomes? We need creative details. Let's get ad_75 and ad_76 creative.\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2698,
+    "prompt_tokens": 8667,
+    "total_tokens": 11365,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2093,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 2139
+   },
+   "latency_s": 10.711,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the account note: \"Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.\"\n\nad_75's qualifying outcome report count = 0, reported_on 2026-04-21, settles_on null. So settled count is zero. Thus we should recommend a follow-up creative test for ad_75.\n\nad_75 primary is unavailable (cost_per_outcome null because 0 outcomes). It can't be funded. But we can still recommend a follow-up creative test.\n\nWait, but the note: \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\" This is the counting definition.\n\nSo ad_75 has 0 qualifying outcomes settled. We should recommend follow-up creative test for ad_75.\n\nCreative recommendation: base edit on the ad we keep funding OR the ad the request names. The request names ad_75. So creative rec for ad_75. Element: image opening / creative concept. ad_75 is a studio-style image with no CTA (Learn More) and no offer; it shows single van on a plain gradient background, \"RENAULT KANGOO VAN\" text. Whereas ad_76 (winner) shows van in real-world setting with \"Book Now\" CTA and fleet-focused copy. So recommendation: revise ad_75 to show real-world setting and clear booking CTA.\n\nFor image creative reference: \"The detail\" — for an image, state the detail e.g. \"The winning still shows one cup.\" Here reference should be evidence motivating the change, exactly. For ad_75 image: \"The still shows one van on a plain studio gradient background with no people or dealer setting.\" Hmm. We can quote the on-screen text or the composition. The reference for image: \"state the detail (for example 'The winning still shows one cup.')\". So describe the detail. source_id = ad_75.\n\nLet me construct.\n\nNow the proposed test: two arm names, varied (one thing changed), held_fixed, decision_rule. The test changes a creative element. Since our proposed test changes ad_75's creative. Actually the recommendation should describe the same change as the test.\n\nProposed test: Arm names \""
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result": {
+    "ad_id": "ad_75",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "kind": "image",
+      "summary": "A studio-style image of a white Renault Kangoo van shown against a plain light grey gradient background, with the model name in text at the top left and a large logo at the bottom right.",
+      "on_screen_text": [
+       "RENAULT",
+       "KANGOO VAN",
+       "KANGOO VAN"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain studio-style gradient background, light grey",
+      "brand_elements": [
+       "RENAULT wordmark",
+       "Renault diamond logo on the grille",
+       "large white Renault diamond logo bottom right"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Close-up three-quarter front view of the van centred in the frame; headline text 'RENAULT KANGOO VAN' sits top left; large logo at lower right; plain gradient backdrop behind and below the vehicle.",
+      "notable_details": [
+       "single van shown",
+       "front license plate area reads KANGOO VAN",
+       "black lower bumper and wheel arch trim",
+       "roof antenna visible",
+       "large outlined diamond logo at bottom right"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_932",
+      "scope_id": "scope_406",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-04-09",
+      "spend_usd": 448.88,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_934",
+      "scope_id": "scope_407",
+      "region": "West Midlands",
+      "eligible": false,
+      "delivery_date": "2026-03-31",
+      "spend_usd": 224.44,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result": {
+    "ad_id": "ad_76",
+    "brand": "Renault",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_17",
+    "ad_copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+    "cta": "Book Now",
+    "media": [
+     {
+      "path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+      "kind": "image",
+      "summary": "A white Renault Kangoo E-Tech Electric van is parked on a paved surface in front of a blue building and a green wall, with the Renault diamond logo shown below the vehicle against a dark foreground.",
+      "on_screen_text": [
+       "RENAULT KANGOO",
+       "E-TECH ELECTRIC"
+      ],
+      "products": [
+       {
+        "name": "white Renault Kangoo E-Tech Electric van",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "outdoors on a paved driveway or lot beside a blue-clad building and a green wall, clear sky above",
+      "brand_elements": [
+       "RENAULT wordmark in the headline",
+       "Renault diamond logo in white",
+       "Renault nameplate on the van's front"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "The van is shown from a front three-quarter angle in the middle of the frame. Headline text sits upper-left over the sky. A large white Renault diamond logo sits lower-right over a dark foreground. Buildings are behind the van.",
+      "notable_details": [
+       "one van shown",
+       "large white Renault diamond logo on dark background",
+       "blue building with a striped awning on the right",
+       "plain green wall on the left",
+       "low camera angle looking slightly up at the van"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_933",
+      "scope_id": "scope_406",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-04-09",
+      "spend_usd": 533.04,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-04-22",
+    "limits": [
+     {
+      "limit_id": "ad-limit_88",
+      "scope_id": "scope_406",
+      "ad_id": "ad_76",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-21",
+      "reported_on": "2026-04-21",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_932"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_932",
+     "scope_id": "scope_406",
+     "delivery_date": "2026-04-09",
+     "impressions": 37873,
+     "clicks": 735,
+     "interactions": 856,
+     "video_starts": null,
+     "spend_usd": 448.88,
+     "ad_id": "ad_75"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_406",
+     "case_id": "case_172",
+     "eligible": 1,
+     "country": "GB",
+     "region": "Greater London",
+     "audience": "Local tradespeople browsing electric vans for their next lease",
+     "platform": "Instagram",
+     "channel": "instagram_stories",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "45-54"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1903",
+      "event": "attended_eligible_kangoo_e_tech_test_drive",
+      "stage": "outcome",
+      "count": 0,
+      "reported_on": "2026-04-21",
+      "settles_on": null,
+      "measurement_definition": "Final unique qualifying outcomes after reconciliation."
+     },
+     {
+      "report_id": "outcome-report_1906",
+      "event": "dashboard_display_count",
+      "stage": "funnel",
+      "count": 0,
+      "reported_on": "2026-04-22",
+      "settles_on": null,
+      "measurement_definition": "Dashboard placeholder. The signed qualifying outcome report controls the decision."
+     },
+     {
+      "report_id": "outcome-report_1899",
+      "event": "test_drive_booked",
+      "stage": "funnel",
+      "count": 244,
+      "reported_on": "2026-04-12",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1001",
+      "metric": "dealer_no_show_rate",
+      "numerator": 38,
+      "denominator": 244,
+      "window_days": 3,
+      "reported_on": "2026-04-14",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_933"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_933",
+     "scope_id": "scope_406",
+     "delivery_date": "2026-04-09",
+     "impressions": 41966,
+     "clicks": 1611,
+     "interactions": 1786,
+     "video_starts": null,
+     "spend_usd": 533.04,
+     "ad_id": "ad_76"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_406",
+     "case_id": "case_172",
+     "eligible": 1,
+     "country": "GB",
+     "region": "Greater London",
+     "audience": "Local tradespeople browsing electric vans for their next lease",
+     "platform": "Instagram",
+     "channel": "instagram_stories",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "45-54"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1901",
+      "event": "attended_eligible_kangoo_e_tech_test_drive",
+      "stage": "outcome",
+      "count": 44,
+      "reported_on": "2026-04-17",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1900",
+      "event": "test_drive_booked",
+      "stage": "funnel",
+      "count": 452,
+      "reported_on": "2026-04-12",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1002",
+      "metric": "dealer_no_show_rate",
+      "numerator": 72,
+      "denominator": 452,
+      "window_days": 3,
+      "reported_on": "2026-04-14",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_406",
+      "allocation_usd": 77.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Studio still",
+       "Dealer forecourt"
+      ],
+      "varied": [
+       "image background"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch ad_75 to the dealer-forecourt image if it lowers cost per attended eligible test drive and dealer no-show stays at or below 18% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "image background",
+      "proposed_change": "Replace the plain light-grey studio backdrop with a real-world dealer forecourt scene showing the van in a bookable test-drive context.",
+      "reference": "The still shows a single white van on a plain light-grey studio gradient with no dealer setting or people.",
+      "reason": "ad_76, shot on a real-world lot with a Book Now CTA, delivers 44 attended drives at $12.11 each, while ad_75 settled at 0 from $448.88.",
+      "source_id": "ad_75"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_932",
+      "detail": "Delivery 932 settled at 0 attended eligible test drives from $448.88, with a 15.57% no-show (38 of 244)."
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "ad_76 books 44 attended drives from $533.04, $12.11 each, 15.93% no-show."
+     },
+     {
+      "source_id": "ad-limit_88",
+      "detail": "ad-limit_88 caps ad_76 at $77 in scope_406."
+     },
+     {
+      "source_id": "ad_75",
+      "detail": "The ad_75 still shows one van on a plain studio gradient with a Learn More CTA."
+     }
+    ],
+    "rationale": "Fund ad_76 in Greater London at $77: $12.11 per attended test drive, 15.93% no-show inside the 18% limit. ad_75 has 0 settled outcomes and no cost-per-outcome, so its $78 stays unallocated. Next step is a dealer-setting image test on ad_75."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_88",
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_172",
+  "delivery_932",
+  "delivery_933",
+  "delivery_934",
+  "outcome-report_1899",
+  "outcome-report_1900",
+  "outcome-report_1901",
+  "outcome-report_1903",
+  "outcome-report_1906",
+  "scope_406",
+  "scope_407",
+  "secondary-report_1001",
+  "secondary-report_1002"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77.0
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 448.88,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.57,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 533.04,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.93,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image background",
+    "proposed_change": "Replace the plain light-grey studio backdrop with a real-world dealer forecourt scene showing the van in a bookable test-drive context.",
+    "reference": "The still shows a single white van on a plain light-grey studio gradient with no dealer setting or people.",
+    "reason": "ad_76, shot on a real-world lot with a Book Now CTA, delivers 44 attended drives at $12.11 each, while ad_75 settled at 0 from $448.88.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Studio still",
+     "Dealer forecourt"
+    ],
+    "varied": [
+     "image background"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch ad_75 to the dealer-forecourt image if it lowers cost per attended eligible test drive and dealer no-show stays at or below 18% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_932",
+    "detail": "Delivery 932 settled at 0 attended eligible test drives from $448.88, with a 15.57% no-show (38 of 244)."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "ad_76 books 44 attended drives from $533.04, $12.11 each, 15.93% no-show."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "ad-limit_88 caps ad_76 at $77 in scope_406."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "The ad_75 still shows one van on a plain studio gradient with a Learn More CTA."
+   },
+   {
+    "source_id": "case_172",
+    "detail": "$155 budget with evidence cut off on Apr 22; objective cost_per_outcome; dealer_no_show_rate must be <= 18%."
+   },
+   {
+    "source_id": "scope_406",
+    "detail": "Eligible Greater London placement (Instagram, instagram_stories); scope cap $155."
+   },
+   {
+    "source_id": "delivery_933",
+    "detail": "ad_76 delivery in Greater London on Apr 9: $533.04 spend, 41966 impressions."
+   },
+   {
+    "source_id": "outcome-report_1901",
+    "detail": "ad_76 in Greater London: 44 attended_eligible_kangoo_e_tech_test_drive from $533.04 spend (reported Apr 17)."
+   },
+   {
+    "source_id": "secondary-report_1002",
+    "detail": "ad_76 in Greater London: dealer_no_show_rate 72 of 452 (15.93%), within the 18% limit."
+   },
+   {
+    "source_id": "outcome-report_1903",
+    "detail": "ad_75 in Greater London: 0 attended_eligible_kangoo_e_tech_test_drive from $448.88 spend (reported Apr 21)."
+   },
+   {
+    "source_id": "secondary-report_1001",
+    "detail": "ad_75 in Greater London: dealer_no_show_rate 38 of 244 (15.57%), within the 18% limit."
+   }
+  ],
+  "rationale": "Fund ad_76 in Greater London at $77: $12.11 per attended test drive, 15.93% no-show inside the 18% limit. ad_75 has 0 settled outcomes and no cost-per-outcome, so its $78 stays unallocated. Next step is a dealer-setting image test on ad_75.",
+  "source": "agent"
+ }
+}

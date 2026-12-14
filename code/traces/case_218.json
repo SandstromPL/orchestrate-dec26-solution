@@ -1,0 +1,211 @@
+{
+ "case_id": "case_218",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_218",
+  "delivery_967",
+  "delivery_968",
+  "outcome-report_1981",
+  "outcome-report_1983",
+  "scope_429",
+  "scope_430",
+  "secondary-report_1036",
+  "secondary-report_1037"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 998,
+    "prompt_tokens": 6000,
+    "total_tokens": 6998,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 711,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1648
+   },
+   "latency_s": 4.482,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: \"Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%?\"\n\nBudget $160. Candidates: ad_81 (scope_429) $5.08 per outcome, 136 outcomes, sub rate 10.0% meets limit. ad_82 $7.2 per outcome, sub 8%. Both fundable. Baseline funds ad_81 with $160.\n\nQuestion says \"Which creative earns the next $160\" - a single booking. Best cost per outcome is ad_81 ($5.08). So fund ad_81 $160.\n\nBut wait - ad_81's substitution rate is exactly 10.0%, meets limit (<=10). Confirmed. Fine.\n\nLet me check the creative perhaps, since question asks \"which creative\". Also completed_comparisons is empty. No tests requested. But the request is just \"which creative earns the next $160\" — no test proposal, no creative edit. So comparisons [] and creative_recommendations [].\n\nWait, but there might be more nuance. Let me check limits and creative. limit_records_by_cutoff = 0, so get_limits returns nothing. get_creative for ad_81 and ad_82 to justify creative choice? The objective is cost per outcome, so ad_81 wins. The question says \"which creative\" - placement reading vs creative. ad_81 is a creative. We just fund the best one.\n\nLet me fetch creatives to be thorough since we might need to justify. Actually the primary metric chooses ad_81. No tie. So no creative needed. But maybe I should verify ad_81's sub rate. It's 10.0% exactly at limit - meets. Good.\n\nThe request doesn't ask for a test or edit. So submit [].\n\nLet me just submit. Should I call get_creative? Not required. But to be safe about \"which creative\", nothing needed. The rules say call get_creative before any creative claim. I won't make creative claims.\n\nLet me submit.\n\nActually, let me double check there's no reservation or contribution terms. outcome_value_usd null, incentive null. No compute_value needed.\n\nSubmit allocation ad_81 scope_429 $160.\n\nEvidence refs: include candidates? Code auto adds outcome/secondary reports and funded"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_429",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1981",
+      "detail": "ad_81: 136 fulfilled first grocery orders from $691.20, $5.08 per outcome, confirmed."
+     },
+     {
+      "source_id": "secondary-report_1036",
+      "detail": "ad_81 substitution_rate 10.0%, within the 10% limit, confirmed."
+     }
+    ],
+    "rationale": "Fund ad_81 in Atlanta with the full $160: $5.08 per fulfilled first grocery order (136 outcomes) and 10.0% substitution, exactly at the limit. ad_82 is confirmed too but costs $7.20 per outcome. Chicago is ineligible, so the rest of the budget stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_218",
+  "delivery_967",
+  "delivery_968",
+  "outcome-report_1981",
+  "outcome-report_1983",
+  "scope_429",
+  "scope_430",
+  "secondary-report_1036",
+  "secondary-report_1037"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1981",
+    "detail": "ad_81: 136 fulfilled first grocery orders from $691.20, $5.08 per outcome, confirmed."
+   },
+   {
+    "source_id": "secondary-report_1036",
+    "detail": "ad_81 substitution_rate 10.0%, within the 10% limit, confirmed."
+   },
+   {
+    "source_id": "case_218",
+    "detail": "$160 budget with evidence cut off on Jul 5; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_429",
+    "detail": "Eligible Atlanta placement (Instagram, instagram_reels); scope cap $160."
+   },
+   {
+    "source_id": "delivery_967",
+    "detail": "ad_81 delivery in Atlanta on Jun 16: $691.20 spend, 62768 impressions."
+   },
+   {
+    "source_id": "outcome-report_1983",
+    "detail": "ad_82 in Atlanta: 96 fulfilled_eligible_first_grocery_order from $691.20 spend (reported Jun 20)."
+   },
+   {
+    "source_id": "secondary-report_1037",
+    "detail": "ad_82 in Atlanta: substitution_rate 64 of 800 (8%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta with the full $160: $5.08 per fulfilled first grocery order (136 outcomes) and 10.0% substitution, exactly at the limit. ad_82 is confirmed too but costs $7.20 per outcome. Chicago is ineligible, so the rest of the budget stays unallocated.",
+  "source": "agent"
+ }
+}

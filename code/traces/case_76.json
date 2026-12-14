@@ -1,0 +1,217 @@
+{
+ "case_id": "case_76",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_76",
+  "delivery_850",
+  "delivery_851",
+  "outcome-report_1710",
+  "outcome-report_1712",
+  "scope_353",
+  "scope_354",
+  "secondary-report_2511",
+  "secondary-report_2512"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1456,
+    "prompt_tokens": 6183,
+    "total_tokens": 7639,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1100,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1831
+   },
+   "latency_s": 5.553,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks about London budget supporting participating Secret Santa poster network. Check source audit. Secondary metric: audited QR sessions initiated at signed Greater London campaign posters / all audited QR sessions attributed to the ad. Must be >= 88%. Candidates: ad_21 secondary 83.33% fails, ad_23 88.18% meets. Baseline funds ad_23 at $135.\n\nBudget 135. The request wants to compare cost per confirmed gift claim. ad_21 cost 4.29 but fails secondary. ad_23 6.43 passes. Only fundable pair is ad_23. Budget 135, scope cap 135, pair cap 135. Allocate 135.\n\nQuestion asks \"Check the source audit before comparing cost per confirmed gift claim.\" Need to clarify secondary metric is audited rate. There are no limit records. No completed comparisons. \n\nDoes the request ask to propose test/create edit? The question doesn't ask for A/B test or creative. It's just fund analysis. So comparisons [].\n\nCreative recommendations: Not asked. [].\n\nBut wait need to check if ads tied? No. ad_21 vs ad_23 not tied.\n\nLet me verify the secondary metric reading. The secondary metric is defined exactly like the formula. ad_23 97/110 = 88.18%. Good.\n\nBut let me check: is 88.18% actually computed from 97/110? 97/110 = 88.18%. Yes. ad_21 90/108 = 83.33%. Yes.\n\nBoth have same spend/outcomes? ad_21 spend 1234.08, 288 outcomes; ad_23 same spend 1234.08, 192 outcomes.\n\nSo only ad_23 fundable. Fund $135.\n\nShould I call tools? Let me check if there's benefit. The request mentions \"source audit\" - possibly need get_limits or get_delivery. limit_records_by_cutoff is 0, so get_limits returns empty. The candidates already show secondary counts [97,110]. That's fine.\n\nThe question doesn't mention a test or creative. So we can submit directly. But maybe should fetch creative to check? Not needed for funding.\n\nActually, the formula says divide eligible sessions by all sessions. The candidates give secondary_counts [97, 110] for ad_23 which is 97/110. That matches.\n\nI think we can sub"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_353",
+      "allocation_usd": 135.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_2511",
+      "detail": "ad_21 posts an audited poster share of 83.33% (90 of 108), below the 88% limit, so it is not fundable."
+     },
+     {
+      "source_id": "secondary-report_2512",
+      "detail": "ad_23 posts an audited poster share of 88.18% (97 of 110), clearing the 88% limit."
+     },
+     {
+      "source_id": "outcome-report_1712",
+      "detail": "ad_23 delivers 192 confirmed eligible gift claims from $1,234.08, a cost of $6.43 per claim."
+     }
+    ],
+    "rationale": "Fund ad_23 in Greater London at $135: $6.43 per confirmed gift claim and 88.18% audited poster share (97 of 110), clearing the 88% limit. ad_21 is cheaper at $4.29 but its 83.33% share (90 of 108) fails, so it stays unfunded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_76",
+  "delivery_850",
+  "delivery_851",
+  "outcome-report_1710",
+  "outcome-report_1712",
+  "scope_353",
+  "scope_354",
+  "secondary-report_2511",
+  "secondary-report_2512"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 288,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "unit": "percent",
+     "value": 83.33,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "unit": "percent",
+     "value": 88.18,
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "secondary-report_2511",
+    "detail": "ad_21 posts an audited poster share of 83.33% (90 of 108), below the 88% limit, so it is not fundable."
+   },
+   {
+    "source_id": "secondary-report_2512",
+    "detail": "ad_23 posts an audited poster share of 88.18% (97 of 110), clearing the 88% limit."
+   },
+   {
+    "source_id": "outcome-report_1712",
+    "detail": "ad_23 delivers 192 confirmed eligible gift claims from $1,234.08, a cost of $6.43 per claim."
+   },
+   {
+    "source_id": "case_76",
+    "detail": "$135 budget with evidence cut off on Dec 11; objective cost_per_outcome; approved_poster_share_of_qr_entries must be >= 88%."
+   },
+   {
+    "source_id": "scope_353",
+    "detail": "Eligible Greater London placement (YouTube, youtube_in_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_851",
+    "detail": "ad_23 delivery in Greater London on Nov 26: $1,234.08 spend, 106987 impressions."
+   },
+   {
+    "source_id": "outcome-report_1710",
+    "detail": "ad_21 in Greater London: 288 confirmed_eligible_gift_claim from $1,234.08 spend (reported Dec 3)."
+   }
+  ],
+  "rationale": "Fund ad_23 in Greater London at $135: $6.43 per confirmed gift claim and 88.18% audited poster share (97 of 110), clearing the 88% limit. ad_21 is cheaper at $4.29 but its 83.33% share (90 of 108) fails, so it stays unfunded.",
+  "source": "agent"
+ }
+}

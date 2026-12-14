@@ -1,0 +1,260 @@
+{
+ "case_id": "case_253",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_96",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_253",
+  "delivery_1003",
+  "delivery_1004",
+  "outcome-report_2064",
+  "outcome-report_2066",
+  "scope_453",
+  "secondary-report_1072",
+  "secondary-report_1073"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 586,
+    "prompt_tokens": 5874,
+    "total_tokens": 6460,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 563,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1522
+   },
+   "latency_s": 3.111,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $145. Scope cap $145. Two candidates in same scope: ad_67 ($4.75/outcome, 22 outcomes, fundable, cap $145), ad_68 ($8.03/outcome, 13 outcomes, fundable, cap $72).\n\nBaseline funds ad_67 with $145. Objective: cost_per_outcome, lower better. ad_67 is better and cheaper. Request: \"Require at least 11 confirmed outcomes before funding an unproven option.\" Both have >11 outcomes (22, 13). But ad_67 is clearly better.\n\nBudget $145, scope cap $145. If we fund ad_67 $145, we exhaust both budget and scope cap, so ad_68 gets nothing.\n\nRequest is straightforward: commit the last $145. Baseline funds ad_67 $145. Keep baseline.\n\nBut is there a \"featuring\" / creative instruction? Let me check. The question mentions \"featured multipack\". Both ads mention featured multipack. No creative change asked. No test asked (completed_comparisons empty). The question doesn't ask for a proposed test. So comparisons = [].\n\nWait — does the request ask to propose a test? No. \"wants a plan before the booking deadline.\" No test proposal. So comparisons [].\n\nCreative recommendations? Request doesn't ask for a creative edit. So [].\n\nLet me verify limits though. limit_records_by_cutoff: 1, which is ad-limit_96 for ad_68 with reason \"Current approved ceiling for this delivery line.\" Nothing about contribution terms. objective is cost_per_outcome, no outcome_value, so no compute_value needed.\n\nLet me quickly check the limits to be safe, and maybe creative to make sure ad_67 is the \"featured multipack\" ad. Actually baseline uses ad_67. ad_67 copy mentions featured Red Bull multipack. Good.\n\nShould I call get_limits? It says read them when the request mentions terms, contribution, cap, stock, pricing or conditions. The request doesn't explicitly, but there's a cap. The candidates already give cap info. Let me call get_limits to be thorough since secondary is stock-related. Actually stock_related_cancellation_rate is the secondary metric, not a limit reason. Let me just check limits "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 589,
+    "prompt_tokens": 6592,
+    "total_tokens": 7181,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 321,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 192
+   },
+   "latency_s": 2.673,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only limit is ad_68's $72 cap. No signed contribution terms, no creative conditions.\n\nObjective cost_per_outcome. ad_67 $4.75 better than ad_68 $8.03. Both fundable, both >11 outcomes. Budget $145, scope cap $145. Fund ad_67 $145 (baseline). This exhausts budget.\n\nThe request: \"commit the last $145 today.\" Yes, allocate $145 to ad_67.\n\nBaseline unchanged, so no baseline_deviation needed.\n\nLet me submit. Evidence refs: ad_67 copy? I relied on candidates. Code adds request, outcome, secondary reports, funded pairs' scopes/deliveries/live limits automatically. I should add limit record ad-limit_96? I used it to understand ad_68's cap, but ad_68 not funded. Could include. Keep minimal but include the limit if I relied on it. Actually I didn't rely on it for allocation. I'll add a note about ad_68 cap to justify why not funding it beyond. Let me include ad-limit_96 detail.\n\nRationale: Fund ad_67 $145 at $4.75 per fulfilled featured multipack order with 22 outcomes from $104.45, stock cancellation 6.25% within 8%. ad_68 is cheaper outcome count? No, higher cost $8.03 and capped at $72, so hold. Budget and scope cap both exhausted.\n\nRationale 30-45 words.\n\nComparisons: []. Creative: []."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-16",
+    "limits": [
+     {
+      "limit_id": "ad-limit_96",
+      "scope_id": "scope_453",
+      "ad_id": "ad_68",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-15",
+      "reported_on": "2026-12-15",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_453",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_96",
+      "detail": "ad_68 is capped at $72 for this delivery line, and its $8.03 cost per outcome is well above ad_67."
+     }
+    ],
+    "rationale": "Fund ad_67 with the full $145: $4.75 per fulfilled featured multipack order across 22 outcomes, with a 6.25% stock-related cancellation rate inside the 8% limit. This exhausts both the $145 budget and the scope cap. ad_68 is dearer at $8.03 per outcome and capped at $72, so it stays unfunded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_96",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_253",
+  "delivery_1003",
+  "delivery_1004",
+  "outcome-report_2064",
+  "outcome-report_2066",
+  "scope_453",
+  "secondary-report_1072",
+  "secondary-report_1073"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "spend_usd": 104.45,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "spend_usd": 104.45,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.03,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_96",
+    "detail": "ad_68 is capped at $72 for this delivery line, and its $8.03 cost per outcome is well above ad_67."
+   },
+   {
+    "source_id": "case_253",
+    "detail": "$145 budget with evidence cut off on Dec 16; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_453",
+    "detail": "Eligible Greater London placement (Facebook, facebook_stories); scope cap $145."
+   },
+   {
+    "source_id": "delivery_1003",
+    "detail": "ad_67 delivery in Greater London on Dec 5: $104.45 spend, 12991 impressions."
+   },
+   {
+    "source_id": "outcome-report_2066",
+    "detail": "ad_67 in Greater London: 22 fulfilled_featured_multipack_order from $104.45 spend (reported Dec 16)."
+   },
+   {
+    "source_id": "secondary-report_1072",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 6 of 96 (6.25%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2064",
+    "detail": "ad_68 in Greater London: 13 fulfilled_featured_multipack_order from $104.45 spend (reported Dec 10)."
+   },
+   {
+    "source_id": "secondary-report_1073",
+    "detail": "ad_68 in Greater London: stock_related_cancellation_rate 4 of 74 (5.41%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_67 with the full $145: $4.75 per fulfilled featured multipack order across 22 outcomes, with a 6.25% stock-related cancellation rate inside the 8% limit. This exhausts both the $145 budget and the scope cap. ad_68 is dearer at $8.03 per outcome and capped at $72, so it stays unfunded.",
+  "source": "agent"
+ }
+}

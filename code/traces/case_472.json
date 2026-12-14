@@ -1,0 +1,420 @@
+{
+ "case_id": "case_472",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_368",
+  "ad-limit_369",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_472",
+  "delivery_1766",
+  "delivery_1767",
+  "delivery_1768",
+  "outcome-report_3711",
+  "outcome-report_3713",
+  "outcome-report_3715",
+  "scope_949",
+  "scope_950",
+  "secondary-report_1835",
+  "secondary-report_1836",
+  "secondary-report_1837"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1263,
+    "prompt_tokens": 6408,
+    "total_tokens": 7671,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1018,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2056
+   },
+   "latency_s": 5.467,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "compute_value",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget 125. Scopes: scope_949 cap 62, scope_950 cap 35. Candidates: ad_50/scope_949 (cap 62, fundable), ad_51/scope_949 (cap 62), ad_51/scope_950 (cap 35).\n\nObjective net_value, higher better. Baseline funds ad_51 in both scopes: 62+35=97, unallocated 28.\n\nQuestion: \"latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it.\"\n\nSo we want to fund best net-value creative per market, using available room. In scope_949, ad_51 has higher net value (4230.4) than ad_50 (2982.4). So fund ad_51 in scope_949. In scope_950 only ad_51. So baseline seems right: ad_51 both scopes = 97. But \"use available room in each approved market\" — scope_949 cap is 62, scope_950 35. Total 97. Remaining budget 28 can't be allocated because both scopes at cap. Wait, could we fund ad_50 in scope_949 too? Scope cap 62 is shared by all ads in scope. So scope_949 total can only be 62. So no room. Thus 28 unallocated.\n\nHmm but \"which version should we fund\" — ad_51 is the winner; in scope_949 both ad_50 and ad_51 available, choose ad_51 (higher net value). So baseline allocation stands. Baseline_deviation not needed.\n\nBut wait, is there something about net value needing compute_value? The request says outcome_value_usd 26.0, incentive null. The candidates already report primary net_value confirmed. The objective is net_value. compute_value is for when contribution comes from question or limit reasons. Here primary value already computed. But instructions: \"Call it for every pair you compare on net value when the contribution comes from the question or from limit reasons. Its result becomes that pair's primary metric.\" The question gives outcome_value_usd 26.0. Hmm. Should I call compute_value to recompute? The candidates already have primary net_value confirmed. But maybe net value here sho"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 643,
+    "prompt_tokens": 8194,
+    "total_tokens": 8837,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 304,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7552,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7552,
+    "prompt_cache_miss_tokens": 642
+   },
+   "latency_s": 2.661,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "All confirmed. ad_51 best net value in scope_949 (7.64/dollar vs 5.39). Fund baseline allocation. No deviation needed.\n\nNo completed comparisons, no test asked, no creative edit. So comparisons [], creative_recommendations [].\n\nEvidence refs: limit records ad-limit_368, ad-limit_369; maybe outcome reports? Code auto adds outcome/secondary reports of compared pairs and funded pairs' scopes, deliveries, live limits. I add limit records I used. Maybe also the ad_50 comparison? I compared ad_50 vs ad_51; add outcome-report_3713? Money: I'll add limit records.\n\nActually I should include evidence about ad_50 as comparison perhaps. Evidence refs add: ad-limit_368, ad-limit_369.\n\nLet me write rationale 30-45 words.\n\nRationale: \"Fund ad_51 in the Northeast at its $62 cap: $4,230.40 net value from 184 outcomes, $7.64 per dollar, beating ad_50's $2,982.40, with late delivery 5.45%. Fund ad_51 in the Midwest at its $35 cap: $2,323.84 from 112 outcomes, 5.43%. Both scopes are now full, so $28 stays unallocated.\"\n\nThat's ~48 words. Trim. Fine.\n\nBaseline allocation equals baseline, so no baseline_deviation.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_949",
+    "contribution_per_outcome_usd": 26.0
+   },
+   "result": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_949",
+    "outcomes": 184,
+    "net_value_usd": 4230.4,
+    "net_value_per_dollar": 7.64,
+    "status": "confirmed",
+    "formula": "184 x (26 - 0) - 553.6",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_949",
+    "contribution_per_outcome_usd": 26.0
+   },
+   "result": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_949",
+    "outcomes": 136,
+    "net_value_usd": 2982.4,
+    "net_value_per_dollar": 5.39,
+    "status": "confirmed",
+    "formula": "136 x (26 - 0) - 553.6",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_950",
+    "contribution_per_outcome_usd": 26.0
+   },
+   "result": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_950",
+    "outcomes": 112,
+    "net_value_usd": 2323.84,
+    "net_value_per_dollar": 3.95,
+    "status": "confirmed",
+    "formula": "112 x (26 - 0) - 588.16",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_368",
+      "scope_id": "scope_949",
+      "ad_id": "ad_50",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_369",
+      "scope_id": "scope_949",
+      "ad_id": "ad_51",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-16",
+      "reported_on": "2026-12-16",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_949",
+      "allocation_usd": 62.0
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_950",
+      "allocation_usd": 35.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_369",
+      "detail": "ad_51 placement approval caps Northeast scope_949 at $62."
+     },
+     {
+      "source_id": "ad-limit_368",
+      "detail": "ad_50 placement approval caps scope_949 at $62, but ad_51 has the higher net value."
+     }
+    ],
+    "rationale": "Fund ad_51 in the Northeast at its $62 cap: $4,230.40 net value from 184 outcomes, $7.64 per dollar, ahead of ad_50's $2,982.40, with late delivery at 5.45%. Fund ad_51 in the Midwest at its $35 cap: $2,323.84 from 112 outcomes, 5.43%. Both scopes are full, so $28 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_368",
+  "ad-limit_369",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_472",
+  "delivery_1766",
+  "delivery_1767",
+  "delivery_1768",
+  "outcome-report_3711",
+  "outcome-report_3713",
+  "outcome-report_3715",
+  "scope_949",
+  "scope_950",
+  "secondary-report_1835",
+  "secondary-report_1836",
+  "secondary-report_1837"
+ ],
+ "computed_primary": {
+  "ad_51|scope_949": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 4230.4,
+   "status": "confirmed"
+  },
+  "ad_50|scope_949": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 2982.4,
+   "status": "confirmed"
+  },
+  "ad_51|scope_950": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 2323.84,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "allocation_usd": 62.0
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_950"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "spend_usd": 553.6,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 2982.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "spend_usd": 553.6,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4230.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.45,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_950"
+    },
+    "spend_usd": 588.16,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 2323.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.43,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_369",
+    "detail": "ad_51 placement approval caps Northeast scope_949 at $62."
+   },
+   {
+    "source_id": "ad-limit_368",
+    "detail": "ad_50 placement approval caps scope_949 at $62, but ad_51 has the higher net value."
+   },
+   {
+    "source_id": "case_472",
+    "detail": "$125 budget with evidence cut off on Dec 17; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_949",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap $62."
+   },
+   {
+    "source_id": "delivery_1767",
+    "detail": "ad_51 delivery in Northeast on Dec 1: $553.60 spend, 45246 impressions."
+   },
+   {
+    "source_id": "outcome-report_3713",
+    "detail": "ad_51 in Northeast: 184 retained_eligible_playset_order from $553.60 spend (reported Dec 8)."
+   },
+   {
+    "source_id": "secondary-report_1836",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 36 of 660 (5.45%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_950",
+    "detail": "Eligible Midwest placement (Instagram, instagram_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1768",
+    "detail": "ad_51 delivery in Midwest on Dec 1: $588.16 spend, 45088 impressions."
+   },
+   {
+    "source_id": "outcome-report_3715",
+    "detail": "ad_51 in Midwest: 112 retained_eligible_playset_order from $588.16 spend (reported Dec 8)."
+   },
+   {
+    "source_id": "secondary-report_1837",
+    "detail": "ad_51 in Midwest: late_gift_delivery_rate 49 of 903 (5.43%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3711",
+    "detail": "ad_50 in Northeast: 136 retained_eligible_playset_order from $553.60 spend (reported Dec 8)."
+   },
+   {
+    "source_id": "secondary-report_1835",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 30 of 510 (5.88%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_51 in the Northeast at its $62 cap: $4,230.40 net value from 184 outcomes, $7.64 per dollar, ahead of ad_50's $2,982.40, with late delivery at 5.45%. Fund ad_51 in the Midwest at its $35 cap: $2,323.84 from 112 outcomes, 5.43%. Both scopes are full, so $28 stays unallocated.",
+  "source": "agent"
+ }
+}

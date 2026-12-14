@@ -1,0 +1,282 @@
+{
+ "case_id": "case_422",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_111",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_422",
+  "delivery_1146",
+  "delivery_1147",
+  "outcome-report_2391",
+  "outcome-report_2393",
+  "scope_547",
+  "secondary-report_1215",
+  "secondary-report_1216"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 402,
+    "prompt_tokens": 6071,
+    "total_tokens": 6473,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 379,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1719
+   },
+   "latency_s": 2.13,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $120. Two candidates: ad_01 cost per outcome 4.18 confirmed, secondary 9.52% confirmed, fundable, no pair cap. ad_05 cost 7.59, secondary 9.88%, fundable, pair cap $60.\n\nRequest: \"Can we commit the last $120 today? ... Require at least 9 confirmed outcomes before funding an unproven option.\" Both have confirmed outcomes; ad_05 has 11 outcomes ≥9. But requirement is about unproven option. Both proven? ad_01 confirmed fundable; ad_05 confirmed fundable.\n\nObjective cost_per_outcome lower better. Rank: ad_01 at 4.18 best. Baseline funds ad_01 $120. Keep baseline unless instruction requires change. The request adds requirement of at least 9 confirmed outcomes before funding an unproven option. ad_01 has 20, fine. ad_05 has 11. Nothing changes.\n\nBut scope cap? scope_547 max_spend null, so no scope cap. ad_01 pair cap null (cap_sources scope_547 with null). So $120 to ad_01 fine.\n\nShould I check limits? There's 1 limit record. Let me check get_limits and maybe creative. The request doesn't ask for creative edit. No mention of test. Completed_comparisons empty. So no comparisons.\n\nLet me check limits to verify terms for ad_01. Also maybe get_ab_test not needed. Let me call get_limits.\n\nActually the requirement \"at least 9 confirmed outcomes before funding an unproven option\" — could this be a filter that both pass. Fine.\n\nDo I need compute_value? objective is cost_per_outcome, no contribution terms. No.\n\nLet me fetch get_limits to be safe."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 459,
+    "prompt_tokens": 6605,
+    "total_tokens": 7064,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 142,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 205
+   },
+   "latency_s": 2.152,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The limit only affects ad_05 (cap $60). ad_01 no cap. Baseline $120 to ad_01 stands. ad_05 has cost 7.59 worse than ad_01 4.18, so it wouldn't be funded anyway.\n\nBoth meet the 9-outcome threshold. Baseline deviation not needed since same as baseline.\n\nShould I consider \"commit the last $120 today\" — full $120 to ad_01. Good.\n\nNo creative recommendation needed (request doesn't ask). No comparisons.\n\nWait — request says \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\" This is describing the outcome already reflected. Fine.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-27",
+    "limits": [
+     {
+      "limit_id": "ad-limit_111",
+      "scope_id": "scope_547",
+      "ad_id": "ad_05",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-26",
+      "reported_on": "2026-01-26",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_547",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_01",
+      "detail": "ad_01 shows $4.18 per confirmed eligible kit request from 20 outcomes on $83.53 spend, secondary 9.52% within limit."
+     },
+     {
+      "source_id": "ad_05",
+      "detail": "ad_05 is higher at $7.59 per outcome from 11 outcomes, secondary 9.88%."
+     },
+     {
+      "source_id": "ad-limit_111",
+      "detail": "ad-limit_111 caps ad_05 at $60, but it is not needed since ad_01 ranks better."
+     }
+    ],
+    "rationale": "Fund ad_01 in New York City with the full $120: $4.18 per confirmed eligible kit request from 20 outcomes, 9.52% rejection within the 12% limit, and no cap binding it. ad_05 is fundable too but costs $7.59 per outcome, so it stays unfunded. A cheaper confirmed ad_01 result or a cap on it would change the plan."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_111",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_422",
+  "delivery_1146",
+  "delivery_1147",
+  "outcome-report_2391",
+  "outcome-report_2393",
+  "scope_547",
+  "secondary-report_1215",
+  "secondary-report_1216"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "spend_usd": 83.53,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "spend_usd": 83.53,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.59,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_01",
+    "detail": "ad_01 shows $4.18 per confirmed eligible kit request from 20 outcomes on $83.53 spend, secondary 9.52% within limit."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "ad_05 is higher at $7.59 per outcome from 11 outcomes, secondary 9.88%."
+   },
+   {
+    "source_id": "ad-limit_111",
+    "detail": "ad-limit_111 caps ad_05 at $60, but it is not needed since ad_01 ranks better."
+   },
+   {
+    "source_id": "case_422",
+    "detail": "$120 budget with evidence cut off on Jan 27; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_547",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1146",
+    "detail": "ad_01 delivery in New York City on Jan 16: $83.53 spend, 6680 impressions."
+   },
+   {
+    "source_id": "outcome-report_2393",
+    "detail": "ad_01 in New York City: 20 confirmed_eligible_kit_request from $83.53 spend (reported Jan 27)."
+   },
+   {
+    "source_id": "secondary-report_1215",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 10 of 105 (9.52%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_2391",
+    "detail": "ad_05 in New York City: 11 confirmed_eligible_kit_request from $83.53 spend (reported Jan 19)."
+   },
+   {
+    "source_id": "secondary-report_1216",
+    "detail": "ad_05 in New York City: kit_eligibility_rejection_rate 8 of 81 (9.88%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_01 in New York City with the full $120: $4.18 per confirmed eligible kit request from 20 outcomes, 9.52% rejection within the 12% limit, and no cap binding it. ad_05 is fundable too but costs $7.59 per outcome, so it stays unfunded. A cheaper confirmed ad_01 result or a cap on it would change the plan.",
+  "source": "agent"
+ }
+}

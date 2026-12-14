@@ -1,0 +1,849 @@
+{
+ "case_id": "case_411",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_411",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_411",
+  "delivery_637",
+  "delivery_638",
+  "outcome-report_1330",
+  "outcome-report_1332",
+  "scope_202",
+  "scope_203",
+  "secondary-report_731",
+  "secondary-report_732"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 266,
+    "prompt_tokens": 6518,
+    "total_tokens": 6784,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 144,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2166
+   },
+   "latency_s": 1.317,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The question: account team credits a single creative edit for improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it?\n\nWe need to look at the A/B test ab-test_411. Also creative ads. There are many campaign ads. Need get_ab_test, get_creative for relevant ads, get_limits, maybe get_peer_ads.\n\nScope_202 eligible, cap $120. Candidates ad_171 ($3.81) and ad_85 ($7.63). Baseline funds ad_171 $120.\n\nQuestion asks about single creative edit claim — the A/B test. Need to check whether test isolates one element. Let's fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3232,
+    "prompt_tokens": 8403,
+    "total_tokens": 11635,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3094,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 1619
+   },
+   "latency_s": 16.079,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "The test: arm_01 control ad_85, arm_02 treatment ad_171. Changed element: added opening line. Held fixed: audience, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend. So it isolates one element (opening line). Treatment $3.81 vs control $7.63 per outcome, both secondary 9.09% within 10%. So we can claim the added opening line (\"Check delivery for your PIN code before browsing...\") halved cost per order in Hyderabad. Wait, is it a language issue? The audience language en-IN. Both ads English, okay.\n\nThe question asks \"What can we claim and where could we repeat it?\" We need propose a new test? The request asks where could we repeat it — likely propose a test to replicate the edit in another scope/audience. We should propose a new test repeating the opening-line edit. Scale_203 (Pune) is ineligible though. But there are many campaign ads ad_87, ad_189, ad_190, ad_216, ad_217 that look like variants: ad_87, ad_216 English with \"See first-order offer\"/\"Shop Now\" copy without opening line; ad_189, ad_190, ad_217 in Telugu. ad_172 Learn More with opening line.\n\nWhere could we repeat it? Could propose a new test in the eligible scope with a new creative for another audience. Hmm.\n\nLet me think about what tools needed. The question asks about single creative edit claim and where to repeat. We need creative recommendation for the edit. The creative edit is the opening line added to ad_85 → ad_171. Reference: quote current line word for word, source_id ad_85 (control), element \"opening line of copy\". Proposed change: add \"Check delivery for your PIN code before browsing the first-order offer.\" to the opening. Reason: lowered cost per outcome from $7.63 to $3.81 with failure rate 9.09% within 10%.\n\nWait, the guideline says \"Base the edit on the ad you keep funding (or the ad the request names); test a change to the current winner rather than redesigning the loser.\" We keep funding ad_171. The recommendation could be a new c"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 6383,
+    "prompt_tokens": 13170,
+    "total_tokens": 19553,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5496,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 11520,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 11520,
+    "prompt_cache_miss_tokens": 1650
+   },
+   "latency_s": 28.394,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now I have the picture. The ads are all same image. English variants: ad_85/216 (no opening, Shop Now), ad_87 (no opening, See first-order offer), ad_171 (opening, Shop Now), ad_172 (opening, Learn More). Telugu: ad_189 (no opening, Shop Now), ad_190 (opening? Let me check — ad_190 copy is Telugu same as ad_189? Actually ad_190 copy equals ad_189 copy exactly, but CTA Learn More. ad_217 copy equals ad_189 too. Hmm no Telugu opening line variants.\n\nSo the winning edit = add opening line \"Check delivery for your PIN code before browsing the first-order offer.\"\n\nWhere to repeat: ad_216 and ad_87 have no opening line; apply it there. Also the Telugu ads (ad_189/190/217) have no opening line — could test the Telugu opening line to reach Telugu speakers. But audience language is en-IN, so a Telugu test would need audience language check. Hmm.\n\nGiven the question \"where could we repeat it\", I think the most defensible answer: repeat the opening line across the other live creatives that currently lack it (ad_85, ad_216, ad_87) and, given only Hyderabad scope_202 is eligible, that's the only place we can book; Pune (scope_203) is ineligible at the cutoff.\n\nNow, should the allocation change? No — baseline fund ad_171 $120 is correct. The question doesn't ask to reallocate, and the test supports ad_171. Keep baseline.\n\nActually wait: the question is whether we can \"claim\" the improvement and \"where could we repeat it.\" This is an analysis question; no explicit instruction to change funding. Baseline stays.\n\nNow comparisons:\n1. analyzed ab-test_411. finding: Control ad_85 $7.63 per outcome (84 outcomes from $640.80); treatment ad_171 $3.81 (168 outcomes from $640.80), failure rate 9.09% both, within 10% limit. Test changed only the opening line, holding audience, placement, media, offer, body copy, CTA and spend fixed, so it isolates one element. No result pending — both settled.\n\nWait, reported_on 2026-07-26, before cutoff. Good.\n\n2. proposed test: replicate the opening-line e"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_411"
+   },
+   "result": {
+    "comparison_id": "ab-test_411",
+    "reported_on": "2026-07-26",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_637"
+      ],
+      "ad_id": "ad_85",
+      "scope_ids": [
+       "scope_202"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “New Flipkart app shoppers checking PIN-code delivery”. Flipkart ran this ad in Hyderabad on 2026-07-17.",
+      "changed_element": "This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Flipkart control ran on Google display in Hyderabad on 2026-07-17.",
+      "spend_usd": 640.8,
+      "qualifying_outcomes": 84,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.63,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 9.09,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       60,
+       660
+      ],
+      "report_ids": [
+       "outcome-report_1330",
+       "secondary-report_731"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_638"
+      ],
+      "ad_id": "ad_171",
+      "scope_ids": [
+       "scope_202"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Arm B received a randomized share of “New Flipkart app shoppers checking PIN-code delivery”. Flipkart ran this ad in Hyderabad on 2026-07-17.",
+      "changed_element": "This is the Flipkart treatment in Hyderabad. The caption opens with “Check delivery for your PIN code before browsing the first-order offer.” The button reads “Shop Now”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Flipkart treatment ran on Google display in Hyderabad on 2026-07-17.",
+      "spend_usd": 640.8,
+      "qualifying_outcomes": 168,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.81,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 9.09,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       66,
+       726
+      ],
+      "report_ids": [
+       "outcome-report_1332",
+       "secondary-report_732"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_171"
+   },
+   "result": {
+    "ad_id": "ad_171",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "Check delivery for your PIN code before browsing the first-order offer.\nNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_638",
+      "scope_id": "scope_202",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-07-17",
+      "spend_usd": 640.8,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_637",
+      "scope_id": "scope_202",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-07-17",
+      "spend_usd": 640.8,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-20",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result": {
+    "ad_id": "ad_216",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_87"
+   },
+   "result": {
+    "ad_id": "ad_87",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "See first-order offer",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_172"
+   },
+   "result": {
+    "ad_id": "ad_172",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "Check delivery for your PIN code before browsing the first-order offer.\nNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_189"
+   },
+   "result": {
+    "ad_id": "ad_189",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_171",
+      "scope_id": "scope_202",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_411",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend per arm"
+      ],
+      "finding": "Control ad_85 ran at $7.63 per first paid delivered eligible app order (84 outcomes on $640.80) versus $3.81 for treatment ad_171 (168 outcomes on $640.80); both held a 9.09% first_order_delivery_failure_rate inside the 10% limit. The only recorded change was adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.', with audience, placement, dates, media asset, offer, body copy, CTA and spend held fixed, so the test isolates one element. Both arms are confirmed at the cutoff, so the improvement can be credited to the opening line."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "With opening line",
+       "Without opening line"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend per arm"
+      ],
+      "decision_rule": "Adopt the opening line on ad_216 if it lowers cost per first paid delivered eligible app order and the first_order_delivery_failure_rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_216",
+      "element": "opening line of the copy",
+      "proposed_change": "Prepend 'Check delivery for your PIN code before browsing the first-order offer.' as a new opening line, matching ad_171.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "reason": "The same opening line cut cost per outcome from $7.63 to $3.81 in Hyderabad, with the failure rate at 9.09% inside the 10% limit.",
+      "source_id": "ad_216"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_411",
+      "detail": "Treatment ad_171: $3.81 per outcome from 168 outcomes; control ad_85: $7.63 from 84; both 9.09% failure rate within the 10% limit."
+     },
+     {
+      "source_id": "ad_171",
+      "detail": "Funded creative carries the winning opening line 'Check delivery for your PIN code before browsing the first-order offer.'"
+     },
+     {
+      "source_id": "ad_85",
+      "detail": "Control shares the same media, offer and Shop Now CTA but lacks the opening line."
+     },
+     {
+      "source_id": "ad_216",
+      "detail": "Live creative still carries the control copy without the opening line, a place to repeat the edit."
+     },
+     {
+      "source_id": "ad_87",
+      "detail": "Live creative with the control copy and a See first-order offer CTA, also lacking the opening line."
+     }
+    ],
+    "rationale": "Fund ad_171 in Hyderabad at $120: the opening line cut cost per outcome from $7.63 to $3.81 (168 vs 84 outcomes), failure rate 9.09% inside the 10% limit. Repeat that line on ad_216 and ad_87; Pune scope_203 is ineligible, so no new booking there."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_411",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_411",
+  "delivery_637",
+  "delivery_638",
+  "outcome-report_1330",
+  "outcome-report_1332",
+  "scope_202",
+  "scope_203",
+  "secondary-report_731",
+  "secondary-report_732"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.81,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.63,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "opening line of the copy",
+    "proposed_change": "Prepend 'Check delivery for your PIN code before browsing the first-order offer.' as a new opening line, matching ad_171.",
+    "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "reason": "The same opening line cut cost per outcome from $7.63 to $3.81 in Hyderabad, with the failure rate at 9.09% inside the 10% limit.",
+    "source_id": "ad_216"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_411",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA",
+     "spend per arm"
+    ],
+    "finding": "Control ad_85 ran at $7.63 per first paid delivered eligible app order (84 outcomes on $640.80) versus $3.81 for treatment ad_171 (168 outcomes on $640.80); both held a 9.09% first_order_delivery_failure_rate inside the 10% limit. The only recorded change was adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.', with audience, placement, dates, media asset, offer, body copy, CTA and spend held fixed, so the test isolates one element. Both arms are confirmed at the cutoff, so the improvement can be credited to the opening line."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "With opening line",
+     "Without opening line"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA",
+     "spend per arm"
+    ],
+    "decision_rule": "Adopt the opening line on ad_216 if it lowers cost per first paid delivered eligible app order and the first_order_delivery_failure_rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_411",
+    "detail": "Treatment ad_171: $3.81 per outcome from 168 outcomes; control ad_85: $7.63 from 84; both 9.09% failure rate within the 10% limit."
+   },
+   {
+    "source_id": "ad_171",
+    "detail": "Funded creative carries the winning opening line 'Check delivery for your PIN code before browsing the first-order offer.'"
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Control shares the same media, offer and Shop Now CTA but lacks the opening line."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Live creative still carries the control copy without the opening line, a place to repeat the edit."
+   },
+   {
+    "source_id": "ad_87",
+    "detail": "Live creative with the control copy and a See first-order offer CTA, also lacking the opening line."
+   },
+   {
+    "source_id": "case_411",
+    "detail": "$120 budget with evidence cut off on Nov 20; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_202",
+    "detail": "Eligible Hyderabad placement (Google Ads, google_display); scope cap $120."
+   },
+   {
+    "source_id": "delivery_638",
+    "detail": "ad_171 delivery in Hyderabad on Jul 17: $640.80 spend, 122936 impressions."
+   },
+   {
+    "source_id": "outcome-report_1332",
+    "detail": "ad_171 in Hyderabad: 168 first_paid_delivered_eligible_app_order from $640.80 spend (reported Jul 22)."
+   },
+   {
+    "source_id": "secondary-report_732",
+    "detail": "ad_171 in Hyderabad: first_order_delivery_failure_rate 66 of 726 (9.09%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1330",
+    "detail": "ad_85 in Hyderabad: 84 first_paid_delivered_eligible_app_order from $640.80 spend (reported Jul 22)."
+   },
+   {
+    "source_id": "secondary-report_731",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 60 of 660 (9.09%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_171 in Hyderabad at $120: the opening line cut cost per outcome from $7.63 to $3.81 (168 vs 84 outcomes), failure rate 9.09% inside the 10% limit. Repeat that line on ad_216 and ad_87; Pune scope_203 is ineligible, so no new booking there.",
+  "source": "agent"
+ }
+}

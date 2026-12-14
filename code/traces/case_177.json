@@ -1,0 +1,321 @@
+{
+ "case_id": "case_177",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_89",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_177",
+  "delivery_935",
+  "delivery_936",
+  "outcome-report_1909",
+  "outcome-report_1911",
+  "scope_408",
+  "secondary-report_1004",
+  "secondary-report_1005"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1274,
+    "prompt_tokens": 5932,
+    "total_tokens": 7206,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1107,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1580
+   },
+   "latency_s": 5.591,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. Budget $125. Two candidates: ad_50 (net value 452.32, 22 outcomes, secondary 6.06% within limit, cap $125) and ad_51 (net value 218.32, 13 outcomes, secondary 5.68%, cap $62).\n\nObjective net_value, higher better. ad_50 has higher net value. Baseline funds ad_50 at $125.\n\nQuestion asks: \"Can we commit the last $125 today?\" Require at least 11 confirmed outcomes before funding an unproven option. Both have >11 outcomes. \n\nBudget $125, scope cap $125, ad_50 pair cap $125. So fund ad_50 at $125? That's the baseline. But wait — could we split? The question says commit the last $125. ad_50 alone can take $125 at cap. Net value objective, ad_50 leads.\n\nActually, let me think. The net_value given is total net value from the spend, but new booking is $125. Should I compute value? The primary is already net_value confirmed. But objective net_value ranks fundable pairs. ad_50 has higher net value.\n\nQuestion: no test mentioned? \"wants a plan before the booking deadline.\" No A/B test requested. completed_comparisons empty. So comparisons = [].\n\nNo creative edit requested explicitly. \"Can we commit the last $125 today?\" No creative change. So creative_recommendations = [].\n\nBut wait, there's ad_159 which isn't in candidates (not delivered in eligible scope). Not relevant.\n\nLet me check: baseline funds ad_50 at $125. Since question adds nothing beyond, keep baseline. But should I check compute_value? The contribution comes from question: outcome_value_usd 26.0, and net value already computed. The request gives objective net_value. Candidate primary already net_value confirmed = 452.32. So I don't need compute_value necessarily. But the rules say \"Call it for every pair you compare on net value when the contribution comes from the question.\" The contribution comes from question ($26 per outcome). Hmm. But the candidate already has net_value confirmed. Let me consider whether to call compute_value to be safe.\n\nActually rule: \"compute_value(...): net value from p"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 391,
+    "prompt_tokens": 7526,
+    "total_tokens": 7917,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 66,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 358
+   },
+   "latency_s": 1.837,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_50 leads on net value ($452.32, 3.78/dollar) and higher net value than ad_51. Both fundable. Budget $125 → fund ad_50 at $125 (fills cap). Baseline preserved.\n\nNo completed comparisons, no test requested, no creative edit. Submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_408",
+    "contribution_per_outcome_usd": 26
+   },
+   "result": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_408",
+    "outcomes": 22,
+    "net_value_usd": 452.32,
+    "net_value_per_dollar": 3.78,
+    "status": "confirmed",
+    "formula": "22 x (26 - 0) - 119.68",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_408",
+    "contribution_per_outcome_usd": 26
+   },
+   "result": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_408",
+    "outcomes": 13,
+    "net_value_usd": 218.32,
+    "net_value_per_dollar": 1.82,
+    "status": "confirmed",
+    "formula": "13 x (26 - 0) - 119.68",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-16",
+    "limits": [
+     {
+      "limit_id": "ad-limit_89",
+      "scope_id": "scope_408",
+      "ad_id": "ad_51",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-15",
+      "reported_on": "2026-12-15",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_408",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_50",
+      "detail": "$452.32 net value from 22 outcomes ($3.78 per dollar), 6.06% late_gift_delivery_rate, within 8% limit."
+     },
+     {
+      "source_id": "ad-limit_89",
+      "detail": "ad_51 capped at $62 as current approved ceiling; ad_50 leads anyway on net value."
+     }
+    ],
+    "rationale": "Fund ad_50 at the full $125: it delivers $452.32 net value from 22 confirmed outcomes ($3.78 per dollar) with a 6.06% late-gift rate, inside the 8% limit, and clears the 11-outcome bar. ad_51 also qualifies but trails at $218.32 net value and is capped at $62. Nothing held back beyond the cap; new evidence above $452 net value could shift the pick."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_89",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_177",
+  "delivery_935",
+  "delivery_936",
+  "outcome-report_1909",
+  "outcome-report_1911",
+  "scope_408",
+  "secondary-report_1004",
+  "secondary-report_1005"
+ ],
+ "computed_primary": {
+  "ad_50|scope_408": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 452.32,
+   "status": "confirmed"
+  },
+  "ad_51|scope_408": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 218.32,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 452.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 6.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 218.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.68,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_50",
+    "detail": "$452.32 net value from 22 outcomes ($3.78 per dollar), 6.06% late_gift_delivery_rate, within 8% limit."
+   },
+   {
+    "source_id": "ad-limit_89",
+    "detail": "ad_51 capped at $62 as current approved ceiling; ad_50 leads anyway on net value."
+   },
+   {
+    "source_id": "case_177",
+    "detail": "$125 budget with evidence cut off on Dec 16; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_408",
+    "detail": "Eligible Northeast placement (YouTube, youtube_in_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_935",
+    "detail": "ad_50 delivery in Northeast on Dec 5: $119.68 spend, 7396 impressions."
+   },
+   {
+    "source_id": "outcome-report_1911",
+    "detail": "ad_50 in Northeast: 22 retained_eligible_playset_order from $119.68 spend (reported Dec 16)."
+   },
+   {
+    "source_id": "secondary-report_1004",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 6 of 99 (6.06%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1909",
+    "detail": "ad_51 in Northeast: 13 retained_eligible_playset_order from $119.68 spend (reported Dec 12)."
+   },
+   {
+    "source_id": "secondary-report_1005",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 5 of 88 (5.68%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_50 at the full $125: it delivers $452.32 net value from 22 confirmed outcomes ($3.78 per dollar) with a 6.06% late-gift rate, inside the 8% limit, and clears the 11-outcome bar. ad_51 also qualifies but trails at $218.32 net value and is capped at $62. Nothing held back beyond the cap; new evidence above $452 net value could shift the pick.",
+  "source": "agent"
+ }
+}

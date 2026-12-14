@@ -1,0 +1,603 @@
+{
+ "case_id": "case_393",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_393",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "arm_01",
+  "arm_02",
+  "campaign_01",
+  "case_393",
+  "delivery_526",
+  "delivery_527",
+  "outcome-report_1108",
+  "outcome-report_1110",
+  "scope_129",
+  "scope_130",
+  "secondary-report_615",
+  "secondary-report_616"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 377,
+    "prompt_tokens": 6107,
+    "total_tokens": 6484,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 236,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1755
+   },
+   "latency_s": 1.801,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: account team credits a single creative edit for improvement in verified eligible kit requests. What can we claim and where could we repeat it? There's a completed comparison ab-test_393 with arm_01, arm_02. Need to get the A/B test.\n\nBudget: 120. Note brief says 600 but request budget 120. Follow request.\n\nCandidates: ad_01 and ad_144 both in scope_129, both fundable. ad_144 cheaper ($3.57 vs $7.74). Baseline funds ad_144 $120.\n\nThe question asks about a single creative edit, what can we claim and where repeat it. So we need the A/B test to determine if it isolates one element. Let me fetch get_ab_test and get_creative on relevant ads.\n\nLet me call get_ab_test(\"ab-test_393\") and get_creative for ad_01, ad_144, ad_143, ad_213, ad_212 maybe. The comparison arms likely ad_01 vs ad_144? Let me check.\n\nLet me first get the ab test and creative for the candidates."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4400,
+    "prompt_tokens": 8688,
+    "total_tokens": 13088,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3808,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 2288
+   },
+   "latency_s": 19.346,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The A/B test: arm_01 (ad_01) vs arm_02 (ad_144). Changed element: added an opening line AND changed CTA from \"Learn More\" to \"See Details\". So two things changed, not a single element. So we cannot credit a single creative edit. That's the key insight: the account team credits a single creative edit, but the test changed two things (opening line + CTA). So we can't isolate. The finding should say so.\n\nAd_143 is ad_144 copy but with \"Learn More\" CTA — this could be a way to isolate CTA vs opening line. But ad_143 has no delivery. ad_212, ad_213 also variants. Let me check them.\n\nActually, the question: \"What can we claim and where could we repeat it?\" The test's improvement: arm_02 had cost per outcome $3.57 vs $7.74, rejection 10.89% vs 10.71%. Both meet limit. But the change bundle contains two elements (opening line + CTA). So we cannot claim a single creative edit. We can propose a test to isolate — ad_143 (same copy, original CTA) would isolate the opening line effect. Actually to isolate CTA vs opening: ad_01 is control (no opening, Learn More), ad_144 = opening + See Details. ad_143 = opening + Learn More. So comparing ad_143 vs ad_144 isolates CTA. Comparing ad_01 vs ad_143 isolates opening line. But ad_143 has no delivery yet.\n\nThe request asks \"where could we repeat it?\" — where = placements/scopes. Only scope_129 is eligible. scope_130 is not eligible. So repeat in NYC on Instagram feed, not Chicago. Actually \"where could we repeat it\" refers to eligible placements. Only scope_129 eligible. So repeat in New York City Instagram feed.\n\nNow funding: baseline funds ad_144 $120. But question asks about the test. Funding still ranks by cost per outcome. ad_144 $3.57 best. Fund ad_144 $120. Should we fund ad_01 too? Budget $120, scope cap $120. ad_144 alone uses full budget. So fund just ad_144.\n\nWait — but the request says \"single creative edit.\" We need to be careful about creative recommendation. The request asks \"What can we claim and where could we repeat it"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_393"
+   },
+   "result": {
+    "comparison_id": "ab-test_393",
+    "reported_on": "2025-12-15",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_526"
+      ],
+      "ad_id": "ad_01",
+      "scope_ids": [
+       "scope_129"
+      ],
+      "regions": [
+       "New York City"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Dresser owners looking up anchoring instructions”. IKEA ran this ad in New York City on 2025-12-06.",
+      "changed_element": "This is the IKEA control in New York City. The caption opens with “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.",
+      "spend_usd": 464.45,
+      "qualifying_outcomes": 60,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.74,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "kit_eligibility_rejection_rate",
+       "unit": "percent",
+       "value": 10.71,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 12.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       45,
+       420
+      ],
+      "report_ids": [
+       "outcome-report_1108",
+       "secondary-report_615"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_527"
+      ],
+      "ad_id": "ad_144",
+      "scope_ids": [
+       "scope_129"
+      ],
+      "regions": [
+       "New York City"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Dresser owners looking up anchoring instructions”. IKEA ran this ad in New York City on 2025-12-06.",
+      "changed_element": "This is the IKEA treatment in New York City. The caption opens with “Check your dresser model before requesting the free anchoring kit.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA treatment ran on Instagram feed in New York City on 2025-12-06.",
+      "spend_usd": 464.45,
+      "qualifying_outcomes": 130,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.57,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "kit_eligibility_rejection_rate",
+       "unit": "percent",
+       "value": 10.89,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 12.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       55,
+       505
+      ],
+      "report_ids": [
+       "outcome-report_1110",
+       "secondary-report_616"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": {
+    "ad_id": "ad_01",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_526",
+      "scope_id": "scope_129",
+      "region": "New York City",
+      "eligible": true,
+      "delivery_date": "2025-12-06",
+      "spend_usd": 464.45,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result": {
+    "ad_id": "ad_144",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Check your dresser model before requesting the free anchoring kit.\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "See Details",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_527",
+      "scope_id": "scope_129",
+      "region": "New York City",
+      "eligible": true,
+      "delivery_date": "2025-12-06",
+      "spend_usd": 464.45,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result": {
+    "ad_id": "ad_143",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Check your dresser model before requesting the free anchoring kit.\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_144",
+      "scope_id": "scope_129",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_393",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "spend per arm"
+      ],
+      "finding": "Arm A (ad_01, control) cost $7.74 per confirmed eligible kit request, 60 outcomes from $464.45, with a 10.71% kit-eligibility rejection rate; Arm B (ad_144, treatment) cost $3.57, 130 outcomes from $464.45, at 10.89%. Both arms meet the 12% limit, so the treatment wins on cost per outcome. The test changed two things at once, adding an opening line and switching the CTA from Learn More to See Details, so it does not isolate a single element and the gain cannot be credited to one creative edit."
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_393",
+      "detail": "Arm A ad_01: $7.74 per outcome (60 outcomes) and 10.71% rejection; Arm B ad_144: $3.57 (130) and 10.89%, both within the 12% limit; two elements changed together."
+     },
+     {
+      "source_id": "ad_144",
+      "detail": "Treatment adds 'Check your dresser model before requesting the free anchoring kit.' and uses the 'See Details' CTA."
+     },
+     {
+      "source_id": "ad_01",
+      "detail": "Control uses the 'Learn More' CTA with no added opening line."
+     },
+     {
+      "source_id": "scope_130",
+      "detail": "Chicago scope_130 is not eligible, so no repeat there."
+     }
+    ],
+    "rationale": "Fund ad_144 in New York City at $120: $3.57 per confirmed kit request (130 outcomes), 10.89% rejection, within the 12% limit. The test changed the opening line and the CTA together, so it cannot credit a single edit; repeat only in eligible New York City."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_393",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "arm_01",
+  "arm_02",
+  "campaign_01",
+  "case_393",
+  "delivery_526",
+  "delivery_527",
+  "outcome-report_1108",
+  "outcome-report_1110",
+  "scope_129",
+  "scope_130",
+  "secondary-report_615",
+  "secondary-report_616"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_144",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "spend_usd": 464.45,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.71,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_144",
+    "scope": {
+     "scope_id": "scope_129"
+    },
+    "spend_usd": 464.45,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_393",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "spend per arm"
+    ],
+    "finding": "Arm A (ad_01, control) cost $7.74 per confirmed eligible kit request, 60 outcomes from $464.45, with a 10.71% kit-eligibility rejection rate; Arm B (ad_144, treatment) cost $3.57, 130 outcomes from $464.45, at 10.89%. Both arms meet the 12% limit, so the treatment wins on cost per outcome. The test changed two things at once, adding an opening line and switching the CTA from Learn More to See Details, so it does not isolate a single element and the gain cannot be credited to one creative edit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_393",
+    "detail": "Arm A ad_01: $7.74 per outcome (60 outcomes) and 10.71% rejection; Arm B ad_144: $3.57 (130) and 10.89%, both within the 12% limit; two elements changed together."
+   },
+   {
+    "source_id": "ad_144",
+    "detail": "Treatment adds 'Check your dresser model before requesting the free anchoring kit.' and uses the 'See Details' CTA."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Control uses the 'Learn More' CTA with no added opening line."
+   },
+   {
+    "source_id": "scope_130",
+    "detail": "Chicago scope_130 is not eligible, so no repeat there."
+   },
+   {
+    "source_id": "case_393",
+    "detail": "$120 budget with evidence cut off on Jan 30; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_129",
+    "detail": "Eligible New York City placement (Instagram, instagram_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_527",
+    "detail": "ad_144 delivery in New York City on Dec 6: $464.45 spend, 27504 impressions."
+   },
+   {
+    "source_id": "outcome-report_1110",
+    "detail": "ad_144 in New York City: 130 confirmed_eligible_kit_request from $464.45 spend (reported Dec 9)."
+   },
+   {
+    "source_id": "secondary-report_616",
+    "detail": "ad_144 in New York City: kit_eligibility_rejection_rate 55 of 505 (10.89%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_1108",
+    "detail": "ad_01 in New York City: 60 confirmed_eligible_kit_request from $464.45 spend (reported Dec 9)."
+   },
+   {
+    "source_id": "secondary-report_615",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 45 of 420 (10.71%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_144 in New York City at $120: $3.57 per confirmed kit request (130 outcomes), 10.89% rejection, within the 12% limit. The test changed the opening line and the CTA together, so it cannot credit a single edit; repeat only in eligible New York City.",
+  "source": "agent"
+ }
+}

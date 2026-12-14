@@ -1,0 +1,480 @@
+{
+ "case_id": "case_242",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_242",
+  "delivery_2110",
+  "delivery_2111",
+  "outcome-report_4433",
+  "outcome-report_4435",
+  "scope_1188",
+  "scope_1189",
+  "secondary-report_2158",
+  "secondary-report_2159"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 541,
+    "prompt_tokens": 5984,
+    "total_tokens": 6525,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 454,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1632
+   },
+   "latency_s": 2.806,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me look at the request. We need to pick between tied ad_97 and ad_98 by creative condition. Placement approval requires early-access drop wording and visual. ad_97 copy includes \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\" ad_98 does not mention early access. So ad_97 matches.\n\nNeed to check creative visuals: get_creative for ad_97 and ad_98. Also the request asks \"what exactly should we keep visible?\" — likely the visual (early-access drop wording and visual). Also \"Does moving the first-order cue earlier reduce low-intent installs?\" — that's a proposed test question. So propose a test moving the first-order cue earlier (video?). But ads are jpg images. Hmm. The second part: \"Does moving the first-order cue earlier reduce low-intent installs?\" That suggests a proposed A/B test changing the opening scene / first-order cue placement in creative. Need to check creative to see if any video. Media are jpg, so static images. \"Moving the first-order cue earlier\" could be reordering copy? Let me check get_creative.\n\nAlso limits: limit_records_by_cutoff 0 but get_limits may return conditions. Placement approval requires early-access drop wording and visual — a signed condition maybe in limits. Let's call get_limits, get_creative for ad_97, ad_98, maybe ad_174.\n\nAlso compute_value? Objective is cost_per_outcome, no contribution terms given, so not needed. Primary already computed.\n\nAlso no completed comparisons. Request asks to propose a test → comparisons proposed entry, and creative recommendation.\n\nTest prices? No test prices in request. Budget for test: brief says testing allowance up to $370 of total, but budget_usd here 130. Hmm. plan_test needs per_arm_cost; request doesn't give prices. \"When the request gives test prices, add estimated_cost_usd...\" It doesn't, so omit? But we still need decision_rule. Maybe plan_test not needed. But maybe we should compute available. Let's just not include cost fields.\n"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5250,
+    "prompt_tokens": 7696,
+    "total_tokens": 12946,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4586,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 1296
+   },
+   "latency_s": 24.146,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_97 has early-access wording in copy but no on-screen text in image. Placement approval requires \"early-access drop wording and visual\". ad_97 copy has wording, but visual? The image has no on-screen text and no early-access visual cue. Hmm. ad_98 has on-screen \"PUMA\" only. ad_174 copy has both early-access drop wording. No candidate for ad_174 (not delivered? campaign ad but no delivery in scope). Only ad_97 and ad_98 are candidates.\n\nThe rule says restrict creative only when request names ad ID or signed condition requires it. \"Placement approval requires the shipped creative to use early-access drop wording and visual.\" That's a condition in the request. So we need creative with early-access wording and visual. ad_97 has wording but its image lacks early-access visual (no on-screen text, retro props). ad_98 lacks wording. Hmm.\n\nBut maybe the \"what exactly should we keep visible\" refers to the visual element to keep. Which ad passes? We judge funding on objective. Tied on primary; decide by creative/placement condition. Neither perfectly meets both wording and visual? Let's reconsider. ad_97's image shows tracksuits, boombox; no drop wording. Could there be an early-access visual? No on-screen text. ad_98 image shows a phone and app browsing — a \"visual\" of app, but not early-access drop wording.\n\nThe request: \"Which existing ad can we fund under the placement review, and what exactly should we keep visible?\" So which existing ad meets early-access wording and visual? Maybe ad_97's copy includes early access wording and the visual means we must keep a visual element visible in the shipped creative — perhaps recommend a creative edit to add early-access drop visual? Hmm.\n\nActually maybe the creative recommendation: the ad we keep funding is ad_97; the element \"image visual\" should add early-access drop wording overlay? The request asks \"what exactly should we keep visible?\" - Probably the Puma logo? Hmm.\n\nLet me think about intended design of this case. Candidate"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result": {
+    "ad_id": "ad_97",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-early-access-1829335934289583.jpg",
+      "kind": "image",
+      "summary": "Two people wearing red and blue patterned athletic tracksuits pose in a warm-toned room with a wooden bench, a boombox and a shelf unit. A white Puma cat logo floats in the upper-left corner.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "red and blue patterned tracksuit jacket and pants worn by the seated man",
+        "count": 1
+       },
+       {
+        "name": "red sneakers with white soles worn by the seated man (pair)",
+        "count": 2
+       },
+       {
+        "name": "red plaid patterned long skirt",
+        "count": 1
+       },
+       {
+        "name": "blue and red cropped long-sleeve top worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "red and blue patterned pants worn by the standing person",
+        "count": 1
+       },
+       {
+        "name": "boombox on a wooden bench",
+        "count": 1
+       },
+       {
+        "name": "desk fan on a three-tier metal cart",
+        "count": 1
+       },
+       {
+        "name": "large red speaker cabinet the seated man is sitting on",
+        "count": 1
+       }
+      ],
+      "people": "two people: one standing against the wall looking forward, one seated on a red speaker cabinet looking at the camera",
+      "setting": "an indoor room with tan/yellow walls and concrete floor, styled with retro props",
+      "brand_elements": [
+       "white Puma leaping cat logo in the upper-left corner",
+       "green painted shapes on the left wall edge",
+       "red, blue and white colors throughout the clothing"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide, full-body shot; the two people fill the center and right, the bench with boombox sits left-of-center, the shelf cart is at the far right; the logo is top-left; framed pictures hang on the back wall above the figures",
+      "notable_details": [
+       "no on-screen text anywhere in the image",
+       "the standing person's top is cropped showing a bare midriff",
+       "framed wall art includes one poster with several faces and one with a face illustration",
+       "the seated person rests one arm on a knee and holds an object loosely in the other hand",
+       "the shelf cart has a yellow object on its top tier beside the fan",
+       "green abstract shapes are painted on the left wall edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2110",
+      "scope_id": "scope_1188",
+      "region": "Colorado",
+      "eligible": true,
+      "delivery_date": "2026-10-01",
+      "spend_usd": 567.63,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result": {
+    "ad_id": "ad_98",
+    "brand": "PUMA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_21",
+    "ad_copy": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/puma/app-exclusive-drops-1080446293931056.jpg",
+      "kind": "image",
+      "summary": "A woman in a black and white Puma tracksuit top leans on a white surface and looks at a smartphone held in her hand, against a purple-lit studio backdrop with a large Puma logo.",
+      "on_screen_text": [
+       "PUMA"
+      ],
+      "products": [
+       {
+        "name": "smartphone held in hand (screen not visible)",
+        "count": 1
+       },
+       {
+        "name": "black and white tracksuit jacket with small Puma cat logo on chest",
+        "count": 1
+       }
+      ],
+      "people": "one woman, leaning on a white ledge, looking down at a phone in her hand",
+      "setting": "bright studio set with purple and pink lighting",
+      "brand_elements": [
+       "Puma leaping cat logo in white at upper right",
+       "Puma cat logo on the jacket chest",
+       "black and white Puma apparel",
+       "purple brand backdrop colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, waist up; woman in the foreground left leaning on a white surface, dark frame with the white Puma cat logo upper right, large purple-lit panel behind her",
+      "notable_details": [
+       "phone screen faces away from the camera and is not visible",
+       "one large Puma logo floating in the top right",
+       "white ledge in the lower left foreground",
+       "purple floor and backdrop lighting"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2111",
+      "scope_id": "scope_1188",
+      "region": "Colorado",
+      "eligible": true,
+      "delivery_date": "2026-10-01",
+      "spend_usd": 567.63,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-16",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1188",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current copy order",
+       "First-order cue first"
+      ],
+      "varied": [
+       "first-order cue placement"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "creative image",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the first-order-cue-first arm lowers cost per fulfilled first app order and seven-day uninstall rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "element": "early-access drop visual",
+      "proposed_change": "Add an early-access drop wordmark to the image while keeping the red-and-blue tracksuit hero and the white Puma cat logo in the upper-left visible.",
+      "reference": "The image shows two people in red and blue patterned tracksuits, a boombox, and a white Puma cat logo in the upper-left, with no on-screen text.",
+      "reason": "Placement approval requires early-access drop wording and visual; ad_97 carries the wording and ties ad_98 at $4.27 per outcome with 7.41% uninstalls.",
+      "source_id": "ad_97"
+     },
+     {
+      "ad_variant_id": "ad_97",
+      "element": "first-order cue placement",
+      "proposed_change": "Move the first-order cue to the opening so the copy leads with placing a first app order and keeps the early-access drop line.",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "reason": "Tests whether an earlier first-order cue reduces low-intent installs from the current 7.41% seven-day uninstall rate.",
+      "source_id": "ad_97"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_97",
+      "detail": "Copy carries the early-access drop wording; the image shows two people in red and blue tracksuits and a Puma cat logo upper-left with no on-screen text."
+     },
+     {
+      "source_id": "ad_98",
+      "detail": "Copy omits early-access wording; the image shows a woman browsing a phone against purple lighting."
+     }
+    ],
+    "rationale": "Fund ad_97 at $130 in Colorado: it ties ad_98 at $4.27 per fulfilled order with 7.41% uninstalls, inside the 10% limit, and its copy carries the required early-access wording. Its image needs the drop visual; test the first-order cue earlier. No other pair qualifies."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_242",
+  "delivery_2110",
+  "delivery_2111",
+  "outcome-report_4433",
+  "outcome-report_4435",
+  "scope_1188",
+  "scope_1189",
+  "secondary-report_2158",
+  "secondary-report_2159"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "early-access drop visual",
+    "proposed_change": "Add an early-access drop wordmark to the image while keeping the red-and-blue tracksuit hero and the white Puma cat logo in the upper-left visible.",
+    "reference": "The image shows two people in red and blue patterned tracksuits, a boombox, and a white Puma cat logo in the upper-left, with no on-screen text.",
+    "reason": "Placement approval requires early-access drop wording and visual; ad_97 carries the wording and ties ad_98 at $4.27 per outcome with 7.41% uninstalls.",
+    "source_id": "ad_97"
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "first-order cue placement",
+    "proposed_change": "Move the first-order cue to the opening so the copy leads with placing a first app order and keeps the early-access drop line.",
+    "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "reason": "Tests whether an earlier first-order cue reduces low-intent installs from the current 7.41% seven-day uninstall rate.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current copy order",
+     "First-order cue first"
+    ],
+    "varied": [
+     "first-order cue placement"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "creative image",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the first-order-cue-first arm lowers cost per fulfilled first app order and seven-day uninstall rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_97",
+    "detail": "Copy carries the early-access drop wording; the image shows two people in red and blue tracksuits and a Puma cat logo upper-left with no on-screen text."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy omits early-access wording; the image shows a woman browsing a phone against purple lighting."
+   },
+   {
+    "source_id": "case_242",
+    "detail": "$130 budget with evidence cut off on Oct 16; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1188",
+    "detail": "Eligible Colorado placement (Instagram, instagram_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_2110",
+    "detail": "ad_97 delivery in Colorado on Oct 1: $567.63 spend, 39157 impressions."
+   },
+   {
+    "source_id": "outcome-report_4433",
+    "detail": "ad_97 in Colorado: 133 fulfilled_first_app_order_from_new_install from $567.63 spend (reported Oct 5)."
+   },
+   {
+    "source_id": "secondary-report_2158",
+    "detail": "ad_97 in Colorado: seven_day_uninstall_rate 28 of 378 (7.41%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4435",
+    "detail": "ad_98 in Colorado: 133 fulfilled_first_app_order_from_new_install from $567.63 spend (reported Oct 5)."
+   },
+   {
+    "source_id": "secondary-report_2159",
+    "detail": "ad_98 in Colorado: seven_day_uninstall_rate 24 of 342 (7.02%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_97 at $130 in Colorado: it ties ad_98 at $4.27 per fulfilled order with 7.41% uninstalls, inside the 10% limit, and its copy carries the required early-access wording. Its image needs the drop visual; test the first-order cue earlier. No other pair qualifies.",
+  "source": "agent"
+ }
+}

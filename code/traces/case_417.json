@@ -1,0 +1,219 @@
+{
+ "case_id": "case_417",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_417",
+  "delivery_1136",
+  "delivery_1137",
+  "outcome-report_2368",
+  "outcome-report_2370",
+  "scope_540",
+  "scope_541",
+  "secondary-report_1205",
+  "secondary-report_1206"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1627,
+    "prompt_tokens": 6105,
+    "total_tokens": 7732,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1344,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1753
+   },
+   "latency_s": 7.484,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The request asks which creative earns the next $140 optimizing for unique intended PDF downloads, capping failed guide delivery rate at 8%.\n\nCandidates: ad_24 ($4.00/outcome, 84 outcomes, secondary 8.0% meets limit, fundable), ad_25 ($5.25/outcome, 64 outcomes, secondary 6.0% meets limit, fundable). Both in scope_540.\n\nObjective is cost per outcome, lower better. ad_24 is cheaper. Baseline funds ad_24 with $140.\n\nWait, secondary metric for ad_24 is exactly 8.0%, limit is <=8.0%, meets_limit true. So ad_24 qualifies.\n\nThe question: \"Which creative earns the next $140\" - this is about a creative (ad_24 vs ad_25, both same audience/scope). ad_24 has best cost per outcome. So fund ad_24 with $140.\n\nNo completed comparisons. The request doesn't explicitly ask for a test or creative edit. Let me re-read: \"Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at 8%?\"\n\nThis just asks which creative to fund. No A/B test proposal, no creative edit requested. So comparisons = [], creative_recommendations = [].\n\nBoth fundable. ad_24 cheaper ($4.00 vs $5.25). Both meet secondary limit. Fund ad_24 with $140. That matches baseline. No baseline_deviation needed.\n\nBut should I get_creative? The rules say \"Use it before any creative claim, edit, timestamp or image detail.\" I'm not making a creative claim except distinguishing ads. The two ads have different copy in campaign_ads. ad_24 is platform engineering guide; ad_25 is FinServ edition. The request says \"unique intended PDF downloads\" and \"the guide advertised to them.\" The success event is unique_confirmed_intended_guide_download. This matters — \"intended guide\" means the guide actually advertised. Could this favor one creative? The brief mentions the campaign offers a FinServ edition too. But both are meant to deliver their intended guide. Both candidates fundable on evidence.\n\nHmm, but let me think. The primary metric"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_540",
+      "allocation_usd": 140.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_24",
+      "detail": "Cheapest confirmed creative at $4.00 per download (84 outcomes on $335.84) with an 8.0% failed guide delivery rate, inside the 8% limit."
+     },
+     {
+      "source_id": "ad_25",
+      "detail": "FinServ edition costs $5.25 per download (64 outcomes on $335.84), higher than ad_24 despite a 6.0% secondary rate."
+     }
+    ],
+    "rationale": "Fund ad_24 in United States with all $140: it is the cheapest confirmed creative at $4.00 per download (84 outcomes) and its 8.0% failed guide delivery rate sits at the 8% limit. ad_25 is cheaper on the secondary metric but costs $5.25 per download, so it earns nothing here. The plan equals the baseline."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_417",
+  "delivery_1136",
+  "delivery_1137",
+  "outcome-report_2368",
+  "outcome-report_2370",
+  "scope_540",
+  "scope_541",
+  "secondary-report_1205",
+  "secondary-report_1206"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_540"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_540"
+    },
+    "spend_usd": 335.84,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_540"
+    },
+    "spend_usd": 335.84,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_24",
+    "detail": "Cheapest confirmed creative at $4.00 per download (84 outcomes on $335.84) with an 8.0% failed guide delivery rate, inside the 8% limit."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ edition costs $5.25 per download (64 outcomes on $335.84), higher than ad_24 despite a 6.0% secondary rate."
+   },
+   {
+    "source_id": "case_417",
+    "detail": "$140 budget with evidence cut off on Feb 22; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_540",
+    "detail": "Eligible United States placement (LinkedIn, linkedin_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1136",
+    "detail": "ad_24 delivery in United States on Aug 20: $335.84 spend, 16233 impressions."
+   },
+   {
+    "source_id": "outcome-report_2368",
+    "detail": "ad_24 in United States: 84 unique_confirmed_intended_guide_download from $335.84 spend (reported Aug 23)."
+   },
+   {
+    "source_id": "secondary-report_1205",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 20 of 250 (8%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2370",
+    "detail": "ad_25 in United States: 64 unique_confirmed_intended_guide_download from $335.84 spend (reported Aug 23)."
+   },
+   {
+    "source_id": "secondary-report_1206",
+    "detail": "ad_25 in United States: failed_guide_delivery_rate 9 of 150 (6%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_24 in United States with all $140: it is the cheapest confirmed creative at $4.00 per download (84 outcomes) and its 8.0% failed guide delivery rate sits at the 8% limit. ad_25 is cheaper on the secondary metric but costs $5.25 per download, so it earns nothing here. The plan equals the baseline.",
+  "source": "agent"
+ }
+}

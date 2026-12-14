@@ -1,0 +1,322 @@
+{
+ "case_id": "case_245",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_743",
+  "ad-limit_745",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_245",
+  "delivery_997",
+  "delivery_998",
+  "outcome-report_2051",
+  "outcome-report_2052",
+  "scope_449",
+  "scope_450",
+  "secondary-report_1066",
+  "secondary-report_1067"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 685,
+    "prompt_tokens": 6244,
+    "total_tokens": 6929,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 439,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1892
+   },
+   "latency_s": 2.484,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: two full-budget alternatives (ad_33 and ad_34 in scope_449, Mumbai). Budget $150. Use at most one. Compute net value: contribution per outcome, minus incentive $0.75, projection: floor(reservation × historical outcomes / historical spend) whole outcomes.\n\nFor ad_33: contribution $10.50, incentive $0.75 → net per outcome $9.75. Historical outcomes 90, historical spend $661.25. Reservation $150. Projected outcomes = floor(150 × 90 / 661.25) = floor(13500/661.25) = floor(20.415...) = 20. Total contribution = 20 × 9.75 = $195. Minus reservation $150 = $45 net value.\n\nNeed to confirm via compute_value. For ad_34: contribution $7.40, incentive $0.75 → $6.65 net per outcome. Historical outcomes 110, spend $661.25. Projected = floor(150×110/661.25) = floor(16500/661.25) = floor(24.95) = 24. Total = 24 × 6.65 = $159.60. Minus $150 = $9.60 net value.\n\nBoth positive. Need to pick which contributes more. ad_33 gives $45, ad_34 gives $9.60. So ad_33.\n\nBut wait — both have primary unavailable currently, but the request asks us to compute net value using contribution terms. The compute_value result becomes the pair's primary metric. So after computing, it might become fundable. Let me call compute_value for both.\n\nSecondary: both confirmed, met limit (7.63% and 7.25% ≤ 10%). Good.\n\nUse settled historical secondary rate — confirmed.\n\nLet me call compute_value for both, and maybe get_limits/get_creative not needed. But need creative? The request doesn't ask for creative edit. It's an analysis about contribution. So no creative recommendations.\n\nLet me call compute_value for both."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 780,
+    "prompt_tokens": 7167,
+    "total_tokens": 7947,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 321,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 255
+   },
+   "latency_s": 3.465,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_33 net value $45, ad_34 $9.60. Both positive, secondary confirmed. Pick ad_33 (higher net value). Fund full $150 in scope_449.\n\nCheck caps: pair cap $150, scope cap $150. Budget $150. Good.\n\nNow submit. No completed comparisons. No proposed test (request doesn't ask for test proposal). Actually the question asks \"which full placement can pay for itself and contribute more?\" — analysis only, no test proposal. Creative recommendations: none.\n\nBut wait, baseline_plan is empty. We're deviating. Baseline deviation: request instruction \"Use at most one and leave the budget unallocated if neither offers positive net value\" and signed contribution terms. Need to quote instruction requiring difference. Baseline said no eligible pair has confirmed result. But with compute_value we get confirmed/projected. The request explicitly asks to compute net value using signed contribution. Quote that.\n\nEvidence refs: compute_value results, limit records. Let me add evidence_refs with source IDs: ad-limit_743, ad-limit_745, outcome reports, secondary reports, delivery? Code auto adds funded pairs' scopes, deliveries and live limits. Add limit records whose terms used — ad-limit_743 (used $10.50). Actually for ad_33 we used ad-limit_743 terms. ad-limit_745 for ad_34 comparison. Add both.\n\nLet me write rationale 30-45 words.\n\nAllocations: ad_33, scope_449, $150.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_33",
+    "scope_id": "scope_449",
+    "contribution_per_outcome_usd": 10.5,
+    "incentive_per_outcome_usd": 0.75,
+    "reservation_usd": 150
+   },
+   "result": {
+    "ad_id": "ad_33",
+    "scope_id": "scope_449",
+    "projected_outcomes": 20,
+    "net_value_usd": 45.0,
+    "net_value_per_dollar": 0.3,
+    "status": "projected",
+    "formula": "floor(150 x 90 / 661.25) = 20 outcomes; 20 x (10.5 - 0.75) - 150",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_34",
+    "scope_id": "scope_449",
+    "contribution_per_outcome_usd": 7.4,
+    "incentive_per_outcome_usd": 0.75,
+    "reservation_usd": 150
+   },
+   "result": {
+    "ad_id": "ad_34",
+    "scope_id": "scope_449",
+    "projected_outcomes": 24,
+    "net_value_usd": 9.6,
+    "net_value_per_dollar": 0.06,
+    "status": "projected",
+    "formula": "floor(150 x 110 / 661.25) = 24 outcomes; 24 x (7.4 - 0.75) - 150",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_449",
+      "allocation_usd": 150.0
+     }
+    ],
+    "baseline_deviation": "The request asks to use the signed contribution per form of the ad and project whole outcomes to judge which full placement pays for itself, so ad_33's projected $45 net value over ad_34's $9.60 replaces the empty baseline.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_743",
+      "detail": "Signed contribution $10.50 per qualifying order before incentive for ad_33's $150 booking."
+     },
+     {
+      "source_id": "ad-limit_745",
+      "detail": "Signed contribution $7.40 per qualifying order before incentive for ad_34's $150 booking."
+     },
+     {
+      "source_id": "outcome-report_2052",
+      "detail": "ad_33 had 90 historical qualifying outcomes on $661.25 spend."
+     },
+     {
+      "source_id": "secondary-report_1066",
+      "detail": "ad_33 settled return rate 7.63%, within the 10% limit."
+     },
+     {
+      "source_id": "secondary-report_1067",
+      "detail": "ad_34 settled return rate 7.25%, within the 10% limit."
+     }
+    ],
+    "rationale": "Fund ad_33 at its full $150 reservation: floor(150x90/661.25)=20 outcomes at $9.75 net each gives $45 net value, and its 7.63% return rate is inside 10%. ad_34 also pays off but only $9.60, so at most one goes to ad_33. Nothing else is allocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request asks to use the signed contribution per form of the ad and project whole outcomes to judge which full placement pays for itself, so ad_33's projected $45 net value over ad_34's $9.60 replaces the empty baseline.",
+ "retrieved_ids": [
+  "ad-limit_743",
+  "ad-limit_745",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_245",
+  "delivery_997",
+  "delivery_998",
+  "outcome-report_2051",
+  "outcome-report_2052",
+  "scope_449",
+  "scope_450",
+  "secondary-report_1066",
+  "secondary-report_1067"
+ ],
+ "computed_primary": {
+  "ad_33|scope_449": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 45.0,
+   "status": "projected"
+  },
+  "ad_34|scope_449": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 9.6,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 45.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.63,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 9.6,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_743",
+    "detail": "Signed contribution $10.50 per qualifying order before incentive for ad_33's $150 booking."
+   },
+   {
+    "source_id": "ad-limit_745",
+    "detail": "Signed contribution $7.40 per qualifying order before incentive for ad_34's $150 booking."
+   },
+   {
+    "source_id": "outcome-report_2052",
+    "detail": "ad_33 had 90 historical qualifying outcomes on $661.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1066",
+    "detail": "ad_33 settled return rate 7.63%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1067",
+    "detail": "ad_34 settled return rate 7.25%, within the 10% limit."
+   },
+   {
+    "source_id": "case_245",
+    "detail": "$150 budget with evidence cut off on May 15; objective net_value; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_449",
+    "detail": "Eligible Mumbai placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_997",
+    "detail": "ad_33 delivery in Mumbai on Nov 7: $661.25 spend, 92043 impressions."
+   },
+   {
+    "source_id": "outcome-report_2051",
+    "detail": "ad_34 in Mumbai: 110 retained_eligible_stack_case_order from $661.25 spend (reported Nov 14)."
+   }
+  ],
+  "rationale": "Fund ad_33 at its full $150 reservation: floor(150x90/661.25)=20 outcomes at $9.75 net each gives $45 net value, and its 7.63% return rate is inside 10%. ad_34 also pays off but only $9.60, so at most one goes to ad_33. Nothing else is allocated.",
+  "source": "agent"
+ }
+}

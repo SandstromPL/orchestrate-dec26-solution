@@ -1,0 +1,847 @@
+{
+ "case_id": "case_427",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_427",
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "arm_01",
+  "arm_02",
+  "campaign_29",
+  "case_427",
+  "delivery_701",
+  "delivery_702",
+  "outcome-report_1458",
+  "outcome-report_1460",
+  "scope_244",
+  "scope_245",
+  "secondary-report_799",
+  "secondary-report_800"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 308,
+    "prompt_tokens": 6131,
+    "total_tokens": 6439,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 199,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1779
+   },
+   "latency_s": 1.514,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. The question asks about a single creative edit credited for improvement in first submitted reviews. We need to analyze a completed A/B test (ab-test_427), determine what we can claim and where to repeat it.\n\nBudget: $125. Budget in request 125. Wait, brief says total budget 660, testing allowance up to 330. But request budget_usd is 125.\n\nCandidate ad_135 and ad_185 both in scope_244. ad_185 has better cost per outcome ($2.72 vs $5.90). Baseline funds ad_185 at $125.\n\nScope cap $125 for scope_244. So ad_185 can get at most $125. Budget $125.\n\nThe question is about the A/B test - what can we claim about a single creative edit. Let me get the AB test and creative for the relevant ads.\n\nLet me fetch the A/B test and creative for ad_185 and ad_135."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5935,
+    "prompt_tokens": 11416,
+    "total_tokens": 17351,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5271,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 5016
+   },
+   "latency_s": 24.853,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The request is analytical: validate the single-creative-edit claim and say where to repeat it. The A/B test cleanly isolates the copy opening line, and ad_185 is the fundable winner. West Coast scope_245 is ineligible. Let me submit.",
+   "reasoning": "Let me analyze the A/B test. Both arms differ only by \"Added an opening line to the existing ad copy.\" The control (arm_01, ad_135) does NOT have the opening line; treatment (arm_02, ad_185) has \"Run the starter tests before submitting your first agent-change review.\" as opening line.\n\nBoth arms held fixed audience, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total spend. So the only change is the opening line of the copy. Good - single element.\n\nResults:\n- Control (ad_135): spend $212.49, outcomes 36, cost per outcome $5.90, failure rate 10.68% (33/309) within 12%.\n- Treatment (ad_185): spend $212.49, outcomes 78, cost per outcome $2.72, failure rate 10.87% (30/276) within 12%.\n\nSo the treatment's cost per outcome is $2.72 vs $5.90, more than double the outcomes (78 vs 36). Both meet the limit. This is a clean single-element test.\n\nNow, what can we claim? The creative edit is the opening line added: \"Run the starter tests before submitting your first agent-change review.\" This is a copy opening. It's a single element (the opening line), everything else held fixed. So we can credit it.\n\nWhere could we repeat it? The Northeast scope_244 won. Could repeat in West Coast (scope_245) but that scope is ineligible (eligible: 0). So we can only fund in scope_244.\n\nNow the funding. The request's objective is cost_per_outcome, lower better. ad_185 is the winner at $2.72. Baseline funds ad_185 at $125 (scope cap $125). Budget $125. So fund ad_185 $125.\n\nWait, budget_usd is $125, and scope cap is $125. So all $125 goes to ad_185. Good, matches baseline.\n\nNow let me check: is there a live limit? limit_records_by_cutoff: 0, and live_limit null. So no limits. No terms.\n\nNow creative recommendation: The request asks \"where could we repeat it\" and \"What can we claim\". Since the request asks about a creative edit, we should include a creative_recommendation. The element: the opening line / video opening? Actually the change was to the ad co"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_427"
+   },
+   "result": {
+    "comparison_id": "ab-test_427",
+    "reported_on": "2026-08-08",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_701"
+      ],
+      "ad_id": "ad_135",
+      "scope_ids": [
+       "scope_244"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Developers setting up the assigned Cursor starter repo”. Cursor ran this ad in Northeast on 2026-07-30.",
+      "changed_element": "This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-07-30.",
+      "spend_usd": 212.49,
+      "qualifying_outcomes": 36,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.9,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_exercise_test_failure_rate",
+       "unit": "percent",
+       "value": 10.68,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 12.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       33,
+       309
+      ],
+      "report_ids": [
+       "outcome-report_1458",
+       "secondary-report_799"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_702"
+      ],
+      "ad_id": "ad_185",
+      "scope_ids": [
+       "scope_244"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Developers setting up the assigned Cursor starter repo”. Cursor ran this ad in Northeast on 2026-07-30.",
+      "changed_element": "This is the Cursor treatment in Northeast. The caption opens with “Run the starter tests before submitting your first agent-change review.” The button reads “Open the starter exercise”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cursor treatment ran on LinkedIn feed in Northeast on 2026-07-30.",
+      "spend_usd": 212.49,
+      "qualifying_outcomes": 78,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 2.72,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_exercise_test_failure_rate",
+       "unit": "percent",
+       "value": 10.87,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 12.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       30,
+       276
+      ],
+      "report_ids": [
+       "outcome-report_1460",
+       "secondary-report_800"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result": {
+    "ad_id": "ad_185",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Run the starter tests before submitting your first agent-change review.\nRun one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+    "cta": "Open the starter exercise",
+    "media": [
+     {
+      "path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+      "kind": "video",
+      "duration_s": 27.861,
+      "summary": "The video opens on a man in a green sweater looking down at a desk, then cuts to a close-up of a second man in a dark navy sweater speaking to camera. He alternates between talking-head close-ups and wider shots seated behind an open Apple laptop on a wooden desk, and the ad ends on a white screen with a dark cube logo and the word CURSOR.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Two different men appear: a light-haired man in a green sweater in the opening frames, and a curly-haired man in a navy sweater from about 4.25 s onward.",
+       "The green-sweater man is shown only from about 0.5 s to 2.5 s and does not appear in the laptop shots.",
+       "Product/brand logo first becomes visible at about 8.25 s on the open Apple laptop lid, and the Apple logo recurs in the later desk shots (14.25 s, 16.25 s, 22.25 s, 24.25 s).",
+       "The laptop is open and being looked at by the speaker in the desk shots, but no app UI or screen content is visible from the camera angle.",
+       "The CURSOR cube logo appears alone at 26.25 s and with the word CURSOR at 27.71 s on the final end card.",
+       "No text or captions appear in any of the live-action frames; on-screen text is limited to the CURSOR wordmark at 27.71 s.",
+       "Background in the opening frames includes a framed map-like print and a dark chalkboard with faint diagrams; the close-up frames use a plain grey wall."
+      ],
+      "timeline": [
+       {
+        "t": 0.47,
+        "at": "00:00.5",
+        "shows": "A man with light brown hair in a green crew-neck sweater sits at a wooden desk, looking down and slightly to his right; behind him is a framed print of a map-like image and a dark chalkboard with faint diagrams.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "Same man in the green sweater at the desk, head tilted, looking down to his right with a slight smile; the framed print and chalkboard remain in the background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Nearly identical framing to the previous frame: the man in green at the desk, gaze lowered to his right, framed print and chalkboard behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.49,
+        "at": "00:02.5",
+        "shows": "The man in the green sweater at the desk again, looking to his right, lips slightly parted; same background with framed map print and chalkboard.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Cut to a close-up of a different man with curly dark hair in a dark navy sweater, facing camera and speaking, his hands raised near the bottom of the frame; plain grey wall behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.17,
+        "at": "00:05.2",
+        "shows": "Tight head-and-shoulders close-up of the curly-haired man in the navy sweater speaking, mouth open, against a plain light grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Same close-up of the curly-haired man in navy, speaking, eyes slightly lowered, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Wider shot of the curly-haired man in navy seated at a wooden desk behind an open dark-grey Apple laptop, its logo facing the camera; he gestures with one hand and looks down at the screen, chalkboard and framed prints on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Close-up of the curly-haired man in the navy sweater, speaking toward camera, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close-up of the curly-haired man in navy, mouth open mid-sentence, looking slightly off to his right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Wider shot of the curly-haired man in navy at the wooden desk behind the open Apple laptop, looking up toward the viewer; chalkboard and framed pictures on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Wide shot of the man in navy at the desk with the open Apple laptop, looking down toward the screen and appearing to speak; chalkboard and framed art in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the curly-haired man in navy looking off to his left, speaking, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the curly-haired man in navy speaking directly toward the camera, mouth open, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Wide shot of the man in navy at the wooden desk behind the open Apple laptop, gesturing with one hand and looking down at the screen; chalkboard and framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Wide shot of the man in navy at the desk looking sharply to his left with his mouth open, the Apple laptop in the foreground on the wooden desk.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Cut to a plain off-white screen with a small black cube logo with a white angular cutout at the centre.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 27.71,
+        "at": "00:27.7",
+        "shows": "End card on an off-white background: the black cube logo at left with the word CURSOR in bold black capitals beside it.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_702",
+      "scope_id": "scope_244",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-07-30",
+      "spend_usd": 212.49,
+      "video_starts": 1755,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": {
+    "ad_id": "ad_135",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+    "cta": "Open the starter exercise",
+    "media": [
+     {
+      "path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+      "kind": "video",
+      "duration_s": 27.861,
+      "summary": "The video opens on a man in a green sweater looking down at a desk, then cuts to a close-up of a second man in a dark navy sweater speaking to camera. He alternates between talking-head close-ups and wider shots seated behind an open Apple laptop on a wooden desk, and the ad ends on a white screen with a dark cube logo and the word CURSOR.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Two different men appear: a light-haired man in a green sweater in the opening frames, and a curly-haired man in a navy sweater from about 4.25 s onward.",
+       "The green-sweater man is shown only from about 0.5 s to 2.5 s and does not appear in the laptop shots.",
+       "Product/brand logo first becomes visible at about 8.25 s on the open Apple laptop lid, and the Apple logo recurs in the later desk shots (14.25 s, 16.25 s, 22.25 s, 24.25 s).",
+       "The laptop is open and being looked at by the speaker in the desk shots, but no app UI or screen content is visible from the camera angle.",
+       "The CURSOR cube logo appears alone at 26.25 s and with the word CURSOR at 27.71 s on the final end card.",
+       "No text or captions appear in any of the live-action frames; on-screen text is limited to the CURSOR wordmark at 27.71 s.",
+       "Background in the opening frames includes a framed map-like print and a dark chalkboard with faint diagrams; the close-up frames use a plain grey wall."
+      ],
+      "timeline": [
+       {
+        "t": 0.47,
+        "at": "00:00.5",
+        "shows": "A man with light brown hair in a green crew-neck sweater sits at a wooden desk, looking down and slightly to his right; behind him is a framed print of a map-like image and a dark chalkboard with faint diagrams.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "Same man in the green sweater at the desk, head tilted, looking down to his right with a slight smile; the framed print and chalkboard remain in the background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Nearly identical framing to the previous frame: the man in green at the desk, gaze lowered to his right, framed print and chalkboard behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.49,
+        "at": "00:02.5",
+        "shows": "The man in the green sweater at the desk again, looking to his right, lips slightly parted; same background with framed map print and chalkboard.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Cut to a close-up of a different man with curly dark hair in a dark navy sweater, facing camera and speaking, his hands raised near the bottom of the frame; plain grey wall behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.17,
+        "at": "00:05.2",
+        "shows": "Tight head-and-shoulders close-up of the curly-haired man in the navy sweater speaking, mouth open, against a plain light grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Same close-up of the curly-haired man in navy, speaking, eyes slightly lowered, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Wider shot of the curly-haired man in navy seated at a wooden desk behind an open dark-grey Apple laptop, its logo facing the camera; he gestures with one hand and looks down at the screen, chalkboard and framed prints on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Close-up of the curly-haired man in the navy sweater, speaking toward camera, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close-up of the curly-haired man in navy, mouth open mid-sentence, looking slightly off to his right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Wider shot of the curly-haired man in navy at the wooden desk behind the open Apple laptop, looking up toward the viewer; chalkboard and framed pictures on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Wide shot of the man in navy at the desk with the open Apple laptop, looking down toward the screen and appearing to speak; chalkboard and framed art in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the curly-haired man in navy looking off to his left, speaking, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the curly-haired man in navy speaking directly toward the camera, mouth open, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Wide shot of the man in navy at the wooden desk behind the open Apple laptop, gesturing with one hand and looking down at the screen; chalkboard and framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Wide shot of the man in navy at the desk looking sharply to his left with his mouth open, the Apple laptop in the foreground on the wooden desk.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Cut to a plain off-white screen with a small black cube logo with a white angular cutout at the centre.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 27.71,
+        "at": "00:27.7",
+        "shows": "End card on an off-white background: the black cube logo at left with the word CURSOR in bold black capitals beside it.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_701",
+      "scope_id": "scope_244",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-07-30",
+      "spend_usd": 212.49,
+      "video_starts": 1710,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_185",
+      "scope_id": "scope_244",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_427",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "copy opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Control ad_135 cost $5.90 per first submitted review (36 outcomes on $212.49); treatment ad_185 cost $2.72 (78 outcomes on $212.49). Both arms met the 12% test-failure limit (10.68% control vs 10.87% treatment) and nothing is pending. Only the copy's opening line differed, so the test isolates that one element."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_185",
+      "element": "opening copy line",
+      "proposed_change": "Apply this same opening line to the remaining campaign creatives before extending to the West Coast.",
+      "reference": "Run the starter tests before submitting your first agent-change review.",
+      "reason": "The opening-line edit more than doubled outcomes (36 to 78) and cut cost per review from $5.90 to $2.72 at a steady 10.87% failure rate.",
+      "source_id": "ad_185"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_427",
+      "detail": "Only the copy opening line differed between ad_135 and ad_185, both at $212.49 spend."
+     },
+     {
+      "source_id": "ad_185",
+      "detail": "Treating ad_185 delivered $2.72 per outcome from 78 outcomes at 10.87% failure."
+     },
+     {
+      "source_id": "ad_135",
+      "detail": "Control ad_135 delivered $5.90 per outcome from 36 outcomes at 10.68% failure."
+     }
+    ],
+    "rationale": "Fund ad_185 in Northeast at $125: $2.72 per first submitted review from 78 outcomes, 10.87% test-failure rate inside the 12% limit. The A/B isolates the copy opening line as the cause. West Coast scope_245 is ineligible, so repetition waits on new eligibility; no results pending."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_427",
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "arm_01",
+  "arm_02",
+  "campaign_29",
+  "case_427",
+  "delivery_701",
+  "delivery_702",
+  "outcome-report_1458",
+  "outcome-report_1460",
+  "scope_244",
+  "scope_245",
+  "secondary-report_799",
+  "secondary-report_800"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.68,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.87,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "opening copy line",
+    "proposed_change": "Apply this same opening line to the remaining campaign creatives before extending to the West Coast.",
+    "reference": "Run the starter tests before submitting your first agent-change review.",
+    "reason": "The opening-line edit more than doubled outcomes (36 to 78) and cut cost per review from $5.90 to $2.72 at a steady 10.87% failure rate.",
+    "source_id": "ad_185"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "copy opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Control ad_135 cost $5.90 per first submitted review (36 outcomes on $212.49); treatment ad_185 cost $2.72 (78 outcomes on $212.49). Both arms met the 12% test-failure limit (10.68% control vs 10.87% treatment) and nothing is pending. Only the copy's opening line differed, so the test isolates that one element."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_427",
+    "detail": "Only the copy opening line differed between ad_135 and ad_185, both at $212.49 spend."
+   },
+   {
+    "source_id": "ad_185",
+    "detail": "Treating ad_185 delivered $2.72 per outcome from 78 outcomes at 10.87% failure."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Control ad_135 delivered $5.90 per outcome from 36 outcomes at 10.68% failure."
+   },
+   {
+    "source_id": "case_427",
+    "detail": "$125 budget with evidence cut off on Oct 9; objective cost_per_outcome; first_exercise_test_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_244",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_702",
+    "detail": "ad_185 delivery in Northeast on Jul 30: $212.49 spend, 12441 impressions."
+   },
+   {
+    "source_id": "outcome-report_1460",
+    "detail": "ad_185 in Northeast: 78 first_submitted_review_of_passing_agent_change from $212.49 spend (reported Aug 3)."
+   },
+   {
+    "source_id": "secondary-report_800",
+    "detail": "ad_185 in Northeast: first_exercise_test_failure_rate 30 of 276 (10.87%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_1458",
+    "detail": "ad_135 in Northeast: 36 first_submitted_review_of_passing_agent_change from $212.49 spend (reported Aug 3)."
+   },
+   {
+    "source_id": "secondary-report_799",
+    "detail": "ad_135 in Northeast: first_exercise_test_failure_rate 33 of 309 (10.68%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_185 in Northeast at $125: $2.72 per first submitted review from 78 outcomes, 10.87% test-failure rate inside the 12% limit. The A/B isolates the copy opening line as the cause. West Coast scope_245 is ineligible, so repetition waits on new eligibility; no results pending.",
+  "source": "agent"
+ }
+}

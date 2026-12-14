@@ -1,0 +1,298 @@
+{
+ "case_id": "case_247",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_731",
+  "ad-limit_733",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_247",
+  "delivery_1000",
+  "delivery_1001",
+  "outcome-report_2056",
+  "outcome-report_2058",
+  "scope_451",
+  "scope_452",
+  "secondary-report_1069",
+  "secondary-report_1070"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 794,
+    "prompt_tokens": 6235,
+    "total_tokens": 7029,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 771,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1883
+   },
+   "latency_s": 3.92,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: book at most one complete block at its signed amount. No partial blocks. For each block, divide quoted budget by historical spend on that ad and multiply by qualifying outcomes from that same delivery. Round down. Use settled historical secondary rate to check eligibility.\n\nSo the \"projected count\" = floor(block_amount / historical_spend * qualifying_outcomes).\n\nad_131: block $53, spend 590.1, outcomes 140. 53/590.1*140 = 12.574... floor = 12.\nad_132: block $107, spend 590.1, outcomes 98. 107/590.1*98 = 17.77... floor = 17.\n\nSo ad_132 projected 17 > 12. Book at most one complete block. ad_132 block is $107, within budget $120. ad_131 block $53.\n\nWeather... budget 120, so can book only one anyway since 53+107=160>120. So book ad_132 at $107.\n\nBut wait, need to use compute_value? The request says objective max_confirmed_outcomes, and the projection rule is given. compute_value with reservation_usd projects whole outcomes as floor(reservation x historical outcomes / historical spend). That's exactly the projection. But compute_value needs contribution terms. There's outcome_value_usd null, incentive null. Hmm. compute_value returns net value. But objective is max_confirmed_outcomes, not net value. So maybe compute_value not needed; code computes projection? Actually the instruction says \"For each block, divide its quoted budget by historical spend and multiply by qualifying outcomes. Round down.\" This is a projection. compute_value with reservation would compute net value, but here objective is count. The candidate primary is count 140. Hmm.\n\nActually the projection is used to rank. Let me just compute directly: ad_132 gives 17 projected outcomes, ad_131 gives 12. So book ad_132.\n\nBut wait—does the projection change eligibility? Secondary rate is settled historical: ad_131 7.92% ≤10%, ad_132 7.04% ≤10%. Both eligible.\n\nThe signed block amounts are given as pair_cap. ad_132 pair_cap $107 (ad-limit_733, $107 total). ad_131 pair_cap $53 (ad-li"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 585,
+    "prompt_tokens": 7445,
+    "total_tokens": 8030,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 203,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 533
+   },
+   "latency_s": 2.656,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. Two signed blocks: ad_131 $53, ad_132 $107.\n\nProjection: ad_131: 53/590.1*140 = 12.57 → 12. ad_132: 107/590.1*98 = 17.77 → 17. Book ad_132 at $107.\n\nBoth eligible (secondary ≤10%). Budget 120 fits $107.\n\nNow submit. Allocations: ad_132 scope_451 $107.\n\nbaseline_deviation: quote instruction \"Book at most one complete block at its signed amount. No partial blocks.\" Because baseline funded both ad_131 and ad_132 partially.\n\ncomparisons: []. creative_recommendations: [].\n\nevidence_refs: limit records used (ad-limit_731, ad-limit_733), maybe candidates. Code auto-adds funded pairs' scopes, deliveries, live limits. I'll add limit records with details.\n\nRationale 30-45 words."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-27",
+    "limits": [
+     {
+      "limit_id": "ad-limit_732",
+      "scope_id": "scope_451",
+      "ad_id": "ad_131",
+      "max_spend_usd": 59.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-24",
+      "reported_on": "2026-08-24",
+      "reason": "Earlier provisional booking quote. The signed quote supersedes it.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_731",
+      "scope_id": "scope_451",
+      "ad_id": "ad_131",
+      "max_spend_usd": 53.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-26",
+      "reported_on": "2026-08-26",
+      "reason": "Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_733",
+      "scope_id": "scope_451",
+      "ad_id": "ad_132",
+      "max_spend_usd": 107.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-26",
+      "reported_on": "2026-08-26",
+      "reason": "Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_451",
+      "allocation_usd": 107.0
+     }
+    ],
+    "baseline_deviation": "The request says \"Book at most one complete block at its signed amount. No partial blocks.\" so I reserve only the single signed $107 ad_132 block instead of the baseline's partial $53 + $67 split.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_733",
+      "detail": "Signed indivisible $107 block for ad_132; projection floor(107/590.1 x 98) = 17 outcomes."
+     },
+     {
+      "source_id": "ad-limit_731",
+      "detail": "Signed indivisible $53 block for ad_131; projection floor(53/590.1 x 140) = 12 outcomes, fewer than ad_132."
+     }
+    ],
+    "rationale": "Book the single signed ad_132 block at $107: it projects 17 confirmed sandbox publishes (floor of 107/590.1 x 98) versus 12 for ad_131's $53 block, and its 7.04% failure rate is inside the 10% limit. Ad_131's block projects fewer and both cannot fit the $120 budget; $13 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says \"Book at most one complete block at its signed amount. No partial blocks.\" so I reserve only the single signed $107 ad_132 block instead of the baseline's partial $53 + $67 split.",
+ "retrieved_ids": [
+  "ad-limit_731",
+  "ad-limit_732",
+  "ad-limit_733",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_247",
+  "delivery_1000",
+  "delivery_1001",
+  "outcome-report_2056",
+  "outcome-report_2058",
+  "scope_451",
+  "scope_452",
+  "secondary-report_1069",
+  "secondary-report_1070"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 107.0
+   }
+  ],
+  "unallocated_budget_usd": 13.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "spend_usd": 590.1,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 140,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.92,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "spend_usd": 590.1,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.04,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_733",
+    "detail": "Signed indivisible $107 block for ad_132; projection floor(107/590.1 x 98) = 17 outcomes."
+   },
+   {
+    "source_id": "ad-limit_731",
+    "detail": "Signed indivisible $53 block for ad_131; projection floor(53/590.1 x 140) = 12 outcomes, fewer than ad_132."
+   },
+   {
+    "source_id": "case_247",
+    "detail": "$120 budget with evidence cut off on Aug 27; objective max_confirmed_outcomes; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_451",
+    "detail": "Eligible Texas placement (LinkedIn, linkedin_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1001",
+    "detail": "ad_132 delivery in Texas on Aug 12: $590.10 spend, 34984 impressions."
+   },
+   {
+    "source_id": "outcome-report_2058",
+    "detail": "ad_132 in Texas: 98 verified_first_sandbox_campaign_published from $590.10 spend (reported Aug 20)."
+   },
+   {
+    "source_id": "secondary-report_1070",
+    "detail": "ad_132 in Texas: first_sandbox_publish_failure_rate 30 of 426 (7.04%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2056",
+    "detail": "ad_131 in Texas: 140 verified_first_sandbox_campaign_published from $590.10 spend (reported Aug 20)."
+   },
+   {
+    "source_id": "secondary-report_1069",
+    "detail": "ad_131 in Texas: first_sandbox_publish_failure_rate 16 of 202 (7.92%), within the 10% limit."
+   }
+  ],
+  "rationale": "Book the single signed ad_132 block at $107: it projects 17 confirmed sandbox publishes (floor of 107/590.1 x 98) versus 12 for ad_131's $53 block, and its 7.04% failure rate is inside the 10% limit. Ad_131's block projects fewer and both cannot fit the $120 budget; $13 stays unallocated.",
+  "source": "agent"
+ }
+}

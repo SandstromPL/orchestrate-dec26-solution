@@ -1,0 +1,778 @@
+{
+ "case_id": "case_446",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_64",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_446",
+  "delivery_804",
+  "delivery_805",
+  "delivery_806",
+  "outcome-report_1607",
+  "outcome-report_1609",
+  "outcome-report_1611",
+  "scope_323",
+  "scope_324",
+  "secondary-report_873",
+  "secondary-report_874",
+  "secondary-report_875"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 734,
+    "prompt_tokens": 6528,
+    "total_tokens": 7262,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 615,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2176
+   },
+   "latency_s": 3.189,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. The request: fund approved rollout placements in LA and Orange County up to their applicable caps. Then assess a separate test slot in LA using the balance. Minimum $27 per arm.\n\nLet me look at the candidates:\n- ad_101 scope_323 LA: not fundable (secondary fails 10.71% > 8%). Spend 106, cap 86.\n- ad_102 scope_323 LA: fundable, cap 51 (ad-limit_64). 5.05 per outcome, 4.17% secondary.\n- ad_101 scope_324 OC: fundable, cap 71. 7.07 per outcome, 6.67% secondary.\n\nBaseline: ad_102 LA $51, ad_101 OC $71, unallocated $54.\n\nBudget is 176 (not 480 - the case budget is 176). Baseline allocations sum 122, unallocated 54.\n\nThe request wants: fund approved rollout placements up to applicable caps. That's the baseline. Then assess a separate test slot in LA using the balance after rollout ($54). Test slot in LA scope_323. Minimum $27 per arm. Two arms = $54. That fits exactly! So the test uses the $54 balance, $27 per arm.\n\nWait, but the test slot: \"Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm.\" So test in LA scope_323, two arms, $27 each = $54 total. Fits the $54 balance.\n\nBut wait — the test slot is a separate thing. Does the test allocation count as allocation? The rules say \"The cost of a proposed test is not part of the allocation and does not reduce unallocated_budget_usd.\" So the test doesn't reduce unallocated. The rollout allocations are ad_102 $51 and ad_101 $71.\n\nBut hold on — the request says \"using the balance after those rollout allocations\". Balance = 176 - 122 = 54. Test needs 27 per arm = 54. So it fits exactly.\n\nLet me check the limits and creative. The question is about larger product crop — image detail. Need to look at creative of ads to design a test about product crop.\n\nLet me get limits, creative for ad_102 (the LA funded one and likely test base), and plan_test.\n\nAlso need to check: is there a stated review date? \"next pickup fli"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1019,
+    "prompt_tokens": 10034,
+    "total_tokens": 11053,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 866,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 2866
+   },
+   "latency_s": 4.843,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "plan_test",
+    "inspect_media"
+   ],
+   "text": "",
+   "reasoning": "The question asks about a larger product crop — image detail. Which ad should the test be built on? The request: \"Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations.\"\n\nThe test should be a change to the current winner we keep funding. In LA, the funded ad is ad_102 ($5.05, better secondary). Actually ad_101 OC is funded too. But test slot is in LA scope_323. The funded LA ad is ad_102. So test comparing ad_102 (current) vs a larger product crop variant.\n\nWait, but \"larger product crop\" — an image edit. Build the test on ad_102 (the funded LA ad). Its creative shows the drink in a polaroid-style photo with a smaller inset. \"Larger product crop\" means crop the image so the product (cup) is larger/closer.\n\nActually let me reconsider. The test is about whether a larger product crop helps. This is a creative test. Arms: current ad_102 vs larger product crop version. Minimum $27 per arm.\n\nBalance after rollout: budget 176 - (51 + 71) = 54. Two arms × $27 = $54. Fits exactly. So plan_test with per_arm_cost 27, arms 2, rollout_allocated 122.\n\nLet me check plan_test. Also need to consider whether there's a stated review date. The request mentions \"any stated review date\". Let me look. The limit ad-limit_63 \"Provisional clearance before the placement review\" - reported 7/17. ad-limit_64 signed 7/21. Hmm. \"next pickup flight\" - decision deadline 2026-07-24. Brief: \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"\n\nIs there a \"stated review date\"? Maybe the placement review. Not explicit date. Let me run plan_test with available.\n\nActually let me think about what the test arms should be. The recommended creative edit: change ad_102 image to make product crop larger. The reference for image: \"The winning still shows one cup.\" For image,"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 1781,
+    "prompt_tokens": 11215,
+    "total_tokens": 12996,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1123,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 11008,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 11008,
+    "prompt_cache_miss_tokens": 207
+   },
+   "latency_s": 7.155,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Interesting: the current ad_102 already shows a large crop. But the request asks about a larger product crop. Hmm. The current crop is already large. Would a larger crop help? That's the test. But maybe the creative reference should show that currently the drink is within a polaroid frame with annotations, and the proposed change is to crop even larger / remove surrounding annotation. \n\nActually the inspect says it's already a large prominent close crop. But the request still wants to test \"larger product crop.\" That's fine — test whether larger helps.\n\nWait — but maybe ad_102 isn't the right base. Let me reconsider. ad_101 (the LA one that fails secondary) shows two drinks side by side in a framed photo — the product is smaller. ad_102 shows one drink large. The question is about \"larger product crop helps people place and collect an oolong tiramisu drink order.\" The oolong is Da Hong Pao. ad_102 features Da Hong Pao. ad_101 features matcha.\n\nActually the campaign ad for the oolong is ad_102/ad_103/ad_104/ad_106. The request mentions \"oolong tiramisu drink order\". ad_102 is Da Hong Pao oolong. Good. The funded LA ad is ad_102.\n\nSo test: ad_102 current crop vs ad_102 with larger product crop. Build on ad_102.\n\nFor creative reference, I should use the detail. Current: \"The winning still shows the cup in a large polaroid frame with a separate inset.\" Hmm. The example \"The winning still shows one cup.\" Let me state: \"The funded image shows one cup in a polaroid frame beside a smaller inset of the tea surface.\" source_id ad_102.\n\nLet me now finalize.\n\nAllocations: ad_102 scope_323 $51, ad_101 scope_324 $71. Unallocated would be 176-122 = 54, but test cost not counted. So unallocated = 54 (which funds the test). Good.\n\nbaseline_deviation: my allocations equal baseline. So no deviation needed.\n\nWait—does the request want funding \"up to their applicable caps\"? ad_102 cap is 51 (ad-limit_64 signed). ad_101 OC cap 71. That matches baseline. ad_101 LA is not fundable (seconda"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-22",
+    "limits": [
+     {
+      "limit_id": "ad-limit_63",
+      "scope_id": "scope_323",
+      "ad_id": "ad_102",
+      "max_spend_usd": 78.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-17",
+      "reported_on": "2026-07-17",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_64",
+      "scope_id": "scope_323",
+      "ad_id": "ad_102",
+      "max_spend_usd": 51.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-21",
+      "reported_on": "2026-07-21",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "kind": "image",
+      "summary": "An ad for a Chagee tiramisu milk tea with cap, shown as a large polaroid-style photo of the drink with a smaller inset photo of the tea's marbled surface, surrounded by handwritten annotations. The Chagee logo sits at the top.",
+      "on_screen_text": [
+       "CHAGEE",
+       "layered, creamy, indulgent",
+       "silky cap & cocoa dusting",
+       "CHAGEE",
+       "tiramisu base",
+       "Da Hong Pao tea",
+       "tearamisu Da Hong Pao",
+       "Milk tea with Cap"
+      ],
+      "products": [
+       {
+        "name": "iced milk tea in a clear cup with a dark cocoa-dusted cap, Chagee logo on cup",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "graphic ad layout on a light textured background; the drink photo is set against a dark background",
+      "brand_elements": [
+       "CHAGEE logo (red circular icon with white tree motif) at top",
+       "CHAGEE wordmark in black capitals",
+       "CHAGEE white lettering on the cup"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Top-centered logo above a large tilted white-framed photo of the cup on the left; a smaller white-framed close-up of the marbled tea on the right; handwritten-style annotations with arrows point to parts of the drink; product name in large script at the bottom.",
+      "notable_details": [
+       "one cup shown",
+       "drink has a distinct dark top layer described as cocoa dusting",
+       "cup bears the Chagee logo",
+       "separate inset shows marbled orange-brown tea texture",
+       "handwritten arrows label 'layered, creamy, indulgent' and 'silky cap & cocoa dusting'",
+       "bottom title spells 'tearamisu'"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_804",
+      "scope_id": "scope_323",
+      "region": "Los Angeles",
+      "eligible": true,
+      "delivery_date": "2026-07-11",
+      "spend_usd": 106.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result": {
+    "ad_id": "ad_101",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+      "kind": "image",
+      "summary": "An ad image for Chagee showing two tiramisu matcha latte drinks in clear cups, with handwritten-style labels pointing to the layers of each drink.",
+      "on_screen_text": [
+       "CHAGEE",
+       "① tea ramisu Matcha Latte",
+       "(earthy, creamy, smooth)",
+       "tiramisu base",
+       "1",
+       "CHAGEE",
+       "2",
+       "CHAGEE",
+       "Matcha tea base",
+       "lilky cap",
+       "② tea ramisu Matcha Latte with Cap",
+       "(layered, creamy, indulgent)"
+      ],
+      "products": [
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup (open lid)",
+        "count": 1
+       },
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup with a lid",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio product shot against a plain light background; the drinks sit on a dark surface inside a framed photo area",
+      "brand_elements": [
+       "CHAGEE logo (red circle with white tree/figures)",
+       "CHAGEE wordmark",
+       "'CHAGEE' printed on both cups"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Centered layout: logo at top, drink name above a framed photo showing the two cups side by side, and a second drink name below; handwritten annotations point to the layers on the cups.",
+      "notable_details": [
+       "two drinks shown side by side",
+       "left cup has a domed clear lid",
+       "right cup has a flat dark lid",
+       "labels '1' and '2' mark the two cups",
+       "handwritten annotations point to 'tiramisu base', 'Matcha tea base' and 'lilky cap'",
+       "small blue flower decorations at the corners",
+       "text is in a handwritten script style"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_806",
+      "scope_id": "scope_323",
+      "region": "Los Angeles",
+      "eligible": true,
+      "delivery_date": "2026-07-11",
+      "spend_usd": 106.0,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_805",
+      "scope_id": "scope_324",
+      "region": "Orange County",
+      "eligible": true,
+      "delivery_date": "2026-07-11",
+      "spend_usd": 106.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_103"
+   },
+   "result": {
+    "ad_id": "ad_103",
+    "brand": "CHAGEE",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_22",
+    "ad_copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media": [
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "kind": "image",
+      "summary": "An ad for a Chagee tiramisu milk tea with cap, shown as a large polaroid-style photo of the drink with a smaller inset photo of the tea's marbled surface, surrounded by handwritten annotations. The Chagee logo sits at the top.",
+      "on_screen_text": [
+       "CHAGEE",
+       "layered, creamy, indulgent",
+       "silky cap & cocoa dusting",
+       "CHAGEE",
+       "tiramisu base",
+       "Da Hong Pao tea",
+       "tearamisu Da Hong Pao",
+       "Milk tea with Cap"
+      ],
+      "products": [
+       {
+        "name": "iced milk tea in a clear cup with a dark cocoa-dusted cap, Chagee logo on cup",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "graphic ad layout on a light textured background; the drink photo is set against a dark background",
+      "brand_elements": [
+       "CHAGEE logo (red circular icon with white tree motif) at top",
+       "CHAGEE wordmark in black capitals",
+       "CHAGEE white lettering on the cup"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Top-centered logo above a large tilted white-framed photo of the cup on the left; a smaller white-framed close-up of the marbled tea on the right; handwritten-style annotations with arrows point to parts of the drink; product name in large script at the bottom.",
+      "notable_details": [
+       "one cup shown",
+       "drink has a distinct dark top layer described as cocoa dusting",
+       "cup bears the Chagee logo",
+       "separate inset shows marbled orange-brown tea texture",
+       "handwritten arrows label 'layered, creamy, indulgent' and 'silky cap & cocoa dusting'",
+       "bottom title spells 'tearamisu'"
+      ]
+     },
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+      "kind": "image",
+      "summary": "An ad image for Chagee showing two tiramisu matcha latte drinks in clear cups, with handwritten-style labels pointing to the layers of each drink.",
+      "on_screen_text": [
+       "CHAGEE",
+       "① tea ramisu Matcha Latte",
+       "(earthy, creamy, smooth)",
+       "tiramisu base",
+       "1",
+       "CHAGEE",
+       "2",
+       "CHAGEE",
+       "Matcha tea base",
+       "lilky cap",
+       "② tea ramisu Matcha Latte with Cap",
+       "(layered, creamy, indulgent)"
+      ],
+      "products": [
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup (open lid)",
+        "count": 1
+       },
+       {
+        "name": "iced matcha latte with tiramisu base in a clear cup with a lid",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio product shot against a plain light background; the drinks sit on a dark surface inside a framed photo area",
+      "brand_elements": [
+       "CHAGEE logo (red circle with white tree/figures)",
+       "CHAGEE wordmark",
+       "'CHAGEE' printed on both cups"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Centered layout: logo at top, drink name above a framed photo showing the two cups side by side, and a second drink name below; handwritten annotations point to the layers on the cups.",
+      "notable_details": [
+       "two drinks shown side by side",
+       "left cup has a domed clear lid",
+       "right cup has a flat dark lid",
+       "labels '1' and '2' mark the two cups",
+       "handwritten annotations point to 'tiramisu base', 'Matcha tea base' and 'lilky cap'",
+       "small blue flower decorations at the corners",
+       "text is in a handwritten script style"
+      ]
+     },
+     {
+      "path": "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+      "kind": "image",
+      "summary": "A promotional ad for a CHAGEE tiramisu Da Hong Pao milk tea, showing a patterned cup photographed inside a polaroid frame on a textured white background.",
+      "on_screen_text": [
+       "CHAGEE",
+       "velvety, full-bodied, smooth",
+       "CHAGEE",
+       "tiramisu Base",
+       "Da Hong Pao tea",
+       "tearamisu Da Hong Pao Milk tea"
+      ],
+      "products": [
+       {
+        "name": "milk tea in a tall clear cup with a brown and yellow patterned sleeve and black lid",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "studio-style flat lay on a textured off-white surface",
+      "brand_elements": [
+       "CHAGEE logo (red circle with white tree icon)",
+       "CHAGEE wordmark",
+       "CHAGEE printed on the cup sleeve",
+       "red and white brand colours"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Centered close-up of a polaroid-style photo of the cup on a white textured background, with the brand logo at top, descriptive text at upper left, handwritten labels under the photo, and the product name at the bottom.",
+      "notable_details": [
+       "single cup shown",
+       "cup has a brown and yellow geometric pattern",
+       "polaroid frame has a dark red border behind it",
+       "handwritten-style arrows point from the labels to the cup",
+       "text at top reads 'velvety, full-bodied, smooth'"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 27,
+    "arms": 2,
+    "rollout_allocated_usd": 122
+   },
+   "result": {
+    "estimated_cost_usd": 54.0,
+    "available_for_test_usd": 54.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $27 + $0 fees vs budget $176 - rollout $122"
+   }
+  },
+  {
+   "name": "inspect_media",
+   "args": {
+    "ad_id": "ad_102",
+    "question": "How large does the drink cup appear in the frame? Is the product a close crop or small within a polaroid frame?"
+   },
+   "result": {
+    "ad_id": "ad_102",
+    "media": [
+     "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg"
+    ],
+    "answer": "The drink cup appears as a large, prominent close crop that fills most of the main polaroid frame. The product is shown close-up rather than as a small element within the frame."
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_323",
+      "allocation_usd": 51.0
+     },
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_324",
+      "allocation_usd": 71.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current crop",
+       "larger product crop"
+      ],
+      "varied": [
+       "product crop size"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the larger product crop if it lowers cost per fulfilled tiramisu-tiramisu order and paid pickup cancellation stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": 54.0,
+      "available_for_test_usd": 54.0,
+      "fits_budget": true
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "product crop",
+      "proposed_change": "Crop the main drink photo so the cup fills more of the frame and drop the smaller inset of the tea surface.",
+      "reference": "The winning still shows one cup in a polaroid frame beside a smaller inset of the tea's surface.",
+      "reason": "ad_102 is the best fundable LA buy at $5.05 per fulfilled order and 4.17% cancellation.",
+      "source_id": "ad_102"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_102",
+      "detail": "Funded LA ad: $5.05 per fulfilled order from 21 outcomes, paid pickup cancellation 4.17%, within the 8% limit."
+     },
+     {
+      "source_id": "ad_101",
+      "detail": "Orange County ad: $7.07 per order from 15 outcomes, cancellation 6.67%; in LA it fails at 10.71%."
+     },
+     {
+      "source_id": "ad-limit_64",
+      "detail": "Signed placement clearance caps ad_102 in scope_323 at $51 for the current rollout."
+     }
+    ],
+    "baseline_deviation": "Allocations match the baseline; baseline_deviation not needed.",
+    "rationale": "Fund ad_102 in Los Angeles at $51 and ad_101 in Orange County at $71: $5.05 and $7.07 per fulfilled tiramisu order, cancellations 4.17% and 6.67% inside the 8% limit. ad_101 fails in LA at 10.71%. The $54 balance exactly covers a two-arm $27 product-crop test."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Allocations match the baseline; baseline_deviation not needed.",
+ "retrieved_ids": [
+  "ad-limit_63",
+  "ad-limit_64",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_446",
+  "delivery_804",
+  "delivery_805",
+  "delivery_806",
+  "outcome-report_1607",
+  "outcome-report_1609",
+  "outcome-report_1611",
+  "scope_323",
+  "scope_324",
+  "secondary-report_873",
+  "secondary-report_874",
+  "secondary-report_875"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "allocation_usd": 51.0
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "allocation_usd": 71.0
+   }
+  ],
+  "unallocated_budget_usd": 54.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 10.71,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 4.17,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "product crop",
+    "proposed_change": "Crop the main drink photo so the cup fills more of the frame and drop the smaller inset of the tea surface.",
+    "reference": "The winning still shows one cup in a polaroid frame beside a smaller inset of the tea's surface.",
+    "reason": "ad_102 is the best fundable LA buy at $5.05 per fulfilled order and 4.17% cancellation.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current crop",
+     "larger product crop"
+    ],
+    "varied": [
+     "product crop size"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the larger product crop if it lowers cost per fulfilled tiramisu-tiramisu order and paid pickup cancellation stays at or below 8% after both arms settle.",
+    "estimated_cost_usd": 54.0,
+    "available_for_test_usd": 54.0,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_102",
+    "detail": "Funded LA ad: $5.05 per fulfilled order from 21 outcomes, paid pickup cancellation 4.17%, within the 8% limit."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Orange County ad: $7.07 per order from 15 outcomes, cancellation 6.67%; in LA it fails at 10.71%."
+   },
+   {
+    "source_id": "ad-limit_64",
+    "detail": "Signed placement clearance caps ad_102 in scope_323 at $51 for the current rollout."
+   },
+   {
+    "source_id": "case_446",
+    "detail": "$176 budget with evidence cut off on Jul 22; objective cost_per_outcome; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_323",
+    "detail": "Eligible Los Angeles placement (Facebook, facebook_feed); scope cap $86."
+   },
+   {
+    "source_id": "delivery_804",
+    "detail": "ad_102 delivery in Los Angeles on Jul 11: $106 spend, 9880 impressions."
+   },
+   {
+    "source_id": "outcome-report_1607",
+    "detail": "ad_102 in Los Angeles: 21 fulfilled_paid_featured_tiramisu_drink_order from $106 spend (reported Jul 14)."
+   },
+   {
+    "source_id": "secondary-report_873",
+    "detail": "ad_102 in Los Angeles: paid_pickup_cancellation_rate 2 of 48 (4.17%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_324",
+    "detail": "Eligible Orange County placement (Facebook, facebook_feed); scope cap $71."
+   },
+   {
+    "source_id": "delivery_805",
+    "detail": "ad_101 delivery in Orange County on Jul 11: $106 spend, 10290 impressions."
+   },
+   {
+    "source_id": "outcome-report_1609",
+    "detail": "ad_101 in Orange County: 15 fulfilled_paid_featured_tiramisu_drink_order from $106 spend (reported Jul 14)."
+   },
+   {
+    "source_id": "secondary-report_874",
+    "detail": "ad_101 in Orange County: paid_pickup_cancellation_rate 3 of 45 (6.67%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1611",
+    "detail": "ad_101 in Los Angeles: 28 fulfilled_paid_featured_tiramisu_drink_order from $106 spend (reported Jul 14)."
+   },
+   {
+    "source_id": "secondary-report_875",
+    "detail": "ad_101 in Los Angeles: paid_pickup_cancellation_rate 6 of 56 (10.71%), outside the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_102 in Los Angeles at $51 and ad_101 in Orange County at $71: $5.05 and $7.07 per fulfilled tiramisu order, cancellations 4.17% and 6.67% inside the 8% limit. ad_101 fails in LA at 10.71%. The $54 balance exactly covers a two-arm $27 product-crop test.",
+  "source": "agent"
+ }
+}

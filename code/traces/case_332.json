@@ -1,0 +1,509 @@
+{
+ "case_id": "case_332",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_546",
+  "ad-limit_547",
+  "ad-limit_548",
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "campaign_10",
+  "case_332",
+  "delivery_2416",
+  "delivery_2417",
+  "outcome-report_5068",
+  "outcome-report_5070",
+  "scope_1411",
+  "scope_1412",
+  "secondary-report_2427",
+  "secondary-report_2428"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 901,
+    "prompt_tokens": 6349,
+    "total_tokens": 7250,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 814,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1997
+   },
+   "latency_s": 3.923,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request carefully.\n\nKey facts:\n- Budget $120.\n- Question: \"How many dollars can go into next week's budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later?\"\n- Shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $105.\n\nWait — this is important. There's a shared cap of $105 effective 2026-08-18 covering ad_46 and ad_47 together. The as_of is 2026-08-19, so the $105 shared cap is in force. The $128 one is older (superseded). The candidates' pair_caps are 70 and 50 (individual). But there's a shared cap of $105 across both together.\n\nSo total allocation to ad_46 + ad_47 cannot exceed $105 (shared cap), and budget is $120.\n\nAlso individual pair caps: ad_46 = 70, ad_47 = 50. Sum = 120. But shared cap $105 binds.\n\nObjective: cost_per_outcome lower is better. ad_46 $4.83 better than ad_47 $6.45.\n\nBaseline funds ad_46 $70, ad_47 $50 = $120. But shared cap $105 means we can only allocate $105 total. So we need to reduce.\n\nHow to allocate $105? Prioritize ad_46 (better cost per outcome) up to its cap $70, then ad_47 up to... remaining $35 (since shared cap $105 - $70 = $35). So ad_46 $70, ad_47 $35 = $105.\n\nWait, but should we maximize best objective first? ad_46 $70 (its cap), then remaining shared cap $35 goes to ad_47 (below its $50 cap). Total $105. Unallocated $15 (budget $120 - $105).\n\nLet me check get_limits to confirm the shared cap details.\n\nAlso the creative question: \"should the sizing guide show its audience more explicitly?\" This is about ad_47 (sizing guide). We need to propose a test and creative recommendation.\n\nThe draft creative question — test is \"awaiting approval\". So we propose a comparison addressing the question. The change would be: show the sizing guide's audience more explicitly. ad_47 is the \"Sizing your next AI deployment?\" ad. So test: current ad_47 vs a variant with"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2983,
+    "prompt_tokens": 8535,
+    "total_tokens": 11518,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2332,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 1367
+   },
+   "latency_s": 12.545,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the shared cap. The request says shared cap covering ad_46 and ad_47 together: $105 effective 2026-08-18. But get_limits shows individual limits: ad_46 $70, ad_47 $50. Where's the shared cap? The request states it directly. Perhaps there's a scope shared cap but not in limits. The candidates cap_sources reference scope_1411, scope_1412, ad-limit. Hmm.\n\nThe request gives us the shared cap as a constraint: $105 together. It says \"The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $105.\" So $105 is in force. Older $128 superseded.\n\nSo ad_46 + ad_47 ≤ $105.\n\nBudget $120. Question: \"How many dollars can go into next week's budget to support unique confirmed AI factory guide downloads\" — i.e., how much of the $120 can be allocated.\n\nAllocate best objective first: ad_46 $4.83 → up to cap $70. Remaining shared cap $105 - $70 = $35 → ad_47 $35 (under its $50 cap). Total $105. Unallocated $15.\n\nBut wait — is per-pair cap for ad_46 $70 the binding? candidate pair_cap_usd=70. ad_47 pair_cap 50. Shared cap $105.\n\nSo max = min(budget 120, shared 105, sum of individual caps 120) = 105.\n\nBest allocation: ad_46 $70, ad_47 $35 = $105.\n\nAlternatively, could allocate more to ad_46? No, cap $70.\n\nSo allocations: ad_46 $70, ad_47 $35.\n\nThis deviates from baseline (baseline was ad_46 70, ad_47 50 = 120, violating shared cap). So baseline_deviation needed, quoting the shared cap instruction: \"The shared cap... effective on 2026-08-18 is $105.\"\n\nActually the instruction in the request: \"The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-18 is $105.\" That's the instruction requiring the difference.\n\nNow the creative question: \"should the sizing guide show its audience more explicitly?\" ad_47 is the sizing guide ad. Current image: data center server room aisle, no people, no text. Copy: \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacit"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-19",
+    "limits": [
+     {
+      "limit_id": "ad-limit_545",
+      "scope_id": "scope_1411",
+      "ad_id": "ad_46",
+      "max_spend_usd": 82.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-12",
+      "reported_on": "2026-08-12",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_546",
+      "scope_id": "scope_1411",
+      "ad_id": "ad_46",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-18",
+      "reported_on": "2026-08-18",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_548",
+      "scope_id": "scope_1411",
+      "ad_id": "ad_46",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-23",
+      "reported_on": "2026-08-19",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_547",
+      "scope_id": "scope_1412",
+      "ad_id": "ad_47",
+      "max_spend_usd": 50.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-18",
+      "reported_on": "2026-08-18",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": {
+    "ad_id": "ad_47",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-roi-1124811817134233.jpg",
+      "kind": "image",
+      "summary": "A view down an aisle of server racks in a data center, with rows of tall dark cabinets on the left and a perforated floor extending toward a far door.",
+      "on_screen_text": [],
+      "products": [],
+      "people": "none",
+      "setting": "a data center server room aisle with perforated floor tiles and ceiling lights",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide one-point perspective down a server aisle; tall dark racks with tan panels fill the left side in the foreground, the aisle and far door recede to the right of center; bright ceiling lights run overhead",
+      "notable_details": [
+       "rows of tall dark server cabinets with tan panels along the left",
+       "perforated white floor tiles",
+       "overhead fluorescent strip lights in rows",
+       "a dark doorway at the far end of the aisle",
+       "no visible text or logos"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2417",
+      "scope_id": "scope_1412",
+      "region": "West Coast",
+      "eligible": true,
+      "delivery_date": "2026-05-27",
+      "spend_usd": 464.12,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": {
+    "ad_id": "ad_46",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "kind": "image",
+      "summary": "A person from behind is adjusting a door on a large, beige, server-rack-like unit in a data-center aisle. The scene is a close-up showing the person's hands on the door and stacked equipment behind.",
+      "on_screen_text": [
+       "BEING"
+      ],
+      "products": [
+       {
+        "name": "beige server-rack-style equipment unit with a door",
+        "count": 1
+       }
+      ],
+      "people": "one person, seen from behind and in profile, touching and opening a door on the equipment",
+      "setting": "a data center aisle with rows of tall equipment racks",
+      "brand_elements": [
+       "BEING (text on a vertical strip on the unit)"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, slightly angled from the left rear; the person occupies the left foreground, the beige unit fills the right, and stacked dark racks recede into the background",
+      "notable_details": [
+       "person has long reddish-brown braids with a black headband",
+       "small green earring visible",
+       "both hands are on the beige door",
+       "unit has a ridged beige surface and a vertical handle strip with text",
+       "dark equipment racks with circular openings are behind the person"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2416",
+      "scope_id": "scope_1411",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-05-27",
+      "spend_usd": 464.12,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1411",
+      "allocation_usd": 70.0
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_1412",
+      "allocation_usd": 35.0
+     }
+    ],
+    "baseline_deviation": "Request: \"The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-18 is $105.\" The baseline's $70+$50=$120 exceeds that $105 shared cap, so ad_47 is trimmed to $35.",
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current sizing guide",
+       "Audience-shown sizing guide"
+      ],
+      "varied": [
+       "audience shown in creative"
+      ],
+      "held_fixed": [
+       "copy",
+       "cta",
+       "targeting",
+       "placement",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the audience-shown version if it lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_47",
+      "element": "audience in image",
+      "proposed_change": "Show the target audience explicitly by placing infrastructure planners at the racks reviewing power and rack requirements in the data center aisle.",
+      "reference": "The current still shows an empty data center aisle with no planners visible.",
+      "reason": "ad_47 costs $6.45 per download versus $4.83 for ad_46, so making the audience explicit tests whether recognition closes the gap.",
+      "source_id": "ad_47"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_546",
+      "detail": "Current signed spend clearance caps ad_46 at $70."
+     },
+     {
+      "source_id": "ad-limit_547",
+      "detail": "Current signed spend clearance caps ad_47 at $50."
+     },
+     {
+      "source_id": "ad_47",
+      "detail": "Sizing-guide creative shows an empty data center aisle with no audience; delivers at $6.45 per download."
+     }
+    ],
+    "rationale": "Fund ad_46 at $70 ($4.83 per download, 3.03% failed delivery) and ad_47 at $35 ($6.45, 5.26%), both inside 8%. The $105 shared cap binds before the $120 budget, so $15 stays unallocated. Test whether showing ad_47's audience explicitly closes its cost gap."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request: \"The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-18 is $105.\" The baseline's $70+$50=$120 exceeds that $105 shared cap, so ad_47 is trimmed to $35.",
+ "retrieved_ids": [
+  "ad-limit_545",
+  "ad-limit_546",
+  "ad-limit_547",
+  "ad-limit_548",
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "campaign_10",
+  "case_332",
+  "delivery_2416",
+  "delivery_2417",
+  "outcome-report_5068",
+  "outcome-report_5070",
+  "scope_1411",
+  "scope_1412",
+  "secondary-report_2427",
+  "secondary-report_2428"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 3.03,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "audience in image",
+    "proposed_change": "Show the target audience explicitly by placing infrastructure planners at the racks reviewing power and rack requirements in the data center aisle.",
+    "reference": "The current still shows an empty data center aisle with no planners visible.",
+    "reason": "ad_47 costs $6.45 per download versus $4.83 for ad_46, so making the audience explicit tests whether recognition closes the gap.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current sizing guide",
+     "Audience-shown sizing guide"
+    ],
+    "varied": [
+     "audience shown in creative"
+    ],
+    "held_fixed": [
+     "copy",
+     "cta",
+     "targeting",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the audience-shown version if it lowers cost per unique confirmed AI factory guide download and failed_guide_delivery_rate stays at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_546",
+    "detail": "Current signed spend clearance caps ad_46 at $70."
+   },
+   {
+    "source_id": "ad-limit_547",
+    "detail": "Current signed spend clearance caps ad_47 at $50."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Sizing-guide creative shows an empty data center aisle with no audience; delivers at $6.45 per download."
+   },
+   {
+    "source_id": "case_332",
+    "detail": "$120 budget with evidence cut off on Aug 19; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1411",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_2416",
+    "detail": "ad_46 delivery in Northeast on May 27: $464.12 spend, 24978 impressions."
+   },
+   {
+    "source_id": "outcome-report_5068",
+    "detail": "ad_46 in Northeast: 96 unique_confirmed_ai_factory_guide_download from $464.12 spend (reported May 30)."
+   },
+   {
+    "source_id": "secondary-report_2427",
+    "detail": "ad_46 in Northeast: failed_guide_delivery_rate 4 of 132 (3.03%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_1412",
+    "detail": "Eligible West Coast placement (Facebook, facebook_feed); scope cap $85."
+   },
+   {
+    "source_id": "delivery_2417",
+    "detail": "ad_47 delivery in West Coast on May 27: $464.12 spend, 37797 impressions."
+   },
+   {
+    "source_id": "outcome-report_5070",
+    "detail": "ad_47 in West Coast: 72 unique_confirmed_ai_factory_guide_download from $464.12 spend (reported May 30)."
+   },
+   {
+    "source_id": "secondary-report_2428",
+    "detail": "ad_47 in West Coast: failed_guide_delivery_rate 20 of 380 (5.26%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_46 at $70 ($4.83 per download, 3.03% failed delivery) and ad_47 at $35 ($6.45, 5.26%), both inside 8%. The $105 shared cap binds before the $120 budget, so $15 stays unallocated. Test whether showing ad_47's audience explicitly closes its cost gap.",
+  "source": "agent"
+ }
+}

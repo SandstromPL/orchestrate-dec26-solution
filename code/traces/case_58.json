@@ -1,0 +1,569 @@
+{
+ "case_id": "case_58",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_58",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "arm_01",
+  "arm_02",
+  "campaign_28",
+  "case_58",
+  "delivery_697",
+  "delivery_698",
+  "delivery_699",
+  "outcome-report_1450",
+  "outcome-report_5213",
+  "outcome-report_5215",
+  "scope_241",
+  "scope_242",
+  "scope_243",
+  "secondary-report_795",
+  "secondary-report_796",
+  "secondary-report_797"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 325,
+    "prompt_tokens": 6077,
+    "total_tokens": 6402,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 203,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1725
+   },
+   "latency_s": 1.478,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. Texas, scope_241, budget $120. Two candidates: ad_131 (funded baseline, confirmed, $11.20/outcome), ad_184 (pending, settles 2026-09-01, after decision deadline 2026-08-31).\n\nThe request: \"Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.\"\n\nThere's a completed comparison ab-test_58 (arm_01, arm_02). Need to get it. Likely the A/B test compares old vs newer ad (ad_131 vs ad_184). Let me fetch the test, limits, and creative for ad_184 and ad_131.\n\nLet's call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1911,
+    "prompt_tokens": 8081,
+    "total_tokens": 9992,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1306,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 1681
+   },
+   "latency_s": 7.764,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The test ab-test_58: arm_01 ad_131 confirmed, arm_02 ad_184 pending until 2026-09-01. The publisher check for both treatment batches is still open at cutoff. So ad_184 cannot be funded; ad_131 is confirmed and fundable.\n\nThe request asks \"Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment.\" Answer: no, because its primary result (verified first sandbox campaign published) is still pending; the publisher check for both treatment batches is still open at the cutoff, settling 2026-09-01, after the 2026-08-31 deadline. So fund ad_131 instead.\n\n\"Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check.\" — the analysis: arm_01 confirmed 55 outcomes at $11.20, secondary 8.89%; arm_02 pending, secondary 8.77% confirmed.\n\n\"Say how to revise the comparison or what to wait for if the edit is not ready.\" — Wait for the publisher check to settle by 2026-09-01; or revise the comparison to key on verified sandbox campaign ID (the completion rows are keyed to browser sessions; the primary review uses verified campaign ID). Wait for the pending outcome.\n\n\"Count one first sandbox campaign that passes publication verification per eligible marketer.\" — this is a measurement instruction: dedupe to one per eligible marketer, only count verified published campaigns. Hmm, in the finding / rationale maybe.\n\nNow funding: baseline is ad_131 at $120 in scope_241. Since ad_184 isn't fundable, keep baseline. No deviation needed.\n\nCreative recommendation: The request asks \"Say how to revise the comparison or what to wait for if the edit is not ready.\" That's not a creative edit. But is a creative recommendation needed? The request asks to decide whether to finance the newer ad with the new opening sentence. The proposed test / creative edit... The request says \"what to wait for if the edit is not ready.\" Not necessarily asking to design a test or creative edit. Hmm.\n\nActually the request doesn't explicitly ask to p"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_58"
+   },
+   "result": {
+    "comparison_id": "ab-test_58",
+    "reported_on": "2026-08-28",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_697"
+      ],
+      "ad_id": "ad_131",
+      "scope_ids": [
+       "scope_241"
+      ],
+      "regions": [
+       "Texas"
+      ],
+      "assignment_method": "Main control delivery. The draft-to-publish dashboard keys completion rows to browser sessions. Primary outcome review uses the verified sandbox campaign ID. The publisher check for both treatment batches is still open at the booking cutoff, including migrated draft IDs.",
+      "changed_element": "The incumbent retains the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 615.9,
+      "qualifying_outcomes": 55,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 11.2,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_sandbox_publish_failure_rate",
+       "unit": "percent",
+       "value": 8.89,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       28,
+       315
+      ],
+      "report_ids": [
+       "outcome-report_1450",
+       "secondary-report_795"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_698",
+       "delivery_699"
+      ],
+      "ad_id": "ad_184",
+      "scope_ids": [
+       "scope_241"
+      ],
+      "regions": [
+       "Texas"
+      ],
+      "assignment_method": "First treatment delivery. The draft-to-publish dashboard keys completion rows to browser sessions. Primary outcome review uses the verified sandbox campaign ID. The publisher check for both treatment batches is still open at the booking cutoff, including migrated draft IDs.",
+      "changed_element": "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.",
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "spend_usd": 615.9,
+      "qualifying_outcomes": null,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": null,
+       "status": "pending"
+      },
+      "secondary": {
+       "name": "first_sandbox_publish_failure_rate",
+       "unit": "percent",
+       "value": 8.77,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       50,
+       570
+      ],
+      "report_ids": [
+       "outcome-report_5213",
+       "outcome-report_5215",
+       "secondary-report_796",
+       "secondary-report_797"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-28",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result": {
+    "ad_id": "ad_184",
+    "brand": "LinkedIn",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_28",
+    "ad_copy": "Create a draft in the sandbox, then publish your first test campaign.\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+      "kind": "image",
+      "summary": "A man reclines in a large curved lounge chair holding a laptop, with large white text overlaid on the left side of the image.",
+      "on_screen_text": [
+       "Cut the bull$pend.",
+       "Linkedin"
+      ],
+      "products": [
+       {
+        "name": "laptop",
+        "count": 1
+       },
+       {
+        "name": "curved upholstered lounge chair",
+        "count": 1
+       }
+      ],
+      "people": "one man reclining in the chair, holding a laptop, looking upward",
+      "setting": "an indoor space with light walls, a window and light wood flooring",
+      "brand_elements": [
+       "Linkedin logo and wordmark in white"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical close-up of a person reclining in a large curved chair; the chair fills the lower left foreground, the man and laptop are at right, the white headline sits mid-left over the chair with the logo below it; a window and wall are behind",
+      "notable_details": [
+       "one man",
+       "one laptop",
+       "one oversized curved lounger",
+       "the word 'bull$pend' uses a dollar sign as the letter 's'",
+       "man wears a red sweater, dark trousers, dark shoes and a wristwatch",
+       "white headline text overlaid on the chair"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_698",
+      "scope_id": "scope_241",
+      "region": "Texas",
+      "eligible": true,
+      "delivery_date": "2026-05-25",
+      "spend_usd": 369.55,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_699",
+      "scope_id": "scope_241",
+      "region": "Texas",
+      "eligible": true,
+      "delivery_date": "2026-05-25",
+      "spend_usd": 246.35,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result": {
+    "ad_id": "ad_131",
+    "brand": "LinkedIn",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_28",
+    "ad_copy": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+      "kind": "image",
+      "summary": "A man reclines in a large curved lounge chair holding a laptop, with large white text overlaid on the left side of the image.",
+      "on_screen_text": [
+       "Cut the bull$pend.",
+       "Linkedin"
+      ],
+      "products": [
+       {
+        "name": "laptop",
+        "count": 1
+       },
+       {
+        "name": "curved upholstered lounge chair",
+        "count": 1
+       }
+      ],
+      "people": "one man reclining in the chair, holding a laptop, looking upward",
+      "setting": "an indoor space with light walls, a window and light wood flooring",
+      "brand_elements": [
+       "Linkedin logo and wordmark in white"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical close-up of a person reclining in a large curved chair; the chair fills the lower left foreground, the man and laptop are at right, the white headline sits mid-left over the chair with the logo below it; a window and wall are behind",
+      "notable_details": [
+       "one man",
+       "one laptop",
+       "one oversized curved lounger",
+       "the word 'bull$pend' uses a dollar sign as the letter 's'",
+       "man wears a red sweater, dark trousers, dark shoes and a wristwatch",
+       "white headline text overlaid on the chair"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_697",
+      "scope_id": "scope_241",
+      "region": "Texas",
+      "eligible": true,
+      "delivery_date": "2026-05-25",
+      "spend_usd": 615.9,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_241",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_58",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening sentence"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "media and image",
+       "body copy",
+       "market and channel",
+       "delivery dates",
+       "assignment roster",
+       "audit window"
+      ],
+      "finding": "arm_01 (ad_131) confirmed $11.20 per verified first sandbox campaign from 55 outcomes on $615.90 spend, with a publish failure rate of 8.89%, inside the 10% limit. arm_02 (ad_184) shows a confirmed secondary of 8.77% but its primary result is pending: the publisher check for both treatment batches was still open at the cutoff and settles 2026-09-01, after the Aug 31 deadline. The test changed only the added opening sentence, so it isolates the caption, but the newer ad cannot be judged until the verified-campaign outcome is keyed and deduped to one campaign per eligible marketer."
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_58",
+      "detail": "arm_02's primary is pending with the publisher check open at the cutoff, settling 2026-09-01; arm_01 is confirmed at $11.20 per outcome and 8.89% failure rate."
+     },
+     {
+      "source_id": "outcome-report_5213",
+      "detail": "ad_184 qualifying outcomes are not yet available as of 2026-08-28."
+     },
+     {
+      "source_id": "ad_131",
+      "detail": "The incumbent keeps the original caption and is the only Texas pair with a confirmed primary."
+     },
+     {
+      "source_id": "ad_184",
+      "detail": "The newer ad adds a 'Create a draft in the sandbox...' opening sentence; its result is pending."
+     }
+    ],
+    "rationale": "Fund ad_131 in Texas at $120: $11.20 per verified first campaign from 55 outcomes and 8.89% publish failure, inside 10%. Hold ad_184: its primary is pending until 2026-09-01, after the Aug 31 deadline, so the newer opening cannot be booked yet."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_58",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "arm_01",
+  "arm_02",
+  "campaign_28",
+  "case_58",
+  "delivery_697",
+  "delivery_698",
+  "delivery_699",
+  "outcome-report_1450",
+  "outcome-report_5213",
+  "outcome-report_5215",
+  "scope_241",
+  "scope_242",
+  "scope_243",
+  "secondary-report_795",
+  "secondary-report_796",
+  "secondary-report_797"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.77,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening sentence"
+    ],
+    "held_fixed": [
+     "offer and CTA",
+     "media and image",
+     "body copy",
+     "market and channel",
+     "delivery dates",
+     "assignment roster",
+     "audit window"
+    ],
+    "finding": "arm_01 (ad_131) confirmed $11.20 per verified first sandbox campaign from 55 outcomes on $615.90 spend, with a publish failure rate of 8.89%, inside the 10% limit. arm_02 (ad_184) shows a confirmed secondary of 8.77% but its primary result is pending: the publisher check for both treatment batches was still open at the cutoff and settles 2026-09-01, after the Aug 31 deadline. The test changed only the added opening sentence, so it isolates the caption, but the newer ad cannot be judged until the verified-campaign outcome is keyed and deduped to one campaign per eligible marketer."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_58",
+    "detail": "arm_02's primary is pending with the publisher check open at the cutoff, settling 2026-09-01; arm_01 is confirmed at $11.20 per outcome and 8.89% failure rate."
+   },
+   {
+    "source_id": "outcome-report_5213",
+    "detail": "ad_184 qualifying outcomes are not yet available as of 2026-08-28."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "The incumbent keeps the original caption and is the only Texas pair with a confirmed primary."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "The newer ad adds a 'Create a draft in the sandbox...' opening sentence; its result is pending."
+   },
+   {
+    "source_id": "case_58",
+    "detail": "$120 budget with evidence cut off on Aug 28; objective cost_per_outcome; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_241",
+    "detail": "Eligible Texas placement (LinkedIn, linkedin_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_697",
+    "detail": "ad_131 delivery in Texas on May 25: $615.90 spend, 35519 impressions."
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "ad_131 in Texas: 55 verified_first_sandbox_campaign_published from $615.90 spend (reported May 29)."
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "ad_131 in Texas: first_sandbox_publish_failure_rate 28 of 315 (8.89%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_796",
+    "detail": "ad_184 in Texas: first_sandbox_publish_failure_rate 30 of 355 (8.45%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5215",
+    "detail": "ad_184 in Texas: verified_first_sandbox_campaign_published still pending at the cutoff; settles Sep 1."
+   },
+   {
+    "source_id": "secondary-report_797",
+    "detail": "ad_184 in Texas: first_sandbox_publish_failure_rate 20 of 215 (9.3%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_131 in Texas at $120: $11.20 per verified first campaign from 55 outcomes and 8.89% publish failure, inside 10%. Hold ad_184: its primary is pending until 2026-09-01, after the Aug 31 deadline, so the newer opening cannot be booked yet.",
+  "source": "agent"
+ }
+}

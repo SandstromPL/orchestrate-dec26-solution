@@ -1,0 +1,410 @@
+{
+ "case_id": "case_323",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_323",
+  "delivery_1061",
+  "delivery_1062",
+  "outcome-report_2199",
+  "outcome-report_5211",
+  "scope_490",
+  "scope_491",
+  "secondary-report_1130",
+  "secondary-report_1131"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 443,
+    "prompt_tokens": 6148,
+    "total_tokens": 6591,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 348,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1796
+   },
+   "latency_s": 2.062,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request. The client wants to know which creative should get the money. Budget $120, NYC scope_490. Candidates ad_01 ($4.14 per outcome) and ad_05 ($6.58). Baseline funds ad_01 with $120.\n\nBut there's a wrinkle: \"The delivery dashboard has a newer result than the eligibility team's signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand.\"\n\nSo the numbers in candidates may need correction based on the latest signed seven-day reconciliation. The candidates were computed by code from records reported on or before cutoff. Hmm. But the request says the delivery dashboard has a newer result than the signed reconciliation. We should look at the deliveries to understand. Let me check get_limits (no limit records), and get_delivery for delivery_1061 and delivery_1062.\n\nActually the question asks \"which reported counts support the plan?\" We need to use the signed reconciliation, not the newer dashboard export (which is operational, only helps explain demand). The request explicitly says latest signed seven-day reconciliation replaces earlier signed snapshots. So we may need to recompute counts from delivery records.\n\nWait — the instruction says code already computed every number in candidates from records. But here there's a subtlety: the candidates' numbers might use the dashboard result (newer) instead of the signed reconciliation. Let me look at deliveries.\n\nLet me get_delivery for both, and get_limits.\n\nActually, no completed comparisons, no peer ads. Let me fetch deliveries."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2629,
+    "prompt_tokens": 7459,
+    "total_tokens": 10088,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2029,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 931
+   },
+   "latency_s": 11.422,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The key distinction is in the outcome reports' measurement definitions. ad_01's 27 comes from an operational dashboard export (rolling 14-day submissions, repeated households, pending model checks), while ad_05's 17 comes from the signed seven-day reconciliation the request requires. Let me plan on that basis.",
+   "reasoning": "Key finding: ad_01's outcome report_5211 is an \"Operational dashboard export. Rolling 14-day request submissions at refresh time. Includes repeated household submissions and pending model checks.\" That's NOT the signed seven-day reconciliation. The request says the account counts one eligible request per household within seven days, and latest signed seven-day reconciliation replaces earlier signed snapshots. The dashboard export marked operational can \"help explain demand\" but presumably not be used for counting outcomes.\n\nad_01's confirmed count of 27 comes from an operational dashboard export on 2026-01-29, which includes repeated household submissions and pending model checks — not the signed reconciliation. So the 27 is not a valid confirmed count per the request's definition.\n\nad_05's 17 comes from a \"Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.\" reported 2026-01-26. That's the valid count.\n\nSo the correct plan: ad_01's evidence isn't confirmed under the required definition. We should fund ad_05 instead.\n\nLet me check if there's a signed reconciliation for ad_01 elsewhere. delivery_1061 only has outcome-report_5211 (operational dashboard) and funnel event. No signed seven-day reconciliation. So ad_01 lacks a valid confirmed count.\n\nThe request asks \"which reported counts support the plan?\" Answer: the signed seven-day reconciliation for ad_05 (17 from outcome-report_2199), not the operational dashboard export for ad_01 (27).\n\nWait, but the candidate says ad_01 primary status confirmed and fundable_on_evidence true. But that's based on code treating the operational export. Actually the request's instruction overrides: count each eligible request once after fulfillment confirms it, seven-day household dedup. The 27 includes repeated household submissions and pending model checks — not valid.\n\nSo the plan should fund ad_05 at $120? But ad_05's pair_cap is 120, scope cap 120, budget 120. ad_05 cost per out"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1061"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1061",
+     "scope_id": "scope_490",
+     "delivery_date": "2026-01-18",
+     "impressions": 11022,
+     "clicks": 363,
+     "interactions": 422,
+     "video_starts": null,
+     "spend_usd": 111.83,
+     "ad_id": "ad_01"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_490",
+     "case_id": "case_323",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York City",
+     "audience": "eligible dresser owners",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5211",
+      "event": "confirmed_eligible_kit_request",
+      "stage": "outcome",
+      "count": 27,
+      "reported_on": "2026-01-29",
+      "settles_on": null,
+      "measurement_definition": "Operational dashboard export. Rolling 14-day request submissions at refresh time. Includes repeated household submissions and pending model checks."
+     },
+     {
+      "report_id": "outcome-report_2196",
+      "event": "kit_request_started",
+      "stage": "funnel",
+      "count": 129,
+      "reported_on": "2026-01-19",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1130",
+      "metric": "kit_eligibility_rejection_rate",
+      "numerator": 12,
+      "denominator": 129,
+      "window_days": 3,
+      "reported_on": "2026-01-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1062"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1062",
+     "scope_id": "scope_490",
+     "delivery_date": "2026-01-18",
+     "impressions": 7798,
+     "clicks": 333,
+     "interactions": 360,
+     "video_starts": null,
+     "spend_usd": 111.83,
+     "ad_id": "ad_05"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_490",
+     "case_id": "case_323",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York City",
+     "audience": "eligible dresser owners",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2199",
+      "event": "confirmed_eligible_kit_request",
+      "stage": "outcome",
+      "count": 17,
+      "reported_on": "2026-01-26",
+      "settles_on": null,
+      "measurement_definition": "Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort."
+     },
+     {
+      "report_id": "outcome-report_2198",
+      "event": "kit_request_started",
+      "stage": "funnel",
+      "count": 104,
+      "reported_on": "2026-01-19",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1131",
+      "metric": "kit_eligibility_rejection_rate",
+      "numerator": 10,
+      "denominator": 104,
+      "window_days": 3,
+      "reported_on": "2026-01-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-29",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_490",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "baseline_deviation": "The request says the latest signed seven-day reconciliation replaces earlier snapshots and to count each eligible request once after fulfillment confirms it. ad_01's 27 is an operational dashboard export with repeated household submissions and pending model checks, so only ad_05's signed reconciliation count supports funding.",
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1061",
+      "detail": "ad_01's outcome-report_5211 counts 27 from an operational dashboard export including repeated household submissions and pending model checks."
+     },
+     {
+      "source_id": "outcome-report_5211",
+      "detail": "Measurement definition is an operational dashboard export, rolling 14-day, with repeated households and pending model checks, not a confirmed count."
+     },
+     {
+      "source_id": "delivery_1062",
+      "detail": "ad_05's outcome-report_2199 counts 17 from a signed seven-day reconciliation, one eligible kit request per household, complete cohort."
+     },
+     {
+      "source_id": "outcome-report_2199",
+      "detail": "Signed seven-day reconciliation: one eligible kit request per household, complete New York City cohort, reported 2026-01-26."
+     },
+     {
+      "source_id": "secondary-report_1131",
+      "detail": "ad_05 kit eligibility rejection rate 10 of 104 = 9.62%, inside the 12% limit."
+     },
+     {
+      "source_id": "scope_490",
+      "detail": "Eligible New York City scope with a $120 cap; budget is $120."
+     }
+    ],
+    "rationale": "Fund ad_05 in New York City at $120: 17 confirmed requests from the signed seven-day reconciliation, $6.58 per outcome, and a 9.62% rejection rate inside the 12% limit. Hold nothing back. ad_01's 27 is an operational dashboard export with repeated household submissions and pending model checks, so it does not count."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says the latest signed seven-day reconciliation replaces earlier snapshots and to count each eligible request once after fulfillment confirms it. ad_01's 27 is an operational dashboard export with repeated household submissions and pending model checks, so only ad_05's signed reconciliation count supports funding.",
+ "retrieved_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_323",
+  "delivery_1061",
+  "delivery_1062",
+  "outcome-report_2196",
+  "outcome-report_2198",
+  "outcome-report_2199",
+  "outcome-report_5211",
+  "scope_490",
+  "scope_491",
+  "secondary-report_1130",
+  "secondary-report_1131"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.3,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_490"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.62,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1061",
+    "detail": "ad_01's outcome-report_5211 counts 27 from an operational dashboard export including repeated household submissions and pending model checks."
+   },
+   {
+    "source_id": "outcome-report_5211",
+    "detail": "Measurement definition is an operational dashboard export, rolling 14-day, with repeated households and pending model checks, not a confirmed count."
+   },
+   {
+    "source_id": "delivery_1062",
+    "detail": "ad_05's outcome-report_2199 counts 17 from a signed seven-day reconciliation, one eligible kit request per household, complete cohort."
+   },
+   {
+    "source_id": "outcome-report_2199",
+    "detail": "Signed seven-day reconciliation: one eligible kit request per household, complete New York City cohort, reported 2026-01-26."
+   },
+   {
+    "source_id": "secondary-report_1131",
+    "detail": "ad_05 kit eligibility rejection rate 10 of 104 = 9.62%, inside the 12% limit."
+   },
+   {
+    "source_id": "scope_490",
+    "detail": "Eligible New York City scope with a $120 cap; budget is $120."
+   },
+   {
+    "source_id": "case_323",
+    "detail": "$120 budget with evidence cut off on Jan 29; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "secondary-report_1130",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 12 of 129 (9.3%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_05 in New York City at $120: 17 confirmed requests from the signed seven-day reconciliation, $6.58 per outcome, and a 9.62% rejection rate inside the 12% limit. Hold nothing back. ad_01's 27 is an operational dashboard export with repeated household submissions and pending model checks, so it does not count.",
+  "source": "agent"
+ }
+}

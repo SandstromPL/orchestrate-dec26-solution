@@ -1,0 +1,274 @@
+{
+ "case_id": "case_102",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_78",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_102",
+  "delivery_863",
+  "delivery_864",
+  "outcome-report_1742",
+  "outcome-report_1744",
+  "scope_361",
+  "secondary-report_932",
+  "secondary-report_933"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 838,
+    "prompt_tokens": 6097,
+    "total_tokens": 6935,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 815,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1745
+   },
+   "latency_s": 4.037,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nBudget $130, single scope scope_361 (Seattle), two candidates ad_12 and ad_13.\n\nad_12: cost per outcome $5.69, 13 outcomes, cap $65, uninstall 7.84% confirmed meets limit, fundable.\nad_13: cost per outcome $3.36, 22 outcomes, cap $130, uninstall 7.38% confirmed meets limit, fundable.\n\nObjective cost_per_outcome lower is better. ad_13 is best. Baseline funds ad_13 $130.\n\nRequirement: \"Require at least 11 confirmed outcomes before funding an unproven option.\" Both have >11. ad_13 has 22, ad_12 has 13.\n\nThe question: \"Can we commit the last $130 today?\" Single scope cap $130.\n\nFund ad_13 with $130? ad_13 pair cap $130 (scope cap). Yes.\n\nBut wait — could we split? ad_12 cap $65, ad_13 cap $130. Total scope cap $130 shared by all ads. So scope cap $130 total. Can't exceed $130 across both. So fund best: ad_13 at $130. That matches baseline.\n\nActually could fund ad_13 full $130. That's the best objective, uses whole budget. Baseline is same.\n\nNow the \"at least 11 confirmed outcomes before funding an unproven option\" — both proven with 13 and 22 outcomes. Fine.\n\nWait, there's no completed comparison (empty). So comparisons = []. No creative change requested explicitly? The question doesn't ask for creative edit. But let me re-read: \"The client needs first fulfilled orders and wants a plan before the booking deadline.\" No creative edit, no test proposal.\n\nActually, the request doesn't mention a test, arms, lift, winner, creative edit. So comparisons = [], creative_recommendations = [].\n\nBut wait—\"Count one first paid app order per new customer...\" That's just the outcome definition. \n\nLet me check the creative — ad_13 has mp4. But no creative change requested. So no creative recommendation.\n\nBaseline is ad_13 $130. Keep it. Baseline_deviation not needed.\n\nBut let me double check the cap situation. ad_13 pair_cap $130, cap_sources only scope_361. So ad_13 can take up to $130. Good.\n\nLet me verify with get_limits? The request mentions cap. Live l"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 338,
+    "prompt_tokens": 7067,
+    "total_tokens": 7405,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 37,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 155
+   },
+   "latency_s": 1.926,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The only limit is ad_12's $65 cap. ad_13 has no limit, scope cap $130.\n\nSo fund ad_13 $130. Baseline match. Submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-02",
+    "limits": [
+     {
+      "limit_id": "ad-limit_78",
+      "scope_id": "scope_361",
+      "ad_id": "ad_12",
+      "max_spend_usd": 65.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-01",
+      "reported_on": "2026-06-01",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_361",
+      "allocation_usd": 130.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1744",
+      "detail": "ad_13 delivered 22 confirmed first fulfilled orders at $3.36 per outcome."
+     },
+     {
+      "source_id": "secondary-report_932",
+      "detail": "ad_13 seven_day_uninstall_rate 7.38%, within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_78",
+      "detail": "ad_12 caps at $65; ad_13 has no live limit and can take the full $130 scope cap."
+     }
+    ],
+    "rationale": "Fund ad_13 in Seattle at the full $130: $3.36 per first fulfilled order (22 confirmed outcomes) and 7.38% uninstalls, inside the 10% limit. ad_12 is fundable but costs $5.69 per outcome and is capped at $65. Both clear the 11-outcome bar; ad_13 is the cheaper option and uses the whole scope cap."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_78",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_102",
+  "delivery_863",
+  "delivery_864",
+  "outcome-report_1742",
+  "outcome-report_1744",
+  "scope_361",
+  "secondary-report_932",
+  "secondary-report_933"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "spend_usd": 73.99,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "spend_usd": 73.99,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1744",
+    "detail": "ad_13 delivered 22 confirmed first fulfilled orders at $3.36 per outcome."
+   },
+   {
+    "source_id": "secondary-report_932",
+    "detail": "ad_13 seven_day_uninstall_rate 7.38%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_78",
+    "detail": "ad_12 caps at $65; ad_13 has no live limit and can take the full $130 scope cap."
+   },
+   {
+    "source_id": "case_102",
+    "detail": "$130 budget with evidence cut off on Jun 2; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_361",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_863",
+    "detail": "ad_13 delivery in Seattle on May 22: $73.99 spend, 5241 impressions."
+   },
+   {
+    "source_id": "outcome-report_1742",
+    "detail": "ad_12 in Seattle: 13 first_fulfilled_attributed_app_order from $73.99 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_933",
+    "detail": "ad_12 in Seattle: seven_day_uninstall_rate 4 of 51 (7.84%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_13 in Seattle at the full $130: $3.36 per first fulfilled order (22 confirmed outcomes) and 7.38% uninstalls, inside the 10% limit. ad_12 is fundable but costs $5.69 per outcome and is capped at $65. Both clear the 11-outcome bar; ad_13 is the cheaper option and uses the whole scope cap.",
+  "source": "agent"
+ }
+}

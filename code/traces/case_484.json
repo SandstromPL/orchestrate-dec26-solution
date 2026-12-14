@@ -1,0 +1,397 @@
+{
+ "case_id": "case_484",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_484",
+  "delivery_1775",
+  "delivery_1777",
+  "outcome-report_3730",
+  "outcome-report_3734",
+  "scope_957",
+  "scope_958",
+  "scope_959",
+  "scope_960",
+  "secondary-report_1844",
+  "secondary-report_1846"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 879,
+    "prompt_tokens": 6198,
+    "total_tokens": 7077,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 784,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1846
+   },
+   "latency_s": 4.338,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. Budget $140. Two eligible scopes, both fundable. Objective: cost per outcome, lower better. ad_63: $5.21, ad_64: $7.38. Budget $140, each cap $140. Baseline funds ad_63 at $140, using entire budget.\n\nQuestion asks \"Where would the next spend be backed by the most efficient qualified delivery... Explain which breakdown matters.\"\n\nSo the most efficient is ad_63 at $5.21. Budget $140 = full scope cap. Baseline already allocates $140 to ad_63. That uses full budget, so ad_64 gets nothing. This is fine — the baseline keeps.\n\nBut wait, \"which breakdown matters\" — this is asking about the breakdown/dimension. Perhaps the keyword is \"eligible attributed first app opens\" — need to check the funnel. The candidates show qualifying_outcomes and secondary rejection rate. The \"breakdown\" might refer to install eligibility rejection. Let me think.\n\nActually \"Explain which breakdown matters\" likely refers to which dimension segments (region, device/OS). The two scopes differ in region A/iOS vs region B/Android. The question asks where next spend goes. The most efficient is area A (iOS) at $5.21.\n\nI should perhaps look at limits and creative since the request... Actually no completed comparisons. No test requested explicitly. The request asks \"Explain which breakdown matters.\" That's analysis.\n\nLet me check limits and creative maybe. The request doesn't mention terms or creative edit. But \"Explain which breakdown matters\" could require looking at the delivery funnel — install eligibility rejection rate. The secondary metric is install_eligibility_rejection_rate. Candidates already show it.\n\nGiven budget $140 equals the scope cap, the baseline plan is correct: fund ad_63 at $140. Nothing to change. Do I need to call tools? The rules say fetch records needed. Since no test, no creative edit, no limits mentioned... but I should maybe call get_limits to confirm no signed terms. And get_creative? Not needed for allocation.\n\nActually the request says \"Explain which br"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 875,
+    "prompt_tokens": 7925,
+    "total_tokens": 8800,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 510,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7040,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7040,
+    "prompt_cache_miss_tokens": 885
+   },
+   "latency_s": 3.904,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The two scopes differ in both region (A vs B) and OS (iOS vs Android). So the difference is confounded. ad_63: 153 opens / 1350 installs = 11.3% install-to-open conversion. ad_64: 108/1141 = 9.5%. Cost per open $5.21 vs $7.38.\n\nInteresting: The breakdown that matters — the install-to-open conversion differs. But we can't isolate region vs OS because both change.\n\nActually the key analytical insight: ad_63 wins both on cost per outcome and on install-to-open rate (11.3% vs 9.5%), and it's the iOS/area A scope. So fund ad_63 at full $140.\n\nBaseline already does this. Keep it. No deviation needed.\n\nThe \"which breakdown matters\" — I'll explain in the rationale: the scope-level breakdown (region+OS+device) matters because candidates are pooled at the scope level; the two eligible scopes confound region and OS so cannot separate those two dimensions.\n\nNow budget $140, ad_63 cap $140. Allocate full $140. That leaves ad_64 with $0 because budget exhausted. Fine.\n\nDo I need creative or comparisons? No completed comparisons. No test requested (question doesn't ask for test). No creative edit. So comparisons [], creative_recommendations [].\n\nWait, the question: \"Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters.\" No test. Fine.\n\nEvidence refs: deliveries 1775, 1777 (funnel install counts), maybe. Code auto-adds funded pair's deliveries and scopes. But ad_64's delivery not auto-added since not funded. I'll add delivery_1777 detail. Also add the install counts.\n\nLet me submit.\n\nRationale 30-45 words.\n\nAllocations: ad_63 scope_957 $140.\n\nbaseline_deviation: not needed since same as baseline.\n\nEvidence refs: \n- delivery_1775: eligible installs 1350 vs 153 first opens, 11.3% install-to-open. Wait $5.21 computed from 796.86/153. Actually 796.86/153 = 5.21. Yes.\n- delivery_1777: 1141 installs vs 108 opens, cost $7.38.\n\nLet me include details."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-18",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1775"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1775",
+     "scope_id": "scope_957",
+     "delivery_date": "2026-08-31",
+     "impressions": 79465,
+     "clicks": 3284,
+     "interactions": 4033,
+     "video_starts": null,
+     "spend_usd": 796.86,
+     "ad_id": "ad_63"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_957",
+     "case_id": "case_484",
+     "eligible": 1,
+     "country": "US",
+     "region": "designated area A",
+     "audience": "Eligible first-time app users following football",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3729",
+      "event": "eligible_app_install",
+      "stage": "funnel",
+      "count": 1350,
+      "reported_on": "2026-09-02",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3730",
+      "event": "eligible_attributed_first_app_open",
+      "stage": "outcome",
+      "count": 153,
+      "reported_on": "2026-09-03",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1844",
+      "metric": "install_eligibility_rejection_rate",
+      "numerator": 36,
+      "denominator": 1350,
+      "window_days": 3,
+      "reported_on": "2026-09-05",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1777"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1777",
+     "scope_id": "scope_959",
+     "delivery_date": "2026-08-31",
+     "impressions": 64209,
+     "clicks": 2422,
+     "interactions": 2913,
+     "video_starts": null,
+     "spend_usd": 796.86,
+     "ad_id": "ad_64"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_959",
+     "case_id": "case_484",
+     "eligible": 1,
+     "country": "US",
+     "region": "designated area B",
+     "audience": "Eligible first-time app users following football",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3733",
+      "event": "eligible_app_install",
+      "stage": "funnel",
+      "count": 1141,
+      "reported_on": "2026-09-03",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3734",
+      "event": "eligible_attributed_first_app_open",
+      "stage": "outcome",
+      "count": 108,
+      "reported_on": "2026-09-03",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1846",
+      "metric": "install_eligibility_rejection_rate",
+      "numerator": 35,
+      "denominator": 1141,
+      "window_days": 3,
+      "reported_on": "2026-09-03",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_957",
+      "allocation_usd": 140.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1775",
+      "detail": "ad_63 in area A turned 1350 eligible installs into 153 eligible first app opens, $5.21 per open."
+     },
+     {
+      "source_id": "delivery_1777",
+      "detail": "ad_64 in area B turned 1141 eligible installs into 108 first app opens, $7.38 per open."
+     },
+     {
+      "source_id": "secondary-report_1844",
+      "detail": "ad_63 install eligibility rejection 2.67% (36 of 1350), within the 5% limit."
+     },
+     {
+      "source_id": "secondary-report_1846",
+      "detail": "ad_64 install eligibility rejection 3.07% (35 of 1141), within the 5% limit."
+     }
+    ],
+    "rationale": "Fund ad_63 in area A at the full $140 cap: $5.21 per eligible first app open beats ad_64's $7.38, and its 2.67% rejection rate is inside the 5% limit. The scope-level breakdown matters, but region A/iOS and region B/Android change together, so the gap can't be split between region and OS. Budget fully used, so ad_64 gets nothing."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_484",
+  "delivery_1775",
+  "delivery_1777",
+  "outcome-report_3729",
+  "outcome-report_3730",
+  "outcome-report_3733",
+  "outcome-report_3734",
+  "scope_957",
+  "scope_958",
+  "scope_959",
+  "scope_960",
+  "secondary-report_1844",
+  "secondary-report_1846"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_957"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_957"
+    },
+    "spend_usd": 796.86,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_959"
+    },
+    "spend_usd": 796.86,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 3.07,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1775",
+    "detail": "ad_63 in area A turned 1350 eligible installs into 153 eligible first app opens, $5.21 per open."
+   },
+   {
+    "source_id": "delivery_1777",
+    "detail": "ad_64 in area B turned 1141 eligible installs into 108 first app opens, $7.38 per open."
+   },
+   {
+    "source_id": "secondary-report_1844",
+    "detail": "ad_63 install eligibility rejection 2.67% (36 of 1350), within the 5% limit."
+   },
+   {
+    "source_id": "secondary-report_1846",
+    "detail": "ad_64 install eligibility rejection 3.07% (35 of 1141), within the 5% limit."
+   },
+   {
+    "source_id": "case_484",
+    "detail": "$140 budget with evidence cut off on Sep 18; objective cost_per_outcome; install_eligibility_rejection_rate must be <= 5%."
+   },
+   {
+    "source_id": "scope_957",
+    "detail": "Eligible designated area A placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_3730",
+    "detail": "ad_63 in designated area A: 153 eligible_attributed_first_app_open from $796.86 spend (reported Sep 3)."
+   },
+   {
+    "source_id": "outcome-report_3734",
+    "detail": "ad_64 in designated area B: 108 eligible_attributed_first_app_open from $796.86 spend (reported Sep 3)."
+   }
+  ],
+  "rationale": "Fund ad_63 in area A at the full $140 cap: $5.21 per eligible first app open beats ad_64's $7.38, and its 2.67% rejection rate is inside the 5% limit. The scope-level breakdown matters, but region A/iOS and region B/Android change together, so the gap can't be split between region and OS. Budget fully used, so ad_64 gets nothing.",
+  "source": "agent"
+ }
+}

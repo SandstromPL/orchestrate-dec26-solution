@@ -1,0 +1,307 @@
+{
+ "case_id": "case_339",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_339",
+  "delivery_1072",
+  "delivery_1073",
+  "outcome-report_2223",
+  "outcome-report_2225",
+  "scope_498",
+  "scope_499",
+  "secondary-report_1141",
+  "secondary-report_1142"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 424,
+    "prompt_tokens": 5949,
+    "total_tokens": 6373,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 378,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1597
+   },
+   "latency_s": 2.338,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $125, objective net_value. Candidates: ad_50 net value 8771.85, ad_51 net value 6431.85. Baseline funds ad_50 at $125 (scope cap 125). That's the best. Question: \"why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n\nScope 498 cap 125, shared by both ads. So only one $125 allocation possible. ad_50 wins.\n\nThe question asks about the funnel discrepancy — carts vs orders vs final. This is a narrative part; maybe look at delivery funnel. But funding is on qualifying outcome. Let me check delivery_1072 to explain the funnel? The question asks \"why playset carts and orders placed and the final result disagree.\" Worth a get_delivery to explain funnel. Also the ad_159 seems to be a copy variant mentioning check delivery — but it's in campaign_ads not candidates. Not fundable, no delivery.\n\nLet me fetch delivery_1072 and creative maybe. The creative recommendation: request doesn't explicitly ask for creative edit. It asks \"where should the next $125 go?\" No creative edit asked. So creative_recommendations [].\n\nNo completed comparisons. Proposed test: not asked. So comparisons [].\n\nLet me get delivery_1072 to explain funnel discrepancy and provide evidence. Also maybe get_creative for ad_50? Not necessary unless making creative claim. I'll get delivery to explain the funnel.\n\nBaseline = same as my plan, so no baseline_deviation needed.\n\nLet me call get_delivery for delivery_1072 and maybe delivery_1073. Actually only need to explain the funnel. Let's fetch delivery_1072."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 480,
+    "prompt_tokens": 6792,
+    "total_tokens": 7272,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 196,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 520
+   },
+   "latency_s": 2.392,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "So the funnel: 1703 orders placed, but only 390 retained eligible playset orders (fulfilled and kept through return window). That explains the discrepancy: carts/orders placed (1703) vs final (390). Late gift delivery 91/1703 = 5.34%.\n\nSo the answer to \"why carts and orders placed and final disagree\" — orders placed 1703, only 390 retained after fulfillment/returns/eligibility filter.\n\nNow funding: ad_50 net value 8771.85 vs ad_51 6431.85. Both fundable. Scope cap 125, so only one $125. Fund ad_50.\n\nLet me produce plan. Evidence refs: delivery_1072 detail, and outcome report 2222. Actually code auto-adds outcome/secondary reports of compared pairs and funded pairs' scopes, deliveries, limits. I can add delivery_1072 explaining funnel.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1072"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1072",
+     "scope_id": "scope_498",
+     "delivery_date": "2026-12-03",
+     "impressions": 108519,
+     "clicks": 5402,
+     "interactions": 6448,
+     "video_starts": 29580,
+     "spend_usd": 1368.15,
+     "ad_id": "ad_50"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_498",
+     "case_id": "case_339",
+     "eligible": 1,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2222",
+      "event": "playset_order_placed",
+      "stage": "funnel",
+      "count": 1703,
+      "reported_on": "2026-12-08",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2223",
+      "event": "retained_eligible_playset_order",
+      "stage": "outcome",
+      "count": 390,
+      "reported_on": "2026-12-14",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1141",
+      "metric": "late_gift_delivery_rate",
+      "numerator": 91,
+      "denominator": 1703,
+      "window_days": 3,
+      "reported_on": "2026-12-10",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_498",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1072",
+      "detail": "ad_50 recorded 1,703 playset orders placed but only 390 retained eligible playset orders, the funnel gap between orders and the final result."
+     },
+     {
+      "source_id": "outcome-report_2222",
+      "detail": "1,703 playset_order_placed events funnel through to 390 retained outcomes after fulfillment and returns."
+     }
+    ],
+    "rationale": "Fund ad_50 at $125 in scope_498: $8,771.85 net value from 390 retained orders and 5.34% late-gift-delivery within the 8% limit, the stronger of the tied-scope ads. Orders placed (1,703) overstate results because only 390 stay fulfilled and kept through the return window. ad_51 is fundable but the $125 scope cap is fully used by the leader."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_339",
+  "delivery_1072",
+  "delivery_1073",
+  "outcome-report_2222",
+  "outcome-report_2223",
+  "outcome-report_2225",
+  "scope_498",
+  "scope_499",
+  "secondary-report_1141",
+  "secondary-report_1142"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 390,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 8771.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.34,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 300,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 6431.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1072",
+    "detail": "ad_50 recorded 1,703 playset orders placed but only 390 retained eligible playset orders, the funnel gap between orders and the final result."
+   },
+   {
+    "source_id": "outcome-report_2222",
+    "detail": "1,703 playset_order_placed events funnel through to 390 retained outcomes after fulfillment and returns."
+   },
+   {
+    "source_id": "case_339",
+    "detail": "$125 budget with evidence cut off on Dec 18; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_498",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "outcome-report_2223",
+    "detail": "ad_50 in Northeast: 390 retained_eligible_playset_order from $1,368.15 spend (reported Dec 14)."
+   },
+   {
+    "source_id": "secondary-report_1141",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 91 of 1703 (5.34%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2225",
+    "detail": "ad_51 in Northeast: 300 retained_eligible_playset_order from $1,368.15 spend (reported Dec 14)."
+   },
+   {
+    "source_id": "secondary-report_1142",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 60 of 1125 (5.33%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_50 at $125 in scope_498: $8,771.85 net value from 390 retained orders and 5.34% late-gift-delivery within the 8% limit, the stronger of the tied-scope ads. Orders placed (1,703) overstate results because only 390 stay fulfilled and kept through the return window. ad_51 is fundable but the $125 scope cap is fully used by the leader.",
+  "source": "agent"
+ }
+}

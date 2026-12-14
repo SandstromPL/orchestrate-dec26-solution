@@ -1,0 +1,256 @@
+{
+ "case_id": "case_519",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_519",
+  "delivery_1814",
+  "delivery_1815",
+  "delivery_1816",
+  "outcome-report_3811",
+  "outcome-report_3813",
+  "outcome-report_3815",
+  "scope_984",
+  "scope_985",
+  "scope_986",
+  "scope_987",
+  "secondary-report_1883",
+  "secondary-report_1884",
+  "secondary-report_1885"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1591,
+    "prompt_tokens": 6513,
+    "total_tokens": 8104,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1266,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2161
+   },
+   "latency_s": 6.837,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The request asks: \"Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters.\"\n\nBudget is 140. Objective cost_per_outcome, lower better. Secondary failed_guide_delivery_rate <= 8%.\n\nCandidates:\n- ad_24 scope_984 (US mobile iOS): $2.73 per outcome, 138 outcomes, secondary 6.35% confirmed, meets. Pair cap $140. Fundable.\n- ad_24 scope_985 (US desktop web): $4.18, 90 outcomes, secondary 5.56%, but scope_985 max_spend_usd = 0.0, pair_cap 0.0. So can't fund (cap 0). Not fundable in practice.\n- ad_25 scope_986 (CA Android): $3.49, 108 outcomes, secondary 5.77%, pair cap $140. Fundable.\n\nBudget 140. Baseline funds ad_24 scope_984 at $140 (best objective). That matches question: most efficient qualified delivery. The question asks \"which breakdown matters\" - placement/device breakdown matters because the same ad_24 has different cost per outcome across mobile vs desktop. But desktop scope_985 has 0 cap so no.\n\nBest efficiency: ad_24 scope_984 at $2.73 is cheapest. $140 cap, budget $140. So fund $140 there.\n\nWait, but scope_984 cap is 140 and budget is 140. So all budget goes there. baseline unchanged.\n\nBut the question says \"Explain which breakdown matters.\" The breakdown that matters is device/placement (mobile vs desktop) within US for ad_24: cost per outcome differs ($2.73 mobile vs $4.18 desktop). And market matters too. The most efficient is US mobile ad_24.\n\nShould I consider spreading? Budget 140 fully funds ad_24 scope_984. No need. Baseline is exactly this.\n\nLet me check limits and creative? There are no completed comparisons, no limit records. The request mentions \"which breakdown matters\" - breakdown analysis. No creative edit requested, no test proposed. Actually question doesn't ask for a test or creative edit. So comparisons [], creative_recommendations [].\n\nLet me verify by getting creative maybe not needed. The question asks about breakdown - devi"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_984",
+      "allocation_usd": 140.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3811",
+      "detail": "ad_24 on US mobile scope_984 delivered 138 confirmed downloads at $2.73 with 6.35% failed delivery."
+     },
+     {
+      "source_id": "outcome-report_3813",
+      "detail": "The same ad_24 on US desktop scope_985 costs $4.18 per download (90 outcomes) and that scope has a $0 cap."
+     },
+     {
+      "source_id": "outcome-report_3815",
+      "detail": "ad_25 in Canada scope_986 is $3.49 per download (108 outcomes), behind US mobile."
+     }
+    ],
+    "rationale": "Fund ad_24 in US mobile scope_984 with $140: $2.73 per confirmed download from 138 outcomes, failed-delivery rate 6.35% within the 8% limit, and it fills the $140 cap. The device/placement breakdown matters: the same ad on US desktop costs $4.18 and that scope caps at $0, while Canada ad_25 trails at $3.49."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_519",
+  "delivery_1814",
+  "delivery_1815",
+  "delivery_1816",
+  "outcome-report_3811",
+  "outcome-report_3813",
+  "outcome-report_3815",
+  "scope_984",
+  "scope_985",
+  "scope_986",
+  "scope_987",
+  "secondary-report_1883",
+  "secondary-report_1884",
+  "secondary-report_1885"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_985"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_986"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.49,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.77,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3811",
+    "detail": "ad_24 on US mobile scope_984 delivered 138 confirmed downloads at $2.73 with 6.35% failed delivery."
+   },
+   {
+    "source_id": "outcome-report_3813",
+    "detail": "The same ad_24 on US desktop scope_985 costs $4.18 per download (90 outcomes) and that scope has a $0 cap."
+   },
+   {
+    "source_id": "outcome-report_3815",
+    "detail": "ad_25 in Canada scope_986 is $3.49 per download (108 outcomes), behind US mobile."
+   },
+   {
+    "source_id": "case_519",
+    "detail": "$140 budget with evidence cut off on Feb 21; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_984",
+    "detail": "Eligible United States placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_1814",
+    "detail": "ad_24 delivery in United States on Feb 6: $376.56 spend, 21384 impressions."
+   },
+   {
+    "source_id": "secondary-report_1883",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 12 of 189 (6.35%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1884",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 19 of 342 (5.56%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1885",
+    "detail": "ad_25 in Canada: failed_guide_delivery_rate 18 of 312 (5.77%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_24 in US mobile scope_984 with $140: $2.73 per confirmed download from 138 outcomes, failed-delivery rate 6.35% within the 8% limit, and it fills the $140 cap. The device/placement breakdown matters: the same ad on US desktop costs $4.18 and that scope caps at $0, while Canada ad_25 trails at $3.49.",
+  "source": "agent"
+ }
+}

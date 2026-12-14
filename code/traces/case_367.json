@@ -1,0 +1,327 @@
+{
+ "case_id": "case_367",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_301",
+  "ad-limit_302",
+  "ad-limit_303",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_367",
+  "delivery_1664",
+  "delivery_1665",
+  "outcome-report_3499",
+  "outcome-report_3501",
+  "scope_879",
+  "scope_880",
+  "secondary-report_1733",
+  "secondary-report_1734"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 628,
+    "prompt_tokens": 6349,
+    "total_tokens": 6977,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 605,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1997
+   },
+   "latency_s": 2.956,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nRequest: budget $130. Which additional spend can we actually use for first fulfilled orders before next operating cutoff?\n\nScopes: scope_879 Seattle (cap 130), scope_880 Boston (cap 130).\n\nCandidates:\n- ad_13 Seattle: pair_cap 0.0 (live limit ad-limit_301 max_spend 0, remaining 0). Fundable on evidence true but cap 0 → can't fund anything. Upcoming limit ad-limit_302 effective 2026-06-06 (after decision deadline), not in force today. So ad_13 cannot be funded today. Cost per outcome $5.59.\n- ad_12 Boston: pair_cap 65.0 (ad-limit_303, approved local backup capacity). Cost per outcome $8.16, secondary 6.45% ≤10%, confirmed. Fundable.\n\nBaseline plan: fund ad_12 $65, unallocated $65.\n\nBudget $130. The question: \"Which additional spend can we actually use?\" So we want to allocate what's supportable. ad_13 has cap 0 today (Seattle capacity). ad_12 capped at 65 (scope cap 130 but ad-limit 303 is 65). \n\nSo fundable: ad_12 $65. ad_13 can't (0 cap). Budget not fully usable.\n\nWait, but the question asks about \"additional spend we can actually use before the next operating cutoff.\" The upcoming limit ad-limit_302 gives Seattle $130 effective 2026-06-06, which is after the decision deadline 2026-06-05, so it's not in force today. So can't fund Seattle.\n\nSo the answer: allocate $65 to ad_12 Boston, hold $65 unallocated because Seattle ad_13 has zero remaining capacity today and no other eligible pair has room.\n\nThis matches baseline_plan. So keep baseline, no deviation needed.\n\nBut wait — let me check the request requirements: no A/B test mentioned, no creative edit requested. So comparisons: [] unless completed comparison exists. completed_comparisons is empty. So comparisons [].\n\ncreative_recommendations: request doesn't ask for creative edit. So [].\n\nevidence_refs: need to add records relied on, e.g., limit records ad-limit_301 and ad-limit_303, and maybe ad-limit_302 upcoming. Details.\n\nLet me fetch get_limits to get exact reasons and IDs? Candidate"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 468,
+    "prompt_tokens": 7433,
+    "total_tokens": 7901,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 128,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 521
+   },
+   "latency_s": 1.951,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_13 live limit 0 capacity, cannot fund. ad_12 capped 65. So fund ad_12 $65.\n\nBaseline already does this. So keep baseline. No deviation.\n\nevidence_refs: cite ad-limit_301 (Seattle zero capacity), ad-limit_303 (Boston 65 cap), ad-limit_302 (Seattle 130 not in force until Jun 6). Also outcome-report and secondary-report auto-added for compared pairs. Funded pair scopes/deliveries/limits auto-added. I'll add limit records.\n\nRationale: 30-45 words."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-03",
+    "limits": [
+     {
+      "limit_id": "ad-limit_300",
+      "scope_id": "scope_879",
+      "ad_id": "ad_13",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-28",
+      "reported_on": "2026-05-28",
+      "reason": "Provisional allocation before review of participating store pickup slots.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_301",
+      "scope_id": "scope_879",
+      "ad_id": "ad_13",
+      "max_spend_usd": 0.0,
+      "remaining_capacity": 0,
+      "effective_on": "2026-06-02",
+      "reported_on": "2026-06-02",
+      "reason": "Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_302",
+      "scope_id": "scope_879",
+      "ad_id": "ad_13",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-06",
+      "reported_on": "2026-06-03",
+      "reason": "Next release for participating store pickup slots.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_303",
+      "scope_id": "scope_880",
+      "ad_id": "ad_12",
+      "max_spend_usd": 65.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-02",
+      "reported_on": "2026-06-02",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_880",
+      "allocation_usd": 65.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_303",
+      "detail": "Approved local backup capacity caps ad_12 in Boston at $65."
+     },
+     {
+      "source_id": "ad-limit_301",
+      "detail": "Seattle ad_13 has $0 max spend and 0 remaining capacity at cutoff, so no additional spend is usable today."
+     },
+     {
+      "source_id": "ad-limit_302",
+      "detail": "Seattle's $130 release takes effect 2026-06-06, after the Jun 5 decision deadline."
+     }
+    ],
+    "rationale": "Fund ad_12 in Boston at $65: $8.16 per first fulfilled order (91 from $742.91) and 6.45% uninstalls, inside the 10% limit. Seattle's ad_13 is cheaper at $5.59 but its live limit is $0 today, so $65 stays unallocated. Seattle's $130 release on Jun 6 is after the deadline."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_300",
+  "ad-limit_301",
+  "ad-limit_302",
+  "ad-limit_303",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_367",
+  "delivery_1664",
+  "delivery_1665",
+  "outcome-report_3499",
+  "outcome-report_3501",
+  "scope_879",
+  "scope_880",
+  "secondary-report_1733",
+  "secondary-report_1734"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_879"
+    },
+    "spend_usd": 742.91,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.59,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_880"
+    },
+    "spend_usd": 742.91,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_303",
+    "detail": "Approved local backup capacity caps ad_12 in Boston at $65."
+   },
+   {
+    "source_id": "ad-limit_301",
+    "detail": "Seattle ad_13 has $0 max spend and 0 remaining capacity at cutoff, so no additional spend is usable today."
+   },
+   {
+    "source_id": "ad-limit_302",
+    "detail": "Seattle's $130 release takes effect 2026-06-06, after the Jun 5 decision deadline."
+   },
+   {
+    "source_id": "case_367",
+    "detail": "$130 budget with evidence cut off on Jun 3; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_880",
+    "detail": "Eligible Boston placement (Facebook, facebook_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_1665",
+    "detail": "ad_12 delivery in Boston on May 15: $742.91 spend, 59982 impressions."
+   },
+   {
+    "source_id": "outcome-report_3501",
+    "detail": "ad_12 in Boston: 91 first_fulfilled_attributed_app_order from $742.91 spend (reported May 19)."
+   },
+   {
+    "source_id": "secondary-report_1734",
+    "detail": "ad_12 in Boston: seven_day_uninstall_rate 14 of 217 (6.45%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3499",
+    "detail": "ad_13 in Seattle: 133 first_fulfilled_attributed_app_order from $742.91 spend (reported May 19)."
+   },
+   {
+    "source_id": "secondary-report_1733",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 42 of 567 (7.41%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_12 in Boston at $65: $8.16 per first fulfilled order (91 from $742.91) and 6.45% uninstalls, inside the 10% limit. Seattle's ad_13 is cheaper at $5.59 but its live limit is $0 today, so $65 stays unallocated. Seattle's $130 release on Jun 6 is after the deadline.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "case_id": "case_418",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_109",
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_418",
+  "delivery_1139",
+  "delivery_1140",
+  "outcome-report_2375",
+  "outcome-report_2377",
+  "scope_542",
+  "scope_543",
+  "secondary-report_1208",
+  "secondary-report_1209"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 737,
+    "prompt_tokens": 6116,
+    "total_tokens": 6853,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 714,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1764
+   },
+   "latency_s": 3.572,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $150. Two candidates: ad_72 (Parbhani, cost $3.78, 19 outcomes, secondary 7.56% ok, cap 150) and ad_71 (Nashik, cost $7.18, 10 outcomes, secondary 7.96%, cap 75 due to ad-limit_109).\n\nRequest: \"Can we commit the last $150 today? ... Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n\nBaseline funds ad_72 with $150. Objective cost per outcome, lower better: ad_72 is $3.78, clearly better than ad_71 $7.18. So fund ad_72 with $150.\n\nThe \"at least 8 confirmed outcomes before funding an unproven option\" - both have 19 and 10 outcomes respectively, so both qualify. But ad_72 is better on objective and has higher cap.\n\nWait, but the scope_542 cap is 150, pair cap 150. So $150 to ad_72 fits the budget exactly. Baseline matches. Seems simple.\n\nNow the request asks about \"unproven option\" - hmm. Let me re-read. \"Require at least 8 confirmed outcomes before funding an unproven option.\" Both candidates have confirmed outcomes (19 and 10), so both are proven. No unproven option here.\n\nLet me check the limit records to understand terms. There's 1 limit record by cutoff (ad-limit_109). Let me call get_limits. Also perhaps check creative? The request doesn't ask for creative edit. No completed comparisons. But maybe there are more ads (ad_73, ad_74, ad_167, ad_188) that aren't candidates—only ad_72 and ad_71 are delivered in eligible scopes.\n\nWait, ad_71 is in Nashik scope_543 with cap $75 due to ad-limit_109. ad_71 delivered there. ad_167 also Nashik? It's a campaign ad but not a candidate (not delivered in eligible scope). \n\nThe question seems straightforward: fund ad_72 with $150.\n\nBut let me consider: \"Can we commit the last $150 today?\" implies previous spend already committed. The budget is $150 total for this case though (budget_usd 150). Actually total campaign budget $450, this is the last $150. So budget for this decision is $150.\n\nBoth "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 536,
+    "prompt_tokens": 6985,
+    "total_tokens": 7521,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 274,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 201
+   },
+   "latency_s": 2.573,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only one limit, the ad_71 cap of $75. Nothing else. \n\nSo fund ad_72 with $150. Matches baseline. No creative change requested. No completed comparisons. No proposed test requested (question asks about committing last $150, not a test). So comparisons [].\n\nEvidence refs: I should cite records I relied on. The funded pair ad_72's scopes, deliveries, live limits are auto-added. I add maybe the limit record ad-limit_109? I relied on it to see ad_71's cap. And the candidate data. Let me add limit record and maybe outcome/secondary are auto-added.\n\nActually ad_71's candidate reports are auto-added for compared pairs? \"the outcome and secondary reports of every compared pair\" - I'm comparing ad_72 and ad_71, so those reports get added. Good.\n\nI'll add evidence_ref for ad-limit_109: \"Nashik ad_71 capped at $75, so $150 stays in Parbhani.\"\n\nLet me submit. Allocations: ad_72 scope_542 $150.\n\nRationale 30-45 words.\n\nSince allocations match baseline, no baseline_deviation needed.\n\nEvidence refs: ad-limit_109 detail. Maybe also the candidate records but those are auto. Let me include the limit one."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-19",
+    "limits": [
+     {
+      "limit_id": "ad-limit_109",
+      "scope_id": "scope_543",
+      "ad_id": "ad_71",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-18",
+      "reported_on": "2026-05-18",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_542",
+      "allocation_usd": 150.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_109",
+      "detail": "ad_71 in Nashik is capped at $75, so it cannot absorb the full $150."
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "rationale": "Fund ad_72 in Parbhani with the full $150: $3.78 per verified in-store purchase from 19 confirmed outcomes, invalid_campaign_code_rate 7.56% inside the 10% limit, well above the 8-outcome bar. Ad_71 is dearer at $7.18 and capped at $75, so it stays unfunded. Nothing is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_109",
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "campaign_16",
+  "case_418",
+  "delivery_1139",
+  "delivery_1140",
+  "outcome-report_2375",
+  "outcome-report_2377",
+  "scope_542",
+  "scope_543",
+  "secondary-report_1208",
+  "secondary-report_1209"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_542"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_542"
+    },
+    "spend_usd": 71.84,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_543"
+    },
+    "spend_usd": 71.84,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.96,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_109",
+    "detail": "ad_71 in Nashik is capped at $75, so it cannot absorb the full $150."
+   },
+   {
+    "source_id": "case_418",
+    "detail": "$150 budget with evidence cut off on May 19; objective cost_per_outcome; invalid_campaign_code_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_542",
+    "detail": "Eligible Parbhani placement (Google Ads, google_display); scope cap $150."
+   },
+   {
+    "source_id": "delivery_1139",
+    "detail": "ad_72 delivery in Parbhani on May 8: $71.84 spend, 12936 impressions."
+   },
+   {
+    "source_id": "outcome-report_2377",
+    "detail": "ad_72 in Parbhani: 19 verified_eligible_in_store_purchase from $71.84 spend (reported May 19)."
+   },
+   {
+    "source_id": "secondary-report_1208",
+    "detail": "ad_72 in Parbhani: invalid_campaign_code_rate 9 of 119 (7.56%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2375",
+    "detail": "ad_71 in Nashik: 10 verified_eligible_in_store_purchase from $71.84 spend (reported May 11)."
+   },
+   {
+    "source_id": "secondary-report_1209",
+    "detail": "ad_71 in Nashik: invalid_campaign_code_rate 9 of 113 (7.96%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_72 in Parbhani with the full $150: $3.78 per verified in-store purchase from 19 confirmed outcomes, invalid_campaign_code_rate 7.56% inside the 10% limit, well above the 8-outcome bar. Ad_71 is dearer at $7.18 and capped at $75, so it stays unfunded. Nothing is held back.",
+  "source": "agent"
+ }
+}

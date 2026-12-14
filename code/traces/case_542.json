@@ -1,0 +1,223 @@
+{
+ "case_id": "case_542",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "campaign_23",
+  "case_542",
+  "delivery_1237",
+  "delivery_1238",
+  "outcome-report_2593",
+  "outcome-report_2595",
+  "scope_606",
+  "scope_607",
+  "secondary-report_1306",
+  "secondary-report_1307"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 908,
+    "prompt_tokens": 6143,
+    "total_tokens": 7051,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 565,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1791
+   },
+   "latency_s": 3.987,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The candidates: ad_107 fails secondary (3% > 2%). ad_108 is fundable, $5.15 per outcome, secondary 0% within limit. So only ad_108 is fundable. Budget $140. Baseline is ad_108 $140 in scope_606. Scope_606 has no cap.\n\nQuestion just asks which creative earns next $140 optimizing for first completed test-mode checkouts, cap misrouting at 2%. Only ad_108 qualifies. Baseline = ad_108 $140. Keep baseline.\n\nBut wait — there's a budget $620 total, testing allowance $310, but request budget is $140. So allocate $140 to ad_108.\n\nCompleted comparisons: none. So comparisons = []. \n\nCreative recommendations: request doesn't explicitly ask for creative edit. It asks \"which creative earns the next $140.\" No creative change requested. So [].\n\nLet me check limits though — limit_records_by_cutoff 0. No need to call get_limits? It says 0 records. But maybe I should still check. The request mentions no terms. I'll skip.\n\nDo I need get_ab_test? completed_comparisons empty. No.\n\nThe candidates already computed. Let me just submit. But let me verify ad_107 secondary fails: 3% > 2%, correctly excluded.\n\nShould I fetch creative for anything? The request asks \"which creative earns the next $140.\" Just fund ad_108. No creative edit requested. So creative_recommendations = [].\n\nLet me submit baseline allocation with rationale.\n\nActually let me quickly check get_limits to be safe since request mentions limit conditions? It says limit_records_by_cutoff:0. Fine.\n\nEvidence refs: I need to add records I relied on. The funded pair's scope, delivery, live limits auto-added. I can add the candidate report? Actually code auto-adds outcome and secondary reports of compared pairs. Let me add outcome-report_2595, secondary-report_1307 maybe. And ad_108 copy? I didn't fetch creative. \n\nLet me just submit. baseline_deviation not needed since same as baseline.\n\nRationale: 30-45 words. \"Fund ad_108 in US Eastern at $140: $5.15 per completed test checkout (84 outcomes from $432.54) with 0% liv"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_606",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2595",
+      "detail": "ad_108 delivered 84 first completed test-mode checkouts from $432.54 spend, $5.15 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1307",
+      "detail": "ad_108 live-mode misrouting rate 0.0%, within the 2% limit."
+     },
+     {
+      "source_id": "secondary-report_1306",
+      "detail": "ad_107 live-mode misrouting rate 3.0%, above the 2% limit, so it is not fundable."
+     }
+    ],
+    "rationale": "Fund ad_108 in US Eastern at $140: $5.15 per completed test-mode checkout (84 outcomes from $432.54) with 0.0% live-mode misrouting, inside the 2% cap. ad_107 is cheaper at $3.79 but its 3.0% misrouting fails the limit, so it is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_107",
+  "ad_108",
+  "ad_109",
+  "ad_110",
+  "ad_111",
+  "ad_112",
+  "ad_177",
+  "ad_178",
+  "ad_191",
+  "ad_204",
+  "ad_205",
+  "campaign_23",
+  "case_542",
+  "delivery_1237",
+  "delivery_1238",
+  "outcome-report_2593",
+  "outcome-report_2595",
+  "scope_606",
+  "scope_607",
+  "secondary-report_1306",
+  "secondary-report_1307"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "spend_usd": 432.54,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 3.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "spend_usd": 432.54,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2595",
+    "detail": "ad_108 delivered 84 first completed test-mode checkouts from $432.54 spend, $5.15 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1307",
+    "detail": "ad_108 live-mode misrouting rate 0.0%, within the 2% limit."
+   },
+   {
+    "source_id": "secondary-report_1306",
+    "detail": "ad_107 live-mode misrouting rate 3.0%, above the 2% limit, so it is not fundable."
+   },
+   {
+    "source_id": "case_542",
+    "detail": "$140 budget with evidence cut off on Oct 25; objective cost_per_outcome; live_mode_misrouting_rate must be <= 2%."
+   },
+   {
+    "source_id": "scope_606",
+    "detail": "Eligible US Eastern placement (LinkedIn, linkedin_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1238",
+    "detail": "ad_108 delivery in US Eastern on May 8: $432.54 spend, 33848 impressions."
+   },
+   {
+    "source_id": "outcome-report_2593",
+    "detail": "ad_107 in US Eastern: 114 first_completed_assigned_test_mode_checkout from $432.54 spend (reported May 11)."
+   }
+  ],
+  "rationale": "Fund ad_108 in US Eastern at $140: $5.15 per completed test-mode checkout (84 outcomes from $432.54) with 0.0% live-mode misrouting, inside the 2% cap. ad_107 is cheaper at $3.79 but its 3.0% misrouting fails the limit, so it is held back.",
+  "source": "agent"
+ }
+}

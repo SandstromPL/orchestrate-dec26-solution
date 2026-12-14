@@ -1,0 +1,657 @@
+{
+ "case_id": "case_454",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_454",
+  "ad-limit_909",
+  "ad-limit_910",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "arm_01",
+  "arm_02",
+  "campaign_08",
+  "case_454",
+  "delivery_2262",
+  "delivery_2263",
+  "outcome-report_5264",
+  "outcome-report_5265",
+  "scope_1299",
+  "scope_1300",
+  "secondary-report_2287",
+  "secondary-report_2288"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 274,
+    "prompt_tokens": 6383,
+    "total_tokens": 6657,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 152,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2031
+   },
+   "latency_s": 3.119,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: California trade-in placement needs one existing iPhone render. Check actual product image against active inventory requirement (light silver device hero), summarize past readout (A/B test), suggest controlled next test. Count one verified trade-in estimate... Decide what can go live today, cite timestamp/image detail/line of copy. Report both completed arms and what changed. Propose follow-up A/B test on rollout-ready creative. Keep approved cue, audience, placement, offer, destination, CTA fixed where not the single change.\n\nWe need to look at get_ab_test(ab-test_454), get_creative for ad_214, ad_215 (and maybe the test arms), get_limits maybe.\n\nLet me fetch tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3740,
+    "prompt_tokens": 8740,
+    "total_tokens": 12480,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2948,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 2084
+   },
+   "latency_s": 15.277,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now analyze.\n\nActive inventory requirement (live limit ad-limit_909/910): slot cleared for the light silver device hero. Match visible finish, not color claimed only in copy. Check media as served.\n\nad_214 media: dark grey smartphones. ad_215: silver iPhone. So ad_214 fails the visible finish requirement (dark grey, not light silver). Though it's \"fundable_on_evidence\" true per candidates, but the creative check reveals ad_214 is dark grey, not approved. So only ad_215 meets the signed condition. The request says \"needs one existing iPhone render\" and \"Check the actual product image against the active inventory requirement.\" ad_215 is silver iPhone — matches light silver. ad_214 dark grey — does not. So fund ad_215.\n\nBaseline already funds ad_215 at $155. So keep baseline. But we need to consider... objective cost_per_outcome, ad_215 $7.04 cheaper than ad_214 $9.51. Both fundable. Baseline funds ad_215 $155 (cap). Budget $155 total. Only room is $155. So allocation ad_215 $155.\n\nWait, but the request says \"the California trade-in placement needs one existing iPhone render.\" So one booking. Fund ad_215 $155. Good.\n\nCompleted comparison ab-test_454: arms arm_01 (ad_215) and arm_02 (ad_214). Changed element: \"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\" Both changed... held fixed: audience, placement, delivery dates, qualifying cohort, offer, destination. The varied element is the presentation/creative - specifically the device render (silver vs dark grey). Actually the ad copy and CTA are identical between ad_214 and ad_215? Let me check. ad_214 copy: \"Check your current phone model and condition for an eligible trade-in estimate.\" CTA \"Check trade-in value\". ad_215 same copy and CTA. So the only difference is the image — silver vs dark grey render. So the test isolates one element: the device image/finish. Good.\n\nFinding: ad_215 (arm_01) $7.04 per outcome (100 outcomes from $703.52), invalid 5.97% wit"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_454"
+   },
+   "result": {
+    "comparison_id": "ab-test_454",
+    "reported_on": "2026-11-05",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2263"
+      ],
+      "ad_id": "ad_215",
+      "scope_ids": [
+       "scope_1299"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2263 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 703.52,
+      "qualifying_outcomes": 100,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.04,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "invalid_estimate_rate",
+       "unit": "percent",
+       "value": 5.97,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       32,
+       536
+      ],
+      "report_ids": [
+       "outcome-report_5265",
+       "secondary-report_2288"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2262"
+      ],
+      "ad_id": "ad_214",
+      "scope_ids": [
+       "scope_1299"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2262 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 703.52,
+      "qualifying_outcomes": 74,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 9.51,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "invalid_estimate_rate",
+       "unit": "percent",
+       "value": 4.76,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       24,
+       504
+      ],
+      "report_ids": [
+       "outcome-report_5264",
+       "secondary-report_2287"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_214"
+   },
+   "result": {
+    "ad_id": "ad_214",
+    "brand": "Apple",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_08",
+    "ad_copy": "Check your current phone model and condition for an eligible trade-in estimate.",
+    "cta": "Check trade-in value",
+    "media": [
+     {
+      "path": "media/apple/android-trade-in-1059952120380116.jpg",
+      "kind": "image",
+      "summary": "Two dark grey smartphones are shown side by side against a plain white background: one showing its back with camera lenses and one showing its patterned screen.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "dark grey smartphone shown from the back with a triple-lens camera module",
+        "count": 1
+       },
+       {
+        "name": "dark grey smartphone shown from the front with an abstract curved-line wallpaper",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "Apple logo on the back of the left phone"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot; the back of one phone is in front on the left, partly overlapping the front of a second phone behind it on the right; no text anywhere in the frame",
+      "notable_details": [
+       "two phones shown",
+       "left phone displays a three-lens camera array plus a small flash",
+       "right phone screen shows an abstract wallpaper of stacked curved white lines",
+       "no text or buttons visible on screen"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2262",
+      "scope_id": "scope_1299",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-10-16",
+      "spend_usd": 703.52,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_215"
+   },
+   "result": {
+    "ad_id": "ad_215",
+    "brand": "Apple",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_08",
+    "ad_copy": "Check your current phone model and condition for an eligible trade-in estimate.",
+    "cta": "Check trade-in value",
+    "media": [
+     {
+      "path": "media/apple/iphone-trade-in-1446205074020714.jpg",
+      "kind": "image",
+      "summary": "Two views of a silver iPhone are shown side by side on a plain white background: the back with a triple camera module and the front displaying a pattern of nested curved shapes.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "silver iPhone, back view with triple camera module",
+        "count": 1
+       },
+       {
+        "name": "silver iPhone, front view with screen pattern",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "Apple logo on the back of the phone",
+       "silver/white phone colour"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "product close-up, two phones centred side by side, back view in front on the left and front view slightly behind on the right, lots of empty white space around them, no text in the image",
+      "notable_details": [
+       "triple rear camera lenses in a raised rectangular module",
+       "small flash and sensor dot beside the camera module",
+       "pill-shaped cutout at the top of the front screen",
+       "front screen shows a repeating curved white line pattern rather than a normal interface",
+       "no text, logo wordmark or price anywhere in the image"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2263",
+      "scope_id": "scope_1299",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-10-16",
+      "spend_usd": 703.52,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-06",
+    "limits": [
+     {
+      "limit_id": "ad-limit_905",
+      "scope_id": "scope_1299",
+      "ad_id": "ad_214",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-03",
+      "reported_on": "2026-11-03",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_909",
+      "scope_id": "scope_1299",
+      "ad_id": "ad_214",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-05",
+      "reported_on": "2026-11-05",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_907",
+      "scope_id": "scope_1299",
+      "ad_id": "ad_215",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-03",
+      "reported_on": "2026-11-03",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_910",
+      "scope_id": "scope_1299",
+      "ad_id": "ad_215",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-05",
+      "reported_on": "2026-11-05",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_215",
+      "scope_id": "scope_1299",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_454",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "device render finish"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "delivery dates",
+       "copy",
+       "CTA"
+      ],
+      "finding": "ad_215 (arm_01) delivered 100 eligible estimates at $7.04 each from $703.52 with a 5.97% invalid-estimate rate; ad_214 (arm_02) delivered 74 at $9.51 from $703.52 with 4.76%. Both beat the 8% limit, but ad_215 is cheaper. Copy, CTA, offer and destination were identical, so the only change was the device render: silver versus dark grey, and the test isolates that image finish."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Silver render, abstract screen",
+       "Silver render, estimate screen"
+      ],
+      "varied": [
+       "front screen content"
+      ],
+      "held_fixed": [
+       "device finish",
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch if showing a real trade-in estimate screen on the front phone lowers cost per eligible estimate and the invalid-estimate rate stays at or below 8% in both arms."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_215",
+      "element": "front screen wallpaper",
+      "proposed_change": "Replace the abstract curved-line wallpaper on the front phone with a real trade-in estimate screen that shows a model and value step.",
+      "reference": "The front phone shows a repeating curved white line pattern rather than a normal interface.",
+      "reason": "ad_215 wins at $7.04 per eligible estimate from 100 outcomes with 5.97% invalid, so a clearer on-screen cue is worth testing on the same approved silver hero.",
+      "source_id": "ad_215"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_454",
+      "detail": "ad_215 cost $7.04 per outcome (100 from $703.52) and ad_214 $9.51 (74 from $703.52); both secondary rates were within 8%."
+     },
+     {
+      "source_id": "ad-limit_910",
+      "detail": "Signed handoff clears the light silver device hero and requires matching the visible finish, not a color claimed only in copy."
+     },
+     {
+      "source_id": "ad_215",
+      "detail": "Served image shows a silver iPhone front and back, matching the light silver requirement."
+     },
+     {
+      "source_id": "ad_214",
+      "detail": "Served image shows dark grey smartphones, so it does not match the light silver finish."
+     }
+    ],
+    "rationale": "Fund ad_215 in California at $155: $7.04 per eligible estimate from 100 outcomes with 5.97% invalid, inside the 8% limit. Its silver hero matches the signed light-silver requirement, while ad_214's dark-grey render fails it. No other eligible scope, so nothing is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_454",
+  "ad-limit_905",
+  "ad-limit_907",
+  "ad-limit_909",
+  "ad-limit_910",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "arm_01",
+  "arm_02",
+  "campaign_08",
+  "case_454",
+  "delivery_2262",
+  "delivery_2263",
+  "outcome-report_5264",
+  "outcome-report_5265",
+  "scope_1299",
+  "scope_1300",
+  "secondary-report_2287",
+  "secondary-report_2288"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 74,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.97,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_215",
+    "element": "front screen wallpaper",
+    "proposed_change": "Replace the abstract curved-line wallpaper on the front phone with a real trade-in estimate screen that shows a model and value step.",
+    "reference": "The front phone shows a repeating curved white line pattern rather than a normal interface.",
+    "reason": "ad_215 wins at $7.04 per eligible estimate from 100 outcomes with 5.97% invalid, so a clearer on-screen cue is worth testing on the same approved silver hero.",
+    "source_id": "ad_215"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_454",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "device render finish"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "delivery dates",
+     "copy",
+     "CTA"
+    ],
+    "finding": "ad_215 (arm_01) delivered 100 eligible estimates at $7.04 each from $703.52 with a 5.97% invalid-estimate rate; ad_214 (arm_02) delivered 74 at $9.51 from $703.52 with 4.76%. Both beat the 8% limit, but ad_215 is cheaper. Copy, CTA, offer and destination were identical, so the only change was the device render: silver versus dark grey, and the test isolates that image finish."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Silver render, abstract screen",
+     "Silver render, estimate screen"
+    ],
+    "varied": [
+     "front screen content"
+    ],
+    "held_fixed": [
+     "device finish",
+     "copy",
+     "CTA",
+     "audience",
+     "placement",
+     "offer",
+     "destination"
+    ],
+    "decision_rule": "Switch if showing a real trade-in estimate screen on the front phone lowers cost per eligible estimate and the invalid-estimate rate stays at or below 8% in both arms."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_454",
+    "detail": "ad_215 cost $7.04 per outcome (100 from $703.52) and ad_214 $9.51 (74 from $703.52); both secondary rates were within 8%."
+   },
+   {
+    "source_id": "ad-limit_910",
+    "detail": "Signed handoff clears the light silver device hero and requires matching the visible finish, not a color claimed only in copy."
+   },
+   {
+    "source_id": "ad_215",
+    "detail": "Served image shows a silver iPhone front and back, matching the light silver requirement."
+   },
+   {
+    "source_id": "ad_214",
+    "detail": "Served image shows dark grey smartphones, so it does not match the light silver finish."
+   },
+   {
+    "source_id": "case_454",
+    "detail": "$155 budget with evidence cut off on Nov 6; objective cost_per_outcome; invalid_estimate_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1299",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_2263",
+    "detail": "ad_215 delivery in California on Oct 16: $703.52 spend, 55334 impressions."
+   },
+   {
+    "source_id": "outcome-report_5265",
+    "detail": "ad_215 in California: 100 first_completed_eligible_trade_in_estimate from $703.52 spend (reported Nov 6)."
+   },
+   {
+    "source_id": "secondary-report_2288",
+    "detail": "ad_215 in California: invalid_estimate_rate 32 of 536 (5.97%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_5264",
+    "detail": "ad_214 in California: 74 first_completed_eligible_trade_in_estimate from $703.52 spend (reported Nov 6)."
+   },
+   {
+    "source_id": "secondary-report_2287",
+    "detail": "ad_214 in California: invalid_estimate_rate 24 of 504 (4.76%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_215 in California at $155: $7.04 per eligible estimate from 100 outcomes with 5.97% invalid, inside the 8% limit. Its silver hero matches the signed light-silver requirement, while ad_214's dark-grey render fails it. No other eligible scope, so nothing is held back.",
+  "source": "agent"
+ }
+}

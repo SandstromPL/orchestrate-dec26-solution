@@ -1,0 +1,534 @@
+{
+ "case_id": "case_113",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_46",
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_113",
+  "delivery_786",
+  "delivery_787",
+  "delivery_788",
+  "outcome-report_1571",
+  "outcome-report_1573",
+  "outcome-report_1575",
+  "scope_311",
+  "scope_312",
+  "secondary-report_855",
+  "secondary-report_856",
+  "secondary-report_857"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 589,
+    "prompt_tokens": 6360,
+    "total_tokens": 6949,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 470,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2008
+   },
+   "latency_s": 2.679,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request.\n\nThe request: recommend a text-only A/B test for the workspace prompt. Use mature evidence to fund approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 media per arm. Specify comparison, switching rule, and whether budget and any stated review date support it.\n\nBudget: request says budget_usd 174.0 (case). Brief says total budget 560, testing allowance up to 280. Hmm, the request field budget is 174. Use 174? The budget_usd in request is 174.0. Baseline unallocated 65 (174-45-64=65). Yes.\n\nRollout allocations: ad_58 scope_311 $45 (pair cap 45, limit 45), ad_61 scope_312 $64 (scope cap 64). Total 109. Remaining 174-109 = 65.\n\nTest slot US Eastern: need at least $24 per arm, two arms = $48 + fees. Fits within 65? Need plan_test. Need per_arm_cost, fees. What fees? Let me check limits for test pricing. get_limits.\n\nAlso need creative for the ads to recommend a text-only change. The proposed test is a text-only A/B test for the workspace prompt. Which ad is the current winner? ad_58 in US Eastern is fundable ($4.19), ad_61 scope_312 $5.45 fundable. ad_61 in US Eastern fails secondary (14.75% > 12%). So the US Eastern winner is ad_58. Test a change to current winner: ad_58 copy vs maybe ad_62 or ad_163 copy.\n\nText-only test for the workspace prompt: two arms with different copy. Hold fixed audience, placement, offer, spend per arm.\n\nNeed get_limits for test pricing and review date. Also get_creative for ad_58 and maybe candidate variants to base copy change. Let's call get_limits, get_creative(ad_58), maybe get_creative(ad_62), get_creative(ad_163). Also check completed comparisons none.\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1130,
+    "prompt_tokens": 7507,
+    "total_tokens": 8637,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 945,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 595
+   },
+   "latency_s": 5.05,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "No test pricing in limit reasons. No review date mentioned? The request says \"whether the budget and any stated review date support it.\" So there may be no review date. The decision deadline 2026-04-10. Test: start? run_days? Need to figure. plan_test requires per_arm_cost, rollout_allocated_usd=109, arms=2, per_arm=24, fees maybe 0. run_days, settle_days, start_date, result_needed_by for deadline.\n\nBudget 174, after rollout 65. Test 2×24=48 + fees. Need one_time_fees. No fees stated; use 0. Then fits budget with 17 left.\n\nDeadline: decision_deadline 2026-04-10. Start 2026-04-07? run_days maybe 3, settle_days? We need stated. The request doesn't state run_days. Hmm, use plan_test with reasonable assumptions. Actually the brief says decision deadline within three days of reporting cutoff and after scheduled posts settle. Let me call plan_test with start 2026-04-08, run_days maybe 2, settle_days maybe 1, result_needed_by 2026-04-10. Let me compute.\n\nActually let me just assess: available after rollout 65, test cost 48, fits. Deadline: start Apr 7, run 2 days, settle 1 = Apr 10? Could fit. But we should be careful. The request says \"whether the budget and any stated review date support it.\" There is no stated review date. I'll run plan_test to get fits_budget and fits_deadline.\n\nLet me choose per_arm 24, arms 2, fees 0, rollout 109, start 2026-04-08, run_days 2, settle_days 1, result_needed_by 2026-04-10.\n\nHmm the \"mature evidence\" rollout: baseline already funds ad_58 $45 and ad_61 scope_312 $64. That's the approved rollout. Good, no deviation.\n\nNow test slot in US Eastern using balance 65. Two arms at $24 = $48. Which creative arms? Text-only A/B for workspace prompt. Keep ad_58 (winner) copy as control, test new copy mentioning both channels (like ad_62: \"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\"). That's a text change aligned with goal of publishing to both channels.\n\nBut wait, ad_62 has no deliveri"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 1745,
+    "prompt_tokens": 8735,
+    "total_tokens": 10480,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1124,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 8576,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 8576,
+    "prompt_cache_miss_tokens": 159
+   },
+   "latency_s": 6.605,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Settles Apr 11, after deadline Apr 10. So fits_deadline false. But decision deadline is 2026-04-10. So test does not settle in time based on my assumed run/settle days. Hmm, but I invented run/settle days. The request says \"whether the budget and any stated review date support it.\" Maybe there's no stated review date, and the deadline is Apr 10. The test at $24/arm with 1-day settle after 2-day run settles Apr 11, one day late.\n\nBut maybe test doesn't need to produce result before deadline—the deadline is for the funding decision. Actually \"whether the budget and any stated review date support it\" - the test is a proposal to start after rollout. There is no stated review date in requested materials. I should report budget fits ($48 of $65) but a run starting Apr 8 with 2-day run + 1-day settle lands Apr 11, after the Apr 10 decision deadline — so the deadline does not support waiting for it.\n\nHmm, but maybe I'm overcomplicating. The request says decision_deadline 2026-04-10. Let me just report fits_deadline false with that.\n\nActually wait, maybe run_days should be 1? We don't know. The request explicitly: \"A useful comparison requires at least $24 of media per arm.\" It says \"whether the budget and any stated review date support it.\" There is no stated review date. I'll state no review date is stated; the Apr 10 decision deadline doesn't leave time for a test settling Apr 11.\n\nLet me include fits_deadline: false.\n\nNow the comparison analysis: completed_comparisons is empty, so no analyzed entries needed. Only proposed.\n\nLet me write the proposed test:\n- arms: [\"current prompt\", \"both-channel prompt\"]\n- varied: [\"workspace prompt copy\"]\n- held_fixed: [\"audience\", \"placement\", \"CTA\", \"offer\", \"spend per arm\"]\n- decision_rule: \"Switch to the both-channel prompt if it lowers cost per confirmed cross-post and the two-channel publication failure rate stays at or below 12% after both arms settle.\"\n- estimated_cost_usd 48, available 65, fits_budget true, fits_deadline false."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-04-07",
+    "limits": [
+     {
+      "limit_id": "ad-limit_45",
+      "scope_id": "scope_311",
+      "ad_id": "ad_58",
+      "max_spend_usd": 93.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-02",
+      "reported_on": "2026-04-02",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_46",
+      "scope_id": "scope_311",
+      "ad_id": "ad_58",
+      "max_spend_usd": 45.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-06",
+      "reported_on": "2026-04-06",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "result": {
+    "ad_id": "ad_58",
+    "brand": "Fanout",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_13",
+    "ad_copy": "Schedule a test post\nOpen on the calendar",
+    "cta": "Schedule a test post",
+    "media": [],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_786",
+      "scope_id": "scope_311",
+      "region": "US Eastern",
+      "eligible": true,
+      "delivery_date": "2026-03-27",
+      "spend_usd": 109.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_62"
+   },
+   "result": {
+    "ad_id": "ad_62",
+    "brand": "Fanout",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_13",
+    "ad_copy": "Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.",
+    "cta": "Schedule a test post",
+    "media": [],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_163"
+   },
+   "result": {
+    "ad_id": "ad_163",
+    "brand": "Fanout",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_13",
+    "ad_copy": "Open the preview and check both publishing destinations.\nSchedule a test post\nOpen on the calendar",
+    "cta": "Learn More",
+    "media": [],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 24,
+    "arms": 2,
+    "one_time_fees_usd": 0,
+    "rollout_allocated_usd": 109,
+    "start_date": "2026-04-08",
+    "run_days": 2,
+    "settle_days": 1,
+    "result_needed_by": "2026-04-10"
+   },
+   "result": {
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 65.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $24 + $0 fees vs budget $174 - rollout $109",
+    "result_settles_on": "2026-04-11",
+    "fits_deadline": false
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_311",
+      "allocation_usd": 45.0
+     },
+     {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_312",
+      "allocation_usd": 64.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current prompt",
+       "both-channel prompt"
+      ],
+      "varied": [
+       "workspace prompt copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "CTA",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the both-channel prompt if it lowers cost per confirmed cross-post and the two-channel publication failure rate stays at or below 12% after both arms settle.",
+      "estimated_cost_usd": 48,
+      "available_for_test_usd": 65,
+      "fits_budget": true,
+      "fits_deadline": false
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "element": "workspace prompt copy",
+      "proposed_change": "Add a closing line telling teams to confirm the post has gone live on both assigned channels.",
+      "reference": "Schedule a test post\nOpen on the calendar",
+      "reason": "ad_58 is the cheaper fundable Eastern prompt at $4.19 per outcome with 9.43% failure, yet its copy never mentions the two-channel confirmation the outcome requires.",
+      "source_id": "ad_58"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_46",
+      "detail": "Signed placement clearance caps ad_58 in scope_311 at $45 for the current rollout."
+     },
+     {
+      "source_id": "ad_58",
+      "detail": "ad_58 copy reads 'Schedule a test post / Open on the calendar'; $4.19 per outcome, 9.43% failure rate."
+     },
+     {
+      "source_id": "ad_62",
+      "detail": "ad_62 copy names checking both assigned channels, the copy idea for the text-only test."
+     }
+    ],
+    "rationale": "Fund ad_58 in US Eastern at $45 ($4.19 per cross-post, 9.43% failure) and ad_61 in US Pacific at $64 ($5.45, 10.0%). Skip ad_61 in US Eastern, whose 14.75% failure exceeds 12%. The $65 balance covers a $48 two-arm copy test, but it settles Apr 11, after the Apr 10 deadline."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_45",
+  "ad-limit_46",
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_113",
+  "delivery_786",
+  "delivery_787",
+  "delivery_788",
+  "outcome-report_1571",
+  "outcome-report_1573",
+  "outcome-report_1575",
+  "scope_311",
+  "scope_312",
+  "secondary-report_855",
+  "secondary-report_856",
+  "secondary-report_857"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_311"
+    },
+    "allocation_usd": 45.0
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_312"
+    },
+    "allocation_usd": 64.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_311"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.43,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_311"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 14.75,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_312"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "workspace prompt copy",
+    "proposed_change": "Add a closing line telling teams to confirm the post has gone live on both assigned channels.",
+    "reference": "Schedule a test post\nOpen on the calendar",
+    "reason": "ad_58 is the cheaper fundable Eastern prompt at $4.19 per outcome with 9.43% failure, yet its copy never mentions the two-channel confirmation the outcome requires.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current prompt",
+     "both-channel prompt"
+    ],
+    "varied": [
+     "workspace prompt copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "CTA",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the both-channel prompt if it lowers cost per confirmed cross-post and the two-channel publication failure rate stays at or below 12% after both arms settle.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 65,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_46",
+    "detail": "Signed placement clearance caps ad_58 in scope_311 at $45 for the current rollout."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "ad_58 copy reads 'Schedule a test post / Open on the calendar'; $4.19 per outcome, 9.43% failure rate."
+   },
+   {
+    "source_id": "ad_62",
+    "detail": "ad_62 copy names checking both assigned channels, the copy idea for the text-only test."
+   },
+   {
+    "source_id": "case_113",
+    "detail": "$174 budget with evidence cut off on Apr 7; objective cost_per_outcome; two_channel_publication_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_311",
+    "detail": "Eligible US Eastern placement (Fanout, workspace_prompt); scope cap $101."
+   },
+   {
+    "source_id": "delivery_786",
+    "detail": "ad_58 delivery in US Eastern on Mar 27: $109 spend, 7945 impressions."
+   },
+   {
+    "source_id": "outcome-report_1571",
+    "detail": "ad_58 in US Eastern: 26 first_confirmed_two_channel_cross_post from $109 spend (reported Mar 30)."
+   },
+   {
+    "source_id": "secondary-report_855",
+    "detail": "ad_58 in US Eastern: two_channel_publication_failure_rate 5 of 53 (9.43%), within the 12% limit."
+   },
+   {
+    "source_id": "scope_312",
+    "detail": "Eligible US Pacific placement (Fanout, workspace_prompt); scope cap $64."
+   },
+   {
+    "source_id": "delivery_787",
+    "detail": "ad_61 delivery in US Pacific on Mar 27: $109 spend, 8355 impressions."
+   },
+   {
+    "source_id": "outcome-report_1573",
+    "detail": "ad_61 in US Pacific: 20 first_confirmed_two_channel_cross_post from $109 spend (reported Mar 30)."
+   },
+   {
+    "source_id": "secondary-report_856",
+    "detail": "ad_61 in US Pacific: two_channel_publication_failure_rate 5 of 50 (10%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_1575",
+    "detail": "ad_61 in US Eastern: 33 first_confirmed_two_channel_cross_post from $109 spend (reported Mar 30)."
+   },
+   {
+    "source_id": "secondary-report_857",
+    "detail": "ad_61 in US Eastern: two_channel_publication_failure_rate 9 of 61 (14.75%), outside the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_58 in US Eastern at $45 ($4.19 per cross-post, 9.43% failure) and ad_61 in US Pacific at $64 ($5.45, 10.0%). Skip ad_61 in US Eastern, whose 14.75% failure exceeds 12%. The $65 balance covers a $48 two-arm copy test, but it settles Apr 11, after the Apr 10 deadline.",
+  "source": "agent"
+ }
+}

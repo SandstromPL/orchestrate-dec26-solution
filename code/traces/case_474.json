@@ -1,0 +1,543 @@
+{
+ "case_id": "case_474",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_474",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "arm_01",
+  "arm_02",
+  "campaign_26",
+  "case_474",
+  "delivery_681",
+  "delivery_682",
+  "outcome-report_1418",
+  "outcome-report_1420",
+  "scope_231",
+  "scope_232",
+  "secondary-report_777",
+  "secondary-report_778"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 326,
+    "prompt_tokens": 5903,
+    "total_tokens": 6229,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 217,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1551
+   },
+   "latency_s": 1.613,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me examine the case. The question: Review A/B report for net contribution from retained Coastal Collection orders. Can team apply proposed creative edit in New York before next flight? Use paid, fulfilled orders for featured Coastal Collection product after accounting for returns.\n\nSo need to analyze completed comparison ab-test_474 (arm_01, arm_02). Also propose creative edit? \"Can the team apply the proposed creative edit in New York before the next flight?\" This asks whether a proposed creative edit can be applied. There's a completed comparison, and probably a proposed test/creative edit.\n\nLet me fetch: get_ab_test(\"ab-test_474\"), get_creative for ad_123 and ad_182 (and maybe ad_124). Also get_limits maybe (limit_records_by_cutoff 0, so none). Budget 155. Scopes: only scope_231 eligible (155 cap). Both candidates fundable, ad_182 has higher net value. Baseline funds ad_182 at 155. \n\nLet me fetch the AB test and creatives."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5791,
+    "prompt_tokens": 7946,
+    "total_tokens": 13737,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5083,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6144,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 1802
+   },
+   "latency_s": 23.662,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The A/B test: arm_01 control ad_123, arm_02 treatment ad_182. Changed element: added an opening line. Held fixed: audience, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend. So single element changed = the opening line. Test isolates one element. Results: arm_01 net value $3,725.68 from 104 outcomes, return rate 6.61% (40/605). arm_02 net value $6,749.68 from 176 outcomes, return rate 7.53% (56/744). Both meet limit ≤8%.\n\nFund ad_182 with $155 (scope cap). Baseline is same.\n\nNow \"Can the team apply the proposed creative edit in New York before the next flight?\" The proposed creative edit is the opening line addition that won the test. Actually the request asks whether they can apply the proposed creative edit. We should provide creative recommendation: element \"opening line of the copy\", proposed_change: add the winning opening line, reference quote current line, source_id ad_182? The ad we keep funding is ad_182. But the edit... The winning creative is ad_182 which already has the opening line. Hmm.\n\nLet me think. The request: \"Review the A/B report for net contribution... Can the team apply the proposed creative edit in New York before the next flight?\" So the proposed creative edit is likely the change tested (the added opening line). Since ad_182 already embodies it and is the winner, applying it means rolling out ad_182 in New York. The creative recommendation should be based on the ad we keep funding (ad_182), test a change to the current winner rather than redesigning the loser.\n\nWait - the creative recommendation schema is for a proposed edit. The request asks for a creative edit. Base edit on ad we keep funding. ad_182 is the winner. What edit? Perhaps recommend applying the winning opening line - but ad_182 already has it.\n\nLet me reconsider. Maybe the \"proposed creative edit\" is a separate proposal. Actually the question asks \"Can the team apply the proposed creative edit in New York before the next f"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_474"
+   },
+   "result": {
+    "comparison_id": "ab-test_474",
+    "reported_on": "2026-06-13",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_681"
+      ],
+      "ad_id": "ad_123",
+      "scope_ids": [
+       "scope_231"
+      ],
+      "regions": [
+       "New York"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Shoppers looking for Bose Coastal Collection stock”. Bose ran this ad in New York on 2026-06-03.",
+      "changed_element": "This is the Bose control in New York. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-03.",
+      "spend_usd": 642.32,
+      "qualifying_outcomes": 104,
+      "primary": {
+       "name": "net_value",
+       "unit": "USD",
+       "value": 3725.68,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "coastal_collection_return_rate",
+       "unit": "percent",
+       "value": 6.61,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       40,
+       605
+      ],
+      "report_ids": [
+       "outcome-report_1418",
+       "secondary-report_777"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_682"
+      ],
+      "ad_id": "ad_182",
+      "scope_ids": [
+       "scope_231"
+      ],
+      "regions": [
+       "New York"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Shoppers looking for Bose Coastal Collection stock”. Bose ran this ad in New York on 2026-06-03.",
+      "changed_element": "This is the Bose treatment in New York. Added an opening line to the existing ad copy. The caption opens with “Check availability for the Coastal Collection open earbuds first.” The button reads “Shop Now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose treatment ran on Instagram feed in New York on 2026-06-03.",
+      "spend_usd": 642.32,
+      "qualifying_outcomes": 176,
+      "primary": {
+       "name": "net_value",
+       "unit": "USD",
+       "value": 6749.68,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "coastal_collection_return_rate",
+       "unit": "percent",
+       "value": 7.53,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       56,
+       744
+      ],
+      "report_ids": [
+       "outcome-report_1420",
+       "secondary-report_778"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result": {
+    "ad_id": "ad_182",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "Check availability for the Coastal Collection open earbuds first.\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "kind": "image",
+      "summary": "A two-panel ad for Bose Sport Open Earbuds. The top panel shows a young man wearing a dark blue open-ear earbud while lifting the collar of his navy jacket; the bottom panel is a close-up of the earbud hooked over his ear.",
+      "on_screen_text": [
+       "Flex a cool hue",
+       "BOSE",
+       "Sport Open Earbuds"
+      ],
+      "products": [
+       {
+        "name": "blue open-ear earbud hooked over the ear",
+        "count": 1
+       }
+      ],
+      "people": "one young man, shown from the chest up lifting his jacket collar in the top panel and in close-up ear view in the bottom panel",
+      "setting": "studio against a light blue background",
+      "brand_elements": [
+       "BOSE wordmark in white on the divider line",
+       "BOSE lettering on the earbud",
+       "dark blue product colour matching the jacket"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "split layout with a white divider line; top half is a closer portrait with the headline over the jacket, bottom half is a tight close-up of the ear with the product line to the right",
+      "notable_details": [
+       "only one earbud is clearly visible in each panel",
+       "headline sits over the jacket at chest level",
+       "product name is right-aligned above the ear close-up",
+       "small dark earring visible in the bottom panel",
+       "man wears a green t-shirt under the navy jacket"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_682",
+      "scope_id": "scope_231",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-03",
+      "spend_usd": 642.32,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "kind": "image",
+      "summary": "A two-panel ad for Bose Sport Open Earbuds. The top panel shows a young man wearing a dark blue open-ear earbud while lifting the collar of his navy jacket; the bottom panel is a close-up of the earbud hooked over his ear.",
+      "on_screen_text": [
+       "Flex a cool hue",
+       "BOSE",
+       "Sport Open Earbuds"
+      ],
+      "products": [
+       {
+        "name": "blue open-ear earbud hooked over the ear",
+        "count": 1
+       }
+      ],
+      "people": "one young man, shown from the chest up lifting his jacket collar in the top panel and in close-up ear view in the bottom panel",
+      "setting": "studio against a light blue background",
+      "brand_elements": [
+       "BOSE wordmark in white on the divider line",
+       "BOSE lettering on the earbud",
+       "dark blue product colour matching the jacket"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "split layout with a white divider line; top half is a closer portrait with the headline over the jacket, bottom half is a tight close-up of the ear with the product line to the right",
+      "notable_details": [
+       "only one earbud is clearly visible in each panel",
+       "headline sits over the jacket at chest level",
+       "product name is right-aligned above the ear close-up",
+       "small dark earring visible in the bottom panel",
+       "man wears a green t-shirt under the navy jacket"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_681",
+      "scope_id": "scope_231",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-03",
+      "spend_usd": 642.32,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_182",
+      "scope_id": "scope_231",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_474",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Treatment arm_02 (ad_182) with the added opening line produced $6,749.68 net value from 176 retained orders at a 7.53% return rate (56/744), versus $3,725.68 from 104 orders at 6.61% (40/605) for control arm_01 (ad_123). Both arms met the 8% return limit and both results are confirmed at the cutoff. The test changed only the opening line and held audience, placement, media, offer, body copy, CTA and spend fixed, so it isolates a single element and the treatment wins."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_182",
+      "element": "opening line of the copy",
+      "proposed_change": "Lead the New York copy with 'Check availability for the Coastal Collection open earbuds first.' before the existing body copy, as in the winning test arm.",
+      "reference": "Check availability for the Coastal Collection open earbuds first.",
+      "source_id": "ad_182",
+      "reason": "The winning opening line lifted net value to $6,749.68 from 176 retained orders versus $3,725.68 from 104, with the 7.53% return rate inside the 8% limit."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_474",
+      "detail": "Treatment ad_182 added an opening line and returned $6,749.68 net value from 176 orders vs $3,725.68 from 104 for control ad_123, both within the 8% return limit."
+     },
+     {
+      "source_id": "ad_182",
+      "detail": "Winning copy opens 'Check availability for the Coastal Collection open earbuds first.' with a Shop Now CTA."
+     },
+     {
+      "source_id": "ad_123",
+      "detail": "Control copy has no opening line, only the open-ear body line, with the same image and CTA as ad_182."
+     }
+    ],
+    "rationale": "Fund ad_182 in New York at $155, the scope cap: $6,749.68 net value from 176 retained orders and a 7.53% return rate inside the 8% limit beat ad_123's $3,725.68. The opening-line edit is confirmed at the cutoff, so it can run before the next flight. Massachusetts is ineligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_474",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "arm_01",
+  "arm_02",
+  "campaign_26",
+  "case_474",
+  "delivery_681",
+  "delivery_682",
+  "outcome-report_1418",
+  "outcome-report_1420",
+  "scope_231",
+  "scope_232",
+  "secondary-report_777",
+  "secondary-report_778"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3725.68,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.61,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 6749.68,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 7.53,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "opening line of the copy",
+    "proposed_change": "Lead the New York copy with 'Check availability for the Coastal Collection open earbuds first.' before the existing body copy, as in the winning test arm.",
+    "reference": "Check availability for the Coastal Collection open earbuds first.",
+    "source_id": "ad_182",
+    "reason": "The winning opening line lifted net value to $6,749.68 from 176 retained orders versus $3,725.68 from 104, with the 7.53% return rate inside the 8% limit."
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_474",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Treatment arm_02 (ad_182) with the added opening line produced $6,749.68 net value from 176 retained orders at a 7.53% return rate (56/744), versus $3,725.68 from 104 orders at 6.61% (40/605) for control arm_01 (ad_123). Both arms met the 8% return limit and both results are confirmed at the cutoff. The test changed only the opening line and held audience, placement, media, offer, body copy, CTA and spend fixed, so it isolates a single element and the treatment wins."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_474",
+    "detail": "Treatment ad_182 added an opening line and returned $6,749.68 net value from 176 orders vs $3,725.68 from 104 for control ad_123, both within the 8% return limit."
+   },
+   {
+    "source_id": "ad_182",
+    "detail": "Winning copy opens 'Check availability for the Coastal Collection open earbuds first.' with a Shop Now CTA."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Control copy has no opening line, only the open-ear body line, with the same image and CTA as ad_182."
+   },
+   {
+    "source_id": "case_474",
+    "detail": "$155 budget with evidence cut off on Jun 20; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_231",
+    "detail": "Eligible New York placement (Instagram, instagram_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_682",
+    "detail": "ad_182 delivery in New York on Jun 3: $642.32 spend, 42176 impressions."
+   },
+   {
+    "source_id": "outcome-report_1420",
+    "detail": "ad_182 in New York: 176 retained_eligible_coastal_collection_order from $642.32 spend (reported Jun 11)."
+   },
+   {
+    "source_id": "secondary-report_778",
+    "detail": "ad_182 in New York: coastal_collection_return_rate 56 of 744 (7.53%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1418",
+    "detail": "ad_123 in New York: 104 retained_eligible_coastal_collection_order from $642.32 spend (reported Jun 11)."
+   },
+   {
+    "source_id": "secondary-report_777",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 40 of 605 (6.61%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_182 in New York at $155, the scope cap: $6,749.68 net value from 176 retained orders and a 7.53% return rate inside the 8% limit beat ad_123's $3,725.68. The opening-line edit is confirmed at the cutoff, so it can run before the next flight. Massachusetts is ineligible.",
+  "source": "agent"
+ }
+}

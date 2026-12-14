@@ -1,0 +1,356 @@
+{
+ "case_id": "case_282",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_746",
+  "ad-limit_748",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_282",
+  "delivery_1031",
+  "delivery_1032",
+  "outcome-report_2130",
+  "outcome-report_2132",
+  "scope_471",
+  "scope_472",
+  "secondary-report_1100",
+  "secondary-report_1101"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 597,
+    "prompt_tokens": 6236,
+    "total_tokens": 6833,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 338,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1884
+   },
+   "latency_s": 2.59,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "We need compute net value for both pairs with the reservation. Let me use compute_value.\n\nTerms: contribution per outcome: ad_33 $6.00, ad_34 $9.40. Incentive $0.65. reservation $150. Historical outcomes: ad_33 196 outcomes / 904.12 spend; ad_34 154/904.12.\n\nProjected whole outcomes = floor(150 * outcomes / spend). ad_33: 150*196/904.12 = 32.51 → 32. ad_34: 150*154/904.12 = 25.55 → 25.\n\nNet value ad_33 = 32*(6.00-0.65) - 150 = 32*5.35 - 150 = 171.2 - 150 = 21.2. ad_34 = 25*(9.40-0.65) - 150 = 25*8.75 - 150 = 218.75-150=68.75.\n\nSo ad_34 wins. Secondary: 7.25% ≤ 10% confirmed. ad_33 7.63% also fine.\n\nBut candidates say fundable_on_evidence false because primary unavailable — but compute_value fills the primary metric. So we compute.\n\nLet's call compute_value for both. Then submit allocation ad_34 at $150 (cap 150, budget 150).\n\nLet me also call get_limits? The limit reasons are in candidates already. Maybe call get_limits to confirm records (two limit records). I'll call compute_value for both plus get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 650,
+    "prompt_tokens": 7367,
+    "total_tokens": 8017,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 125,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 583
+   },
+   "latency_s": 2.779,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_34 wins with $68.75 vs $21.20. Fund ad_34 at $150.\n\nNo creative change requested? The question asks compare two signed reservations; no creative edit or test asked. completed_comparisons empty. So comparisons [].\n\nBaseline deviation: baseline was empty; request says use at most one full-budget alternative with positive net value → fund ad_34. Quote instruction.\n\nEvidence refs: limit records ad-limit_748, ad-limit_746.\n\nSecondary rates ad_34 7.25% (35/483), ad_33 7.63%."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_33",
+    "scope_id": "scope_471",
+    "contribution_per_outcome_usd": 6.0,
+    "incentive_per_outcome_usd": 0.65,
+    "reservation_usd": 150
+   },
+   "result": {
+    "ad_id": "ad_33",
+    "scope_id": "scope_471",
+    "projected_outcomes": 32,
+    "net_value_usd": 21.2,
+    "net_value_per_dollar": 0.14,
+    "status": "projected",
+    "formula": "floor(150 x 196 / 904.12) = 32 outcomes; 32 x (6 - 0.65) - 150",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_34",
+    "scope_id": "scope_471",
+    "contribution_per_outcome_usd": 9.4,
+    "incentive_per_outcome_usd": 0.65,
+    "reservation_usd": 150
+   },
+   "result": {
+    "ad_id": "ad_34",
+    "scope_id": "scope_471",
+    "projected_outcomes": 25,
+    "net_value_usd": 68.75,
+    "net_value_per_dollar": 0.46,
+    "status": "projected",
+    "formula": "floor(150 x 154 / 904.12) = 25 outcomes; 25 x (9.4 - 0.65) - 150",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-15",
+    "limits": [
+     {
+      "limit_id": "ad-limit_746",
+      "scope_id": "scope_471",
+      "ad_id": "ad_33",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-14",
+      "reported_on": "2026-05-14",
+      "reason": "Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_748",
+      "scope_id": "scope_471",
+      "ad_id": "ad_34",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-14",
+      "reported_on": "2026-05-14",
+      "reason": "Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_471",
+      "allocation_usd": 150.0
+     }
+    ],
+    "baseline_deviation": "Request: \"Compare the two signed reservations with the return ceiling and leave the money open if neither has positive value ... The reservations are full-budget alternatives. Use at most one.\" ad_34 projects positive net value, so the $150 reservation is booked instead of leaving it unallocated.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_748",
+      "detail": "Signed $150 reservation for ad_34 at $9.40 contribution per qualifying order before the incentive, this reservation only."
+     },
+     {
+      "source_id": "ad-limit_746",
+      "detail": "Signed $150 reservation for ad_33 at $6.00 contribution per qualifying order before the incentive, this reservation only."
+     },
+     {
+      "source_id": "outcome-report_2132",
+      "detail": "ad_34 historical 154 qualifying outcomes on $904.12 spend, projecting 25 whole outcomes at $150."
+     },
+     {
+      "source_id": "secondary-report_1101",
+      "detail": "ad_34 settled eligible_case_return_rate 7.25% (35 of 483), inside the 10% ceiling."
+     },
+     {
+      "source_id": "secondary-report_1100",
+      "detail": "ad_33 settled eligible_case_return_rate 7.63% (63 of 826), also inside the 10% ceiling."
+     }
+    ],
+    "rationale": "Book ad_34 at the full $150 reservation: 25 projected outcomes x $8.75 net ($9.40 less $0.65 incentive) less $150 leaves $68.75 net value at a 7.25% return rate, inside the 10% ceiling. ad_33 also clears the ceiling but nets only $21.20, so it stays out under the one-booking rule. The Dubai scope is ineligible and no money is left unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request: \"Compare the two signed reservations with the return ceiling and leave the money open if neither has positive value ... The reservations are full-budget alternatives. Use at most one.\" ad_34 projects positive net value, so the $150 reservation is booked instead of leaving it unallocated.",
+ "retrieved_ids": [
+  "ad-limit_746",
+  "ad-limit_748",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_282",
+  "delivery_1031",
+  "delivery_1032",
+  "outcome-report_2130",
+  "outcome-report_2132",
+  "scope_471",
+  "scope_472",
+  "secondary-report_1100",
+  "secondary-report_1101"
+ ],
+ "computed_primary": {
+  "ad_33|scope_471": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 21.2,
+   "status": "projected"
+  },
+  "ad_34|scope_471": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 68.75,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 21.2,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.63,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 68.75,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_748",
+    "detail": "Signed $150 reservation for ad_34 at $9.40 contribution per qualifying order before the incentive, this reservation only."
+   },
+   {
+    "source_id": "ad-limit_746",
+    "detail": "Signed $150 reservation for ad_33 at $6.00 contribution per qualifying order before the incentive, this reservation only."
+   },
+   {
+    "source_id": "outcome-report_2132",
+    "detail": "ad_34 historical 154 qualifying outcomes on $904.12 spend, projecting 25 whole outcomes at $150."
+   },
+   {
+    "source_id": "secondary-report_1101",
+    "detail": "ad_34 settled eligible_case_return_rate 7.25% (35 of 483), inside the 10% ceiling."
+   },
+   {
+    "source_id": "secondary-report_1100",
+    "detail": "ad_33 settled eligible_case_return_rate 7.63% (63 of 826), also inside the 10% ceiling."
+   },
+   {
+    "source_id": "case_282",
+    "detail": "$150 budget with evidence cut off on May 15; objective net_value; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_471",
+    "detail": "Eligible Mumbai placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_1032",
+    "detail": "ad_34 delivery in Mumbai on May 4: $904.12 spend, 128939 impressions."
+   },
+   {
+    "source_id": "outcome-report_2130",
+    "detail": "ad_33 in Mumbai: 196 retained_eligible_stack_case_order from $904.12 spend (reported May 11)."
+   }
+  ],
+  "rationale": "Book ad_34 at the full $150 reservation: 25 projected outcomes x $8.75 net ($9.40 less $0.65 incentive) less $150 leaves $68.75 net value at a 7.25% return rate, inside the 10% ceiling. ad_33 also clears the ceiling but nets only $21.20, so it stays out under the one-booking rule. The Dubai scope is ineligible and no money is left unallocated.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "case_id": "case_602",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_602",
+  "delivery_1905",
+  "delivery_1906",
+  "outcome-report_4006",
+  "outcome-report_4008",
+  "scope_1047",
+  "scope_1048",
+  "scope_1049",
+  "secondary-report_1974",
+  "secondary-report_1975"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1836,
+    "prompt_tokens": 6027,
+    "total_tokens": 7863,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1441,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1675
+   },
+   "latency_s": 7.892,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The request asks: \"Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published? Explain which breakdown matters. Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n\nBudget is $120. Objective cost_per_outcome, lower better. Only scope 1047 is eligible. Candidates ad_131 ($3.49, 4.88%) and ad_132 ($5.49, 7.53%), both fundable. Baseline funds ad_131 with $120.\n\nThe question asks \"which breakdown matters\" — count each eligible organization once. Hmm, the \"breakdown\" likely refers to dimensions/scope. Only scope 1047 eligible (Texas mobile iOS). The desktop scopes are ineligible. So the breakdown that matters is device/platform: mobile iOS Texas vs desktop web ineligible.\n\nThe instruction \"Count each eligible organization once when its first campaign is verified as published\" — this means de-duplication at organization level. The qualifying outcome counts each org once. ad_131 has 110 outcomes from $384.10.\n\nGiven budget $120, most efficient = ad_131 at $3.49. Baseline already funds ad_131 $120. Cap is $120. So no change needed.\n\nNo completed comparisons. No creative request. No test proposal request. Actually the request doesn't ask for a test. Let me re-read: \"Where would the next spend be backed by the most efficient qualified delivery... Explain which breakdown matters.\" No test, no creative edit.\n\nWait, budget_usd is 120.0 in request though brief says total 510. The case budget is 120. Baseline allocates $120 fully. So keep baseline.\n\nBut should I check delivery/creative? Let me consider whether I need to call tools. The rules say call tools for what I need. There are no comparisons, no limits. The request asks to explain which breakdown matters (device/platform). I don't really need get_creative. But maybe to explain the \"breakdown\"? The breakdown matters = scope dimension. Actually \"breakdown\" might refer to the reporting "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1047",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_4006",
+      "detail": "ad_131 delivered 110 verified first sandbox publishes from $384.10, $3.49 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1974",
+      "detail": "ad_131 first_sandbox_publish_failure_rate is 4.88%, within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_4008",
+      "detail": "ad_132 costs $5.49 per outcome (70 from $384.10), less efficient."
+     },
+     {
+      "source_id": "secondary-report_1975",
+      "detail": "ad_132 failure rate 7.53%, within limit but costlier per outcome."
+     },
+     {
+      "source_id": "scope_1047",
+      "detail": "Only eligible scope: Texas, mobile iOS, cap $120."
+     }
+    ],
+    "rationale": "Fund ad_131 at $120 in Texas mobile: $3.49 per verified first sandbox publish (110 from $384.10), 4.88% failure inside the 10% limit. Device breakdown matters: only mobile iOS Texas is eligible, desktop web excluded. ad_132 costs $5.49, stays unfunded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_602",
+  "delivery_1905",
+  "delivery_1906",
+  "outcome-report_4006",
+  "outcome-report_4008",
+  "scope_1047",
+  "scope_1048",
+  "scope_1049",
+  "secondary-report_1974",
+  "secondary-report_1975"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1047"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1047"
+    },
+    "spend_usd": 384.1,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.49,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 4.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1047"
+    },
+    "spend_usd": 384.1,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.49,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.53,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_4006",
+    "detail": "ad_131 delivered 110 verified first sandbox publishes from $384.10, $3.49 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1974",
+    "detail": "ad_131 first_sandbox_publish_failure_rate is 4.88%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4008",
+    "detail": "ad_132 costs $5.49 per outcome (70 from $384.10), less efficient."
+   },
+   {
+    "source_id": "secondary-report_1975",
+    "detail": "ad_132 failure rate 7.53%, within limit but costlier per outcome."
+   },
+   {
+    "source_id": "scope_1047",
+    "detail": "Only eligible scope: Texas, mobile iOS, cap $120."
+   },
+   {
+    "source_id": "case_602",
+    "detail": "$120 budget with evidence cut off on Aug 28; objective cost_per_outcome; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "delivery_1905",
+    "detail": "ad_131 delivery in Texas on Apr 16: $384.10 spend, 28861 impressions."
+   }
+  ],
+  "rationale": "Fund ad_131 at $120 in Texas mobile: $3.49 per verified first sandbox publish (110 from $384.10), 4.88% failure inside the 10% limit. Device breakdown matters: only mobile iOS Texas is eligible, desktop web excluded. ad_132 costs $5.49, stays unfunded.",
+  "source": "agent"
+ }
+}

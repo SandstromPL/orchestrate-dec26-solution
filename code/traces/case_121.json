@@ -1,0 +1,635 @@
+{
+ "case_id": "case_121",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_58",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_121",
+  "delivery_798",
+  "delivery_799",
+  "delivery_800",
+  "outcome-report_1595",
+  "outcome-report_1597",
+  "outcome-report_1599",
+  "scope_319",
+  "scope_320",
+  "secondary-report_867",
+  "secondary-report_868",
+  "secondary-report_869"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 996,
+    "prompt_tokens": 6378,
+    "total_tokens": 7374,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 877,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2026
+   },
+   "latency_s": 4.085,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case.\n\nThe request: Nike wants more first purchases to stay sold after returns window. Propose a test that gives buyers a size cue earlier. Fund mature evidence approved rollout placements in California and New York up to applicable caps. Assess a separate test slot in California using balance after rollout allocations. Useful comparison needs at least $27 media per arm plus one-time $6 setup fee. Specify comparison, what would justify switching, whether budget and stated review date support it.\n\nBudget 184. Objective cost_per_outcome lower better. Secondary return rate <=10%.\n\nCandidates:\n- ad_92 scope_319 CA: spend 92, 26 outcomes, $3.54, secondary 7.55% confirmed meets limit, pair_cap 52, live_limit 52, fundable true.\n- ad_93 scope_319 CA: 33 outcomes, $2.79 but secondary 13.11% fails -> not fundable.\n- ad_93 scope_320 NY: 19 outcomes, $4.84, secondary 8.16% meets, pair_cap 70, fundable true.\n\nBaseline: ad_92 CA $52, ad_93 NY $70, unallocated $62.\n\nWait budget 184. 52+70=122, unallocated 62. Yes.\n\nNow request asks: fund approved rollout placements up to caps. That's baseline. Then assess a test slot in CA using balance after rollout allocations = 184-122 = $62.\n\nTest: at least $27 per arm plus $6 setup fee = 27*2+6 = $60. Fits in $62. Good.\n\nNeed plan_test with per_arm_cost 27, arms 2, one_time_fees 6, rollout_allocated 122. Also start date? Request mentions \"stated review date\". Decision deadline 2026-09-26. Need run_days and settle_days maybe. Let me think.\n\nActually the request says \"whether the budget and any stated review date support it.\" There's a decision deadline of 2026-09-26 (3 days). The brief says \"Decision deadline within three days of the reporting cutoff, using settled returns from the comparison cohort.\" Hmm. Need to check fits_deadline. Need start date, run_days, settle_days, result_needed_by.\n\nThe request doesn't give explicit run days or settle days. Hmm. Let me check tools / limits maybe there's test pricing info. There's "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 533,
+    "prompt_tokens": 8614,
+    "total_tokens": 9147,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 431,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 1318
+   },
+   "latency_s": 2.475,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "Now plan_test. Rollout allocated = 52+70 = 122. per arm 27, arms 2, fees 6 => cost 60. Available after rollout = 184-122 = 62. Fits budget true (60<=62).\n\nNow deadline/review date. Request: \"whether the budget and any stated review date support it.\" Decision deadline 2026-09-26. Any stated review date? The brief says \"Decision deadline: Within three days of the reporting cutoff, using settled returns from the comparison cohort.\" Hmm. Is there a review date? \"any stated review date\" — maybe need to check. There's no run_days/settle_days given. Hmm.\n\nThe request says \"Assess a separate test slot in California using the balance... Specify... whether the budget and any stated review date support it.\"\n\nTo use plan_test with fits_deadline I need start_date, run_days, settle_days, result_needed_by. But none given. Maybe I shouldn't provide fits_deadline since request doesn't give a date for the result. Actually the request mentions \"any stated review date\" — maybe the decision deadline acts as review date. But rule says \"Add fits_deadline only when the request gives a date for the result.\" The request doesn't give an explicit result date; decision_deadline is 2026-09-26 but that's a decision deadline for allocation, not test result. Hmm.\n\nActually \"any stated review date\" — the request asks whether a stated review date supports it. If no review date stated, then there's none. Let me just compute plan_test with budget check, no deadline. But I should consider run/settle days. Without those I can't assess deadline. Let me just do plan_test with per_arm, arms, fees, rollout.\n\nActually maybe I should pass start_date and result_needed_by to check deadline. But without run_days/settle_days the tool won't compute fits_deadline. Let me do a plain call.\n\nLet me call plan_test."
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 1968,
+    "prompt_tokens": 9222,
+    "total_tokens": 11190,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1321,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9088,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9088,
+    "prompt_cache_miss_tokens": 134
+   },
+   "latency_s": 7.791,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now I need to decide whether to add fits_deadline. Request asks about \"any stated review date\". No explicit review date beyond decision deadline. I'll not add fits_deadline (no date given for the result). Actually let me reconsider — the request explicitly says \"whether the budget and any stated review date support it.\" This is asking me to report. I can mention in decision_rule or finding? For proposed entries, there's no finding field. Hmm. I can note in rationale? Or decision_rule. Actually fits_deadline optional. Since no explicit result-date stated, I'll omit and explain in rationale that no review date is stated, budget supports ($60 vs $62).\n\nWait, there might be a \"stated review date\" — the brief decision deadline 2026-09-26. Test with 60 cost fits. But if we needed result by 2026-09-26, likely wouldn't settle (returns window). But no run/settle durations. I'll just report budget fits and that no separate review date is stated.\n\nNow allocations: baseline = ad_92 CA $52, ad_93 NY $70. These are approved rollout placements up to applicable caps. ad_92 cap 52 (live limit signed placement clearance). ad_93 NY cap 70. Good. $62 unallocated (test cost not part of allocation).\n\nBut wait — should the test slot consume allocation? Request: \"Assess a separate test slot in California using the balance after those rollout allocations.\" Test cost isn't part of allocation per rules (test cost not part of allocation, doesn't reduce unallocated). So allocations stay at $122, unallocated = 62.\n\nNow proposed comparison arms: two arm names. \"Current size cue at end\" vs \"Size cue in opening.\" varied: [\"size cue placement\"] or [\"opening size cue\"]. held_fixed: [\"audience\",\"placement\",\"offer\",\"copy otherwise\",\"spend per arm\"]. Actually copy would change (opening). Let me set held_fixed: audience, placement, offer, image, spend per arm. varied: [\"position of size cue\"].\n\ndecision_rule: \"Switch if the size cue moved to the opening lowers cost per retained Air Monarch IV order and t"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-23",
+    "limits": [
+     {
+      "limit_id": "ad-limit_57",
+      "scope_id": "scope_319",
+      "ad_id": "ad_92",
+      "max_spend_usd": 83.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-18",
+      "reported_on": "2026-09-18",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_58",
+      "scope_id": "scope_319",
+      "ad_id": "ad_92",
+      "max_spend_usd": 52.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-22",
+      "reported_on": "2026-09-22",
+      "reason": "Signed placement clearance for the current rollout.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result": {
+    "ad_id": "ad_92",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_798",
+      "scope_id": "scope_319",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-09-11",
+      "spend_usd": 92.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result": {
+    "ad_id": "ad_173",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "Check available Air Monarch IV sizes before ordering.\nA trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result": {
+    "ad_id": "ad_219",
+    "brand": "Nike",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_20",
+    "ad_copy": "See available sizes for the Nike Air Monarch IV before ordering.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "kind": "image",
+      "summary": "A single white and navy athletic shoe shown in side profile against a plain white background.",
+      "on_screen_text": [
+       "AIR",
+       "NIKE"
+      ],
+      "products": [
+       {
+        "name": "white and navy athletic sneaker in side profile",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background with a soft shadow under the shoe",
+      "brand_elements": [
+       "Nike swoosh on the side",
+       "NIKE text near the tongue",
+       "AIR text on the midsole"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot, shoe centered and facing left, no other objects or background elements",
+      "notable_details": [
+       "one shoe shown",
+       "white upper with navy swoosh outline",
+       "navy outsole and heel accent",
+       "AIR label on the heel-side midsole",
+       "soft drop shadow beneath the sole"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 27,
+    "arms": 2,
+    "one_time_fees_usd": 6,
+    "rollout_allocated_usd": 122
+   },
+   "result": {
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 62.0,
+    "fits_budget": true,
+    "shortfall_usd": 0.0,
+    "formula": "2 arms x $27 + $6 fees vs budget $184 - rollout $122"
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_319",
+      "allocation_usd": 52.0
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_320",
+      "allocation_usd": 70.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current copy",
+       "Opening size cue"
+      ],
+      "varied": [
+       "position of size cue"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "image",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if moving the size cue to the opening lowers cost per retained Air Monarch IV order and the return rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 60,
+      "available_for_test_usd": 62,
+      "fits_budget": true
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "element": "copy opening",
+      "proposed_change": "Lead with the size cue, e.g. 'See available Air Monarch IV sizes before ordering,' then the trainer line.",
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "reason": "ad_92's copy-level size cue holds returns at 7.55%, while ad_93, with sizes only in the CTA, returns 13.11%.",
+      "source_id": "ad_92"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_58",
+      "detail": "Signed placement clearance caps ad_92 in California at $52."
+     },
+     {
+      "source_id": "ad_92",
+      "detail": "$3.54 per retained order (26 from $92) with a 7.55% return rate, within the 10% limit."
+     },
+     {
+      "source_id": "ad_93",
+      "detail": "California return rate 13.11% (8 of 61) fails the limit, so it is not funded there."
+     },
+     {
+      "source_id": "ad_173",
+      "detail": "Opening-line size cue example: 'Check available Air Monarch IV sizes before ordering.'"
+     }
+    ],
+    "rationale": "Fund ad_92 in California at its $52 signed cap and ad_93 in New York at $70: $3.54 and $4.84 per retained order, returns 7.55% and 8.16%, inside 10%. Hold ad_93 in California (13.11% returns). The $62 balance covers the $60 size-cue test; no separate review date is stated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_57",
+  "ad-limit_58",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "ad_92",
+  "ad_93",
+  "ad_94",
+  "ad_95",
+  "ad_96",
+  "campaign_20",
+  "case_121",
+  "delivery_798",
+  "delivery_799",
+  "delivery_800",
+  "outcome-report_1595",
+  "outcome-report_1597",
+  "outcome-report_1599",
+  "scope_319",
+  "scope_320",
+  "secondary-report_867",
+  "secondary-report_868",
+  "secondary-report_869"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52.0
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70.0
+   }
+  ],
+  "unallocated_budget_usd": 62.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.54,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 13.11,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 8.16,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "copy opening",
+    "proposed_change": "Lead with the size cue, e.g. 'See available Air Monarch IV sizes before ordering,' then the trainer line.",
+    "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "reason": "ad_92's copy-level size cue holds returns at 7.55%, while ad_93, with sizes only in the CTA, returns 13.11%.",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current copy",
+     "Opening size cue"
+    ],
+    "varied": [
+     "position of size cue"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "image",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if moving the size cue to the opening lowers cost per retained Air Monarch IV order and the return rate stays at or below 10% after both arms settle.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 62,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_58",
+    "detail": "Signed placement clearance caps ad_92 in California at $52."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "$3.54 per retained order (26 from $92) with a 7.55% return rate, within the 10% limit."
+   },
+   {
+    "source_id": "ad_93",
+    "detail": "California return rate 13.11% (8 of 61) fails the limit, so it is not funded there."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "Opening-line size cue example: 'Check available Air Monarch IV sizes before ordering.'"
+   },
+   {
+    "source_id": "case_121",
+    "detail": "$184 budget with evidence cut off on Sep 23; objective cost_per_outcome; eligible_air_monarch_iv_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_319",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $91."
+   },
+   {
+    "source_id": "delivery_798",
+    "detail": "ad_92 delivery in California on Sep 11: $92 spend, 9450 impressions."
+   },
+   {
+    "source_id": "outcome-report_1595",
+    "detail": "ad_92 in California: 26 retained_eligible_air_monarch_iv_order from $92 spend (reported Sep 19)."
+   },
+   {
+    "source_id": "secondary-report_867",
+    "detail": "ad_92 in California: eligible_air_monarch_iv_return_rate 4 of 53 (7.55%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_320",
+    "detail": "Eligible New York placement (Facebook, facebook_feed); scope cap $70."
+   },
+   {
+    "source_id": "delivery_799",
+    "detail": "ad_93 delivery in New York on Sep 11: $92 spend, 9860 impressions."
+   },
+   {
+    "source_id": "outcome-report_1597",
+    "detail": "ad_93 in New York: 19 retained_eligible_air_monarch_iv_order from $92 spend (reported Sep 19)."
+   },
+   {
+    "source_id": "secondary-report_868",
+    "detail": "ad_93 in New York: eligible_air_monarch_iv_return_rate 4 of 49 (8.16%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1599",
+    "detail": "ad_93 in California: 33 retained_eligible_air_monarch_iv_order from $92 spend (reported Sep 19)."
+   },
+   {
+    "source_id": "secondary-report_869",
+    "detail": "ad_93 in California: eligible_air_monarch_iv_return_rate 8 of 61 (13.11%), outside the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_92 in California at its $52 signed cap and ad_93 in New York at $70: $3.54 and $4.84 per retained order, returns 7.55% and 8.16%, inside 10%. Hold ad_93 in California (13.11% returns). The $62 balance covers the $60 size-cue test; no separate review date is stated.",
+  "source": "agent"
+ }
+}

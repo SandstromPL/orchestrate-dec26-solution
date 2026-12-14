@@ -1,0 +1,304 @@
+{
+ "case_id": "case_586",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_728",
+  "ad-limit_730",
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_586",
+  "delivery_1287",
+  "delivery_1288",
+  "outcome-report_2707",
+  "outcome-report_2708",
+  "scope_638",
+  "scope_639",
+  "secondary-report_1356",
+  "secondary-report_1357"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 488,
+    "prompt_tokens": 6307,
+    "total_tokens": 6795,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 465,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1955
+   },
+   "latency_s": 2.286,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. Two fixed reservations (ad_75 at $139, ad_76 at $73). Book at most one complete block at its signed amount. No partial blocks. For each block, divide quoted budget by historical spend on that ad and multiply by qualifying outcomes from that same delivery. Round down.\n\nCompute projected count:\n- ad_75: 139/454.8 * 96 = 139*96/454.8 = 13344/454.8 = 29.34... floor 29.\n- ad_76: 73/454.8 * 120 = 8760/454.8 = 19.26... floor 19.\n\nSo ad_75 yields larger count (29 vs 19). Both within no-show ceiling (ad_75 15.66%, ad_76 15.31%).\n\nWait, but budget is 155. \"Book at most one complete block at its signed amount.\" So we choose one block. ad_75 is $139, within budget 155. ad_76 is $73.\n\nThe larger qualifying count: ad_75 projected 29 vs ad_76 projected 19. So fund ad_75 at $139.\n\nLet me verify computations and check the limits. The request says use settled historical secondary rate. ad_75: 15.66% <= 18%, confirmed. ad_76: 15.31%, confirmed.\n\nSo baseline differs: baseline funds ad_76 at 73 and ad_75 at 82 (partial). But request says no partial blocks, book at most one complete block. So deviation.\n\nLet me get limits to check signed terms and maybe get_creative? The request doesn't ask for creative edit or test. It asks which of two fixed reservations. completed_comparisons empty.\n\nLet me check limits to confirm the signed amounts $139 and $73. Let me call get_limits.\n\nAlso need to compute_value? No, objective is max_confirmed_outcomes, outcome_value_usd null. So no net value. compute_value not needed.\n\nLet me get limits to confirm and also maybe get_creative not needed. The projection is given by formula in request; I compute 29 vs 19.\n\nLet me call get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 848,
+    "prompt_tokens": 7211,
+    "total_tokens": 8059,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 482,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 427
+   },
+   "latency_s": 3.574,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed signed amounts: ad_75 $139, ad_76 $73.\n\nProjected counts:\n- ad_75: 139/454.8 * 96 = 29.34 → 29\n- ad_76: 73/454.8 * 120 = 19.26 → 19\n\nad_75 yields larger count (29). Both fundable, within no-show limit. Book at most one block. So fund ad_75 at $139.\n\nBudget 155, so $16 unallocated.\n\nNow baseline_plan funded both ad_76 at $73 and ad_75 at $82 (total 155). But request requires at most one complete block at signed amount, no partial. So deviation: quote request \"Book at most one complete block at its signed amount. No partial blocks.\"\n\nNow submit. Allocations: ad_75 scope_638 $139.\n\nEvidence refs: limit records ad-limit_728, ad-limit_730 with detail. Candidates themselves are auto-handled? Code adds funded pairs' scopes, deliveries and live limits. I add other records relied on: the limit records (ad-limit_728, ad-limit_730), maybe the candidates' reports are the outcome/secondary reports auto-added. Let me add limit refs.\n\nNo comparisons (empty), no creative recommendations.\n\nrationale: 30-45 words.\n\nLet me write.\n\nRationale: \"Book the ad_75 block at $139: 139/454.8 x 96 confirmed outcomes projects 29 attended test drives, versus 19 for ad_76 (73/454.8 x 120). Both sit inside the 18% no-show ceiling (15.66% and 15.31%). At most one block fits, so hold $16 unallocated.\"\n\nThat's about 45 words. Good.\n\nbaseline_deviation: quote \"Book at most one complete block at its signed amount. No partial blocks.\"\n\nEvidence refs:\n- ad-limit_728: \"Signed indivisible booking of $139 for ad_75, the single block booked.\"\n- ad-limit_730: \"Signed indivisible booking of $73 for ad_76, not booked.\"\n- ad-limit_729: earlier provisional superseded — could add but not needed. Skip.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-04-24",
+    "limits": [
+     {
+      "limit_id": "ad-limit_729",
+      "scope_id": "scope_638",
+      "ad_id": "ad_75",
+      "max_spend_usd": 145.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-21",
+      "reported_on": "2026-04-21",
+      "reason": "Earlier provisional booking quote. The signed quote supersedes it.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_728",
+      "scope_id": "scope_638",
+      "ad_id": "ad_75",
+      "max_spend_usd": 139.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-23",
+      "reported_on": "2026-04-23",
+      "reason": "Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_730",
+      "scope_id": "scope_638",
+      "ad_id": "ad_76",
+      "max_spend_usd": 73.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-04-23",
+      "reported_on": "2026-04-23",
+      "reason": "Signed indivisible booking for the next flight: $73 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_638",
+      "allocation_usd": 139.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "baseline_deviation": "The request says \"Book at most one complete block at its signed amount. No partial blocks,\" so I book only the ad_75 block at its full $139 rather than the baseline's split of $73 on ad_76 plus a partial $82 on ad_75.",
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_728",
+      "detail": "Signed indivisible block for ad_75 is $139 total, the single block booked."
+     },
+     {
+      "source_id": "ad-limit_730",
+      "detail": "Signed indivisible block for ad_76 is $73 total, not booked because its projected count is lower."
+     }
+    ],
+    "rationale": "Book the ad_75 block at $139: 139/454.8 x 96 confirmed outcomes projects 29 attended test drives, versus 19 for ad_76 (73/454.8 x 120). Both sit inside the 18% no-show ceiling (15.66% and 15.31%). At most one block fits, so $16 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says \"Book at most one complete block at its signed amount. No partial blocks,\" so I book only the ad_75 block at its full $139 rather than the baseline's split of $73 on ad_76 plus a partial $82 on ad_75.",
+ "retrieved_ids": [
+  "ad-limit_728",
+  "ad-limit_729",
+  "ad-limit_730",
+  "ad_168",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "ad_79",
+  "ad_80",
+  "campaign_17",
+  "case_586",
+  "delivery_1287",
+  "delivery_1288",
+  "outcome-report_2707",
+  "outcome-report_2708",
+  "scope_638",
+  "scope_639",
+  "secondary-report_1356",
+  "secondary-report_1357"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "allocation_usd": 139.0
+   }
+  ],
+  "unallocated_budget_usd": 16.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "spend_usd": 454.8,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.66,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "spend_usd": 454.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 120,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.31,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_728",
+    "detail": "Signed indivisible block for ad_75 is $139 total, the single block booked."
+   },
+   {
+    "source_id": "ad-limit_730",
+    "detail": "Signed indivisible block for ad_76 is $73 total, not booked because its projected count is lower."
+   },
+   {
+    "source_id": "case_586",
+    "detail": "$155 budget with evidence cut off on Apr 24; objective max_confirmed_outcomes; dealer_no_show_rate must be <= 18%."
+   },
+   {
+    "source_id": "scope_638",
+    "detail": "Eligible Greater London placement (Instagram, instagram_stories); scope cap none."
+   },
+   {
+    "source_id": "delivery_1287",
+    "detail": "ad_75 delivery in Greater London on Oct 1: $454.80 spend, 41694 impressions."
+   },
+   {
+    "source_id": "outcome-report_2708",
+    "detail": "ad_75 in Greater London: 96 attended_eligible_kangoo_e_tech_test_drive from $454.80 spend (reported Oct 11)."
+   },
+   {
+    "source_id": "secondary-report_1356",
+    "detail": "ad_75 in Greater London: dealer_no_show_rate 65 of 415 (15.66%), within the 18% limit."
+   },
+   {
+    "source_id": "outcome-report_2707",
+    "detail": "ad_76 in Greater London: 120 attended_eligible_kangoo_e_tech_test_drive from $454.80 spend (reported Oct 7)."
+   },
+   {
+    "source_id": "secondary-report_1357",
+    "detail": "ad_76 in Greater London: dealer_no_show_rate 60 of 392 (15.31%), within the 18% limit."
+   }
+  ],
+  "rationale": "Book the ad_75 block at $139: 139/454.8 x 96 confirmed outcomes projects 29 attended test drives, versus 19 for ad_76 (73/454.8 x 120). Both sit inside the 18% no-show ceiling (15.66% and 15.31%). At most one block fits, so $16 stays unallocated.",
+  "source": "agent"
+ }
+}

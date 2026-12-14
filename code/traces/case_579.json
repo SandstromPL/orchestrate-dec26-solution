@@ -1,0 +1,668 @@
+{
+ "case_id": "case_579",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_579",
+  "ad-limit_885",
+  "ad-limit_886",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "arm_01",
+  "arm_02",
+  "campaign_05",
+  "case_579",
+  "delivery_2322",
+  "delivery_2323",
+  "outcome-report_5256",
+  "outcome-report_5257",
+  "scope_1342",
+  "scope_1343",
+  "secondary-report_2338",
+  "secondary-report_2339"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 308,
+    "prompt_tokens": 6493,
+    "total_tokens": 6801,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 186,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2141
+   },
+   "latency_s": 1.888,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget 140. Scope cap 140. Two candidates: ad_210 ($6.07/outcome) and ad_211 ($8.21). Baseline funds ad_210 at $140.\n\nBut the request says inspect covers and active handoff. The handoff says sponsor cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. So both ads claim \"the assigned Postman guide\" - need to check covers. This may mean the ads' covers don't match the approved financial-services edition. Let's check creative.\n\nAlso need completed comparison ab-test_579, arms arm_01, arm_02. Need to report both arms and what changed.\n\nLet's fetch: get_ab_test, get_creative for ad_210, ad_211, get_limits. Also maybe get_creative for other ads.\n\nLet's do parallel."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3456,
+    "prompt_tokens": 8982,
+    "total_tokens": 12438,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2631,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 2198
+   },
+   "latency_s": 13.655,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Key: live handoff (ad-limit_885/886, effective 2026-02-19) clears only financial-services PDF and matching cover. Keep edition name visible. So the ad that shows financial-services cover is ad_210 (\"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\"). ad_211 shows general \"API Platform Engineering\" cover — not cleared under live handoff. The earlier preliminary spec (ad-limit_881/883, superseded) said use general engineering PDF. So live requirement: financial-services edition. Therefore fund ad_210, which has finserv cover. ad_211's cover is general edition — fails the live condition, not fundable? Wait, candidates both fundable_on_evidence true. But check rule: restrict creative only when request names ad ID or signed condition requires it. Signed condition (live limit reason) requires financial-services cover. ad_211 shows general cover → not compliant. So only ad_210.\n\nAlso the A/B test: arms arm_01=ad_211 (general), arm_02=ad_210 (finserv). Changed element: presentation and different advertised PDF edition/destination. So multiple things changed (edition and destination), not a clean single-element test. Report that.\n\nBaseline funds ad_210 at $140. That matches. So no deviation needed. Good.\n\nNow creative recommendation: request asks to cite specific image detail or line of copy, and propose one follow-up A/B test on the rollout-ready creative. Also the request asks for a creative edit? \"cite the specific timestamp, image detail, or line of copy\" — that's for presenting evidence. \"Propose one follow-up A/B test on the rollout-ready creative.\" The proposed test should change one element (audience-message test). \"propose a clean audience-message test\" — audience-message. Hmm. Keep audience fixed? The question says \"propose a clean audience-message test\" but also \"Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\" So if we propose an audience-m"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_579"
+   },
+   "result": {
+    "comparison_id": "ab-test_579",
+    "reported_on": "2026-02-19",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2322"
+      ],
+      "ad_id": "ad_211",
+      "scope_ids": [
+       "scope_1342"
+      ],
+      "regions": [
+       "United States"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2322 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset.",
+      "spend_usd": 558.46,
+      "qualifying_outcomes": 68,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.21,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "failed_guide_delivery_rate",
+       "unit": "percent",
+       "value": 5.56,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       20,
+       360
+      ],
+      "report_ids": [
+       "outcome-report_5256",
+       "secondary-report_2338"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2323"
+      ],
+      "ad_id": "ad_210",
+      "scope_ids": [
+       "scope_1342"
+      ],
+      "regions": [
+       "United States"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2323 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset.",
+      "spend_usd": 558.46,
+      "qualifying_outcomes": 92,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 6.07,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "failed_guide_delivery_rate",
+       "unit": "percent",
+       "value": 5.88,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       17,
+       289
+      ],
+      "report_ids": [
+       "outcome-report_5257",
+       "secondary-report_2339"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result": {
+    "ad_id": "ad_210",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Download the assigned Postman guide to managing API sprawl.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+      "kind": "image",
+      "summary": "A promotional graphic for Postman with the headline 'A faster way to tame API sprawl.' and a call-to-action button, alongside an illustration of a guide cover for financial services.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "Platform Engineering for Financial Services:",
+       "From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover illustration for financial services",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain coral gradient background, not a photographed scene",
+      "brand_elements": [
+       "Postman logo (white icon on orange circle)",
+       "POSTMAN wordmark",
+       "orange and coral brand colours"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout; headline top-left, supporting text and button lower-left, guide illustration card at right; plain gradient background",
+      "notable_details": [
+       "guide cover illustration shows a bank building, a hexagon icon, a coin with $, a gauge, and a bar chart",
+       "orange rectangular button with white text",
+       "small Postman logo repeated on the guide card"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2323",
+      "scope_id": "scope_1342",
+      "region": "United States",
+      "eligible": true,
+      "delivery_date": "2025-11-21",
+      "spend_usd": 558.46,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result": {
+    "ad_id": "ad_211",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Download the assigned Postman guide to managing API sprawl.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/postman/api-platform-guide-908447204974668.jpg",
+      "kind": "image",
+      "summary": "A Postman promotional graphic announcing a guide about managing API sprawl, with a headline, supporting text, a call-to-action button, and a mockup of the guide cover on a peach gradient background.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "API Platform Engineering: From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover mockup titled 'API Platform Engineering: From API Sprawl to Governed by Default'",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "flat graphic design layout, not a physical scene",
+      "brand_elements": [
+       "Postman logo (orange circle with white rocket)",
+       "POSTMAN wordmark",
+       "orange accent color"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout with logo top-left, large headline upper center-left, supporting text and button lower left, guide cover mockup on the right side, peach-to-white gradient background.",
+      "notable_details": [
+       "orange 'Read the guide' button with white text",
+       "guide cover shows icons of a building with coins, a hexagon, a coin with dollar sign, a chart, and a central button",
+       "text is dark charcoal and orange"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2322",
+      "scope_id": "scope_1342",
+      "region": "United States",
+      "eligible": true,
+      "delivery_date": "2025-11-21",
+      "spend_usd": 558.46,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-20",
+    "limits": [
+     {
+      "limit_id": "ad-limit_881",
+      "scope_id": "scope_1342",
+      "ad_id": "ad_211",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-17",
+      "reported_on": "2026-02-17",
+      "reason": "Preliminary slot spec superseded by the signed handoff. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_885",
+      "scope_id": "scope_1342",
+      "ad_id": "ad_211",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-19",
+      "reported_on": "2026-02-19",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_883",
+      "scope_id": "scope_1342",
+      "ad_id": "ad_210",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-17",
+      "reported_on": "2026-02-17",
+      "reason": "Preliminary slot spec superseded by the signed handoff. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_886",
+      "scope_id": "scope_1342",
+      "ad_id": "ad_210",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-19",
+      "reported_on": "2026-02-19",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_210",
+      "scope_id": "scope_1342",
+      "allocation_usd": 140.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_579",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "advertised PDF edition",
+       "destination",
+       "creative cover"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort"
+      ],
+      "finding": "Arm_02 (ad_210) cost $6.07 per confirmed download: 92 outcomes from $558.46, failed delivery 5.88% (17/289). Arm_01 (ad_211) cost $8.21: 68 outcomes from $558.46, failed delivery 5.56% (20/360). Both met the 8% limit and both results are confirmed, but the test changed the advertised PDF edition and the destination together, so it does not isolate one element."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Financial-services copy",
+       "Current copy"
+      ],
+      "varied": [
+       "ad copy message"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "cover image"
+      ],
+      "decision_rule": "Switch to the financial-services copy if it lowers cost per confirmed guide download and failed guide delivery rate stays at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_210",
+      "element": "ad copy line",
+      "proposed_change": "Rewrite the first line to name the financial-services edition explicitly, for example: \"Download the financial-services edition of Postman's guide to managing API sprawl.\"",
+      "reference": "\"Download the assigned Postman guide to managing API sprawl.\"",
+      "reason": "The winning finserv-cover ad converts at $6.07 per download versus $8.21, yet its copy never names the edition the cover shows.",
+      "source_id": "ad_210"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_579",
+      "detail": "Arm_02 (ad_210) delivered 92 confirmed downloads at $6.07 versus 68 at $8.21 for arm_01 (ad_211), both under the 8% failed-delivery limit."
+     },
+     {
+      "source_id": "ad_210",
+      "detail": "Served cover reads 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'."
+     },
+     {
+      "source_id": "ad_211",
+      "detail": "Served cover reads 'API Platform Engineering: From API Sprawl to Governed by Default' with no financial-services label."
+     },
+     {
+      "source_id": "ad-limit_886",
+      "detail": "Signed handoff clears only the financial-services PDF and its matching cover, edition name visible."
+     },
+     {
+      "source_id": "ad-limit_885",
+      "detail": "Signed handoff for both trial variants clears only the financial-services PDF and matching cover."
+     }
+    ],
+    "rationale": "Fund ad_210 at $140: 92 confirmed downloads at $6.07 each, 5.88% failed delivery within 8%. The live handoff clears only the financial-services cover, which ad_210 shows, so ad_211's general-edition cover and $8.21 stay unfunded. A winning copy test would change the plan."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_579",
+  "ad-limit_881",
+  "ad-limit_883",
+  "ad-limit_885",
+  "ad-limit_886",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "arm_01",
+  "arm_02",
+  "campaign_05",
+  "case_579",
+  "delivery_2322",
+  "delivery_2323",
+  "outcome-report_5256",
+  "outcome-report_5257",
+  "scope_1342",
+  "scope_1343",
+  "secondary-report_2338",
+  "secondary-report_2339"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "ad copy line",
+    "proposed_change": "Rewrite the first line to name the financial-services edition explicitly, for example: \"Download the financial-services edition of Postman's guide to managing API sprawl.\"",
+    "reference": "\"Download the assigned Postman guide to managing API sprawl.\"",
+    "reason": "The winning finserv-cover ad converts at $6.07 per download versus $8.21, yet its copy never names the edition the cover shows.",
+    "source_id": "ad_210"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "advertised PDF edition",
+     "destination",
+     "creative cover"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort"
+    ],
+    "finding": "Arm_02 (ad_210) cost $6.07 per confirmed download: 92 outcomes from $558.46, failed delivery 5.88% (17/289). Arm_01 (ad_211) cost $8.21: 68 outcomes from $558.46, failed delivery 5.56% (20/360). Both met the 8% limit and both results are confirmed, but the test changed the advertised PDF edition and the destination together, so it does not isolate one element."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Financial-services copy",
+     "Current copy"
+    ],
+    "varied": [
+     "ad copy message"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA",
+     "cover image"
+    ],
+    "decision_rule": "Switch to the financial-services copy if it lowers cost per confirmed guide download and failed guide delivery rate stays at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_579",
+    "detail": "Arm_02 (ad_210) delivered 92 confirmed downloads at $6.07 versus 68 at $8.21 for arm_01 (ad_211), both under the 8% failed-delivery limit."
+   },
+   {
+    "source_id": "ad_210",
+    "detail": "Served cover reads 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'."
+   },
+   {
+    "source_id": "ad_211",
+    "detail": "Served cover reads 'API Platform Engineering: From API Sprawl to Governed by Default' with no financial-services label."
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "Signed handoff clears only the financial-services PDF and its matching cover, edition name visible."
+   },
+   {
+    "source_id": "ad-limit_885",
+    "detail": "Signed handoff for both trial variants clears only the financial-services PDF and matching cover."
+   },
+   {
+    "source_id": "case_579",
+    "detail": "$140 budget with evidence cut off on Feb 20; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible United States placement (LinkedIn, linkedin_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_2323",
+    "detail": "ad_210 delivery in United States on Nov 21: $558.46 spend, 25901 impressions."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "ad_210 in United States: 92 unique_confirmed_intended_guide_download from $558.46 spend (reported Feb 20)."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "ad_210 in United States: failed_guide_delivery_rate 17 of 289 (5.88%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_5256",
+    "detail": "ad_211 in United States: 68 unique_confirmed_intended_guide_download from $558.46 spend (reported Feb 20)."
+   },
+   {
+    "source_id": "secondary-report_2338",
+    "detail": "ad_211 in United States: failed_guide_delivery_rate 20 of 360 (5.56%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_210 at $140: 92 confirmed downloads at $6.07 each, 5.88% failed delivery within 8%. The live handoff clears only the financial-services cover, which ad_210 shows, so ad_211's general-edition cover and $8.21 stay unfunded. A winning copy test would change the plan.",
+  "source": "agent"
+ }
+}

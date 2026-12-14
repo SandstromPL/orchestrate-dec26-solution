@@ -1,0 +1,786 @@
+{
+ "case_id": "case_196",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_196",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "arm_01",
+  "arm_02",
+  "campaign_18",
+  "case_196",
+  "delivery_631",
+  "delivery_632",
+  "outcome-report_1318",
+  "outcome-report_1320",
+  "scope_198",
+  "scope_199",
+  "secondary-report_724",
+  "secondary-report_725"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 188,
+    "prompt_tokens": 6015,
+    "total_tokens": 6203,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 66,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1663
+   },
+   "latency_s": 1.106,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me fetch the A/B test and creative info. The request: review A/B report, can team apply proposed creative edit in Atlanta before next flight? Need get_ab_test(ab-test_196), get_creative for ad_170 and ad_81 maybe. Also maybe get_limits. Let me fetch together."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3849,
+    "prompt_tokens": 9968,
+    "total_tokens": 13817,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3227,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6144,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 3824
+   },
+   "latency_s": 15.296,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request: review A/B report, can team apply proposed creative edit in Atlanta before next flight? Also the request mentions \"proposed creative edit\" — presumably the test itself changed the opening line of the copy, and the team wants to apply it. Hmm, \"Can the team apply the proposed creative edit in Atlanta before the next flight?\" The A/B test was the opening line addition. ad_170 is the treatment (opening line \"Check grocery delivery for your ZIP code before building a basket.\"), which won: $5.10 vs $8.63 per order. So the edit is already tested and confirmed; yes, apply. Funding: baseline funds ad_170 in Atlanta at $160 (scope cap 160). Budget is 160. So allocations same as baseline.\n\nWait, budget_usd is 160, scope cap 160. Baseline allocation 160 to ad_170. Good, no deviation.\n\nBut also creative recommendation: request asks about applying proposed creative edit. Need creative_recommendations entry. The edit is the opening line. Base on ad_170 (winner). Element \"opening line of the copy\". Reference: quote current line word for word? For copy, quote the current line word for word and set source_id to the ad. Current copy of ad_170 line: \"Check grocery delivery for your ZIP code before building a basket.\" That's the winning opening line. Hmm, the proposed change is to apply this opening line to the ad. But ad_170 already has it. Actually the creative edit already applied to ad_170. Perhaps the recommendation is to roll the winning opening line into the next flight for ad_81's creative, or for the Atlanta ad. Let me think.\n\nThe A/B test: arm_01 ad_81 control copy \"Planning dinners...\" arm_02 ad_170 treatment added opening line \"Check grocery delivery for your ZIP code before building a basket.\" So treatment won. Question: can the team apply the proposed creative edit in Atlanta before the next flight? Yes — evidence confirmed, cost per order $5.10 vs $8.63, substitution 9.09% ≤10%.\n\nCreative recommendation: the ad we keep funding is ad_170, which already has th"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_196"
+   },
+   "result": {
+    "comparison_id": "ab-test_196",
+    "reported_on": "2026-06-28",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_631"
+      ],
+      "ad_id": "ad_81",
+      "scope_ids": [
+       "scope_198"
+      ],
+      "regions": [
+       "Atlanta"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “New Amazon Grocery customers checking ZIP-code delivery”. Amazon ran this ad in Atlanta on 2026-06-19.",
+      "changed_element": "This is the Amazon control in Atlanta. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Amazon control ran on Instagram feed in Atlanta on 2026-06-19.",
+      "spend_usd": 673.5,
+      "qualifying_outcomes": 78,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 8.63,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "substitution_rate",
+       "unit": "percent",
+       "value": 8.85,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       60,
+       678
+      ],
+      "report_ids": [
+       "outcome-report_1318",
+       "secondary-report_724"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_632"
+      ],
+      "ad_id": "ad_170",
+      "scope_ids": [
+       "scope_198"
+      ],
+      "regions": [
+       "Atlanta"
+      ],
+      "assignment_method": "Arm B received a randomized share of “New Amazon Grocery customers checking ZIP-code delivery”. Amazon ran this ad in Atlanta on 2026-06-19.",
+      "changed_element": "This is the Amazon treatment in Atlanta. The caption opens with “Check grocery delivery for your ZIP code before building a basket.” The button reads “Shop Now”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Amazon treatment ran on Instagram feed in Atlanta on 2026-06-19.",
+      "spend_usd": 673.5,
+      "qualifying_outcomes": 132,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.1,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "substitution_rate",
+       "unit": "percent",
+       "value": 9.09,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       48,
+       528
+      ],
+      "report_ids": [
+       "outcome-report_1320",
+       "secondary-report_725"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result": {
+    "ad_id": "ad_170",
+    "brand": "Amazon",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_18",
+    "ad_copy": "Check grocery delivery for your ZIP code before building a basket.\nPlanning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A woman opens her front door to find three Amazon Grocery paper bags waiting on the doorstep, then the ad cuts to a close-up of a phone showing the Amazon app with a green 'Low prices, every day.' banner. She and two young people in blue shirts then gather around a table packed with groceries, and the video ends on a product shot of a full Amazon Grocery bag with the text 'Spend less. Smile more.'",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Three Amazon Grocery paper bags sit on the doorstep in the opening frame",
+       "The Amazon app screen at 4.0 s shows the green banner 'Low prices, every day.' over a grocery bag photo",
+       "The table scene includes apples, green grapes, oranges, strawberries, sandwich ingredients, and jars",
+       "Two young people wear light blue shirts, one with a visible number '4'",
+       "The end card text 'Spend less. Smile more.' appears at 12.25 s and stays through 14.87 s",
+       "No spoken captions or sound labels are visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman in a black top and dark jeans emerges from a doorway toward three tan Amazon Grocery paper bags standing on the doorstep beside a plant pot",
+        "on_screen_text": [
+         "amazon grocery",
+         "amazon grocery",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.33,
+        "at": "00:01.3",
+        "shows": "Close-up of the woman standing in the doorway, smiling at the camera, wearing a black collared shirt and belt",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same close-up of the woman, slightly different expression, looking at the camera",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.0,
+        "at": "00:04",
+        "shows": "A hand holds a smartphone displaying the Amazon app with a green banner over a photo of a grocery bag filled with vegetables",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.8,
+        "at": "00:05.8",
+        "shows": "The woman stands at a table covered with groceries including apples, grapes, oranges, strawberries, bread, and jars, with two young people in blue shirts on either side",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The same table scene; the woman gestures with her hand as the young people look on",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.8,
+        "at": "00:07.8",
+        "shows": "The woman smiles between the two young people, one of whom is laughing; bowls of fruit and bread are in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The young person on the right reaches across the table toward the food; the woman watches smiling",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.7,
+        "at": "00:09.7",
+        "shows": "The young person on the right eats something while the woman looks toward the left-hand girl",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The trio at the table continue interacting; a hand is blurred in motion in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of a tan Amazon Grocery paper bag on a wooden table, overflowing with carrots, cherry tomatoes, basil, dill, and a loaf of bread, with text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The same product shot of the overflowing Amazon Grocery bag with the text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final frame of the same product shot with the Amazon Grocery bag and text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_632",
+      "scope_id": "scope_198",
+      "region": "Atlanta",
+      "eligible": true,
+      "delivery_date": "2026-06-19",
+      "spend_usd": 673.5,
+      "video_starts": 6306,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": {
+    "ad_id": "ad_81",
+    "brand": "Amazon",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_18",
+    "ad_copy": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A woman opens her front door to find three Amazon Grocery paper bags waiting on the doorstep, then the ad cuts to a close-up of a phone showing the Amazon app with a green 'Low prices, every day.' banner. She and two young people in blue shirts then gather around a table packed with groceries, and the video ends on a product shot of a full Amazon Grocery bag with the text 'Spend less. Smile more.'",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Three Amazon Grocery paper bags sit on the doorstep in the opening frame",
+       "The Amazon app screen at 4.0 s shows the green banner 'Low prices, every day.' over a grocery bag photo",
+       "The table scene includes apples, green grapes, oranges, strawberries, sandwich ingredients, and jars",
+       "Two young people wear light blue shirts, one with a visible number '4'",
+       "The end card text 'Spend less. Smile more.' appears at 12.25 s and stays through 14.87 s",
+       "No spoken captions or sound labels are visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman in a black top and dark jeans emerges from a doorway toward three tan Amazon Grocery paper bags standing on the doorstep beside a plant pot",
+        "on_screen_text": [
+         "amazon grocery",
+         "amazon grocery",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.33,
+        "at": "00:01.3",
+        "shows": "Close-up of the woman standing in the doorway, smiling at the camera, wearing a black collared shirt and belt",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same close-up of the woman, slightly different expression, looking at the camera",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.0,
+        "at": "00:04",
+        "shows": "A hand holds a smartphone displaying the Amazon app with a green banner over a photo of a grocery bag filled with vegetables",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.8,
+        "at": "00:05.8",
+        "shows": "The woman stands at a table covered with groceries including apples, grapes, oranges, strawberries, bread, and jars, with two young people in blue shirts on either side",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The same table scene; the woman gestures with her hand as the young people look on",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.8,
+        "at": "00:07.8",
+        "shows": "The woman smiles between the two young people, one of whom is laughing; bowls of fruit and bread are in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The young person on the right reaches across the table toward the food; the woman watches smiling",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.7,
+        "at": "00:09.7",
+        "shows": "The young person on the right eats something while the woman looks toward the left-hand girl",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The trio at the table continue interacting; a hand is blurred in motion in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of a tan Amazon Grocery paper bag on a wooden table, overflowing with carrots, cherry tomatoes, basil, dill, and a loaf of bread, with text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The same product shot of the overflowing Amazon Grocery bag with the text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final frame of the same product shot with the Amazon Grocery bag and text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_631",
+      "scope_id": "scope_198",
+      "region": "Atlanta",
+      "eligible": true,
+      "delivery_date": "2026-06-19",
+      "spend_usd": 673.5,
+      "video_starts": 4926,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-04",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_170",
+      "scope_id": "scope_198",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_196",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Control arm_01 (ad_81) spent $673.50 for 78 fulfilled first grocery orders, $8.63 each, with substitution 8.85%. Treatment arm_02 (ad_170) spent $673.50 for 132 orders, $5.10 each, substitution 9.09%; both met the 10% limit and both results are confirmed. The test changed only the opening copy line, so it isolates that element."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_170",
+      "element": "opening line of the copy",
+      "proposed_change": "Keep the tested opening line, \"Check grocery delivery for your ZIP code before building a basket.\", as the first line for the next Atlanta flight.",
+      "reference": "Check grocery delivery for your ZIP code before building a basket.",
+      "reason": "The tested opening line cut cost per fulfilled first grocery order from $8.63 to $5.10 and kept substitution at 9.09%, inside the 10% limit.",
+      "source_id": "ad_170"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_196",
+      "detail": "Treatment ad_170 cut cost per fulfilled first grocery order to $5.10 (132 outcomes) vs $8.63 (78) for control ad_81; substitution 9.09% vs 8.85%, both within 10%."
+     },
+     {
+      "source_id": "ad_170",
+      "detail": "The funded creative opens with 'Check grocery delivery for your ZIP code before building a basket.' and uses the Shop Now CTA."
+     }
+    ],
+    "rationale": "Fund ad_170 in Atlanta at $160: $5.10 per fulfilled first grocery order, substitution 9.09% inside the 10% limit. The A/B test settled Jun 28, so the winning opening line can enter the next flight before the Jul 8 deadline. No other pair fits the $160 budget."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_196",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "arm_01",
+  "arm_02",
+  "campaign_18",
+  "case_196",
+  "delivery_631",
+  "delivery_632",
+  "outcome-report_1318",
+  "outcome-report_1320",
+  "scope_198",
+  "scope_199",
+  "secondary-report_724",
+  "secondary-report_725"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.63,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 8.85,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_170",
+    "element": "opening line of the copy",
+    "proposed_change": "Keep the tested opening line, \"Check grocery delivery for your ZIP code before building a basket.\", as the first line for the next Atlanta flight.",
+    "reference": "Check grocery delivery for your ZIP code before building a basket.",
+    "reason": "The tested opening line cut cost per fulfilled first grocery order from $8.63 to $5.10 and kept substitution at 9.09%, inside the 10% limit.",
+    "source_id": "ad_170"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_196",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Control arm_01 (ad_81) spent $673.50 for 78 fulfilled first grocery orders, $8.63 each, with substitution 8.85%. Treatment arm_02 (ad_170) spent $673.50 for 132 orders, $5.10 each, substitution 9.09%; both met the 10% limit and both results are confirmed. The test changed only the opening copy line, so it isolates that element."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_196",
+    "detail": "Treatment ad_170 cut cost per fulfilled first grocery order to $5.10 (132 outcomes) vs $8.63 (78) for control ad_81; substitution 9.09% vs 8.85%, both within 10%."
+   },
+   {
+    "source_id": "ad_170",
+    "detail": "The funded creative opens with 'Check grocery delivery for your ZIP code before building a basket.' and uses the Shop Now CTA."
+   },
+   {
+    "source_id": "case_196",
+    "detail": "$160 budget with evidence cut off on Jul 4; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_198",
+    "detail": "Eligible Atlanta placement (Instagram, instagram_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_632",
+    "detail": "ad_170 delivery in Atlanta on Jun 19: $673.50 spend, 45088 impressions."
+   },
+   {
+    "source_id": "outcome-report_1320",
+    "detail": "ad_170 in Atlanta: 132 fulfilled_eligible_first_grocery_order from $673.50 spend (reported Jun 23)."
+   },
+   {
+    "source_id": "secondary-report_725",
+    "detail": "ad_170 in Atlanta: substitution_rate 48 of 528 (9.09%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1318",
+    "detail": "ad_81 in Atlanta: 78 fulfilled_eligible_first_grocery_order from $673.50 spend (reported Jun 23)."
+   },
+   {
+    "source_id": "secondary-report_724",
+    "detail": "ad_81 in Atlanta: substitution_rate 60 of 678 (8.85%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_170 in Atlanta at $160: $5.10 per fulfilled first grocery order, substitution 9.09% inside the 10% limit. The A/B test settled Jun 28, so the winning opening line can enter the next flight before the Jul 8 deadline. No other pair fits the $160 budget.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "case_id": "case_408",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_408",
+  "delivery_1130",
+  "delivery_1131",
+  "outcome-report_2356",
+  "outcome-report_2358",
+  "scope_536",
+  "scope_537",
+  "secondary-report_1199",
+  "secondary-report_1200"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1064,
+    "prompt_tokens": 6012,
+    "total_tokens": 7076,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 718,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1660
+   },
+   "latency_s": 4.34,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The question asks which creative earns the next $145, optimizing for verified first published working projects, capping failure rate at 10%.\n\nCandidates:\n- ad_113 scope_536: cost/outcome $4.55, secondary 11% fails limit → not fundable\n- ad_114 scope_536: $6.17, 8% meets → fundable\n\nBaseline funds ad_114 in scope_536 with $145. No pair cap, no scope cap. Budget is $145.\n\nWait, budget_usd is 145.0, not 600. So budget is $145.\n\nBaseline plan: ad_114 $145, unallocated 0.\n\nThe question mentions \"which creative earns the next $145\". Both candidates same scope. Only ad_114 fundable. So allocation = ad_114 $145.\n\nNo completed comparisons. The request doesn't ask for a test or creative edit. Actually let me re-read. The question is just \"which creative earns the next $145\". No mention of test, A/B, edit. So comparisons [], creative_recommendations [].\n\nWait, but the instruction says \"Include an analyzed entry for every completed comparison that bears on the ads or scopes you decide on.\" There are no completed comparisons. So [].\n\nDo I need to call any tools? Candidates give all numbers. No test mentioned, no creative edit. But let me double-check: the request says \"Count one first published project per builder after its URL and prescribed workflow are verified.\" That's already reflected in the qualifying outcome.\n\nNo need for compute_value (outcome_value_usd null). Objective is cost_per_outcome, lower better.\n\nSo plan: allocate ad_114 in scope_536 $145. Baseline plan same. No deviation needed.\n\nActually wait - baseline plan already funds ad_114 $145. So we keep it, no baseline_deviation needed.\n\nShould I call get_creative? The request asks \"which creative earns the next $145\" - creative here means ad variant. No edit requested. I think we don't need creative tool.\n\nBut let me consider whether ad_113 could be fundable. It fails secondary (11% > 10%), so no.\n\nLet me just submit. But maybe I should double-check limits - \"limit records by cutoff: 0\" and"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_536",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2358",
+      "detail": "ad_114 delivered 84 verified first published projects from $518.40, $6.17 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1200",
+      "detail": "ad_114 post_publish_verification_failure_rate is 8.0% (40 of 500), within the 10% limit."
+     },
+     {
+      "source_id": "secondary-report_1199",
+      "detail": "ad_113 fails at 11.0% (66 of 600), above the 10% limit, so it cannot be funded."
+     }
+    ],
+    "rationale": "Fund ad_114 in Northeast at the full $145: $6.17 per verified first published project (84 outcomes) with an 8.0% verification failure rate, inside the 10% limit. ad_113 is cheaper at $4.55 but fails the limit at 11.0%, so it stays out. Nothing supportable remains."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_408",
+  "delivery_1130",
+  "delivery_1131",
+  "outcome-report_2356",
+  "outcome-report_2358",
+  "scope_536",
+  "scope_537",
+  "secondary-report_1199",
+  "secondary-report_1200"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 11.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2358",
+    "detail": "ad_114 delivered 84 verified first published projects from $518.40, $6.17 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1200",
+    "detail": "ad_114 post_publish_verification_failure_rate is 8.0% (40 of 500), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1199",
+    "detail": "ad_113 fails at 11.0% (66 of 600), above the 10% limit, so it cannot be funded."
+   },
+   {
+    "source_id": "case_408",
+    "detail": "$145 budget with evidence cut off on Feb 8; objective cost_per_outcome; post_publish_verification_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_536",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1131",
+    "detail": "ad_114 delivery in Northeast on Sep 22: $518.40 spend, 39911 impressions."
+   },
+   {
+    "source_id": "outcome-report_2356",
+    "detail": "ad_113 in Northeast: 114 verified_first_published_working_project from $518.40 spend (reported Sep 26)."
+   }
+  ],
+  "rationale": "Fund ad_114 in Northeast at the full $145: $6.17 per verified first published project (84 outcomes) with an 8.0% verification failure rate, inside the 10% limit. ad_113 is cheaper at $4.55 but fails the limit at 11.0%, so it stays out. Nothing supportable remains.",
+  "source": "agent"
+ }
+}

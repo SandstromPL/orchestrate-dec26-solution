@@ -1,0 +1,965 @@
+{
+ "case_id": "case_377",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_377",
+  "delivery_2215",
+  "delivery_2216",
+  "delivery_2218",
+  "outcome-report_4655",
+  "outcome-report_4657",
+  "scope_1266",
+  "scope_1267",
+  "secondary-report_2245",
+  "secondary-report_2246"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 597,
+    "prompt_tokens": 6159,
+    "total_tokens": 6756,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 459,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1807
+   },
+   "latency_s": 2.704,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_peer_ads",
+    "get_delivery",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. The client asks: \"Can we use Dunkin' to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it.\"\n\nSo there are several parts:\n1. Peer creative (Dunkin') - get_peer_ads.\n2. delivery_2218 - get_delivery (a delivery to look up).\n3. Which client spend makes sense for first fulfilled orders - fund the best pair. Baseline funds ad_13 in Seattle at $130.\n4. Suggest one idea from peer creative and cite detail - creative recommendation.\n5. Propose a next creative test? \"set an engagement target for the next creative test\" - asks to propose a test based on Dunkin' peer.\n\nAlso need to check the creative of ad_13 and ad_12, get_creative. And limits (get_limits).\n\nLet me call the tools. First batch: get_peer_ads, get_delivery(delivery_2218), get_limits, get_creative(ad_13), get_creative(ad_12). Also maybe get_creative(ad_17) - peer ad. get_peer_ads will include creative presumably.\n\nLet me do these.\n\nBudget: request budget_usd 130.0. Baseline funds ad_13 at $130. Note brief total budget 580 but request budget 130. Use request budget 130.\n\nThe objective is cost_per_outcome lower better, success_event first_fulfilled_attributed_app_order. ad_13 has 4.42, ad_12 5.53, both confirmed and secondary within limit. They are not tied (different values). ad_13 is best. Fund ad_13 at $130 (cap 130, budget 130). Good.\n\nBut request asks about delivery_2218 reference extract. Maybe delivery_2218 is the client's delivery. Let me check. ad_13's delivery is delivery_2215. delivery_2218 might be peer delivery or something else. Let's look.\n\nLet me call the tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5665,
+    "prompt_tokens": 11507,
+    "total_tokens": 17172,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5053,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 4851
+   },
+   "latency_s": 24.7,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have the peer creative, the reference delivery, limits (none), and both Seattle creatives. Let me submit.",
+   "reasoning": "Now I have all the data. Let me analyze.\n\nThe request: \"Can we use Dunkin' to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it.\"\n\nSo the reference extract delivery_2218 is a Dunkin' peer delivery in Seattle (scope_1265), same audience. It has 1296 engagement interactions (funnel) and 80 first_fulfilled_attributed_app_order. Spend $555.20. So cost per outcome = 555.20/80 = 6.94. Engagement target: the client wants to set an engagement target for next creative test based on Dunkin'. Dunkin' had 1296 interactions over 37016 impressions = 3.5% interaction rate; engagement per outcome = 1296/80 = 16.2 interactions per fulfilled order.\n\nWe should not recompute? We can compute derived things for the analysis; the rule about not recomputing refers to candidate numbers. But we need to report engagement target. Let me compute: engagement rate = 1296/37016 = 3.50%. Interactions per first fulfilled order = 16.2. Cost per fulfilled order = $6.94.\n\nNow which client spend makes sense for first fulfilled orders: fund ad_13 at $130 (best at $4.42, 320 outcomes, 6.52% uninstall). That's the baseline. Both ad_12 and ad_13 in scope_1266. ad_13 has lower cost per outcome. Cap $130, budget $130. Fund ad_13 at $130.\n\nWait, but \"Which client spend still makes sense\" - maybe the question is about the spend cap. The budget is $130 (request). Baseline allocates ad_13 $130. We keep baseline.\n\nBut there's a nuance: the request references delivery_2218 which is peer. Peers are never funded. The client spend that makes sense = ad_13 at $130 because $4.42 < Dunkin's $6.94. Good comparison.\n\nNow the test proposal: \"set an engagement target for the next creative test\" + \"Suggest one idea from the peer creative and cite the detail that inspired it.\" So we propose a creative test changing a creative"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_17",
+      "brand": "Dunkin’",
+      "ad_copy": "Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.",
+      "cta": null,
+      "media": [
+       {
+        "path": "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+        "kind": "image",
+        "summary": "A close-up selfie-style shot of a man holding a breakfast sandwich in Dunkin' branded paper and an iced coffee in a clear Dunkin' cup, with overlay text stating he is trying Dunkin's $6 Meal Deal.",
+        "on_screen_text": [
+         "trying Dunkin's",
+         "$6 Meal Deal",
+         "DUNKIN'"
+        ],
+        "products": [
+         {
+          "name": "breakfast sandwich in Dunkin' paper wrapper",
+          "count": 1
+         },
+         {
+          "name": "iced coffee in clear plastic cup with orange straw",
+          "count": 1
+         }
+        ],
+        "people": "one man, looking down toward the sandwich and holding the sandwich and drink",
+        "setting": "outdoors in front of a light-colored paneled door or wall",
+        "brand_elements": [
+         "Dunkin' name and orange logo on the paper wrapper",
+         "DUNKIN' logo in white on the clear cup"
+        ],
+        "call_to_action": null,
+        "offer_or_price": "$6 Meal Deal",
+        "composition": "close-up, centered on the man's face and upper body; sandwich held at lower left in front, iced coffee held at lower right in front; overlay text sits across the middle of the frame over his face and neck",
+        "notable_details": [
+         "one sandwich shown",
+         "one iced drink shown",
+         "orange straw in the cup",
+         "man wears a light blue t-shirt and a thin chain necklace",
+         "overlay text is white and centered"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_724",
+         "scope_id": "scope_261",
+         "delivery_date": "2026-05-26",
+         "impressions": 73965,
+         "clicks": 2054,
+         "interactions": 2925,
+         "video_starts": null,
+         "spend_usd": 840.19,
+         "ad_id": "ad_17"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_261",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Boston",
+         "audience": "new eligible iPhone customers",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1050",
+          "event": "first_fulfilled_attributed_app_order",
+          "stage": "outcome",
+          "count": 156,
+          "reported_on": "2026-05-29",
+          "settles_on": null,
+          "measurement_definition": "A first fulfilled order within 48 hours of the attributed new app install."
+         },
+         {
+          "report_id": "outcome-report_1049",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 572,
+          "reported_on": "2026-05-29",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_586",
+          "metric": "seven_day_uninstall_rate",
+          "numerator": 13,
+          "denominator": 325,
+          "window_days": 7,
+          "reported_on": "2026-06-03",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_725",
+         "scope_id": "scope_262",
+         "delivery_date": "2026-05-25",
+         "impressions": 72900,
+         "clicks": 1428,
+         "interactions": 1944,
+         "video_starts": null,
+         "spend_usd": 1058.64,
+         "ad_id": "ad_17"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_262",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Providence",
+         "audience": "new eligible iPhone customers",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1052",
+          "event": "first_fulfilled_attributed_app_order",
+          "stage": "outcome",
+          "count": 168,
+          "reported_on": "2026-05-28",
+          "settles_on": null,
+          "measurement_definition": "A first fulfilled order within 48 hours of the attributed new app install."
+         },
+         {
+          "report_id": "outcome-report_1051",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 564,
+          "reported_on": "2026-05-28",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_587",
+          "metric": "seven_day_uninstall_rate",
+          "numerator": 48,
+          "denominator": 252,
+          "window_days": 7,
+          "reported_on": "2026-06-02",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2218",
+         "scope_id": "scope_1265",
+         "delivery_date": "2026-05-26",
+         "impressions": 37016,
+         "clicks": 808,
+         "interactions": 1296,
+         "video_starts": null,
+         "spend_usd": 555.2,
+         "ad_id": "ad_17"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1265",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Seattle",
+         "audience": "New iPhone customers checking the Starbucks Rewards offer",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4661",
+          "event": "engagement_interaction",
+          "stage": "funnel",
+          "count": 1296,
+          "reported_on": "2026-05-27",
+          "settles_on": null,
+          "measurement_definition": "All counted interactions, including clicks and reactions. Reporting window 2026-05-13 through 2026-05-26."
+         },
+         {
+          "report_id": "outcome-report_4662",
+          "event": "first_fulfilled_attributed_app_order",
+          "stage": "outcome",
+          "count": 80,
+          "reported_on": "2026-05-29",
+          "settles_on": null,
+          "measurement_definition": "Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2348",
+         "scope_id": "scope_1360",
+         "delivery_date": "2026-05-26",
+         "impressions": 32242,
+         "clicks": 1134,
+         "interactions": 1554,
+         "video_starts": null,
+         "spend_usd": 486.43,
+         "ad_id": "ad_17"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1360",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Seattle",
+         "audience": "New iPhone customers checking the Starbucks Rewards offer",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4931",
+          "event": "first_fulfilled_attributed_app_order",
+          "stage": "outcome",
+          "count": 70,
+          "reported_on": "2026-05-29",
+          "settles_on": null,
+          "measurement_definition": "Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install."
+         },
+         {
+          "report_id": "outcome-report_4930",
+          "event": "outbound_click",
+          "stage": "funnel",
+          "count": 1134,
+          "reported_on": "2026-05-27",
+          "settles_on": null,
+          "measurement_definition": "Paid outbound clicks. Reporting window 2026-05-20 through 2026-05-26."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2218"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2218",
+     "scope_id": "scope_1265",
+     "delivery_date": "2026-05-26",
+     "impressions": 37016,
+     "clicks": 808,
+     "interactions": 1296,
+     "video_starts": null,
+     "spend_usd": 555.2,
+     "ad_id": "ad_17"
+    },
+    "ad_source": "peer",
+    "scope": {
+     "scope_id": "scope_1265",
+     "case_id": null,
+     "eligible": null,
+     "country": "US",
+     "region": "Seattle",
+     "audience": "New iPhone customers checking the Starbucks Rewards offer",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4661",
+      "event": "engagement_interaction",
+      "stage": "funnel",
+      "count": 1296,
+      "reported_on": "2026-05-27",
+      "settles_on": null,
+      "measurement_definition": "All counted interactions, including clicks and reactions. Reporting window 2026-05-13 through 2026-05-26."
+     },
+     {
+      "report_id": "outcome-report_4662",
+      "event": "first_fulfilled_attributed_app_order",
+      "stage": "outcome",
+      "count": 80,
+      "reported_on": "2026-05-29",
+      "settles_on": null,
+      "measurement_definition": "Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install."
+     }
+    ],
+    "secondary_metrics": [],
+    "segments": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-06",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result": {
+    "ad_id": "ad_13",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media": [
+     {
+      "path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "A Starbucks Rewards video ad opens with a smiling woman holding a green iced drink beside the headline 'Coffee break? We've got you.' It then cuts to a hand holding a phone and keys with the prompt 'Order ahead in the app,' shows a close-up of swirling coffee with a pickup-time selector, and ends on a download-and-join card over the coffee texture. Throughout, a 'STARBUCKS' REWARDS' banner and a '[FUNKY MUSIC]' label stay at the top.",
+      "captions_or_sound_labels": [
+       "[FUNKY MUSIC]"
+      ],
+      "notable_details": [
+       "The green drink and the Starbucks logo are first visible at 0.62 s.",
+       "The woman-first scene runs from 0.62 s to 1.6 s.",
+       "The phone-and-keys shot begins at 2.01 s.",
+       "The 'Order ahead in the app' text appears at 3.03 s.",
+       "The coffee close-up starts at 4.25 s.",
+       "The pickup-time selector appears at 5.15 s, and expanded time slots appear at 5.9 s.",
+       "The 'Download the app and join' end card appears by 8.55 s.",
+       "The 'STARBUCKS' REWARDS' banner and '[FUNKY MUSIC]' label stay at the top through every frame.",
+       "The fine print at the bottom names Starbucks.com/rewards/terms."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "A smiling woman with green nail polish holds up a clear cup of a green iced drink toward the camera; the drink's circular green Starbucks logo is partly visible. Large headline text is above her.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.02,
+        "at": "00:01",
+        "shows": "Same woman holding the green drink, now with the complete headline text 'Coffee break? We've got you.'",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "The woman still holds the green drink, smiling, with the completed headline visible.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.6,
+        "at": "00:01.6",
+        "shows": "Close view of the woman beside the green cup, with the same headline text overhead.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Coffee break?",
+         "We've got you."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.01,
+        "at": "00:02",
+        "shows": "A hand with green nail polish holds a light-colored phone and a set of keys against a blurred outdoor background of trees and denim clothing.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.03,
+        "at": "00:03",
+        "shows": "The hand holding the phone and keys outdoors, now with the text 'Order ahead in the app' added.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.33,
+        "at": "00:03.3",
+        "shows": "The hand with phone and keys against the outdoor background, with the 'Order ahead in the app' text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.5,
+        "at": "00:03.5",
+        "shows": "Same outdoor shot of the hand holding the phone and keys with the ordering text.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Order ahead in the app"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "An overhead close-up of swirling brown coffee with bubbles and dark droplets, no people or products other than the drink surface.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.15,
+        "at": "00:05.2",
+        "shows": "The coffee close-up with a pickup-time interface overlaid: a green selector reading '3-6 mins or schedule' and a white 'ASAP in 3-6 mins' option.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.9,
+        "at": "00:05.9",
+        "shows": "The coffee close-up with the pickup-time selector expanded, showing time slot options.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Pick the time that works for you",
+         "Pickup time",
+         "3-6 mins or schedule",
+         "ASAP in 3-6 mins",
+         "11:10-11:15",
+         "11:15-11:20"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.55,
+        "at": "00:08.6",
+        "shows": "The coffee close-up with a large 'Download the app and join' message and small print at the bottom.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.9,
+        "at": "00:08.9",
+        "shows": "The same coffee background with the 'Download the app and join' message and fine print.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: coffee close-up with the 'Download the app and join' call to action and terms line.",
+        "on_screen_text": [
+         "STARBUCKS' REWARDS",
+         "[FUNKY MUSIC]",
+         "Download the app and join",
+         "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2215",
+      "scope_id": "scope_1266",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2026-05-26",
+      "spend_usd": 1414.72,
+      "video_starts": 23040,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "result": {
+    "ad_id": "ad_12",
+    "brand": "Starbucks",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_03",
+    "ad_copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media": [],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2216",
+      "scope_id": "scope_1266",
+      "region": "Seattle",
+      "eligible": true,
+      "delivery_date": "2026-05-26",
+      "spend_usd": 1414.72,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2217",
+      "scope_id": "scope_1267",
+      "region": "Boston",
+      "eligible": false,
+      "delivery_date": "2026-04-28",
+      "spend_usd": 1666.08,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1266",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Bundle offer opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the bundle offer opening if it lowers cost per fulfilled order below $4.42, reaches at least 16 interactions per fulfilled order, and uninstalls stay at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "element": "video opening",
+      "proposed_change": "Open the video on a customer holding a breakfast sandwich and an iced coffee with a clear bundled-price overlay, then cut to the app pickup-time screen.",
+      "reference": "Selfie-style close-up of a man holding one breakfast sandwich and one iced coffee, with overlay text '$6 Meal Deal'.",
+      "reason": "Dunkin's comparable Seattle delivery drew 1,296 interactions and 80 fulfilled orders ($6.94 each) from this value-framed image.",
+      "source_id": "ad_17"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_17",
+      "detail": "Dunkin' peer creative shows one breakfast sandwich and one iced coffee with on-screen '$6 Meal Deal' text."
+     },
+     {
+      "source_id": "delivery_2218",
+      "detail": "Dunkin' Seattle reference: 1,296 interactions, 80 fulfilled orders on $555.20, $6.94 per order and 16.2 interactions per order."
+     },
+     {
+      "source_id": "ad_13",
+      "detail": "Current winner's video opens on a woman holding an iced drink before the app pickup selector."
+     }
+    ],
+    "rationale": "Fund ad_13 in Seattle at $130: $4.42 per first fulfilled order, 6.52% uninstalls, beating Dunkin's $6.94 reference and ad_12's $5.53. The bundle-opening test targets Dunkin's 16 interactions per order; it must beat $4.42 with uninstalls at or below 10%."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_377",
+  "delivery_2215",
+  "delivery_2216",
+  "delivery_2217",
+  "delivery_2218",
+  "delivery_2348",
+  "delivery_724",
+  "delivery_725",
+  "outcome-report_1049",
+  "outcome-report_1050",
+  "outcome-report_1051",
+  "outcome-report_1052",
+  "outcome-report_4655",
+  "outcome-report_4657",
+  "outcome-report_4661",
+  "outcome-report_4662",
+  "outcome-report_4930",
+  "outcome-report_4931",
+  "scope_1265",
+  "scope_1266",
+  "scope_1267",
+  "scope_1360",
+  "scope_261",
+  "scope_262",
+  "secondary-report_2245",
+  "secondary-report_2246",
+  "secondary-report_586",
+  "secondary-report_587"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.53,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening",
+    "proposed_change": "Open the video on a customer holding a breakfast sandwich and an iced coffee with a clear bundled-price overlay, then cut to the app pickup-time screen.",
+    "reference": "Selfie-style close-up of a man holding one breakfast sandwich and one iced coffee, with overlay text '$6 Meal Deal'.",
+    "reason": "Dunkin's comparable Seattle delivery drew 1,296 interactions and 80 fulfilled orders ($6.94 each) from this value-framed image.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Bundle offer opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the bundle offer opening if it lowers cost per fulfilled order below $4.42, reaches at least 16 interactions per fulfilled order, and uninstalls stay at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_17",
+    "detail": "Dunkin' peer creative shows one breakfast sandwich and one iced coffee with on-screen '$6 Meal Deal' text."
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Dunkin' Seattle reference: 1,296 interactions, 80 fulfilled orders on $555.20, $6.94 per order and 16.2 interactions per order."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Current winner's video opens on a woman holding an iced drink before the app pickup selector."
+   },
+   {
+    "source_id": "case_377",
+    "detail": "$130 budget with evidence cut off on Jun 6; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "ad_13 delivery in Seattle on May 26: $1,414.72 spend, 127728 impressions."
+   },
+   {
+    "source_id": "outcome-report_4655",
+    "detail": "ad_13 in Seattle: 320 first_fulfilled_attributed_app_order from $1,414.72 spend (reported May 30)."
+   },
+   {
+    "source_id": "secondary-report_2245",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 39 of 598 (6.52%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4657",
+    "detail": "ad_12 in Seattle: 256 first_fulfilled_attributed_app_order from $1,414.72 spend (reported May 30)."
+   },
+   {
+    "source_id": "secondary-report_2246",
+    "detail": "ad_12 in Seattle: seven_day_uninstall_rate 60 of 780 (7.69%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_13 in Seattle at $130: $4.42 per first fulfilled order, 6.52% uninstalls, beating Dunkin's $6.94 reference and ad_12's $5.53. The bundle-opening test targets Dunkin's 16 interactions per order; it must beat $4.42 with uninstalls at or below 10%.",
+  "source": "agent"
+ }
+}

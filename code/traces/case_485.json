@@ -1,0 +1,445 @@
+{
+ "case_id": "case_485",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "campaign_10",
+  "case_485",
+  "delivery_2283",
+  "delivery_2284",
+  "delivery_2286",
+  "outcome-report_4795",
+  "outcome-report_4797",
+  "scope_1314",
+  "scope_1315",
+  "scope_1316",
+  "secondary-report_2305",
+  "secondary-report_2306"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 508,
+    "prompt_tokens": 6097,
+    "total_tokens": 6605,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 370,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1745
+   },
+   "latency_s": 2.239,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits",
+    "get_peer_ads",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. The question: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2286 as the reference extract for this review.\"\n\nSo there's a request to use delivery_2286 as reference. Also mentions \"past campaign report looks stronger\" — a benchmark question. Maybe get_delivery(2286) and get_peer_ads? Peer ads list is empty. Let me look at delivery_2286.\n\nBudget is 120? Wait request budget_usd: 120.0. Brief says total budget 800 but the case's budget is 120. Use 120.\n\nCandidates: ad_46 scope_1315 cost per outcome 4.8 (best), ad_47 scope_1315 6.0. scope_1315 cap 120. Both fundable. Secondaries within limit.\n\nBaseline funds ad_46 $120. Question asks \"where should we spend\" — likely still fund ad_46 in scope_1315 up to $120? But could also fund ad_47 in scope_1316? scope_1316 is not eligible. So only eligible scope is 1315 with cap 120.\n\nBut wait — the request is about a benchmark from a past campaign report (delivery_2286). Maybe delivery_2286 is a peer delivery? Let me fetch get_delivery(2286) and get_limits and get_peer_ads.\n\nLet me call tools: get_delivery(\"delivery_2286\"), get_limits(), get_peer_ads(), and get_creative for ad_46 and ad_47 maybe. Also need to analyze benchmark comparability.\n\nLet's start."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 981,
+    "prompt_tokens": 7928,
+    "total_tokens": 8909,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 658,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 1400
+   },
+   "latency_s": 4.415,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The reference delivery_2286 is from scope_1314 — an ineligible scope. It shows only 776 outbound clicks, no guide download outcome, no secondary metrics. So it does NOT give a usable benchmark: it's in an ineligible scope (no guide download qualifying outcome reported), only funnel clicks, different delivery window (Jul 22), no confirmed guide downloads. So answer: no usable benchmark.\n\nSo the spend recommendation: fund ad_46 in scope_1315 $120 (best cost per outcome 4.8, secondary 4.08% within 8%). That matches baseline. ad_47 at 6.0 costs more. Budget is 120, scope cap 120 — all to ad_46.\n\nWait, could we split across ad_46 and ad_47 within scope_1315? Scope cap 120 shared. ad_46 is cheaper, so fund all $120 to ad_46. Baseline is that.\n\nThe question says \"where should we spend for unique confirmed AI factory guide downloads?\" Ranking by cost per outcome. ad_46 wins. So keep baseline, no deviation needed.\n\nDoes the request ask for a test or creative edit? It asks \"Does it give us a usable benchmark for this client, and where should we spend...\" No test, no creative edit. So comparisons [] and creative_recommendations [].\n\nBut wait — ad_46's CTA is \"Learn more\" while ad_47's is \"Download\". The request asks for downloads; ad_46 is still cheaper per outcome and confirmed. Fund ad_46.\n\nAlso note there's a benchmark comparison — delivery_2286 only has clicks, no guide downloads. So not comparable (different measurement — scope ineligible, no qualifying outcome). Report this in rationale.\n\nShould I add evidence_refs for delivery_2286 with detail. Also ad_46 creative reference.\n\nLet me think whether objective \"cost_per_outcome\" lower better. ad_46 $4.80 vs ad_47 $6.00. Fund ad_46.\n\nBaseline deviation: none.\n\nUnallocated budget: 0 (120 - 120).\n\nLet me check: budget_usd 120, scope cap 120. Fine.\n\nEvidence refs: delivery_2286 detail: \"Reference delivery_2286 in the ineligible scope_1314 reported 776 clicks and no guide-download outcome, so it cannot benchmark guide cost.\" Als"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2286"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2286",
+     "scope_id": "scope_1314",
+     "delivery_date": "2026-07-22",
+     "impressions": 34520,
+     "clicks": 776,
+     "interactions": 968,
+     "video_starts": null,
+     "spend_usd": 362.44,
+     "ad_id": "ad_46"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1314",
+     "case_id": "case_485",
+     "eligible": 0,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Data center architects sizing DGX capacity",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4801",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 776,
+      "reported_on": "2026-07-23",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-07-16 through 2026-07-22."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-23",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": {
+    "ad_id": "ad_46",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "kind": "image",
+      "summary": "A person from behind is adjusting a door on a large, beige, server-rack-like unit in a data-center aisle. The scene is a close-up showing the person's hands on the door and stacked equipment behind.",
+      "on_screen_text": [
+       "BEING"
+      ],
+      "products": [
+       {
+        "name": "beige server-rack-style equipment unit with a door",
+        "count": 1
+       }
+      ],
+      "people": "one person, seen from behind and in profile, touching and opening a door on the equipment",
+      "setting": "a data center aisle with rows of tall equipment racks",
+      "brand_elements": [
+       "BEING (text on a vertical strip on the unit)"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, slightly angled from the left rear; the person occupies the left foreground, the beige unit fills the right, and stacked dark racks recede into the background",
+      "notable_details": [
+       "person has long reddish-brown braids with a black headband",
+       "small green earring visible",
+       "both hands are on the beige door",
+       "unit has a ridged beige surface and a vertical handle strip with text",
+       "dark equipment racks with circular openings are behind the person"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2286",
+      "scope_id": "scope_1314",
+      "region": "Northeast",
+      "eligible": false,
+      "delivery_date": "2026-07-22",
+      "spend_usd": 362.44,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2283",
+      "scope_id": "scope_1315",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-08-12",
+      "spend_usd": 383.76,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result": {
+    "ad_id": "ad_47",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-roi-1124811817134233.jpg",
+      "kind": "image",
+      "summary": "A view down an aisle of server racks in a data center, with rows of tall dark cabinets on the left and a perforated floor extending toward a far door.",
+      "on_screen_text": [],
+      "products": [],
+      "people": "none",
+      "setting": "a data center server room aisle with perforated floor tiles and ceiling lights",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "wide one-point perspective down a server aisle; tall dark racks with tan panels fill the left side in the foreground, the aisle and far door recede to the right of center; bright ceiling lights run overhead",
+      "notable_details": [
+       "rows of tall dark server cabinets with tan panels along the left",
+       "perforated white floor tiles",
+       "overhead fluorescent strip lights in rows",
+       "a dark doorway at the far end of the aisle",
+       "no visible text or logos"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2284",
+      "scope_id": "scope_1315",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-08-12",
+      "spend_usd": 383.76,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2285",
+      "scope_id": "scope_1316",
+      "region": "West Coast",
+      "eligible": false,
+      "delivery_date": "2026-07-15",
+      "spend_usd": 452.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1315",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2286",
+      "detail": "Reference delivery_2286 ran in ineligible scope_1314 and reported only 776 outbound clicks with no confirmed guide-download outcome or secondary metric."
+     },
+     {
+      "source_id": "ad_46",
+      "detail": "ad_46 in scope_1315 yields 80 confirmed guide downloads at $4.80 each with failed_guide_delivery_rate 4.08%, within the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_46 in scope_1315 at $120: $4.80 per confirmed guide download across 80 outcomes, failed delivery 4.08% inside the 8% limit. The past report delivery_2286 is no usable benchmark: ineligible scope, clicks only, no guide-download outcome. ad_47 costs $6.00 and stays unfunded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "campaign_10",
+  "case_485",
+  "delivery_2283",
+  "delivery_2284",
+  "delivery_2285",
+  "delivery_2286",
+  "outcome-report_4795",
+  "outcome-report_4797",
+  "outcome-report_4801",
+  "scope_1314",
+  "scope_1315",
+  "scope_1316",
+  "secondary-report_2305",
+  "secondary-report_2306"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "spend_usd": 383.76,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 4.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "spend_usd": 383.76,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.12,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2286",
+    "detail": "Reference delivery_2286 ran in ineligible scope_1314 and reported only 776 outbound clicks with no confirmed guide-download outcome or secondary metric."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "ad_46 in scope_1315 yields 80 confirmed guide downloads at $4.80 each with failed_guide_delivery_rate 4.08%, within the 8% limit."
+   },
+   {
+    "source_id": "case_485",
+    "detail": "$120 budget with evidence cut off on Aug 23; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1315",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_2283",
+    "detail": "ad_46 delivery in Northeast on Aug 12: $383.76 spend, 32568 impressions."
+   },
+   {
+    "source_id": "outcome-report_4795",
+    "detail": "ad_46 in Northeast: 80 unique_confirmed_ai_factory_guide_download from $383.76 spend (reported Aug 15)."
+   },
+   {
+    "source_id": "secondary-report_2305",
+    "detail": "ad_46 in Northeast: failed_guide_delivery_rate 6 of 147 (4.08%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4797",
+    "detail": "ad_47 in Northeast: 64 unique_confirmed_ai_factory_guide_download from $383.76 spend (reported Aug 15)."
+   },
+   {
+    "source_id": "secondary-report_2306",
+    "detail": "ad_47 in Northeast: failed_guide_delivery_rate 12 of 196 (6.12%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_46 in scope_1315 at $120: $4.80 per confirmed guide download across 80 outcomes, failed delivery 4.08% inside the 8% limit. The past report delivery_2286 is no usable benchmark: ineligible scope, clicks only, no guide-download outcome. ad_47 costs $6.00 and stays unfunded.",
+  "source": "agent"
+ }
+}

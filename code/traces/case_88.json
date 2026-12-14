@@ -1,0 +1,618 @@
+{
+ "case_id": "case_88",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_13",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_88",
+  "delivery_753",
+  "delivery_754",
+  "delivery_755",
+  "outcome-report_1505",
+  "outcome-report_1507",
+  "outcome-report_1509",
+  "scope_289",
+  "scope_290",
+  "secondary-report_822",
+  "secondary-report_823",
+  "secondary-report_824"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1069,
+    "prompt_tokens": 6561,
+    "total_tokens": 7630,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 775,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2209
+   },
+   "latency_s": 4.396,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "plan_test"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. Approve next IKEA bookings in NYC and Chicago, then tell whether balance can buy the model-check opening test in NYC. Use current signed quote with setup and settlement included, give decision if January 31 result deadline cannot be met. Only confirmed fulfilled requests for eligible dresser models count.\n\nBudget is 166 (odd — brief says 600 total but request budget_usd 166). Use request budget.\n\nBaseline: fund ad_01 scope_289 $81, ad_05 scope_290 $68 = 149, unallocated 17.\n\nNow the balance ($17) for the test. Need limits and plan_test. The limit reason says: NY test slot Jan 28, media floor $22 per arm, setup $6 once, each arm must book 15 distinct recipients, 34 available per arm, 18 assigned per arm per day. Two days after delivery for fulfillment. Compute result date = start + full delivery days + full review days.\n\nWait — the test involves two arms. Media floor $22 each arm + $6 setup = $50. Balance available after rollout = 17. So $50 > 17, doesn't fit budget.\n\nAlso deadline: start Jan 28, need to know delivery days. 34 available per arm, 18 per day, need 15 per arm. Delivery: 15 recipients at 18/day = 1 day? Actually booking 15 distinct, 18 assigned per day, so 1 day delivery. Then two days review. Result date = Jan 28 + 1 + 2 = Jan 31. Deadline Jan 31. So it can meet? If delivery is 1 day. Hmm, \"adding full delivery days and then full review days to the start date. The start date is day zero.\" Jan 28 day zero, +1 delivery day = Jan 29, +2 review = Jan 31. So meets Jan 31.\n\nBut wait, maybe need to check per-arm: media floor $22 each arm. plan_test cost = arms × per_arm_cost + fees = 2×22 + 6 = 50. rollout_allocated = 149. Available for test = 166 - 149 = 17. Fits budget false.\n\nLet me get limits to confirm, and get creative for the model-check opening test. The proposed test is about a \"model-check opening\" — likely the ad_213/ad_214 copy \"Check your dresser model before requesting...\" Hmm. Actually there are ads ad_143, ad_144, ad_2"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1749,
+    "prompt_tokens": 9422,
+    "total_tokens": 11171,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1103,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7552,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7552,
+    "prompt_cache_miss_tokens": 1870
+   },
+   "latency_s": 7.584,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the allocations. Baseline: ad_01 scope_289 $81, ad_05 scope_290 $68. Both fundable. Budget 166, total 149, unallocated 17.\n\nad_05 scope_289 fails secondary (14.29 > 12), not fundable. ad_01 scope_289 fundable. So allocations = baseline.\n\nTest: $50 cost, available $17, shortfall $33, fits_budget false, fits_deadline true (settles Jan 31).\n\nSo answer: balance cannot buy the test ($33 short). Even though it fits the Jan 31 deadline, budget insufficient. The question asks \"give the decision if the January 31 result deadline cannot be met.\" Since deadline CAN be met (settles Jan 31), but budget doesn't fit. So decision: cannot fund due to budget shortfall.\n\nWait, request says \"tell us whether the balance can buy the model-check opening test ... Use the current signed quote, with the setup and settlement included, and give the decision if the January 31 result deadline cannot be met.\"\n\nThe result settles exactly Jan 31, so deadline met. But budget doesn't fit. So proposed test: fits_budget false, fits_deadline true. Recommend not booking (or trimming allocation). Actually the pure question is \"whether balance can buy\" — answer no, short $33.\n\nNow creative recommendation: the proposed test changes the opening. Base edit on ad_01 (funded winner). Element: \"opening line\" / ad copy opening. Reference: quote current copy line word for word. ad_01 copy: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\" The proposed change: lead with model-check opening: \"Check your dresser model before you request IKEA's free wall-anchoring kit.\" That's ad_213's copy.\n\nSo creative_recommendation: ad_variant_id ad_01, element \"opening line of the copy\", proposed_change lead with \"Check your dresser model before you request IKEA's free wall-anchoring kit.\" reference: quote current line. source_id ad_01.\n\nNow evidence_refs: include ad-limit_13 (test quote terms), ad_01 creative, ad_213 creative (proposed copy). Also candidat"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-27",
+    "limits": [
+     {
+      "limit_id": "ad-limit_12",
+      "scope_id": "scope_289",
+      "ad_id": "ad_01",
+      "max_spend_usd": 91.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-22",
+      "reported_on": "2026-01-22",
+      "reason": "Provisional clearance before the placement review.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_13",
+      "scope_id": "scope_289",
+      "ad_id": "ad_01",
+      "max_spend_usd": 81.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-26",
+      "reported_on": "2026-01-26",
+      "reason": "Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": {
+    "ad_id": "ad_01",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_753",
+      "scope_id": "scope_289",
+      "region": "New York City",
+      "eligible": true,
+      "delivery_date": "2026-01-16",
+      "spend_usd": 91.0,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result": {
+    "ad_id": "ad_213",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result": {
+    "ad_id": "ad_143",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Check your dresser model before requesting the free anchoring kit.\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "plan_test",
+   "args": {
+    "per_arm_cost_usd": 22,
+    "arms": 2,
+    "one_time_fees_usd": 6,
+    "rollout_allocated_usd": 149,
+    "start_date": "2026-01-28",
+    "run_days": 1,
+    "settle_days": 2,
+    "result_needed_by": "2026-01-31"
+   },
+   "result": {
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 17.0,
+    "fits_budget": false,
+    "shortfall_usd": 33.0,
+    "formula": "2 arms x $22 + $6 fees vs budget $166 - rollout $149",
+    "result_settles_on": "2026-01-31",
+    "fits_deadline": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_289",
+      "allocation_usd": 81.0
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_290",
+      "allocation_usd": 68.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current opening",
+       "model-check opening"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "creative",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the model-check opening if it lowers cost per confirmed eligible kit request and kit eligibility rejection stays at or below 12% after both arms settle.",
+      "estimated_cost_usd": 50.0,
+      "available_for_test_usd": 17.0,
+      "fits_budget": false,
+      "fits_deadline": true
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "element": "opening line of the copy",
+      "proposed_change": "Lead with a model-check opening, \"Check your dresser model before you request IKEA's free wall-anchoring kit.\"",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+      "reason": "ad_01 delivers $4.33 per confirmed request at an 8.33% rejection rate, so putting the model check first may curb ineligible requests.",
+      "source_id": "ad_01"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_13",
+      "detail": "Signed NY test slot Jan 28: $22 media per arm, $6 setup, 15 recipients per arm, settles Jan 31."
+     },
+     {
+      "source_id": "ad_01",
+      "detail": "ad_01 copy opens with the ownership question and $4.33 per confirmed request."
+     },
+     {
+      "source_id": "ad_213",
+      "detail": "ad_213 already uses the model-check opening copy for the proposed test."
+     }
+    ],
+    "rationale": "Fund ad_01 in NYC at $81 ($4.33 per outcome, 21 from $91, 8.33% rejection) and ad_05 in Chicago at $68 ($6.07, 15 from $91, 8.89%). Skip ad_05 in NYC: 14.29% rejection over the 12% limit. The $17 balance cannot buy the $50 model-check test, short $33, though it would settle Jan 31."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_12",
+  "ad-limit_13",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_88",
+  "delivery_753",
+  "delivery_754",
+  "delivery_755",
+  "outcome-report_1505",
+  "outcome-report_1507",
+  "outcome-report_1509",
+  "scope_289",
+  "scope_290",
+  "secondary-report_822",
+  "secondary-report_823",
+  "secondary-report_824"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "allocation_usd": 81.0
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "allocation_usd": 68.0
+   }
+  ],
+  "unallocated_budget_usd": 17.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 14.29,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_01",
+    "element": "opening line of the copy",
+    "proposed_change": "Lead with a model-check opening, \"Check your dresser model before you request IKEA's free wall-anchoring kit.\"",
+    "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "reason": "ad_01 delivers $4.33 per confirmed request at an 8.33% rejection rate, so putting the model check first may curb ineligible requests.",
+    "source_id": "ad_01"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "model-check opening"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "creative",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the model-check opening if it lowers cost per confirmed eligible kit request and kit eligibility rejection stays at or below 12% after both arms settle.",
+    "estimated_cost_usd": 50.0,
+    "available_for_test_usd": 17.0,
+    "fits_budget": false,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_13",
+    "detail": "Signed NY test slot Jan 28: $22 media per arm, $6 setup, 15 recipients per arm, settles Jan 31."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "ad_01 copy opens with the ownership question and $4.33 per confirmed request."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "ad_213 already uses the model-check opening copy for the proposed test."
+   },
+   {
+    "source_id": "case_88",
+    "detail": "$166 budget with evidence cut off on Jan 27; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_289",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap $99."
+   },
+   {
+    "source_id": "delivery_753",
+    "detail": "ad_01 delivery in New York City on Jan 16: $91 spend, 5365 impressions."
+   },
+   {
+    "source_id": "outcome-report_1505",
+    "detail": "ad_01 in New York City: 21 confirmed_eligible_kit_request from $91 spend (reported Jan 19)."
+   },
+   {
+    "source_id": "secondary-report_822",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 4 of 48 (8.33%), within the 12% limit."
+   },
+   {
+    "source_id": "scope_290",
+    "detail": "Eligible Chicago placement (Facebook, facebook_feed); scope cap $68."
+   },
+   {
+    "source_id": "delivery_754",
+    "detail": "ad_05 delivery in Chicago on Jan 16: $91 spend, 5775 impressions."
+   },
+   {
+    "source_id": "outcome-report_1507",
+    "detail": "ad_05 in Chicago: 15 confirmed_eligible_kit_request from $91 spend (reported Jan 19)."
+   },
+   {
+    "source_id": "secondary-report_823",
+    "detail": "ad_05 in Chicago: kit_eligibility_rejection_rate 4 of 45 (8.89%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_1509",
+    "detail": "ad_05 in New York City: 28 confirmed_eligible_kit_request from $91 spend (reported Jan 19)."
+   },
+   {
+    "source_id": "secondary-report_824",
+    "detail": "ad_05 in New York City: kit_eligibility_rejection_rate 8 of 56 (14.29%), outside the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_01 in NYC at $81 ($4.33 per outcome, 21 from $91, 8.33% rejection) and ad_05 in Chicago at $68 ($6.07, 15 from $91, 8.89%). Skip ad_05 in NYC: 14.29% rejection over the 12% limit. The $17 balance cannot buy the $50 model-check test, short $33, though it would settle Jan 31.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,697 @@
+{
+ "case_id": "case_350",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_350",
+  "delivery_2192",
+  "delivery_2193",
+  "delivery_2195",
+  "outcome-report_4606",
+  "outcome-report_4608",
+  "scope_1248",
+  "scope_1249",
+  "scope_1250",
+  "secondary-report_2227",
+  "secondary-report_2228"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 506,
+    "prompt_tokens": 6130,
+    "total_tokens": 6636,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 383,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1778
+   },
+   "latency_s": 2.353,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: benchmark from past campaign report, use delivery_2195 as reference extract. Also where to spend for fulfilled first grocery orders. Budget $160 (per request budget_usd 160, though brief says 640 total; request says budget_usd 160). Deadline 2026-07-09, as_of 2026-07-05.\n\nScope 1249 eligible, cap 160. Both ad_81 and ad_82 fundable. ad_81 lower cost per outcome ($3.52 vs $4.35), secondary 6.25% vs 7.94%, both within limit. Baseline funds ad_81 at $160 (full budget). \n\nBut wait: scope cap is $160 shared by all ads in scope. Budget $160. So fund ad_81 $160. That's baseline.\n\nBut request asks about benchmark delivery_2195 — need to look it up. Also request mentions \"past campaign report looks stronger. Does it give us a usable benchmark for this client\". So we need get_delivery(2195) to analyze. And they say \"where should we spend\" - answer with allocation.\n\nLet me fetch delivery_2195, plus creative maybe. The request asks for a benchmark analysis, not necessarily creative edit. But it mentions \"past campaign report looks stronger. Does it give us a usable benchmark\" - we need delivery_2195 to compare goal/audience/window. Let me fetch delivery, creative of ad_81, limits, and maybe peer ads (none). Completed comparisons empty.\n\nLet me call get_delivery for delivery_2195, get_creative for ad_81 and ad_82, get_limits.\n\nAlso need to verify the benchmark comparability: goal, audience, measurement window. get_delivery gives scope dimensions and events.\n\nLet me fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1082,
+    "prompt_tokens": 10192,
+    "total_tokens": 11274,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 804,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 3664
+   },
+   "latency_s": 4.596,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the benchmark: delivery_2195 is scope_1248 which is NOT eligible (eligible: 0). Its delivery record shows only outbound_click events (no qualifying outcomes), and no secondary metrics. It's dated 2026-06-03, reporting window 2026-05-28 through 2026-06-03. So it doesn't report fulfilled first grocery orders or substitution rate. Also it's in an ineligible scope. So it does NOT give a usable benchmark: different measurement (only outbound clicks), ineligible scope, and no qualifying outcome / secondary metric. Even though \"looks stronger\" presumably higher clicks etc, can't compare on cost per fulfilled order.\n\nActually the request says \"A past campaign report looks stronger. Does it give us a usable benchmark for this client\". Answer: no, because it only reports outbound clicks and no fulfilled-order outcomes or substitution rate, sits in an ineligible scope (scope_1248), so no comparable goal/measurement. \n\nAllocation: fund ad_81 $160 in scope_1249. Baseline already. Wait but budget_usd in request is 160. Scope cap 160. So $160 to ad_81. Baseline matches, no deviation needed.\n\nBut consider: should we split? Both fundable. Budget $160 total, scope cap $160 shared. ad_81 cheaper and lower substitution. Fund ad_81 full $160. That's baseline. Good.\n\nNow, does the request ask for creative edit or proposed test? \"where should we spend for fulfilled first grocery orders\" — no test or creative edit explicitly. The benchmark question and spending question. No A/B test requested. completed_comparisons empty. So comparisons: [] and creative_recommendations: [].\n\nBut wait—\"Use delivery_2195 as the reference extract for this review.\" Just analysis. So no creative recommendation.\n\nHmm, but could there be a creative recommendation? Request doesn't ask for edit. So [].\n\nLet me double-check that ad_81 is truly the best. Cost per outcome $3.52 vs ad_82 $4.35. Yes.\n\nEvidence refs: need to add delivery_2195 (the benchmark extract) since I relied on it. Also maybe the ads? I quote n"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2195"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2195",
+     "scope_id": "scope_1248",
+     "delivery_date": "2026-06-03",
+     "impressions": 94575,
+     "clicks": 3770,
+     "interactions": 4381,
+     "video_starts": 26429,
+     "spend_usd": 907.14,
+     "ad_id": "ad_81"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1248",
+     "case_id": "case_350",
+     "eligible": 0,
+     "country": "US",
+     "region": "Atlanta",
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4612",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 3770,
+      "reported_on": "2026-06-04",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-05-28 through 2026-06-03."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result": {
+    "ad_id": "ad_81",
+    "brand": "Amazon",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_18",
+    "ad_copy": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A woman opens her front door to find three Amazon Grocery paper bags waiting on the doorstep, then the ad cuts to a close-up of a phone showing the Amazon app with a green 'Low prices, every day.' banner. She and two young people in blue shirts then gather around a table packed with groceries, and the video ends on a product shot of a full Amazon Grocery bag with the text 'Spend less. Smile more.'",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Three Amazon Grocery paper bags sit on the doorstep in the opening frame",
+       "The Amazon app screen at 4.0 s shows the green banner 'Low prices, every day.' over a grocery bag photo",
+       "The table scene includes apples, green grapes, oranges, strawberries, sandwich ingredients, and jars",
+       "Two young people wear light blue shirts, one with a visible number '4'",
+       "The end card text 'Spend less. Smile more.' appears at 12.25 s and stays through 14.87 s",
+       "No spoken captions or sound labels are visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman in a black top and dark jeans emerges from a doorway toward three tan Amazon Grocery paper bags standing on the doorstep beside a plant pot",
+        "on_screen_text": [
+         "amazon grocery",
+         "amazon grocery",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.33,
+        "at": "00:01.3",
+        "shows": "Close-up of the woman standing in the doorway, smiling at the camera, wearing a black collared shirt and belt",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same close-up of the woman, slightly different expression, looking at the camera",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.0,
+        "at": "00:04",
+        "shows": "A hand holds a smartphone displaying the Amazon app with a green banner over a photo of a grocery bag filled with vegetables",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.8,
+        "at": "00:05.8",
+        "shows": "The woman stands at a table covered with groceries including apples, grapes, oranges, strawberries, bread, and jars, with two young people in blue shirts on either side",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The same table scene; the woman gestures with her hand as the young people look on",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.8,
+        "at": "00:07.8",
+        "shows": "The woman smiles between the two young people, one of whom is laughing; bowls of fruit and bread are in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The young person on the right reaches across the table toward the food; the woman watches smiling",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.7,
+        "at": "00:09.7",
+        "shows": "The young person on the right eats something while the woman looks toward the left-hand girl",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The trio at the table continue interacting; a hand is blurred in motion in the foreground",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of a tan Amazon Grocery paper bag on a wooden table, overflowing with carrots, cherry tomatoes, basil, dill, and a loaf of bread, with text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The same product shot of the overflowing Amazon Grocery bag with the text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Final frame of the same product shot with the Amazon Grocery bag and text overlay",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2195",
+      "scope_id": "scope_1248",
+      "region": "Atlanta",
+      "eligible": false,
+      "delivery_date": "2026-06-03",
+      "spend_usd": 907.14,
+      "video_starts": 26429,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2192",
+      "scope_id": "scope_1249",
+      "region": "Atlanta",
+      "eligible": true,
+      "delivery_date": "2026-06-24",
+      "spend_usd": 960.57,
+      "video_starts": 24830,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result": {
+    "ad_id": "ad_82",
+    "brand": "Amazon",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_18",
+    "ad_copy": "Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A woman opens her front door to find Amazon Grocery paper bags on the doorstep, then holds up a phone showing an Amazon grocery app screen with a bag of produce and the text Low prices, every day. She is later seen holding a mug in her kitchen while a man nearby drinks from a glass, and the ad ends on a paper grocery bag full of vegetables and bread with the tagline Spend less. Smile more.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Three Amazon Grocery bags are on the doorstep at 0.25 s.",
+       "The Amazon grocery app screen is first shown at 3.75 s with the phrase Low prices, every day.",
+       "The woman appears with a mug in a kitchen from 5.8 s to 10.25 s.",
+       "A man drinking a green drink appears at 7.8 s and 8.25 s.",
+       "The final grocery bag hero shot with the tagline Spend less. Smile more. begins at 12.25 s.",
+       "The Amazon smile arrow is visible on the bags and app screen."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman with curly dark hair stands in an open doorway, looking down at three kraft paper bags on a doormat; a potted plant sits to the right.",
+        "on_screen_text": [
+         "amazon grocery",
+         "amazon grocery",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.33,
+        "at": "00:01.3",
+        "shows": "Medium close-up of the woman in a navy button-front top and jeans, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "The same medium close-up of the woman, smiling slightly.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.75,
+        "at": "00:03.8",
+        "shows": "A hand holds a phone screen displaying the Amazon logo, a green panel with a grocery bag full of produce, and the text Low prices, every day.",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The phone screen with the Amazon grocery promotion remains held in frame.",
+        "on_screen_text": [
+         "amazon",
+         "Low prices, every day.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.8,
+        "at": "00:05.8",
+        "shows": "The woman sits at a kitchen table holding a white mug, with a bright window behind her.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The woman at the table, mug in hand, looking slightly down.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.8,
+        "at": "00:07.8",
+        "shows": "A man in a gray sweatshirt stands in a kitchen holding a glass of green drink, with a window behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "The man lifts the glass of green drink toward his mouth.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.7,
+        "at": "00:09.7",
+        "shows": "The woman at the table holds the white mug near her chest, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The woman looks down at the mug in her hand.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A kraft Amazon Grocery bag sits on a wooden table, filled with carrots, greens, tomatoes, basil, and a loaf of bread, with tagline text above it.",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The same grocery bag and tagline remain on screen.",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "The grocery bag and tagline hold as the final frame.",
+        "on_screen_text": [
+         "Spend less. Smile more.",
+         "amazon grocery"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2193",
+      "scope_id": "scope_1249",
+      "region": "Atlanta",
+      "eligible": true,
+      "delivery_date": "2026-06-24",
+      "spend_usd": 960.57,
+      "video_starts": 22334,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2194",
+      "scope_id": "scope_1250",
+      "region": "Chicago",
+      "eligible": false,
+      "delivery_date": "2026-05-27",
+      "spend_usd": 1131.26,
+      "video_starts": 31057,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-05",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1249",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2195",
+      "detail": "Reports only 3,770 outbound clicks for 2026-05-28 to 2026-06-03 in ineligible scope_1248, with no fulfilled-order outcome or substitution rate."
+     }
+    ],
+    "rationale": "Fund ad_81 in Atlanta at $160: $3.52 per fulfilled first grocery order and 6.25% substitution, inside the 10% limit, versus ad_82 at $4.35 and 7.94%. delivery_2195 is no usable benchmark: it reports only outbound clicks and no fulfilled-order outcome or substitution, in an ineligible scope."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_350",
+  "delivery_2192",
+  "delivery_2193",
+  "delivery_2194",
+  "delivery_2195",
+  "outcome-report_4606",
+  "outcome-report_4608",
+  "outcome-report_4612",
+  "scope_1248",
+  "scope_1249",
+  "scope_1250",
+  "secondary-report_2227",
+  "secondary-report_2228"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 273,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.35,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.94,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2195",
+    "detail": "Reports only 3,770 outbound clicks for 2026-05-28 to 2026-06-03 in ineligible scope_1248, with no fulfilled-order outcome or substitution rate."
+   },
+   {
+    "source_id": "case_350",
+    "detail": "$160 budget with evidence cut off on Jul 5; objective cost_per_outcome; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1249",
+    "detail": "Eligible Atlanta placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_2192",
+    "detail": "ad_81 delivery in Atlanta on Jun 24: $960.57 spend, 88153 impressions."
+   },
+   {
+    "source_id": "outcome-report_4606",
+    "detail": "ad_81 in Atlanta: 273 fulfilled_eligible_first_grocery_order from $960.57 spend (reported Jun 28)."
+   },
+   {
+    "source_id": "secondary-report_2227",
+    "detail": "ad_81 in Atlanta: substitution_rate 26 of 416 (6.25%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4608",
+    "detail": "ad_82 in Atlanta: 221 fulfilled_eligible_first_grocery_order from $960.57 spend (reported Jun 28)."
+   },
+   {
+    "source_id": "secondary-report_2228",
+    "detail": "ad_82 in Atlanta: substitution_rate 65 of 819 (7.94%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_81 in Atlanta at $160: $3.52 per fulfilled first grocery order and 6.25% substitution, inside the 10% limit, versus ad_82 at $4.35 and 7.94%. delivery_2195 is no usable benchmark: it reports only outbound clicks and no fulfilled-order outcome or substitution, in an ineligible scope.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "case_id": "case_577",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_577",
+  "delivery_1275",
+  "delivery_1276",
+  "outcome-report_2679",
+  "outcome-report_2681",
+  "scope_630",
+  "scope_631",
+  "secondary-report_1344",
+  "secondary-report_1345"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 654,
+    "prompt_tokens": 5960,
+    "total_tokens": 6614,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 500,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1608
+   },
+   "latency_s": 3.088,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $125. Only eligible scope scope_630. Candidates ad_50 (fails secondary, not fundable) and ad_51 (fundable, net value $3176.64, secondary 6% meets limit). Baseline funds ad_51 at $125.\n\nThe question: \"Which creative earns the next $125 when optimizing for net contribution from retained eligible playsets and caps late gift delivery rate at 8%?\"\n\nThe objective is net_value. Need compute_value for each pair when contribution comes from question. outcome_value_usd 26.0, incentive null. Let me compute value for ad_51 with contribution 26 per outcome. Also ad_50 but it's not fundable anyway (secondary fails).\n\nThe primary value given is already net_value confirmed $3176.64 for ad_51. But compute_value uses per-outcome contribution terms. Question says outcome_value_usd 26.0, no incentive. Let me call compute_value to get net value per pair.\n\nActually the candidates' primary already net_value. But rule: \"Call it for every pair you compare on net value when the contribution comes from the question or from limit reasons.\" So I should call compute_value for ad_51 (and maybe ad_50) with contribution 26.\n\nThe pair cap is $125 and budget $125, so allocation $125 to ad_51. Baseline already does this. So keep baseline.\n\nWait but request asks \"which creative earns the next $125\". ad_51 fundable, ad_50 not. So fund ad_51 $125.\n\nBut also there are campaign ads ad_52, ad_53, ad_159 not delivered in eligible scope? They're campaign ads but not candidates in scope_630. Only delivered ads count. Actually ad_159 is similar to ad_50 copy. Hmm.\n\nNo completed comparisons, no test requested, no creative edit requested. The question just asks which creative earns next $125. So comparisons: []. creative_recommendations: [].\n\nLet me call compute_value for both pairs to get proper net value. Since contribution comes from question ($26/outcome), compute_value projects. Let me call for ad_51 and ad_50.\n\nAlso maybe check creative to decide? The request says \"which creative\" - j"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 312,
+    "prompt_tokens": 6810,
+    "total_tokens": 7122,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 36,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 282
+   },
+   "latency_s": 1.865,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_51 is fundable, ad_50 fails secondary. So fund ad_51 $125 — same as baseline. Good.\n\nNo comparisons, no creative edits. Submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_630",
+    "contribution_per_outcome_usd": 26
+   },
+   "result": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_630",
+    "outcomes": 168,
+    "net_value_usd": 3176.64,
+    "net_value_per_dollar": 2.67,
+    "status": "confirmed",
+    "formula": "168 x (26 - 0) - 1191.36",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_630",
+    "contribution_per_outcome_usd": 26
+   },
+   "result": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_630",
+    "outcomes": 228,
+    "net_value_usd": 4736.64,
+    "net_value_per_dollar": 3.98,
+    "status": "confirmed",
+    "formula": "228 x (26 - 0) - 1191.36",
+    "positive": true,
+    "secondary_meets_limit": false
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_630",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_51",
+      "detail": "ad_51 delivers $3,176.64 net value from 168 outcomes at 6.0% late gift delivery, inside the 8% limit."
+     },
+     {
+      "source_id": "ad_50",
+      "detail": "ad_50 has higher net value ($4,736.64 from 228 outcomes) but 9.0% late gift delivery fails the 8% limit, so it cannot be funded."
+     }
+    ],
+    "rationale": "Fund ad_51 in Northeast at $125: $3,176.64 net value from 168 retained playset orders, 6.0% late gift delivery inside the 8% cap. ad_50 earns more net value but its 9.0% late rate fails the limit, so it stays out. Nothing else is eligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_577",
+  "delivery_1275",
+  "delivery_1276",
+  "outcome-report_2679",
+  "outcome-report_2681",
+  "scope_630",
+  "scope_631",
+  "secondary-report_1344",
+  "secondary-report_1345"
+ ],
+ "computed_primary": {
+  "ad_51|scope_630": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3176.64,
+   "status": "confirmed"
+  },
+  "ad_50|scope_630": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 4736.64,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 228,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4736.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3176.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_51",
+    "detail": "ad_51 delivers $3,176.64 net value from 168 outcomes at 6.0% late gift delivery, inside the 8% limit."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "ad_50 has higher net value ($4,736.64 from 228 outcomes) but 9.0% late gift delivery fails the 8% limit, so it cannot be funded."
+   },
+   {
+    "source_id": "case_577",
+    "detail": "$125 budget with evidence cut off on Dec 20; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_630",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1276",
+    "detail": "ad_51 delivery in Northeast on Nov 17: $1,191.36 spend, 69491 impressions."
+   },
+   {
+    "source_id": "outcome-report_2681",
+    "detail": "ad_51 in Northeast: 168 retained_eligible_playset_order from $1,191.36 spend (reported Nov 24)."
+   },
+   {
+    "source_id": "secondary-report_1345",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 72 of 1200 (6%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2679",
+    "detail": "ad_50 in Northeast: 228 retained_eligible_playset_order from $1,191.36 spend (reported Nov 24)."
+   },
+   {
+    "source_id": "secondary-report_1344",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 81 of 900 (9%), outside the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_51 in Northeast at $125: $3,176.64 net value from 168 retained playset orders, 6.0% late gift delivery inside the 8% cap. ad_50 earns more net value but its 9.0% late rate fails the limit, so it stays out. Nothing else is eligible.",
+  "source": "agent"
+ }
+}

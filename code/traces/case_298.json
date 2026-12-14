@@ -1,0 +1,272 @@
+{
+ "case_id": "case_298",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_101",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_298",
+  "delivery_1040",
+  "delivery_1041",
+  "outcome-report_2151",
+  "outcome-report_2152",
+  "scope_477",
+  "secondary-report_1109",
+  "secondary-report_1110"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 470,
+    "prompt_tokens": 5993,
+    "total_tokens": 6463,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 447,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1641
+   },
+   "latency_s": 2.238,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget 150, as_of 2026-05-13, deadline 2026-05-15. Request: commit last $150 today. Require at least 11 confirmed outcomes before funding an unproven option.\n\nCandidates: ad_33 pending (settles 2026-05-16, after deadline), ad_34 confirmed 13 outcomes, cost per outcome $8.90, secondary 8% within 10% limit, cap $75.\n\nBaseline funds ad_34 at $75, leaves $75 unallocated.\n\nThe request asks \"Can we commit the last $150 today?\" The budget is 150. But ad_34 cap is 75. ad_33 is pending and not fundable. So we can only fund ad_34 up to $75. The other $75 stays unallocated.\n\nWait, but the request says require at least 11 confirmed outcomes before funding an unproven option. ad_34 has 13 confirmed outcomes, qualifies. ad_33 is pending, can't fund.\n\nLet me check limit records to be safe. Let me get_limits. Also need to check whether there's creative element. The request doesn't explicitly ask for creative edit or test. It just asks about committing the budget. So comparisons = [], creative_recommendations = [].\n\nBut wait - \"Require at least 11 confirmed outcomes before funding an unproven option.\" This is a condition. ad_34 already has 13. So fund it.\n\nLet me check limits for any terms. limit_records_by_cutoff: 1. Let me get_limits.\n\nActually let me think about whether ad_33 could be funded. It's pending until 2026-05-16, after decision deadline 2026-05-15. Not fundable. So we fund ad_34 at $75 max.\n\nThe question is essentially \"can we commit the last $150 today?\" Answer: only $75 is supportable (ad_34, capped at $75). Remaining $75 unallocated because ad_33 settles after deadline.\n\nLet me get limits to confirm nothing else."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 402,
+    "prompt_tokens": 6595,
+    "total_tokens": 6997,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 73,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 195
+   },
+   "latency_s": 1.785,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "So ad_34 capped at $75. ad_33 pending.\n\nThe plan: fund ad_34 at $75. Budget 150, unallocated 75. This matches baseline. So baseline_deviation not needed.\n\nNo completed comparisons, no test requested, no creative edit requested. So comparisons [], creative_recommendations [].\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-13",
+    "limits": [
+     {
+      "limit_id": "ad-limit_101",
+      "scope_id": "scope_477",
+      "ad_id": "ad_34",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-05-12",
+      "reported_on": "2026-05-12",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_477",
+      "allocation_usd": 75.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2151",
+      "detail": "ad_34 delivered 13 confirmed retained eligible case orders from $115.66 spend, $8.90 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1110",
+      "detail": "ad_34 eligible_case_return_rate 8.0% within the 10% limit."
+     },
+     {
+      "source_id": "ad-limit_101",
+      "detail": "ad_34 current approved ceiling is $75, in force at cutoff."
+     },
+     {
+      "source_id": "outcome-report_2152",
+      "detail": "ad_33 primary result pending until 2026-05-16, after the 2026-05-15 deadline."
+     }
+    ],
+    "rationale": "Fund ad_34 in Mumbai at $75, its full cap: $8.90 per outcome with 13 confirmed outcomes and 8.0% return rate inside the 10% limit. The other $75 stays unallocated because ad_33's result settles May 16, past the deadline, so no unproven option can be funded today."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_101",
+  "ad_153",
+  "ad_32",
+  "ad_33",
+  "ad_34",
+  "ad_35",
+  "ad_36",
+  "campaign_07",
+  "case_298",
+  "delivery_1040",
+  "delivery_1041",
+  "outcome-report_2151",
+  "outcome-report_2152",
+  "scope_477",
+  "secondary-report_1109",
+  "secondary-report_1110"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "allocation_usd": 75.0
+   }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "spend_usd": 115.66,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "spend_usd": 115.66,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2151",
+    "detail": "ad_34 delivered 13 confirmed retained eligible case orders from $115.66 spend, $8.90 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1110",
+    "detail": "ad_34 eligible_case_return_rate 8.0% within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_101",
+    "detail": "ad_34 current approved ceiling is $75, in force at cutoff."
+   },
+   {
+    "source_id": "outcome-report_2152",
+    "detail": "ad_33 primary result pending until 2026-05-16, after the 2026-05-15 deadline."
+   },
+   {
+    "source_id": "case_298",
+    "detail": "$150 budget with evidence cut off on May 13; objective cost_per_outcome; eligible_case_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_477",
+    "detail": "Eligible Mumbai placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1041",
+    "detail": "ad_34 delivery in Mumbai on May 2: $115.66 spend, 21726 impressions."
+   },
+   {
+    "source_id": "secondary-report_1109",
+    "detail": "ad_33 in Mumbai: eligible_case_return_rate 8 of 108 (7.41%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_34 in Mumbai at $75, its full cap: $8.90 per outcome with 13 confirmed outcomes and 8.0% return rate inside the 10% limit. The other $75 stays unallocated because ad_33's result settles May 16, past the deadline, so no unproven option can be funded today.",
+  "source": "agent"
+ }
+}

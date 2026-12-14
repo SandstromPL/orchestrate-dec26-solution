@@ -1,0 +1,382 @@
+{
+ "case_id": "case_548",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_548",
+  "delivery_1242",
+  "delivery_1243",
+  "outcome-report_2604",
+  "outcome-report_2606",
+  "scope_609",
+  "scope_610",
+  "secondary-report_1311",
+  "secondary-report_1312"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 615,
+    "prompt_tokens": 5992,
+    "total_tokens": 6607,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 533,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1640
+   },
+   "latency_s": 3.187,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The client asks \"why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.\"\n\nTwo candidates: ad_113 at $3.55 per outcome confirmed, secondary 7.29% within limit. ad_114 at $5.32, secondary 7.0% within limit. Both fundable. Baseline funds ad_113 with $145. Lower cost per outcome wins. So fund ad_113 at $145.\n\nBut let me think - the question asks \"why starter projects created and the final result disagree\" - this hints at funnel discrepancy. Possibly need to look at delivery record. The success event is verified_first_published_working_project. \"Count one first published project per builder after its URL and prescribed workflow are verified.\" Candidates already show qualifying_outcomes at 180 vs 120.\n\nThe question has a subtlety: counting one per builder after verification. The candidates' qualifying_outcomes already reflect that (\"one first project published per builder\"). Actually let me check: is there a discrepancy where starter projects created is higher but verified ones are lower? The candidates give qualifying_outcomes directly.\n\nLet me look at the deliveries to explain the funnel. ad_113 delivery_1242, ad_114 delivery_1243. Let me fetch those to explain why starter projects and final result disagree — the funnel step difference.\n\nBoth are fundable, same scope. Baseline funds ad_113. Lower cost per outcome = ad_113 ($3.55). So keep baseline. Actually is there any instruction that changes? \"Where should the next $145 go?\" - fund best objective first. ad_113 wins.\n\nBut wait—the secondary_counts: ad_113 [35, 480], 35/480 = 7.29%. ad_114 [70,1000]=7.0%. Both within 10%.\n\nLet me check the deliveries to explain the funnel discrepancy (starter projects created vs verified). Let me get both deliveries and creatives perhaps. The question also asks \"why starter projects created and the final result disagree\" - I should explai"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 978,
+    "prompt_tokens": 7443,
+    "total_tokens": 8421,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 664,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 915
+   },
+   "latency_s": 4.395,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now I understand the discrepancy. Think: the question \"why do starter projects created and the final result disagree?\" Perhaps there's a counting confusion. ad_114: 1000 starter projects created, but only 120 verified outcomes. Its spend $638.80 for 120 outcomes = $5.32. ad_113: 480 starters, 180 verified. The \"final result\" counting one first published project per builder after verification — so verified outcomes are 180 vs 120. The starter projects created differ from verified published because verification requires URL + prescribed workflow; many starters don't get published/verified.\n\nad_113 converts better: 180/480 = 37.5% of starters become verified outcomes, vs ad_114 120/1000 = 12%. So ad_113 is better on cost per verified outcome.\n\nAlso, note: the secondary metric is post_publish_verification_failure_rate with denominator = starters. ad_113: 35/480=7.29%, ad_114: 70/1000=7.0%.\n\nThe discrepancy is that counting \"starter projects created\" (480 vs 1000) would suggest ad_114 is bigger, but the qualifying outcome (verified first published) is what matters — 180 vs 120. That's the explanation of \"why they disagree.\"\n\nSo the next $145 should go to ad_113 at $3.55 per verified outcome. Keep baseline.\n\nLet me build rationale and evidence refs. Evidence: delivery_1242 funnel (480 starters → 180 verified), delivery_1243 (1000 → 120). \n\nDo I need creative? No. The request doesn't ask for creative edit. So creative_recommendations [].\n\nComparisons: completed_comparisons is empty, and request doesn't ask to propose a test. So comparisons = [].\n\nWait, the request: \"The client asks why starter projects created and the final result disagree. Where should the next $145 go?\" No test requested. So comparisons [].\n\nLet me submit. baseline same as baseline_plan, so no baseline_deviation needed.\n\nAllocations: ad_113 scope_609 $145.\n\nEvidence refs: \n- delivery_1242: \"Delivery_1242 shows 480 starter projects created vs 180 verified first published projects, $3.55 per outcome from $"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1242"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1242",
+     "scope_id": "scope_609",
+     "delivery_date": "2026-01-26",
+     "impressions": 37995,
+     "clicks": 1149,
+     "interactions": 1628,
+     "video_starts": 12300,
+     "spend_usd": 638.8,
+     "ad_id": "ad_113"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_609",
+     "case_id": "case_548",
+     "eligible": 1,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2603",
+      "event": "starter_project_created",
+      "stage": "funnel",
+      "count": 480,
+      "reported_on": "2026-01-29",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2604",
+      "event": "verified_first_published_working_project",
+      "stage": "outcome",
+      "count": 180,
+      "reported_on": "2026-01-30",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1311",
+      "metric": "post_publish_verification_failure_rate",
+      "numerator": 35,
+      "denominator": 480,
+      "window_days": 3,
+      "reported_on": "2026-01-29",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1243"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1243",
+     "scope_id": "scope_609",
+     "delivery_date": "2026-01-26",
+     "impressions": 49720,
+     "clicks": 2520,
+     "interactions": 2981,
+     "video_starts": 18850,
+     "spend_usd": 638.8,
+     "ad_id": "ad_114"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_609",
+     "case_id": "case_548",
+     "eligible": 1,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_2605",
+      "event": "starter_project_created",
+      "stage": "funnel",
+      "count": 1000,
+      "reported_on": "2026-01-29",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_2606",
+      "event": "verified_first_published_working_project",
+      "stage": "outcome",
+      "count": 120,
+      "reported_on": "2026-01-30",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1312",
+      "metric": "post_publish_verification_failure_rate",
+      "numerator": 70,
+      "denominator": 1000,
+      "window_days": 3,
+      "reported_on": "2026-02-01",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_609",
+      "allocation_usd": 145.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1242",
+      "detail": "Delivery_1242 makes 480 starter projects but only 180 verified first published projects, $3.55 per outcome on $638.80."
+     },
+     {
+      "source_id": "delivery_1243",
+      "detail": "Delivery_1243 makes 1000 starters but only 120 verified first published projects, $5.32 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_113 with $145 in Northeast: $3.55 per verified first published project (180 outcomes from $638.80) and 7.29% verification-failure, inside the 10% limit. The starter counts disagree because ad_114 creates 1000 starters but only 120 verify, versus ad_113's 180 from 480. Hold ad_114's $5.32 back.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_548",
+  "delivery_1242",
+  "delivery_1243",
+  "outcome-report_2603",
+  "outcome-report_2604",
+  "outcome-report_2605",
+  "outcome-report_2606",
+  "scope_609",
+  "scope_610",
+  "secondary-report_1311",
+  "secondary-report_1312"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.29,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1242",
+    "detail": "Delivery_1242 makes 480 starter projects but only 180 verified first published projects, $3.55 per outcome on $638.80."
+   },
+   {
+    "source_id": "delivery_1243",
+    "detail": "Delivery_1243 makes 1000 starters but only 120 verified first published projects, $5.32 per outcome."
+   },
+   {
+    "source_id": "case_548",
+    "detail": "$145 budget with evidence cut off on Feb 6; objective cost_per_outcome; post_publish_verification_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_609",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "outcome-report_2604",
+    "detail": "ad_113 in Northeast: 180 verified_first_published_working_project from $638.80 spend (reported Jan 30)."
+   },
+   {
+    "source_id": "secondary-report_1311",
+    "detail": "ad_113 in Northeast: post_publish_verification_failure_rate 35 of 480 (7.29%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2606",
+    "detail": "ad_114 in Northeast: 120 verified_first_published_working_project from $638.80 spend (reported Jan 30)."
+   },
+   {
+    "source_id": "secondary-report_1312",
+    "detail": "ad_114 in Northeast: post_publish_verification_failure_rate 70 of 1000 (7%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_113 with $145 in Northeast: $3.55 per verified first published project (180 outcomes from $638.80) and 7.29% verification-failure, inside the 10% limit. The starter counts disagree because ad_114 creates 1000 starters but only 120 verify, versus ad_113's 180 from 480. Hold ad_114's $5.32 back.",
+  "source": "agent"
+ }
+}

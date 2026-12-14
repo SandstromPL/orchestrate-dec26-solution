@@ -1,0 +1,239 @@
+{
+ "case_id": "case_213",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_213",
+  "delivery_1499",
+  "delivery_1500",
+  "outcome-report_3154",
+  "outcome-report_3156",
+  "scope_774",
+  "scope_775",
+  "scope_776",
+  "secondary-report_1568",
+  "secondary-report_1569"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 2363,
+    "prompt_tokens": 6074,
+    "total_tokens": 8437,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2009,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1722
+   },
+   "latency_s": 10.027,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request: \"Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters.\"\n\nOnly eligible scope is scope_774. Candidates ad_58 ($3.67, 9.71%) and ad_61 ($6.33, 10.53%). Both fundable, both confirmed. Objective cost per outcome lower is better → fund ad_58 (cheapest). Baseline funds ad_58 at $135 (scope cap). Budget is $135, so baseline uses whole budget.\n\nThe question asks \"which breakdown matters\". There's no completed comparisons, no peers, no limit records. Hmm. \"Explain which breakdown matters\" — perhaps placement/channel breakdown matters: onboarding_after_channel_connection vs dashboard_before_channel_connection vs workspace_prompt. Only scope_774 (onboarding after channel connection) is eligible. Actually the breakdown that matters is the channel/placement breakdown: only the onboarding_after_channel_connection placement is eligible, so the channel breakdown matters.\n\nWait, but let me think. The question asks about \"which breakdown matters.\" Could be asking about region breakdown (US Eastern vs Pacific) or channel breakdown. The scopes include three channels, only one eligible. So the channel/placement breakdown matters — the two-channel cross-post outcome is confirmed only in the onboarding_after_channel_connection placement; the other placements are ineligible.\n\nDo I need any tools? Let me consider. The budget is 135, scope cap is 135. Baseline funds ad_58 at 135. Request adds nothing that changes baseline. So keep baseline.\n\nBut wait — should I check creative to determine breakdown? No creative change requested. No test requested. Completed_comparisons is empty. So comparisons = [].\n\n\"Explain which breakdown matters\" — I should explain in rationale. The breakdown that matters is the placement/channel (onboarding_after_channel_connection vs other channels) — or possibly it's the \"first confirmed two-channel cross-post\" so the placement after channel connection mat"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_774",
+      "allocation_usd": 135.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "scope_774",
+      "detail": "US Eastern onboarding_after_channel_connection is the only eligible scope, cap $135."
+     },
+     {
+      "source_id": "scope_775",
+      "detail": "Same Eastern audience on dashboard_before_channel_connection is ineligible, so it cannot be funded."
+     },
+     {
+      "source_id": "scope_776",
+      "detail": "US Pacific workspace_prompt is ineligible, so it cannot be funded."
+     },
+     {
+      "source_id": "ad_58",
+      "detail": "Funded ad: $3.67 per outcome over 57 outcomes and 9.71% two-channel failure rate."
+     },
+     {
+      "source_id": "ad_61",
+      "detail": "Same scope but $6.33 per outcome over 33 outcomes, less efficient."
+     }
+    ],
+    "rationale": "Fund ad_58 at $135 in US Eastern onboarding: $3.67 per confirmed two-channel cross-post from 57 outcomes, 9.71% failure, inside the 12% limit. The placement breakdown matters: only onboarding_after_channel_connection is eligible, so Pacific and pre-connection scopes stay unfunded. ad_61 is pricier at $6.33."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_162",
+  "ad_163",
+  "ad_58",
+  "ad_59",
+  "ad_60",
+  "ad_61",
+  "ad_62",
+  "campaign_13",
+  "case_213",
+  "delivery_1499",
+  "delivery_1500",
+  "outcome-report_3154",
+  "outcome-report_3156",
+  "scope_774",
+  "scope_775",
+  "scope_776",
+  "secondary-report_1568",
+  "secondary-report_1569"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.71,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 10.53,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "scope_774",
+    "detail": "US Eastern onboarding_after_channel_connection is the only eligible scope, cap $135."
+   },
+   {
+    "source_id": "scope_775",
+    "detail": "Same Eastern audience on dashboard_before_channel_connection is ineligible, so it cannot be funded."
+   },
+   {
+    "source_id": "scope_776",
+    "detail": "US Pacific workspace_prompt is ineligible, so it cannot be funded."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Funded ad: $3.67 per outcome over 57 outcomes and 9.71% two-channel failure rate."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Same scope but $6.33 per outcome over 33 outcomes, less efficient."
+   },
+   {
+    "source_id": "case_213",
+    "detail": "$135 budget with evidence cut off on Apr 10; objective cost_per_outcome; two_channel_publication_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "delivery_1499",
+    "detail": "ad_58 delivery in US Eastern on Mar 27: $209.01 spend, 21020 impressions."
+   },
+   {
+    "source_id": "outcome-report_3154",
+    "detail": "ad_58 in US Eastern: 57 first_confirmed_two_channel_cross_post from $209.01 spend (reported Mar 30)."
+   },
+   {
+    "source_id": "secondary-report_1568",
+    "detail": "ad_58 in US Eastern: two_channel_publication_failure_rate 30 of 309 (9.71%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3156",
+    "detail": "ad_61 in US Eastern: 33 first_confirmed_two_channel_cross_post from $209.01 spend (reported Mar 30)."
+   },
+   {
+    "source_id": "secondary-report_1569",
+    "detail": "ad_61 in US Eastern: two_channel_publication_failure_rate 18 of 171 (10.53%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_58 at $135 in US Eastern onboarding: $3.67 per confirmed two-channel cross-post from 57 outcomes, 9.71% failure, inside the 12% limit. The placement breakdown matters: only onboarding_after_channel_connection is eligible, so Pacific and pre-connection scopes stay unfunded. ad_61 is pricier at $6.33.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "case_id": "case_487",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_114",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_487",
+  "delivery_1190",
+  "delivery_1191",
+  "outcome-report_2490",
+  "outcome-report_2491",
+  "scope_576",
+  "secondary-report_1259",
+  "secondary-report_1260"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 569,
+    "prompt_tokens": 6108,
+    "total_tokens": 6677,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 546,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1756
+   },
+   "latency_s": 2.829,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. Budget $120. Only one scope, two candidates. ad_01 primary pending (settles 2026-01-31, after deadline). ad_05 fundable, cost per outcome $8.12, secondary 9.88% within 12%. Pair cap $60.\n\nThe request asks: commit last $120 today? Require at least 9 confirmed outcomes before funding an unproven option. ad_05 has 11 confirmed outcomes. ad_01 pending.\n\nBaseline funds ad_05 $60. That leaves $60 unallocated. Budget is $120, but pair cap is $60 for ad_05. So can't fund more than $60 to ad_05.\n\nWait — \"Can we commit the last $120 today?\" The client wants a plan. Budget $120. But ad_05 pair cap $60. ad_01 pending until Jan 31, after decision deadline Jan 30 (and after as_of Jan 27). So ad_01 cannot be funded.\n\nSo plan: fund ad_05 $60, $60 unallocated. That's the baseline. Does question ask for anything else? \"Require at least 9 confirmed outcomes before funding an unproven option.\" ad_05 has 11, meets. ad_01 pending with null outcomes, doesn't meet.\n\nQuestion mentions \"unproven option\" - maybe there's an A/B test or something? Let me check limits. There are limit_records_by_cutoff: 1. Let me get limits to check terms. Also completed_comparisons is empty {}. So no analyzed comparison.\n\nThe question doesn't explicitly ask to propose a test or creative. So comparisons could be [] and creative_recommendations [].\n\nBut let me check get_limits for signed terms that might matter. Also no A/B test mentioned. Let me call get_limits.\n\nActually the request is a funding question only. Let me check limits to be thorough.\n\nThe baseline allocation is exactly ad_05 $60. So allocation stays same. No baseline_deviation needed.\n\nWait, but budget is $120 and question says \"commit the last $120\". The pair cap $60 limits ad_05. So only $60 can be allocated. $60 unallocated. That's fine.\n\nLet me verify: is there any way to fund ad_01? Pending until Jan 31. Decision deadline Jan 30. So no.\n\nLet me call get_limits to check if there's anything about ad_01 or a signed condit"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 677,
+    "prompt_tokens": 6809,
+    "total_tokens": 7486,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 375,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 153
+   },
+   "latency_s": 2.885,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only one limit record: ad_05 cap $60. No signed contribution terms. The objective is cost_per_outcome, no outcome_value_usd, so no compute_value needed.\n\nSo plan: fund ad_05 $60. $60 unallocated because ad_01 pending until Jan 31 (after deadline) and ad_05 capped at $60.\n\nNo completed comparisons. No test asked. No creative edit asked. So comparisons [] and creative_recommendations [].\n\nWait — question says \"Require at least 9 confirmed outcomes before funding an unproven option.\" This is a rule/condition for funding. ad_05 has 11 confirmed. ad_01 pending. Good.\n\nBaseline matches. So no baseline_deviation.\n\nLet me build evidence_refs. Include ad-limit_114 with detail about cap. Funded pair's scopes, deliveries, live limits auto-added. I should add the limit record detail.\n\nRationale 30-45 words.\n\nLet me submit.\n\nActually, do I need to double check that ad_05 is the only fundable and baseline is correct? Yes.\n\nevidence_refs: ad-limit_114: \"ad_05 is capped at $60 by its current approved ceiling.\" Also could add ad_01 pending but that's covered by outcome report auto? Code automatically adds outcome and secondary reports of compared pairs. ad_01's pending report could be cited. Let me add ad_01 pending detail maybe. Actually evidence_refs should add other records relied on. The limit record I used. Let me add outcome-report_2490? Code auto-adds funded pairs' reports. ad_01 not funded. I could add outcome-report_2491 detail that ad_01 primary is pending until 2026-01-31. Good to include.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-27",
+    "limits": [
+     {
+      "limit_id": "ad-limit_114",
+      "scope_id": "scope_576",
+      "ad_id": "ad_05",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-26",
+      "reported_on": "2026-01-26",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_576",
+      "allocation_usd": 60.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_114",
+      "detail": "ad_05's current approved ceiling caps this delivery line at $60."
+     },
+     {
+      "source_id": "outcome-report_2491",
+      "detail": "ad_01's qualifying outcome is still pending, settling 2026-01-31 after the Jan 30 deadline."
+     }
+    ],
+    "rationale": "Fund ad_05 in New York City at $60: $8.12 per confirmed kit request (11 outcomes) and 9.88% rejection, inside the 12% limit and above the 9-outcome bar. The remaining $60 cannot be committed: ad_01's result is pending until Jan 31 and ad_05 is capped at $60. Confirming ad_01 by the deadline would change this.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_114",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_487",
+  "delivery_1190",
+  "delivery_1191",
+  "outcome-report_2490",
+  "outcome-report_2491",
+  "scope_576",
+  "secondary-report_1259",
+  "secondary-report_1260"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60.0
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_114",
+    "detail": "ad_05's current approved ceiling caps this delivery line at $60."
+   },
+   {
+    "source_id": "outcome-report_2491",
+    "detail": "ad_01's qualifying outcome is still pending, settling 2026-01-31 after the Jan 30 deadline."
+   },
+   {
+    "source_id": "case_487",
+    "detail": "$120 budget with evidence cut off on Jan 27; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1191",
+    "detail": "ad_05 delivery in New York City on Jan 16: $89.35 spend, 9420 impressions."
+   },
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "ad_05 in New York City: 11 confirmed_eligible_kit_request from $89.35 spend (reported Jan 19)."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "ad_05 in New York City: kit_eligibility_rejection_rate 8 of 81 (9.88%), within the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_1259",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 10 of 105 (9.52%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_05 in New York City at $60: $8.12 per confirmed kit request (11 outcomes) and 9.88% rejection, inside the 12% limit and above the 9-outcome bar. The remaining $60 cannot be committed: ad_01's result is pending until Jan 31 and ad_05 is capped at $60. Confirming ad_01 by the deadline would change this.",
+  "source": "agent"
+ }
+}

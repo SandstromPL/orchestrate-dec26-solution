@@ -1,0 +1,408 @@
+{
+ "case_id": "case_447",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_447",
+  "delivery_1735",
+  "delivery_1736",
+  "outcome-report_3648",
+  "outcome-report_3650",
+  "scope_929",
+  "scope_930",
+  "scope_931",
+  "secondary-report_1804",
+  "secondary-report_1805"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 445,
+    "prompt_tokens": 6212,
+    "total_tokens": 6657,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 363,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1860
+   },
+   "latency_s": 2.392,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. It asks \"Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters.\"\n\nBudget $120. Only scope_930 is eligible, cap $120. Two candidates: ad_05 ($3.09 per outcome, 84 outcomes) and ad_01 ($8.12). ad_05 is clearly better. Baseline funds ad_05 at $120.\n\nThe question also asks \"Explain which breakdown matters.\" This likely relates to counting each eligible kit request once after fulfillment confirms it. Need to check delivery to understand funnel: maybe spend/outcomes vs a breakdown that matters.\n\nLet me check the completed_comparisons is empty, no tests. No creative edit asked? The question asks \"which breakdown matters\" - explain the breakdown. Not necessarily a creative edit.\n\nLet me look at the delivery records to understand the funnel and maybe the \"breakdown\" refers to something. Also get_limits? limit_records_by_cutoff = 0. No need.\n\nThe request: \"Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n\nLet me fetch the deliveries for ad_05 (delivery_1736) and ad_01 (delivery_1735) to understand funnel events. The candidates already have all pairs. But the \"which breakdown matters\" might refer to a funnel step of qualifying events, e.g., distinguishing confirmed eligible from raw requests.\n\nLet me get deliveries and maybe creative to be safe. Actually creative isn't necessary since no creative edit requested. But \"which breakdown matters\" - I need to explain.\n\nLet me fetch both deliveries."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1023,
+    "prompt_tokens": 7475,
+    "total_tokens": 8498,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 499,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 819
+   },
+   "latency_s": 4.111,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The only eligible scope is New York City desktop (scope_930, $120 cap). ad_05 confirms 84 eligible kit requests at $3.09 each with a 10.47% rejection rate; ad_01 shows more started requests (516 vs 258) but only 32 confirmed outcomes at $8.12. The confirmed-outcome breakdown decides.",
+   "reasoning": "Now I understand the funnel. ad_01 has 516 kit_request_started but only 32 confirmed eligible (51 rejections = 9.88%). ad_05 has 258 started, 27 rejections (10.47%), 84 confirmed. Wait, 84 confirmed from 258 started, with 27 rejections? 258 started, 27 rejected, so 231 eligible-ish, but 84 confirmed eligible requests. Anyway.\n\nThe breakdown that matters: confirmed_eligible_kit_request (outcome stage), not kit_request_started (funnel/lead). ad_01 appears to lead on started requests (516 vs 258), but ad_05 wins on confirmed eligible outcomes (84 vs 32) and cost per outcome ($3.09 vs $8.12). So the qualifying-outcome breakdown matters, not raw request starts.\n\nSo the plan: fund ad_05 in scope_930 at $120, same as baseline. No completed comparisons. No test asked. The question asks to \"Explain which breakdown matters\" — this is just rationale, not a creative edit. So creative_recommendations = [].\n\nDo we need to propose a test? The request doesn't ask for a test. The brief mentions testing allowance, but the request question doesn't ask to propose a test. So comparisons = [].\n\nBudget is $120 total for this case (request budget_usd 120), scope cap 120. Fund ad_05 at 120.\n\nbaseline_plan same as our allocation, so no baseline_deviation needed.\n\nLet me build evidence_refs: report IDs used, delivery IDs.\n\nEvidence: outcome-report_3650 (84 confirmed, $3.09), secondary-report_1805 (10.47%), outcome-report_3647 (516 starts), delivery_1736, delivery_1735, outcome-report_3648.\n\nLet me write rationale 30-45 words.\n\nRationale: \"Fund ad_05 in New York City desktop at $120: $3.09 per confirmed eligible kit request from 84 outcomes, rejection rate 10.47% within 12%. ad_01 leads on started requests (516 vs 258) but trails on confirmed outcomes (32, $8.12). Confirmed-event breakdown decides, not funnel starts.\"\n\nThat's roughly 45 words. Fine.\n\nallocations: ad_05, scope_930, 120.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1736"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1736",
+     "scope_id": "scope_930",
+     "delivery_date": "2025-12-02",
+     "impressions": 24180,
+     "clicks": 610,
+     "interactions": 793,
+     "video_starts": null,
+     "spend_usd": 259.88,
+     "ad_id": "ad_05"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_930",
+     "case_id": "case_447",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York City",
+     "audience": "Dresser owners who opened the model checker",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "desktop",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3650",
+      "event": "confirmed_eligible_kit_request",
+      "stage": "outcome",
+      "count": 84,
+      "reported_on": "2025-12-05",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3649",
+      "event": "kit_request_started",
+      "stage": "funnel",
+      "count": 258,
+      "reported_on": "2025-12-04",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1805",
+      "metric": "kit_eligibility_rejection_rate",
+      "numerator": 27,
+      "denominator": 258,
+      "window_days": 3,
+      "reported_on": "2025-12-08",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1735"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1735",
+     "scope_id": "scope_930",
+     "delivery_date": "2025-12-02",
+     "impressions": 33481,
+     "clicks": 1456,
+     "interactions": 1823,
+     "video_starts": null,
+     "spend_usd": 259.88,
+     "ad_id": "ad_01"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_930",
+     "case_id": "case_447",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York City",
+     "audience": "Dresser owners who opened the model checker",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "desktop",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3648",
+      "event": "confirmed_eligible_kit_request",
+      "stage": "outcome",
+      "count": 32,
+      "reported_on": "2025-12-05",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3647",
+      "event": "kit_request_started",
+      "stage": "funnel",
+      "count": 516,
+      "reported_on": "2025-12-05",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1804",
+      "metric": "kit_eligibility_rejection_rate",
+      "numerator": 51,
+      "denominator": 516,
+      "window_days": 3,
+      "reported_on": "2025-12-07",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_930",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1736",
+      "detail": "ad_05 in scope_930: 84 confirmed eligible kit requests from $259.88."
+     },
+     {
+      "source_id": "outcome-report_3650",
+      "detail": "ad_05 outcome report: 84 confirmed_eligible_kit_request at $3.09 each."
+     },
+     {
+      "source_id": "secondary-report_1805",
+      "detail": "ad_05 kit_eligibility_rejection_rate 10.47% (27 of 258), within 12%."
+     },
+     {
+      "source_id": "outcome-report_3647",
+      "detail": "ad_01 had 516 kit_request_started, more funnel starts but not confirmed outcomes."
+     },
+     {
+      "source_id": "delivery_1735",
+      "detail": "ad_01 in scope_930: only 32 confirmed eligible requests at $8.12 each."
+     },
+     {
+      "source_id": "outcome-report_3648",
+      "detail": "ad_01 outcome report: 32 confirmed_eligible_kit_request."
+     },
+     {
+      "source_id": "secondary-report_1804",
+      "detail": "ad_01 kit_eligibility_rejection_rate 9.88% (51 of 516)."
+     }
+    ],
+    "rationale": "Fund ad_05 in New York City desktop at the full $120 cap: $3.09 per confirmed eligible kit request from 84 outcomes, rejection rate 10.47% within 12%. ad_01 leads on started requests (516 vs 258) but trails on confirmed outcomes (32, $8.12). The confirmed-outcome breakdown matters, not funnel starts; mobile and Chicago scopes are ineligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_447",
+  "delivery_1735",
+  "delivery_1736",
+  "outcome-report_3647",
+  "outcome-report_3648",
+  "outcome-report_3649",
+  "outcome-report_3650",
+  "scope_929",
+  "scope_930",
+  "scope_931",
+  "secondary-report_1804",
+  "secondary-report_1805"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "spend_usd": 259.88,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "spend_usd": 259.88,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.47,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1736",
+    "detail": "ad_05 in scope_930: 84 confirmed eligible kit requests from $259.88."
+   },
+   {
+    "source_id": "outcome-report_3650",
+    "detail": "ad_05 outcome report: 84 confirmed_eligible_kit_request at $3.09 each."
+   },
+   {
+    "source_id": "secondary-report_1805",
+    "detail": "ad_05 kit_eligibility_rejection_rate 10.47% (27 of 258), within 12%."
+   },
+   {
+    "source_id": "outcome-report_3647",
+    "detail": "ad_01 had 516 kit_request_started, more funnel starts but not confirmed outcomes."
+   },
+   {
+    "source_id": "delivery_1735",
+    "detail": "ad_01 in scope_930: only 32 confirmed eligible requests at $8.12 each."
+   },
+   {
+    "source_id": "outcome-report_3648",
+    "detail": "ad_01 outcome report: 32 confirmed_eligible_kit_request."
+   },
+   {
+    "source_id": "secondary-report_1804",
+    "detail": "ad_01 kit_eligibility_rejection_rate 9.88% (51 of 516)."
+   },
+   {
+    "source_id": "case_447",
+    "detail": "$120 budget with evidence cut off on Jan 30; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_930",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap $120."
+   }
+  ],
+  "rationale": "Fund ad_05 in New York City desktop at the full $120 cap: $3.09 per confirmed eligible kit request from 84 outcomes, rejection rate 10.47% within 12%. ad_01 leads on started requests (516 vs 258) but trails on confirmed outcomes (32, $8.12). The confirmed-outcome breakdown matters, not funnel starts; mobile and Chicago scopes are ineligible.",
+  "source": "agent"
+ }
+}

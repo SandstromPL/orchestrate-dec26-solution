@@ -1,0 +1,493 @@
+{
+ "case_id": "case_261",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_234",
+  "ad-limit_235",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_261",
+  "delivery_1551",
+  "delivery_1552",
+  "delivery_1553",
+  "outcome-report_3262",
+  "outcome-report_3264",
+  "outcome-report_3266",
+  "scope_804",
+  "scope_805",
+  "secondary-report_1620",
+  "secondary-report_1621",
+  "secondary-report_1622"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 826,
+    "prompt_tokens": 6547,
+    "total_tokens": 7373,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 739,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2195
+   },
+   "latency_s": 3.986,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "The request: \"The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it.\"\n\nBudget $120. Scopes: scope_804 cap 60 (NYC), scope_805 cap 35 (Chicago). Baseline funds ad_05 in both, $95 total, $25 unallocated. But budget is 120, scope caps 60+35=95. So can't exceed. The question asks to use available room in each approved market where delivery-level results support it. Baseline already funds ad_05 in both. But note \"The latest performance deck credits one creative\" — maybe there's a comparison or something about which creative. Let me check get_limits (2 limit records) and completed comparisons (empty). No completed comparisons. So no A/B test analysis required? \"completed_comparisons\": {} empty. So comparisons = [] unless request asks to propose. Does request ask to propose a test? \"Which version should we fund\" - not a test proposal. Creative edit? Not asked explicitly. Hmm, \"the latest performance deck credits one creative\" - maybe there is a deck not in data. Let me look at limits records—maybe there are terms. Let me fetch get_limits.\n\nAlso there's tie considerations: ad_01 and ad_05 in scope_804. ad_05 has better cost per outcome ($3.13 vs $4.38). Both fundable. Baseline picks ad_05. But question \"which version should we fund\" - ad_05 better.\n\nWait, but the \"credits one creative\" suggests maybe a test comparison between ads. completed_comparisons empty though. Let me get limits and maybe creative to understand. Also peer ads empty. The limit records: ad-limit_234 and ad-limit_235 mentioned. get_limits returns 2 records. Let me fetch.\n\nAlso need to consider whether baseline deviation needed. Baseline funds ad_05 in both scope_804 and 805. That seems right. $25 unallocated because budget 120 minus 95 = 25. That's within budget. Good.\n\nBut the account note \"Use the available room in each"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 836,
+    "prompt_tokens": 8621,
+    "total_tokens": 9457,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 414,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 1325
+   },
+   "latency_s": 4.028,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No completed comparisons, no creative request. The plan: fund ad_05 in scope_804 $60 and scope_805 $35. Same as baseline. $25 unallocated.\n\nWait, but the question says \"Use the available room in each approved market where the delivery-level results support it.\" Does that mean fund up to caps in each. Yes. Both ad_05 pairs. ad_01 in NYC isn't fundable beyond cap because cap shared. Baseline already.\n\nNo comparisons needed (completed empty, no proposal request). Creative recommendations [] since no creative edit asked.\n\nBut let me reconsider: \"Which version should we fund\" — ad_05 vs ad_01. We fund ad_05 because cheaper per outcome. Good.\n\nIs there any way to use the $25? Budget 120, but total scope caps 95. No other eligible scope. So $25 unallocated.\n\nBaseline identical, so no baseline_deviation needed.\n\nevidence_refs: include limit records used, ad creatives we quote? We cite ad_05 creative maybe. Let's keep minimal but add the ads whose copy/media we relied on. We relied on ad_05 and ad_01 for the \"which version\" decision. Add limit reason? The limits are the pair caps but code auto adds funded pairs' live limits. We can add ad-limit_235 detail.\n\nLet me write evidence_refs:\n- ad_05: $3.13 per outcome from 105 outcomes... but candidate already. Hmm, code auto adds funded pairs' outcome reports. Evidence refs should include other records we relied on: creative comparison. Add ad_01 and ad_05 creatives details.\n- ad-limit_235 / ad-limit_234 reason placement approval.\n\nI'll include ad_05 and ad_01 creative details and limits.\n\nActually simpler: evidence_refs with ad_05 (copy/media), ad_01 (copy/media), and ad-limit_235.\n\nRationale 30-45 words.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-28",
+    "limits": [
+     {
+      "limit_id": "ad-limit_234",
+      "scope_id": "scope_804",
+      "ad_id": "ad_01",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-27",
+      "reported_on": "2026-01-27",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_235",
+      "scope_id": "scope_804",
+      "ad_id": "ad_05",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-01-27",
+      "reported_on": "2026-01-27",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": {
+    "ad_id": "ad_01",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1551",
+      "scope_id": "scope_804",
+      "region": "New York City",
+      "eligible": true,
+      "delivery_date": "2025-03-10",
+      "spend_usd": 328.35,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": {
+    "ad_id": "ad_05",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Anchoring furniture keeps homes safer Make your home safer Safer homes start here",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+      "kind": "image",
+      "summary": "A woman stands beside a white chest of drawers whose lower drawers have been pulled out to show anti-tip wall anchoring, with items like a lamp and teddy bear on top.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "white chest of drawers with multiple drawers",
+        "count": 1
+       }
+      ],
+      "people": "One woman standing to the right of the dresser, gesturing toward it with one hand and pointing at the camera with the other.",
+      "setting": "A plain light-grey studio backdrop with a pale floor.",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical, medium-wide shot. The dresser is on the left with the lower drawers open; the woman stands on the right. No text overlay.",
+      "notable_details": [
+       "Lower drawers are pulled open and angled out to show the anti-tip strap or anchoring",
+       "A lamp, a picture frame and a teddy bear sit on top of the dresser",
+       "A pink scarf and yellow fabric are visible in the open drawers",
+       "The woman wears a red cardigan over a blue floral top and maroon trousers"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1552",
+      "scope_id": "scope_804",
+      "region": "New York City",
+      "eligible": true,
+      "delivery_date": "2025-03-10",
+      "spend_usd": 328.35,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1553",
+      "scope_id": "scope_805",
+      "region": "Chicago",
+      "eligible": true,
+      "delivery_date": "2025-03-10",
+      "spend_usd": 348.9,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_804",
+      "allocation_usd": 60.0
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_805",
+      "allocation_usd": 35.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_05",
+      "detail": "Anchoring demo creative, $3.13 per confirmed kit request in NYC (105 outcomes) and 9.38% rejection."
+     },
+     {
+      "source_id": "ad_01",
+      "detail": "Model-checker copy creative, $4.38 per confirmed kit request (75 outcomes), beaten by ad_05 in the same scope."
+     },
+     {
+      "source_id": "ad-limit_235",
+      "detail": "Placement approval caps ad_05 at $60 in scope_804."
+     },
+     {
+      "source_id": "ad-limit_234",
+      "detail": "Placement approval caps ad_01 at $60 in the same shared scope_804 cap."
+     }
+    ],
+    "rationale": "Fund ad_05 in New York City at $60 ($3.13 per confirmed kit request, 105 outcomes, 9.38% rejection) and in Chicago at $35 ($5.81, 60 outcomes, 9.73%): the cheapest version in each approved market, inside the 12% limit. ad_01's $4.38 in the shared NYC cap is not competitive. $25 stays unallocated since the two scope caps total only $95."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_234",
+  "ad-limit_235",
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_261",
+  "delivery_1551",
+  "delivery_1552",
+  "delivery_1553",
+  "outcome-report_3262",
+  "outcome-report_3264",
+  "outcome-report_3266",
+  "scope_804",
+  "scope_805",
+  "secondary-report_1620",
+  "secondary-report_1621",
+  "secondary-report_1622"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.46,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "spend_usd": 348.9,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.81,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.73,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_05",
+    "detail": "Anchoring demo creative, $3.13 per confirmed kit request in NYC (105 outcomes) and 9.38% rejection."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Model-checker copy creative, $4.38 per confirmed kit request (75 outcomes), beaten by ad_05 in the same scope."
+   },
+   {
+    "source_id": "ad-limit_235",
+    "detail": "Placement approval caps ad_05 at $60 in scope_804."
+   },
+   {
+    "source_id": "ad-limit_234",
+    "detail": "Placement approval caps ad_01 at $60 in the same shared scope_804 cap."
+   },
+   {
+    "source_id": "case_261",
+    "detail": "$120 budget with evidence cut off on Jan 28; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_804",
+    "detail": "Eligible New York City placement (Google Ads, google_display); scope cap $60."
+   },
+   {
+    "source_id": "delivery_1552",
+    "detail": "ad_05 delivery in New York City on Mar 10: $328.35 spend, 38315 impressions."
+   },
+   {
+    "source_id": "outcome-report_3264",
+    "detail": "ad_05 in New York City: 105 confirmed_eligible_kit_request from $328.35 spend (reported Mar 13)."
+   },
+   {
+    "source_id": "secondary-report_1621",
+    "detail": "ad_05 in New York City: kit_eligibility_rejection_rate 45 of 480 (9.38%), within the 12% limit."
+   },
+   {
+    "source_id": "scope_805",
+    "detail": "Eligible Chicago placement (Google Ads, google_display); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1553",
+    "detail": "ad_05 delivery in Chicago on Mar 10: $348.90 spend, 48112 impressions."
+   },
+   {
+    "source_id": "outcome-report_3266",
+    "detail": "ad_05 in Chicago: 60 confirmed_eligible_kit_request from $348.90 spend (reported Mar 13)."
+   },
+   {
+    "source_id": "secondary-report_1622",
+    "detail": "ad_05 in Chicago: kit_eligibility_rejection_rate 55 of 565 (9.73%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3262",
+    "detail": "ad_01 in New York City: 75 confirmed_eligible_kit_request from $328.35 spend (reported Mar 13)."
+   },
+   {
+    "source_id": "secondary-report_1620",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 70 of 740 (9.46%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_05 in New York City at $60 ($3.13 per confirmed kit request, 105 outcomes, 9.38% rejection) and in Chicago at $35 ($5.81, 60 outcomes, 9.73%): the cheapest version in each approved market, inside the 12% limit. ad_01's $4.38 in the shared NYC cap is not competitive. $25 stays unallocated since the two scope caps total only $95.",
+  "source": "agent"
+ }
+}

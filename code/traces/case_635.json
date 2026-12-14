@@ -1,0 +1,215 @@
+{
+ "case_id": "case_635",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_130",
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_635",
+  "delivery_1312",
+  "delivery_1313",
+  "outcome-report_2764",
+  "outcome-report_2766",
+  "scope_654",
+  "secondary-report_1381",
+  "secondary-report_1382"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1270,
+    "prompt_tokens": 6000,
+    "total_tokens": 7270,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 987,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1648
+   },
+   "latency_s": 6.537,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $130, one scope cap $130. Two candidates: ad_139 cost per outcome $5.09 confirmed, 21 outcomes, secondary 10.53% confirmed meets limit, pair cap $130. ad_140 cost $8.91, 12 outcomes, secondary 9.82%, pair cap $65.\n\nObjective cost_per_outcome lower better. Baseline funds ad_139 $130. That's cheapest and fills budget.\n\nRequest: \"Can we commit the last $130 today?\" Require at least 10 confirmed outcomes before funding an unproven option. Both have >=10. ad_139 has 21, ad_140 has 12.\n\nNo test mentions. No creative edit mentioned. No completed comparisons. So comparisons = [].\n\nThe baseline already funds ad_139 $130. No deviation needed.\n\nBut wait — \"Require at least 10 confirmed outcomes before funding an unproven option.\" ad_140 has 12 confirmed outcomes, so it's proven enough. But ad_139 is cheaper, so fund it.\n\nBudget $130, ad_139 pair cap $130, scope cap $130. Allocate $130 to ad_139.\n\nLet me just check limits? limit_records_by_cutoff = 1, which is ad-limit_130 on ad_140. No need. No contribution terms. No compute_value since objective is cost_per_outcome and outcome_value is null. So no compute_value needed.\n\nDo I need any tool calls? The task says call tools for what I need. I think we can submit directly. But maybe checking get_limits to confirm no signed terms. There's one limit record ad-limit_130 already shown. No need.\n\nActually let me double check: is ad_139 the best? Cost per outcome $5.09 vs $8.91. Yes lower better.\n\nBaseline deviation: allocations same as baseline, so no deviation needed.\n\nEvidence refs: need to add records relied on. Code auto-adds request, outcome/secondary reports of compared pairs, funded pairs' scopes, deliveries, live limits. We can add candidate outcome report maybe already auto. We should add evidence refs for what we relied on. Let's add outcome_report_2766 and secondary-report_1381? Actually those are auto-added for funded pairs. Hmm \"Code automatically adds the request, the outcome and secondary reports o"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_654",
+      "allocation_usd": 130.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2764",
+      "detail": "ad_140 has 12 confirmed outcomes at $8.91 each, clearing the 10-outcome bar but costlier."
+     },
+     {
+      "source_id": "ad-limit_130",
+      "detail": "ad_140 delivery line capped at $65."
+     }
+    ],
+    "rationale": "Fund ad_139 at $130 in scope_654: $5.09 per first verified workflow from 21 outcomes, with a 10.53% failure rate inside the 12% limit. ad_140 clears the 10-outcome bar with 12 but costs $8.91 per outcome, so it stays out. Full budget books today.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_130",
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_635",
+  "delivery_1312",
+  "delivery_1313",
+  "outcome-report_2764",
+  "outcome-report_2766",
+  "scope_654",
+  "secondary-report_1381",
+  "secondary-report_1382"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "spend_usd": 106.94,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 10.53,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "spend_usd": 106.94,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 9.82,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2764",
+    "detail": "ad_140 has 12 confirmed outcomes at $8.91 each, clearing the 10-outcome bar but costlier."
+   },
+   {
+    "source_id": "ad-limit_130",
+    "detail": "ad_140 delivery line capped at $65."
+   },
+   {
+    "source_id": "case_635",
+    "detail": "$130 budget with evidence cut off on Nov 11; objective cost_per_outcome; workflow_verification_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_654",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_1312",
+    "detail": "ad_139 delivery in Northeast on Oct 31: $106.94 spend, 7400 impressions."
+   },
+   {
+    "source_id": "outcome-report_2766",
+    "detail": "ad_139 in Northeast: 21 first_verified_assigned_workflow_after_install from $106.94 spend (reported Nov 10)."
+   },
+   {
+    "source_id": "secondary-report_1381",
+    "detail": "ad_139 in Northeast: workflow_verification_failure_rate 10 of 95 (10.53%), within the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_1382",
+    "detail": "ad_140 in Northeast: workflow_verification_failure_rate 11 of 112 (9.82%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_139 at $130 in scope_654: $5.09 per first verified workflow from 21 outcomes, with a 10.53% failure rate inside the 12% limit. ad_140 clears the 10-outcome bar with 12 but costs $8.91 per outcome, so it stays out. Full budget books today.",
+  "source": "agent"
+ }
+}

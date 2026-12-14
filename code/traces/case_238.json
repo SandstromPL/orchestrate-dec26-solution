@@ -1,0 +1,207 @@
+{
+ "case_id": "case_238",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_95",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_238",
+  "delivery_989",
+  "delivery_990",
+  "outcome-report_2033",
+  "outcome-report_2035",
+  "scope_444",
+  "secondary-report_1058",
+  "secondary-report_1059"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1161,
+    "prompt_tokens": 5866,
+    "total_tokens": 7027,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 884,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1514
+   },
+   "latency_s": 5.036,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: commit last $130 today, fulfilled first app orders, require at least 9 confirmed outcomes before funding an unproven option.\n\nCandidates:\n- ad_97: 20 outcomes, cost $6.01, secondary 7.25% meets limit, pair cap $130 (scope cap). Fundable.\n- ad_98: 11 outcomes, $10.92, secondary 7.95% meets, pair cap $65 (ad-limit_95). Fundable.\n\nBudget $130. Objective cost_per_outcome lower better. ad_97 wins at $6.01 vs $10.92.\n\nBaseline funds ad_97 at $130. Scope cap $130. ad_97 pair cap $130. So full $130 to ad_97.\n\nBut wait — \"Require at least 9 confirmed outcomes before funding an unproven option.\" Both have >=9 confirmed outcomes (20 and 11). ad_97 has 20. So both qualify.\n\nShould we split? Objective is cost per outcome lower better, so fund the best first: ad_97 at $130 fills scope cap and budget. That's the baseline.\n\nActually the scope cap is $130 shared by all ads in scope. So ad_97 alone can take all $130. Baseline keeps. No deviation needed.\n\nDo we need any comparisons? completed_comparisons empty. No test requested? The question asks \"Can we commit the last $130 today?\" No A/B test mention. No creative edit requested. So comparisons [] and creative_recommendations [].\n\nWait, \"require at least 9 confirmed outcomes before funding an unproven option\" — both are proven with >=9. So fine.\n\nLet me check limits? limit_records_by_cutoff: 1. The ad_98 has ad-limit_95. Could call get_limits to check reasons. ad_97 has no live limit. Should I check the limit record? The request mentions no terms. But there is 1 limit record. Let me call get_limits to be safe? It might contain conditions. Actually the candidate already shows live_limit for ad_98. Since we fund ad_97, no limit concerns. But to be thorough, maybe check get_limits. The rules say read them whenever request mentions terms, contribution, cap, stock, pricing or conditions. Request doesn't. So skip.\n\nActually let me just verify: no comparisons bearing. Fine.\n\nLet me submit with allocation ad_97 $130"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_444",
+      "allocation_usd": 130.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_98",
+      "detail": "ad_98 is fundable with 11 confirmed outcomes but costs $10.92 per outcome, well above ad_97's $6.01."
+     }
+    ],
+    "rationale": "Fund ad_97 in Colorado with the full $130: $6.01 per fulfilled first app order (20 outcomes from $120.13) and 7.25% uninstalls within the 10% limit. ad_98 also clears the 9-outcome bar with 11, but at $10.92 per outcome it loses to ad_97. $130 fills the scope cap exactly; nothing is left unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_95",
+  "ad_100",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "case_238",
+  "delivery_989",
+  "delivery_990",
+  "outcome-report_2033",
+  "outcome-report_2035",
+  "scope_444",
+  "secondary-report_1058",
+  "secondary-report_1059"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 130.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.95,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_98",
+    "detail": "ad_98 is fundable with 11 confirmed outcomes but costs $10.92 per outcome, well above ad_97's $6.01."
+   },
+   {
+    "source_id": "case_238",
+    "detail": "$130 budget with evidence cut off on Oct 14; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_444",
+    "detail": "Eligible Colorado placement (Google Ads, google_display); scope cap $130."
+   },
+   {
+    "source_id": "delivery_989",
+    "detail": "ad_97 delivery in Colorado on Oct 3: $120.13 spend, 7693 impressions."
+   },
+   {
+    "source_id": "outcome-report_2035",
+    "detail": "ad_97 in Colorado: 20 fulfilled_first_app_order_from_new_install from $120.13 spend (reported Oct 13)."
+   },
+   {
+    "source_id": "secondary-report_1058",
+    "detail": "ad_97 in Colorado: seven_day_uninstall_rate 5 of 69 (7.25%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2033",
+    "detail": "ad_98 in Colorado: 11 fulfilled_first_app_order_from_new_install from $120.13 spend (reported Oct 7)."
+   },
+   {
+    "source_id": "secondary-report_1059",
+    "detail": "ad_98 in Colorado: seven_day_uninstall_rate 7 of 88 (7.95%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_97 in Colorado with the full $130: $6.01 per fulfilled first app order (20 outcomes from $120.13) and 7.25% uninstalls within the 10% limit. ad_98 also clears the 9-outcome bar with 11, but at $10.92 per outcome it loses to ad_97. $130 fills the scope cap exactly; nothing is left unallocated.",
+  "source": "agent"
+ }
+}

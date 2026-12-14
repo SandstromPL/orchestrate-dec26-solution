@@ -1,0 +1,314 @@
+{
+ "case_id": "case_308",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_734",
+  "ad-limit_736",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_308",
+  "delivery_1048",
+  "delivery_1049",
+  "outcome-report_2170",
+  "outcome-report_2171",
+  "scope_482",
+  "scope_483",
+  "secondary-report_1117",
+  "secondary-report_1118"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 692,
+    "prompt_tokens": 6235,
+    "total_tokens": 6927,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 669,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1883
+   },
+   "latency_s": 3.102,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. We need the highest total verified first publications from one of the offered LinkedIn blocks. Book at most one complete block at its signed amount. No partial blocks.\n\nTwo blocks: ad_131 with cap $112 (signed indivisible booking), ad_132 with cap $55 (signed indivisible booking).\n\nFor each block: projected outcomes = floor(quoted budget / historical spend * qualifying outcomes).\n\nad_131: budget $112, historical spend $617.33, outcomes 70. 112/617.33*70 = 12.696... floor = 12.\nad_132: budget $55, historical spend $617.33, outcomes 98. 55/617.33*98 = 8.732... floor = 8.\n\nWait, let me compute. 617.33. 112/617.33 = 0.18143. *70 = 12.70. floor 12.\n55/617.33 = 0.089093. *98 = 8.731. floor 8.\n\nSo ad_131 projects 12 outcomes, ad_132 projects 8. Book at most one complete block. Highest total verified first publications -> ad_131 with $112 block.\n\nBut wait—budget is $120. ad_131 block is $112 which fits within $120. ad_132 block $55 fits too. But we book at most ONE block. So choose ad_131 ($112) since it projects higher (12 vs 8).\n\nCheck failure ceiling: secondary first_sandbox_publish_failure_rate <= 10%. ad_131: 7.92% meets. ad_132: 7.04% meets. Both eligible.\n\nSo fund ad_131 in scope_482 with $112. That's a deviation from baseline (which funded both at $55 and $65). The instruction \"Book at most one complete block at its signed amount. No partial blocks.\" requires the deviation.\n\nBudget $120, allocate $112, unallocated $8.\n\nLet me verify with get_limits to confirm signed amounts. Actually the candidates already give live_limit with signed amount. But the request mentions \"at its signed amount\" and \"signed condition\". Let me check limits to be safe. Also confirm no test involved—no completed comparisons. The request doesn't ask for creative edit or test. So comparisons = [], creative_recommendations = [].\n\nShould I use compute_value? The objective is max_confirmed_outcomes, not net value. No contribution terms. So no compute_value needed.\n\nBut th"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1242,
+    "prompt_tokens": 7343,
+    "total_tokens": 8585,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 761,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 431
+   },
+   "latency_s": 4.462,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_131 signed block $112 (live limit ad-limit_734 supersedes provisional $118). ad_132 signed block $55.\n\nProjected outcomes:\nad_131: 112/617.33*70 = 12.70 → 12\nad_132: 55/617.33*98 = 8.73 → 8\n\nBook at most one complete block → ad_131, $112, projects 12 outcomes. Both meet failure ceiling (7.92%, 7.04%). ad_131 higher.\n\nAllocate ad_131 scope_482 $112. Unallocated $8.\n\nSubmit. No comparisons, no creative recommendations.\n\nevidence_refs: ad-limit_734 (signed $112 block), ad-limit_736 ($55 block). Maybe outcome reports aren't added automatically? \"Code automatically adds the request, the outcome and secondary reports of every compared pair, and the funded pairs' scopes, deliveries and live limits.\" So funded pair ad_131's reports added. But ad_132's reports might not be added since it's not funded. I compared it though. Let me add evidence refs for ad_132's outcome and secondary reports? Actually the detail should support the number. I can add ad_132 report IDs to support its projected 8 and 7.04%. But code auto-adds for compared pairs. Hmm, \"of every compared pair\" - I compared ad_132. Actually I'm not sure code knows. Let me add explicit refs for ad_132's reports and limits.\n\nLet me include:\n- ad-limit_734: signed indivisible $112 block for ad_131.\n- ad-limit_736: signed indivisible $55 block for ad_132.\n- outcome-report_2170: ad_132 delivered 98 confirmed outcomes on $617.33 spend.\n- secondary-report_1118: ad_132 failure rate 7.04%.\n\nFor ad_131 the funded pair auto-added. But detail numbers like spend $617.33 and 70 outcomes—the candidate. I'll include outcome-report_2171 and secondary-report_1117 too for safety.\n\nRationale: 30-45 words.\n\n\"Book the ad_131 Texas block at its signed $112: 112/617.33 x 70 outcomes projects 12 first publications, and its 7.92% failure rate is inside the 10% ceiling. ad_132's $55 block projects only 8, so I book one block and leave $8 unallocated.\"\n\nCount words: Book(1) the(2) ad_131(3) Texas(4) block(5) at(6) its(7) signed(8)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-27",
+    "limits": [
+     {
+      "limit_id": "ad-limit_735",
+      "scope_id": "scope_482",
+      "ad_id": "ad_131",
+      "max_spend_usd": 118.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-24",
+      "reported_on": "2026-08-24",
+      "reason": "Earlier provisional booking quote. The signed quote supersedes it.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_734",
+      "scope_id": "scope_482",
+      "ad_id": "ad_131",
+      "max_spend_usd": 112.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-26",
+      "reported_on": "2026-08-26",
+      "reason": "Signed indivisible booking for the next flight: $112 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_736",
+      "scope_id": "scope_482",
+      "ad_id": "ad_132",
+      "max_spend_usd": 55.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-08-26",
+      "reported_on": "2026-08-26",
+      "reason": "Signed indivisible booking for the next flight: $55 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_482",
+      "allocation_usd": 112.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_734",
+      "detail": "ad_131's live signed indictible block is $112 total, the full block price with no partial placement."
+     },
+     {
+      "source_id": "ad-limit_736",
+      "detail": "ad_132's live signed indivisible block is $55 total."
+     },
+     {
+      "source_id": "outcome-report_2171",
+      "detail": "ad_131 produced 70 confirmed first publications on $617.33 historical spend."
+     },
+     {
+      "source_id": "secondary-report_1117",
+      "detail": "ad_131 failure rate is 7.92%, inside the 10% ceiling."
+     },
+     {
+      "source_id": "outcome-report_2170",
+      "detail": "ad_132 produced 98 confirmed first publications on $617.33 historical spend."
+     },
+     {
+      "source_id": "secondary-report_1118",
+      "detail": "ad_132 failure rate is 7.04%, inside the 10% ceiling."
+     }
+    ],
+    "rationale": "Book the ad_131 Texas block at its signed $112: 112/617.33 x 70 outcomes projects 12 first publications, and its 7.92% failure rate is inside the 10% ceiling. ad_132's $55 block projects only 8, so I book one block and leave $8 unallocated.",
+    "baseline_deviation": "The request requires booking \"at most one complete block at its signed amount. No partial blocks,\" so I fund only ad_131's full $112 signed block instead of the baseline's split $55 + $65 across two ads."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request requires booking \"at most one complete block at its signed amount. No partial blocks,\" so I fund only ad_131's full $112 signed block instead of the baseline's split $55 + $65 across two ads.",
+ "retrieved_ids": [
+  "ad-limit_734",
+  "ad-limit_735",
+  "ad-limit_736",
+  "ad_131",
+  "ad_132",
+  "ad_133",
+  "ad_134",
+  "ad_184",
+  "campaign_28",
+  "case_308",
+  "delivery_1048",
+  "delivery_1049",
+  "outcome-report_2170",
+  "outcome-report_2171",
+  "scope_482",
+  "scope_483",
+  "secondary-report_1117",
+  "secondary-report_1118"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "allocation_usd": 112.0
+   }
+  ],
+  "unallocated_budget_usd": 8.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "spend_usd": 617.33,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 70,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.92,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "spend_usd": 617.33,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.04,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_734",
+    "detail": "ad_131's live signed indictible block is $112 total, the full block price with no partial placement."
+   },
+   {
+    "source_id": "ad-limit_736",
+    "detail": "ad_132's live signed indivisible block is $55 total."
+   },
+   {
+    "source_id": "outcome-report_2171",
+    "detail": "ad_131 produced 70 confirmed first publications on $617.33 historical spend."
+   },
+   {
+    "source_id": "secondary-report_1117",
+    "detail": "ad_131 failure rate is 7.92%, inside the 10% ceiling."
+   },
+   {
+    "source_id": "outcome-report_2170",
+    "detail": "ad_132 produced 98 confirmed first publications on $617.33 historical spend."
+   },
+   {
+    "source_id": "secondary-report_1118",
+    "detail": "ad_132 failure rate is 7.04%, inside the 10% ceiling."
+   },
+   {
+    "source_id": "case_308",
+    "detail": "$120 budget with evidence cut off on Aug 27; objective max_confirmed_outcomes; first_sandbox_publish_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_482",
+    "detail": "Eligible Texas placement (LinkedIn, linkedin_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1048",
+    "detail": "ad_131 delivery in Texas on Jul 23: $617.33 spend, 31385 impressions."
+   }
+  ],
+  "rationale": "Book the ad_131 Texas block at its signed $112: 112/617.33 x 70 outcomes projects 12 first publications, and its 7.92% failure rate is inside the 10% ceiling. ad_132's $55 block projects only 8, so I book one block and leave $8 unallocated.",
+  "source": "agent"
+ }
+}

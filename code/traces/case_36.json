@@ -1,0 +1,313 @@
+{
+ "case_id": "case_36",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_36",
+  "delivery_2372",
+  "delivery_2373",
+  "outcome-report_4980",
+  "outcome-report_4982",
+  "scope_1379",
+  "secondary-report_2383",
+  "secondary-report_2384"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 736,
+    "prompt_tokens": 5938,
+    "total_tokens": 6674,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 529,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1586
+   },
+   "latency_s": 3.272,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: one more $125 block for Target. Both candidates have primary net_value status \"unavailable\", fundable_on_evidence false. But the request says compute value using signed contribution per qualifying unit: $22 for ad_09 and $25 for ad_11. So we should use compute_value to make the primary metric.\n\nLet me call compute_value for both pairs with the contribution terms. These amounts already reflect returns and offer credits, so no incentive deduction.\n\nAlso need get_limits maybe—limit_records_by_cutoff is 0, so no limits. But the request mentions signed contribution terms published 2026-12-15. Those are given directly. Let me call compute_value for both. Also get_creative? Request asks \"which product should lead?\" It's about product/creative. But allocation is about which ad to fund. Ties? Not tied—different contributions and outcomes.\n\nLet me compute net value. For ad_09: 280 outcomes, contribution $22 = $6160 gross? compute_value returns net value... Actually net_value primary. Let me just call it.\n\nLet me call compute_value for both. Reservation price? The request is one more $125 block. Hmm, \"Calculate value using the signed contribution per qualifying unit.\" compute_value with contribution_per_outcome_usd returns net value. Let me compute both.\n\nBoth are fundable? Secondary confirmed and meets limit. Primary becomes confirmed via compute_value presumably. So both fundable. We rank by net value. But budget $125, scope cap $125, per-pair cap $125. We can fund only one $125 block.\n\nad_09: 280 * 22 = 6160. ad_11: 224 * 25 = 5600. So ad_09 leads on net value. But wait—net value per outcome... The objective is net_value (total). With $125 block, need to project outcomes from historical outcomes per historical dollar? compute_value with reservation_usd projects: floor(reservation x historical outcomes / historical spend).\n\nSo with reservation $125: ad_09: floor(125 * 280 / 1340.64) = floor(26.1) = 26 units → ×22 = $572. ad_11: floor(125*224/1340"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1138,
+    "prompt_tokens": 6932,
+    "total_tokens": 8070,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 763,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 276
+   },
+   "latency_s": 4.545,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Net value ad_09 = $447 vs ad_11 = $375. So ad_09 leads.\n\nBoth secondary meet limit (3.61% and 3.85%, ≤6%). Good.\n\nSo fund ad_09 with $125.\n\nNow creative recommendation? The request asks \"which product should lead?\" That's about product ad choice, not strictly a creative edit. The request doesn't explicitly ask for a creative edit. It says \"Which product should lead?\" I think this just wants the allocation. No creative change requested. So creative_recommendations = [].\n\nBut wait—should I include creative recommendation? The instructions: add one whenever the request asks for a creative edit, an opening, a timestamp, etc. Not here. So [].\n\nCompleted comparisons: none. Proposed: request doesn't ask to propose a test. So comparisons = [].\n\nEvidence refs: I used compute_value results (ad_09, ad_11). The contributions from request. I should cite the ads and outcome reports? Code auto-adds outcome/secondary reports of compared pairs and funded pairs' scopes/deliveries/limits. I add the ads I quote. Maybe cite ad_09, ad_11 copy? Actually I don't quote copy. Just the two ads.\n\nBaseline deviation: baseline was empty, I fund ad_09. Need to quote instruction: \"Which product should lead? Calculate value using the signed contribution per qualifying unit for each product.\" Yes that requires deviation—the request asks to book the $125 block on the leading product.\n\nRationale 30-45 words.\n\nEvidence refs details with numbers.\n\nLet me write.\n\nbaseline_deviation: quote \"one more $125 block for Target... Which product should lead? Calculate value using the signed contribution per qualifying unit\" — the baseline left budget unallocated because primary was unavailable; request supplies signed contribution terms, so fund the leader.\n\nLet me craft allocations: ad_09, scope_1379, 125.0.\n\nEvidence refs:\n- ad_09: \"ad_09 projects 26 net fulfilled Apple units at $22 for $447 net value on a $125 block.\"\n- ad_11: \"ad_11 projects 20 units at $25 for $375 net value; ad_09 leads.\"\n\nFunded pair scope"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379",
+    "contribution_per_outcome_usd": 22,
+    "reservation_usd": 125
+   },
+   "result": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379",
+    "projected_outcomes": 26,
+    "net_value_usd": 447.0,
+    "net_value_per_dollar": 3.58,
+    "status": "projected",
+    "formula": "floor(125 x 280 / 1340.64) = 26 outcomes; 26 x (22 - 0) - 125",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379",
+    "contribution_per_outcome_usd": 25,
+    "reservation_usd": 125
+   },
+   "result": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379",
+    "projected_outcomes": 20,
+    "net_value_usd": 375.0,
+    "net_value_per_dollar": 3.0,
+    "status": "projected",
+    "formula": "floor(125 x 224 / 1340.64) = 20 outcomes; 20 x (25 - 0) - 125",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-16",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1379",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "baseline_deviation": "The request says: \"We can run one more $125 block for Target... Which product should lead? Calculate value using the signed contribution per qualifying unit for each product.\" The baseline left the budget unallocated because the primary result was unavailable; the request supplies signed contribution terms that make both pairs fundable, so I book the leader.",
+    "evidence_refs": [
+     {
+      "source_id": "ad_09",
+      "detail": "ad_09 projects 26 net fulfilled Apple units at $22 contribution, $447 net value on a $125 block."
+     },
+     {
+      "source_id": "ad_11",
+      "detail": "ad_11 projects 20 net fulfilled units at $25 contribution, $375 net value, so ad_09 leads."
+     }
+    ],
+    "rationale": "Fund ad_09 at $125: $22 per unit on 26 projected units gives $447 net value and 3.61% late fulfillment, under the 6% limit. ad_11 returns $375 on 20 units at 3.85%. Both are supportable but ad_09 leads, so the block goes there."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says: \"We can run one more $125 block for Target... Which product should lead? Calculate value using the signed contribution per qualifying unit for each product.\" The baseline left the budget unallocated because the primary result was unavailable; the request supplies signed contribution terms that make both pairs fundable, so I book the leader.",
+ "retrieved_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_36",
+  "delivery_2372",
+  "delivery_2373",
+  "outcome-report_4980",
+  "outcome-report_4982",
+  "scope_1379",
+  "secondary-report_2383",
+  "secondary-report_2384"
+ ],
+ "computed_primary": {
+  "ad_09|scope_1379": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 447.0,
+   "status": "projected"
+  },
+  "ad_11|scope_1379": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 375.0,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 280,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 447.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.61,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 375.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.85,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_09",
+    "detail": "ad_09 projects 26 net fulfilled Apple units at $22 contribution, $447 net value on a $125 block."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "ad_11 projects 20 net fulfilled units at $25 contribution, $375 net value, so ad_09 leads."
+   },
+   {
+    "source_id": "case_36",
+    "detail": "$125 budget with evidence cut off on Dec 16; objective net_value; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_1379",
+    "detail": "Eligible Twin Cities placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2372",
+    "detail": "ad_09 delivery in Twin Cities on Dec 1: $1,340.64 spend, 103491 impressions."
+   },
+   {
+    "source_id": "outcome-report_4980",
+    "detail": "ad_09 in Twin Cities: 280 net_fulfilled_featured_apple_unit from $1,340.64 spend (reported Dec 6)."
+   },
+   {
+    "source_id": "secondary-report_2383",
+    "detail": "ad_09 in Twin Cities: late_gift_fulfillment_rate 42 of 1162 (3.61%), within the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_4982",
+    "detail": "ad_11 in Twin Cities: 224 net_fulfilled_featured_apple_unit from $1,340.64 spend (reported Dec 6)."
+   },
+   {
+    "source_id": "secondary-report_2384",
+    "detail": "ad_11 in Twin Cities: late_gift_fulfillment_rate 28 of 728 (3.85%), within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_09 at $125: $22 per unit on 26 projected units gives $447 net value and 3.61% late fulfillment, under the 6% limit. ad_11 returns $375 on 20 units at 3.85%. Both are supportable but ad_09 leads, so the block goes there.",
+  "source": "agent"
+ }
+}

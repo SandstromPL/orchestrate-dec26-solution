@@ -1,0 +1,272 @@
+{
+ "case_id": "case_81",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_75",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_81",
+  "delivery_853",
+  "delivery_854",
+  "outcome-report_1718",
+  "outcome-report_1720",
+  "scope_355",
+  "secondary-report_922",
+  "secondary-report_923"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 487,
+    "prompt_tokens": 5863,
+    "total_tokens": 6350,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 464,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1511
+   },
+   "latency_s": 2.493,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: commit last $155 today, net contribution from retained orders, require at least 10 confirmed outcomes before funding an unproven option. Both candidates have confirmed outcomes (21 and 12). Objective net_value, higher is better. Secondary metric within 8% limit: both confirmed and meets.\n\nBaseline funds ad_123 at $155 (its cap is 155, scope cap 155). ad_124 has pair cap 77.\n\nScope cap 155 shared. So $155 total. ad_123 has higher net value 785.86 vs 407.86, and 21 outcomes. Both meet 10-outcome threshold. So baseline stands: fund ad_123 at $155.\n\nWait, but need to consider whether scope cap is 155 and ad_123 pair cap 155. Allocation $155 to ad_123 uses full budget and full scope cap. Fine.\n\nLet me check limits and creative? The request doesn't mention a test or creative edit. completed_comparisons empty. So comparisons = []. creative_recommendations = [].\n\nActually let me verify limits—there are limit records. ad_123 has no live_limit. ad_124 has ad-limit_75. But we're funding ad_123. The baseline keeps. Should I check get_limits? The request doesn't mention terms/contribution. But there's a limit record. Let me check to be safe, since pair cap determined by limit for ad_124. Not needed for ad_123.\n\nActually let's just verify no signed contribution term alters net value. The objective is net_value; primary values already computed by code (785.86, 407.86). These are given. Good.\n\nLet me quickly check get_limits to ensure nothing restricts ad_123. Actually the check rules say read limits when request mentions terms/contribution/cap/stock/pricing/conditions. It mentions stock implicitly (before it sells out) and cap. Let me call get_limits.\n\nAlso should confirm which is better per net_value objective. ad_123: 785.86. Both fundable. But scope cap 155 means only one can get meaningful. Fund ad_123.\n\nLet me call get_limits to be thorough."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 766,
+    "prompt_tokens": 6482,
+    "total_tokens": 7248,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 425,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 210
+   },
+   "latency_s": 2.969,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only limit affects ad_124. ad_123 fundable up to scope cap 155. Baseline stands.\n\nSecond candidate ad_124 has 12 outcomes (meets 10 threshold) but lower net value and lower cap 77. ad_123 clearly better.\n\nSubmit plan: fund ad_123 at 155. comparisons [], creative_recommendations [].\n\nEvidence refs: outcome-report_1720, secondary-report_922, maybe ad-limit_75? We didn't rely on it for ad_123. But we considered it. Add evidence refs for funded pair reports. Code auto-adds funded pairs' scopes, deliveries, live limits. I'll add the outcome and secondary reports? Code auto-adds outcome and secondary reports of every compared pair — since only ad_123 funded and ad_124 compared/considered. Let me add refs for ad_123's reports and ad_124's cap limit.\n\nLet me build rationale 30-45 words.\n\n\"Fund ad_123 at $155 in New York: $785.86 net value from 21 confirmed outcomes, return rate 5.56% inside the 8% limit. ad_124 also clears the 10-outcome bar at 12 but delivers only $407.86, so it stays out. New evidence or a wider scope cap could change this.\"\n\nCount words ~ 47. Trim.\n\n\"Fund ad_123 at $155 in New York: $785.86 net value from 21 confirmed outcomes and 5.56% returns, inside the 8% limit. ad_124 clears the 10-outcome bar with 12 but yields only $407.86, so it is held back.\" ~ 40 words. Good.\n\nbaseline_deviation: none needed since same as baseline.\n\nEvidence refs: ad_123 outcome-report_1720, secondary-report_922; ad_124 outcome-report_1718 maybe. Add limit ad-limit_75 detail.\n\nLet me include refs with details.\n\nAllocations same as baseline so no baseline_deviation."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_75",
+      "scope_id": "scope_355",
+      "ad_id": "ad_124",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-16",
+      "reported_on": "2026-06-16",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_355",
+      "allocation_usd": 155
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1720",
+      "detail": "ad_123 earned $785.86 net value from 21 confirmed qualifying outcomes."
+     },
+     {
+      "source_id": "secondary-report_922",
+      "detail": "ad_123 return rate is 5.56%, inside the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_1718",
+      "detail": "ad_124 produced only $407.86 net value from 12 confirmed outcomes."
+     },
+     {
+      "source_id": "ad-limit_75",
+      "detail": "ad_124 is capped at $77 by its current approved delivery ceiling."
+     }
+    ],
+    "rationale": "Fund ad_123 at $155 in New York: $785.86 net value from 21 confirmed outcomes and 5.56% returns, inside the 8% limit. ad_124 clears the 10-outcome bar with 12 but yields only $407.86 and is capped at $77, so it is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_75",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_81",
+  "delivery_853",
+  "delivery_854",
+  "outcome-report_1718",
+  "outcome-report_1720",
+  "scope_355",
+  "secondary-report_922",
+  "secondary-report_923"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 785.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 407.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1720",
+    "detail": "ad_123 earned $785.86 net value from 21 confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "secondary-report_922",
+    "detail": "ad_123 return rate is 5.56%, inside the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1718",
+    "detail": "ad_124 produced only $407.86 net value from 12 confirmed outcomes."
+   },
+   {
+    "source_id": "ad-limit_75",
+    "detail": "ad_124 is capped at $77 by its current approved delivery ceiling."
+   },
+   {
+    "source_id": "case_81",
+    "detail": "$155 budget with evidence cut off on Jun 17; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_355",
+    "detail": "Eligible New York placement (Instagram, instagram_feed); scope cap $155."
+   },
+   {
+    "source_id": "delivery_853",
+    "detail": "ad_123 delivery in New York on Jun 6: $96.14 spend, 5749 impressions."
+   },
+   {
+    "source_id": "secondary-report_923",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 6 of 103 (5.83%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_123 at $155 in New York: $785.86 net value from 21 confirmed outcomes and 5.56% returns, inside the 8% limit. ad_124 clears the 10-outcome bar with 12 but yields only $407.86 and is capped at $77, so it is held back.",
+  "source": "agent"
+ }
+}

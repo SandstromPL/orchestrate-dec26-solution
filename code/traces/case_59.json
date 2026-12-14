@@ -1,0 +1,446 @@
+{
+ "case_id": "case_59",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_737",
+  "ad-limit_739",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_59",
+  "delivery_831",
+  "delivery_832",
+  "outcome-report_1666",
+  "outcome-report_1668",
+  "scope_340",
+  "scope_341",
+  "secondary-report_900",
+  "secondary-report_901"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 875,
+    "prompt_tokens": 6353,
+    "total_tokens": 7228,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 616,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2001
+   },
+   "latency_s": 3.525,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand. Two candidates ad_101 and ad_102 in scope_340, both primary net_value unavailable, but the request gives us instructions to compute net value using signed contribution terms. So we use compute_value to make the primary metric.\n\nFor ad_101: contribution $9.20 per order, incentive $0.55, reservation $135. Historical outcomes 160, historical spend $1024.20. Projected whole outcomes = floor(135 * 160 / 1024.2) = floor(21600/1024.2) = floor(21.09) = 21. Total contribution = 21 * (9.20 - 0.55) = 21 * 8.65 = 181.65. Subtract reservation 135 = 46.65 net value.\n\nFor ad_102: contribution $6.30, incentive $0.55, reservation $135, outcomes 220, spend 1024.2. floor(135*220/1024.2) = floor(29700/1024.2) = floor(29.0) = 28.99 -> 28? Let's compute: 29700/1024.2 = 29.0? 1024.2*29 = 29701.8. So 29700/1024.2 = 28.998... floor = 28. Total contribution = 28 * (6.30-0.55) = 28 * 5.75 = 161. Subtract 135 = 26 net value.\n\nBoth positive, both secondary within 8% (6.19% and 5.88%). Both fundable. \"Use at most one\" - full-budget alternatives. Choose the better economic booking. ad_101 has higher net value 46.65 vs 26. So fund ad_101 at $135.\n\nBut wait: compute_value is the tool that computes this. Let me call it for both to get exact values, then decide. The tool result becomes primary metric.\n\nLet me call compute_value for both. I need contribution_per_outcome_usd, incentive_per_outcome_usd, reservation_usd.\n\nAlso check limits via get_limits maybe. The live_limit reasons already given. The request mentions signed contribution terms. Let me fetch limits to confirm and get creative? Request isn't asking for a creative edit or test. No completed comparisons. So comparisons: [].\n\nBut do I need get_creative? The request doesn't ask for creative claims. No.\n\nLet me also consider: the request asks \"Use the settled historical secondary rate to check eligibility.\" Both confirmed within limit. Good.\n\nThe instruction \"leave the budget unallocated if neither offers positive net value."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 486,
+    "prompt_tokens": 7766,
+    "total_tokens": 8252,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 57,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 598
+   },
+   "latency_s": 2.352,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_101: net value $46.65, positive, secondary 6.19% ≤8%. ad_102: $26.00, positive, 5.88%. Best = ad_101 at $46.65. Fund one at $135.\n\nSubmit."
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 8353,
+    "total_tokens": 8865,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 8,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 8192,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 8192,
+    "prompt_cache_miss_tokens": 161
+   },
+   "latency_s": 1.712,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Need baseline_deviation quoting the request."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_101",
+    "scope_id": "scope_340",
+    "contribution_per_outcome_usd": 9.2,
+    "incentive_per_outcome_usd": 0.55,
+    "reservation_usd": 135
+   },
+   "result": {
+    "ad_id": "ad_101",
+    "scope_id": "scope_340",
+    "projected_outcomes": 21,
+    "net_value_usd": 46.65,
+    "net_value_per_dollar": 0.35,
+    "status": "projected",
+    "formula": "floor(135 x 160 / 1024.2) = 21 outcomes; 21 x (9.2 - 0.55) - 135",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_102",
+    "scope_id": "scope_340",
+    "contribution_per_outcome_usd": 6.3,
+    "incentive_per_outcome_usd": 0.55,
+    "reservation_usd": 135
+   },
+   "result": {
+    "ad_id": "ad_102",
+    "scope_id": "scope_340",
+    "projected_outcomes": 28,
+    "net_value_usd": 26.0,
+    "net_value_per_dollar": 0.19,
+    "status": "projected",
+    "formula": "floor(135 x 220 / 1024.2) = 28 outcomes; 28 x (6.3 - 0.55) - 135",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-24",
+    "limits": [
+     {
+      "limit_id": "ad-limit_737",
+      "scope_id": "scope_340",
+      "ad_id": "ad_101",
+      "max_spend_usd": 135.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-23",
+      "reported_on": "2026-07-23",
+      "reason": "Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_739",
+      "scope_id": "scope_340",
+      "ad_id": "ad_102",
+      "max_spend_usd": 135.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-07-23",
+      "reported_on": "2026-07-23",
+      "reason": "Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_340",
+      "allocation_usd": 135.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_737",
+      "detail": "Signed contribution of $9.20 per qualifying order before incentives for the $135 reservation."
+     },
+     {
+      "source_id": "ad-limit_739",
+      "detail": "Signed contribution of $6.30 per qualifying order before incentives for the $135 reservation."
+     },
+     {
+      "source_id": "outcome-report_1668",
+      "detail": "ad_101 delivered 160 qualifying outcomes on $1024.20 of historical spend."
+     },
+     {
+      "source_id": "outcome-report_1666",
+      "detail": "ad_102 delivered 220 qualifying outcomes on $1024.20 of historical spend."
+     },
+     {
+      "source_id": "secondary-report_901",
+      "detail": "ad_101 paid pickup cancellation rate 6.19%, inside the 8% limit."
+     },
+     {
+      "source_id": "secondary-report_900",
+      "detail": "ad_102 paid pickup cancellation rate 5.88%, inside the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_101 at $135: it projects 21 whole outcomes and $46.65 net value at $9.20 contribution less $0.55 incentive, with 6.19% cancellations inside 8%. ad_102 is also positive but weaker at $26.00 net value on 28 outcomes. The two are full-budget alternatives, so only the better one is booked."
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "E_DEVIATION: your allocations differ from baseline_plan. Put the request instruction that requires the difference in baseline_deviation, quoting at least 4 consecutive words, or use the baseline allocations. Funnel leaders, past spend and what-ifs are not reasons."
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_340",
+      "allocation_usd": 135.0
+     }
+    ],
+    "baseline_deviation": "\"choose the better economic booking inside the cancellation ceiling\" and \"Use at most one and leave the budget unallocated if neither offers positive net value.\" The request directs computing net value from the signed contribution terms, so the better of the two full-budget alternatives is funded rather than leaving money unallocated.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "Signed contribution of $9.20 per qualifying order before incentives for the $135 reservation.",
+      "source_id": "ad-limit_737"
+     },
+     {
+      "detail": "Signed contribution of $6.30 per qualifying order before incentives for the $135 reservation.",
+      "source_id": "ad-limit_739"
+     },
+     {
+      "detail": "ad_101 delivered 160 qualifying outcomes on $1024.20 of historical spend.",
+      "source_id": "outcome-report_1668"
+     },
+     {
+      "detail": "ad_102 delivered 220 qualifying outcomes on $1024.20 of historical spend.",
+      "source_id": "outcome-report_1666"
+     },
+     {
+      "detail": "ad_101 paid pickup cancellation rate 6.19%, inside the 8% limit.",
+      "source_id": "secondary-report_901"
+     },
+     {
+      "detail": "ad_102 paid pickup cancellation rate 5.88%, inside the 8% limit.",
+      "source_id": "secondary-report_900"
+     }
+    ],
+    "rationale": "Fund ad_101 at $135: it projects 21 whole outcomes and $46.65 net value at $9.20 contribution less $0.55 incentive, with 6.19% cancellations inside 8%. ad_102 is also positive but weaker at $26.00 net value on 28 outcomes. The two are full-budget alternatives, so only the better one is booked."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  [
+   "E_DEVIATION: your allocations differ from baseline_plan. Put the request instruction that requires the difference in baseline_deviation, quoting at least 4 consecutive words, or use the baseline allocations. Funnel leaders, past spend and what-ifs are not reasons."
+  ],
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "\"choose the better economic booking inside the cancellation ceiling\" and \"Use at most one and leave the budget unallocated if neither offers positive net value.\" The request directs computing net value from the signed contribution terms, so the better of the two full-budget alternatives is funded rather than leaving money unallocated.",
+ "retrieved_ids": [
+  "ad-limit_737",
+  "ad-limit_739",
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_59",
+  "delivery_831",
+  "delivery_832",
+  "outcome-report_1666",
+  "outcome-report_1668",
+  "scope_340",
+  "scope_341",
+  "secondary-report_900",
+  "secondary-report_901"
+ ],
+ "computed_primary": {
+  "ad_101|scope_340": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 46.65,
+   "status": "projected"
+  },
+  "ad_102|scope_340": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 26.0,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "spend_usd": 1024.2,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 46.65,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 6.19,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "spend_usd": 1024.2,
+    "qualifying_outcomes": 220,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 26.0,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "detail": "Signed contribution of $9.20 per qualifying order before incentives for the $135 reservation.",
+    "source_id": "ad-limit_737"
+   },
+   {
+    "detail": "Signed contribution of $6.30 per qualifying order before incentives for the $135 reservation.",
+    "source_id": "ad-limit_739"
+   },
+   {
+    "detail": "ad_101 delivered 160 qualifying outcomes on $1024.20 of historical spend.",
+    "source_id": "outcome-report_1668"
+   },
+   {
+    "detail": "ad_102 delivered 220 qualifying outcomes on $1024.20 of historical spend.",
+    "source_id": "outcome-report_1666"
+   },
+   {
+    "detail": "ad_101 paid pickup cancellation rate 6.19%, inside the 8% limit.",
+    "source_id": "secondary-report_901"
+   },
+   {
+    "detail": "ad_102 paid pickup cancellation rate 5.88%, inside the 8% limit.",
+    "source_id": "secondary-report_900"
+   },
+   {
+    "source_id": "case_59",
+    "detail": "$135 budget with evidence cut off on Jul 24; objective net_value; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_340",
+    "detail": "Eligible Los Angeles placement (Instagram, instagram_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_832",
+    "detail": "ad_101 delivery in Los Angeles on Jul 10: $1,024.20 spend, 71155 impressions."
+   }
+  ],
+  "rationale": "Fund ad_101 at $135: it projects 21 whole outcomes and $46.65 net value at $9.20 contribution less $0.55 incentive, with 6.19% cancellations inside 8%. ad_102 is also positive but weaker at $26.00 net value on 28 outcomes. The two are full-budget alternatives, so only the better one is booked.",
+  "source": "agent"
+ }
+}

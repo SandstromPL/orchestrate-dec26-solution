@@ -1,0 +1,835 @@
+{
+ "case_id": "case_638",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_638",
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "arm_01",
+  "arm_02",
+  "campaign_16",
+  "case_638",
+  "delivery_2468",
+  "delivery_2469",
+  "delivery_2470",
+  "outcome-report_5172",
+  "outcome-report_5174",
+  "outcome-report_5176",
+  "scope_1453",
+  "scope_1454",
+  "secondary-report_2479",
+  "secondary-report_2480",
+  "secondary-report_2481"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 238,
+    "prompt_tokens": 6162,
+    "total_tokens": 6400,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 116,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1810
+   },
+   "latency_s": 2.267,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the case. Need to check A/B test, creative of ad_188 and ad_71, limits, and the address in the asset. Request: \"Both arms use the same storefront image. Check the address visible in the asset and the account's production rule before authorizing spend.\"\n\nLet me fetch: get_ab_test(ab-test_638), get_creative(ad_188), get_creative(ad_71), get_limits(). Also maybe get_peer_ads not needed (peer_ad_ids empty).\n\nLet me call these."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 752,
+    "prompt_tokens": 8563,
+    "total_tokens": 9315,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 634,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 2163
+   },
+   "latency_s": 4.521,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Key finding: the storefront image on both arms shows an address that's Waluj Mahanagar, Sambhajinagar (Aurangabad), Maharashtra-431136 — NOT Panchvati, Nashik. So the creative shows a wrong store address. The request says: \"A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved.\"\n\nSo the address line is at the bottom 24% presumably. Cropping to top 76% would remove the address (bottom quarter). So the signed placement crop removes the wrong address. The creative can ship before deadline (decision deadline May 24). So a rollout ad can go live with the crop.\n\nWait — but the request says \"A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address.\" The crop displays no other store address (removes the wrong one). So it qualifies.\n\nBut do we need to authorise spend today, given the crop ships before deadline? The question: \"What can go live, and what did the historical test isolate?\"\n\nNow, the production rule: \"the account's production rule\" — need to check. Where is the production rule? limit_records_by_cutoff is 0, get_limits empty. Maybe in brief? The brief doesn't state the production rule explicitly. Hmm. \"Check the address visible in the asset and the account's production rule before authorizing spend.\" Maybe the production rule is in a limit record? But get_limits returns empty. Let me check delivery records — maybe there's a note. Or maybe the production rule means that the image is a shared asset — all campaign ads use the same storefront image with the wrong address.\n\nWait, maybe there's a limit record not in get_limits? limit_records_by_cutoff = 0. So there are no limit records at cutoff. Then \"account's production rule\" might refer to "
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 4502,
+    "prompt_tokens": 10558,
+    "total_tokens": 15060,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3632,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 9216,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 9216,
+    "prompt_cache_miss_tokens": 1342
+   },
+   "latency_s": 20.148,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The shared storefront image prints an address that is not Panchvati, Nashik — it reads \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\". So ad_188 can only roll out behind the signed top-76% crop, which removes the address while leaving copy and CTA intact. ad_71 is slower and has no approved asset change, so it stays out.",
+   "reasoning": "The production rule isn't in the deliveries. Hmm. \"the account's production rule\" — maybe there's no record? limit_records_by_cutoff = 0. Perhaps the production rule is in the brief? Brief says \"Testing allowance up to USD 220.\" Not production.\n\nMaybe \"production rule\" refers to a known rule that creative must show the correct location or no other store address — stated in the question itself: \"A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address.\" That IS the production rule. So it's in the request. Good.\n\nSo the situation: ad_188 (Marathi, winner) uses the storefront image whose visible address is Waluj Mahanagar, Sambhajinagar — a different city, not Panchvati, Nashik. So the current creative shows a wrong store address and cannot run as-is. The signed placement crop (top 76%) removes the address block, so it complies — \"displays no other store address.\" Copy and CTA unchanged.\n\nQuestion: Can we authorize spend today? The crop ships before the deadline (May 24). Hmm. The rollout ad can go live with the crop. But do the checks allow funding ad_188? The candidate is fundable on evidence ($4.28, secondary 8.41%). The creative condition: currently the creative shows a wrong address. But the request says a rollout ad can use confirmed Panchvati copy with a creative that shows correct location or no other address, and the crop can ship before deadline.\n\nI think the intended answer: fund ad_188 in scope_1453, but condition on shipping the top-76% crop (which removes the Waluj/Sambhajinagar address). Since the creative team can ship before deadline, it's fine to authorize the rollout with the crop.\n\nWait — but \"Check the address visible in the asset and the account's production rule before authorizing spend.\" Perhaps the correct action is to NOT authorize the current asset (wrong address) but authorize conditional on the crop. The allocation still goes to ad_188.\n\nLet me reconsider budget. Budget"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_638"
+   },
+   "result": {
+    "comparison_id": "ab-test_638",
+    "reported_on": "2026-05-20",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2468"
+      ],
+      "ad_id": "ad_71",
+      "scope_ids": [
+       "scope_1453"
+      ],
+      "regions": [
+       "Nashik"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “shoppers near participating parlours. Preferred language: Marathi”. Amul ran this ad in Nashik on 2026-05-11.",
+      "changed_element": "This is the Amul control in Nashik. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”. Arm B contains the change. Primary ad copy language from English to Marathi.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Amul control ran on Facebook feed in Nashik on 2026-05-11.",
+      "spend_usd": 115.62,
+      "qualifying_outcomes": 16,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.23,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "invalid_campaign_code_rate",
+       "unit": "percent",
+       "value": 9.17,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       10,
+       109
+      ],
+      "report_ids": [
+       "outcome-report_5172",
+       "secondary-report_2479"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2469",
+       "delivery_2470"
+      ],
+      "ad_id": "ad_188",
+      "scope_ids": [
+       "scope_1453"
+      ],
+      "regions": [
+       "Nashik"
+      ],
+      "assignment_method": "Arm B received a randomized share of “shoppers near participating parlours. Preferred language: Marathi”. The assigned treatment has multiple deliveries. Amul ran this ad in Nashik on 2026-05-11.",
+      "changed_element": "This is the Amul treatment in Nashik. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” The button reads “Learn more”. Primary ad copy language from English to Marathi.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Amul treatment ran on Facebook feed in Nashik on 2026-05-11.",
+      "spend_usd": 115.62,
+      "qualifying_outcomes": 27,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 4.28,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "invalid_campaign_code_rate",
+       "unit": "percent",
+       "value": 8.41,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       9,
+       107
+      ],
+      "report_ids": [
+       "outcome-report_5174",
+       "outcome-report_5176",
+       "secondary-report_2480",
+       "secondary-report_2481"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "result": {
+    "ad_id": "ad_188",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+      "kind": "image",
+      "summary": "An advertisement for an Amul ice cream parlour, showing the storefront with seating and signage, followed by a message that flavours are now closer, and the store address.",
+      "on_screen_text": [
+       "Amul",
+       "The Taste of India",
+       "Amul",
+       "अमूल",
+       "Ice-cream Parlour",
+       "The Taste of India",
+       "Real Milk Real Ice-cream",
+       "Real Milk Real Ice-cream",
+       "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+       "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO",
+       "WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+      ],
+      "products": [
+       {
+        "name": "ice cream scoop illustration in a cup",
+        "count": 1
+       }
+      ],
+      "people": "one person visible inside the parlour, standing behind the counter",
+      "setting": "an ice cream parlour storefront with glass frontage",
+      "brand_elements": [
+       "Amul logo (top left)",
+       "Amul and अमूल signs on the storefront",
+       "The Taste of India tagline",
+       "Amul dark blue and red brand colours"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Portrait layout. Top half shows the parlour storefront with signage. Bottom half is a dark blue block with large white headline text and the address below, with illustrated ice cream cups and circle graphics on a light blue background.",
+      "notable_details": [
+       "The storefront has four yellow-orange lounge chairs and round tables",
+       "A red circle tag on the right reads Ice-cream Parlour",
+       "Text in green on the right of the storefront reads Real Milk Real Ice-cream",
+       "The address line is in all caps below the headline",
+       "There is an Amul logo at the top left and small decorative icons at top right"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2469",
+      "scope_id": "scope_1453",
+      "region": "Nashik",
+      "eligible": true,
+      "delivery_date": "2026-05-11",
+      "spend_usd": 69.37,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2470",
+      "scope_id": "scope_1453",
+      "region": "Nashik",
+      "eligible": true,
+      "delivery_date": "2026-05-11",
+      "spend_usd": 46.25,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result": {
+    "ad_id": "ad_71",
+    "brand": "Amul",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_16",
+    "ad_copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+      "kind": "image",
+      "summary": "An advertisement for an Amul ice cream parlour, showing the storefront with seating and signage, followed by a message that flavours are now closer, and the store address.",
+      "on_screen_text": [
+       "Amul",
+       "The Taste of India",
+       "Amul",
+       "अमूल",
+       "Ice-cream Parlour",
+       "The Taste of India",
+       "Real Milk Real Ice-cream",
+       "Real Milk Real Ice-cream",
+       "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+       "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO",
+       "WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+      ],
+      "products": [
+       {
+        "name": "ice cream scoop illustration in a cup",
+        "count": 1
+       }
+      ],
+      "people": "one person visible inside the parlour, standing behind the counter",
+      "setting": "an ice cream parlour storefront with glass frontage",
+      "brand_elements": [
+       "Amul logo (top left)",
+       "Amul and अमूल signs on the storefront",
+       "The Taste of India tagline",
+       "Amul dark blue and red brand colours"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Portrait layout. Top half shows the parlour storefront with signage. Bottom half is a dark blue block with large white headline text and the address below, with illustrated ice cream cups and circle graphics on a light blue background.",
+      "notable_details": [
+       "The storefront has four yellow-orange lounge chairs and round tables",
+       "A red circle tag on the right reads Ice-cream Parlour",
+       "Text in green on the right of the storefront reads Real Milk Real Ice-cream",
+       "The address line is in all caps below the headline",
+       "There is an Amul logo at the top left and small decorative icons at top right"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2468",
+      "scope_id": "scope_1453",
+      "region": "Nashik",
+      "eligible": true,
+      "delivery_date": "2026-05-11",
+      "spend_usd": 115.62,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-05-22",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2468"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2468",
+     "scope_id": "scope_1453",
+     "delivery_date": "2026-05-11",
+     "impressions": 14790,
+     "clicks": 689,
+     "interactions": 783,
+     "video_starts": null,
+     "spend_usd": 115.62,
+     "ad_id": "ad_71"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1453",
+     "case_id": "case_638",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Nashik",
+     "audience": "shoppers near participating parlours. Preferred language: Marathi",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "Android",
+     "language": "mr-IN",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5171",
+      "event": "parlour_directions_tap",
+      "stage": "funnel",
+      "count": 202,
+      "reported_on": "2026-05-12",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_5172",
+      "event": "verified_eligible_in_store_purchase",
+      "stage": "outcome",
+      "count": 16,
+      "reported_on": "2026-05-14",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2479",
+      "metric": "invalid_campaign_code_rate",
+      "numerator": 10,
+      "denominator": 109,
+      "window_days": 3,
+      "reported_on": "2026-05-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2469"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2469",
+     "scope_id": "scope_1453",
+     "delivery_date": "2026-05-11",
+     "impressions": 8874,
+     "clicks": 488,
+     "interactions": 525,
+     "video_starts": null,
+     "spend_usd": 69.37,
+     "ad_id": "ad_188"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1453",
+     "case_id": "case_638",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Nashik",
+     "audience": "shoppers near participating parlours. Preferred language: Marathi",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "Android",
+     "language": "mr-IN",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5173",
+      "event": "parlour_directions_tap",
+      "stage": "funnel",
+      "count": 165,
+      "reported_on": "2026-05-12",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_5174",
+      "event": "verified_eligible_in_store_purchase",
+      "stage": "outcome",
+      "count": 8,
+      "reported_on": "2026-05-14",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2480",
+      "metric": "invalid_campaign_code_rate",
+      "numerator": 5,
+      "denominator": 60,
+      "window_days": 3,
+      "reported_on": "2026-05-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2470"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2470",
+     "scope_id": "scope_1453",
+     "delivery_date": "2026-05-11",
+     "impressions": 5916,
+     "clicks": 407,
+     "interactions": 448,
+     "video_starts": null,
+     "spend_usd": 46.25,
+     "ad_id": "ad_188"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1453",
+     "case_id": "case_638",
+     "eligible": 1,
+     "country": "IN",
+     "region": "Nashik",
+     "audience": "shoppers near participating parlours. Preferred language: Marathi",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "Android",
+     "language": "mr-IN",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5175",
+      "event": "parlour_directions_tap",
+      "stage": "funnel",
+      "count": 110,
+      "reported_on": "2026-05-12",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_5176",
+      "event": "verified_eligible_in_store_purchase",
+      "stage": "outcome",
+      "count": 19,
+      "reported_on": "2026-05-14",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_2481",
+      "metric": "invalid_campaign_code_rate",
+      "numerator": 4,
+      "denominator": 47,
+      "window_days": 3,
+      "reported_on": "2026-05-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_188",
+      "scope_id": "scope_1453",
+      "allocation_usd": 150.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_638",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "primary ad copy language"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "destination",
+       "CTA label",
+       "total arm spend"
+      ],
+      "finding": "Marathi ad_188 delivered 27 outcomes at $4.28 each versus 16 at $7.23 for English ad_71, both from $115.62. Invalid-campaign-code rate was 8.41% (9/107) for Marathi and 9.17% (10/109) for English, both within the 10% limit, with all results confirmed and nothing pending. Only the primary copy language changed against a Marathi-preferring (mr-IN) audience, with media, placement, offer, CTA and spend held fixed, so the test isolates copy language."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_188",
+      "element": "store address on the shared image",
+      "proposed_change": "Ship the signed placement crop that shows only the top 76% of the image, removing the printed address while keeping the copy and CTA unchanged.",
+      "reference": "The storefront image prints the address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136 below the headline.",
+      "reason": "That address is a Waluj/Sambhajinagar plot, not Panchvati, Nashik, so the wrong location must be cropped out before ad_188 ($4.28 per outcome) can run.",
+      "source_id": "ad_188"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_638",
+      "detail": "Marathi ad_188 cut cost per outcome to $4.28 (27 outcomes) from $7.23 (16) for English ad_71, both keeping invalid codes under 10%."
+     },
+     {
+      "source_id": "ad_188",
+      "detail": "The shared image shows PLOT NO.-29, WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136, not Panchvati, Nashik."
+     },
+     {
+      "source_id": "ad_71",
+      "detail": "English control on the same storefront image cost $7.23 per outcome at 9.17% invalid codes."
+     }
+    ],
+    "rationale": "Fund ad_188 at $150 in Nashik: $4.28 per verified purchase (27 outcomes), invalid codes 8.41%, with the signed top-76% crop removing the wrong Waluj/Sambhajinagar address before go-live. Hold ad_71 ($7.23), slower and on the same wrong-address image."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_638",
+  "ad_167",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "ad_74",
+  "arm_01",
+  "arm_02",
+  "campaign_16",
+  "case_638",
+  "delivery_2468",
+  "delivery_2469",
+  "delivery_2470",
+  "outcome-report_5171",
+  "outcome-report_5172",
+  "outcome-report_5173",
+  "outcome-report_5174",
+  "outcome-report_5175",
+  "outcome-report_5176",
+  "scope_1453",
+  "scope_1454",
+  "secondary-report_2479",
+  "secondary-report_2480",
+  "secondary-report_2481"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.17,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "store address on the shared image",
+    "proposed_change": "Ship the signed placement crop that shows only the top 76% of the image, removing the printed address while keeping the copy and CTA unchanged.",
+    "reference": "The storefront image prints the address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136 below the headline.",
+    "reason": "That address is a Waluj/Sambhajinagar plot, not Panchvati, Nashik, so the wrong location must be cropped out before ad_188 ($4.28 per outcome) can run.",
+    "source_id": "ad_188"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_638",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "primary ad copy language"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "destination",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Marathi ad_188 delivered 27 outcomes at $4.28 each versus 16 at $7.23 for English ad_71, both from $115.62. Invalid-campaign-code rate was 8.41% (9/107) for Marathi and 9.17% (10/109) for English, both within the 10% limit, with all results confirmed and nothing pending. Only the primary copy language changed against a Marathi-preferring (mr-IN) audience, with media, placement, offer, CTA and spend held fixed, so the test isolates copy language."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_638",
+    "detail": "Marathi ad_188 cut cost per outcome to $4.28 (27 outcomes) from $7.23 (16) for English ad_71, both keeping invalid codes under 10%."
+   },
+   {
+    "source_id": "ad_188",
+    "detail": "The shared image shows PLOT NO.-29, WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136, not Panchvati, Nashik."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "English control on the same storefront image cost $7.23 per outcome at 9.17% invalid codes."
+   },
+   {
+    "source_id": "case_638",
+    "detail": "$150 budget with evidence cut off on May 22; objective cost_per_outcome; invalid_campaign_code_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1453",
+    "detail": "Eligible Nashik placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_2469",
+    "detail": "ad_188 delivery in Nashik on May 11: $69.37 spend, 8874 impressions."
+   },
+   {
+    "source_id": "delivery_2470",
+    "detail": "ad_188 delivery in Nashik on May 11: $46.25 spend, 5916 impressions."
+   },
+   {
+    "source_id": "outcome-report_5174",
+    "detail": "ad_188 in Nashik: 8 verified_eligible_in_store_purchase from $115.62 spend (reported May 14)."
+   },
+   {
+    "source_id": "secondary-report_2480",
+    "detail": "ad_188 in Nashik: invalid_campaign_code_rate 5 of 60 (8.33%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5176",
+    "detail": "ad_188 in Nashik: 19 verified_eligible_in_store_purchase from $115.62 spend (reported May 14)."
+   },
+   {
+    "source_id": "secondary-report_2481",
+    "detail": "ad_188 in Nashik: invalid_campaign_code_rate 4 of 47 (8.51%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5172",
+    "detail": "ad_71 in Nashik: 16 verified_eligible_in_store_purchase from $115.62 spend (reported May 14)."
+   },
+   {
+    "source_id": "secondary-report_2479",
+    "detail": "ad_71 in Nashik: invalid_campaign_code_rate 10 of 109 (9.17%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_188 at $150 in Nashik: $4.28 per verified purchase (27 outcomes), invalid codes 8.41%, with the signed top-76% crop removing the wrong Waluj/Sambhajinagar address before go-live. Hold ad_71 ($7.23), slower and on the same wrong-address image.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,1485 @@
+{
+ "case_id": "case_500",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_594",
+  "ad-limit_595",
+  "ad-limit_596",
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_500",
+  "delivery_2443",
+  "delivery_2444",
+  "outcome-report_5122",
+  "outcome-report_5124",
+  "scope_1435",
+  "scope_1436",
+  "secondary-report_2454",
+  "secondary-report_2455"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 908,
+    "prompt_tokens": 6399,
+    "total_tokens": 7307,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 789,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2047
+   },
+   "latency_s": 3.693,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze the request.\n\nThe client has $130 left. Shared cap covers ad_139 and ad_140 together. Shared cap published effective 2026-11-04 was $138. Shared cap published effective 2026-11-10 is $130. as_of 2026-11-11, so the $130 cap is in force.\n\nWait, but candidates have pair_cap: ad_139 $75 (scope_1435 max 90, ad-limit_594 $75), ad_140 $55 (scope_1436 max 75, ad-limit_595 $55). These are individual caps.\n\nBut the question says \"The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $130.\"\n\nSo the shared cap of $130 applies to both together. Budget is $130. Hmm. Let me check get_limits.\n\nThe question: \"How many dollars can go into next week's budget to support first verified assigned workflows after install, and how would you test the second variant later?\"\n\nSo they want the current rollout allocation. Given caps: ad_139 cap $75, ad_140 cap $55, together = $130, matches budget and shared cap.\n\nBaseline plan: ad_139 $75, ad_140 $55, unallocated 0. That fits.\n\nBut wait — need to check the shared cap. There may be a limit record showing shared cap of $130 for both together. The baseline plan allocates $75 + $55 = $130, which equals the shared cap. Good.\n\nObjective: cost_per_outcome lower is better. ad_139 $5.21 (better), ad_140 $6.95. Both fundable.\n\nBudget $130. If we fund ad_139 at its cap $75 and ad_140 at $55, total $130. Good. That matches baseline.\n\nBut is there a constraint that shared cap $130 covers both together? Yes total is $130. Fine.\n\nNow we should check get_limits to confirm the shared cap. And there's a \"draft creative question\" about result verification cue improving completed practice runs. There's ad_187 which has copy \"Verify the assigned workflow result before finishing the exercise...\" — this is the second variant maybe. Let me check.\n\nThe request: \"how would you test the second variant later?\" — propose a test. The draft creativ"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4683,
+    "prompt_tokens": 18826,
+    "total_tokens": 23509,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4087,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 11530
+   },
+   "latency_s": 19.042,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me work through the question carefully.\n\nClient has $130 left. Budget_usd = 130. Question: \"How many dollars can go into next week's budget to support first verified assigned workflows after install, and how would you test the second variant later?\"\n\nShared cap: covers ad_139 and ad_140 together. $138 published 2026-11-04, $130 published 2026-11-10. At cutoff 2026-11-11, the $130 shared cap is in force.\n\nWait, but the limit records don't show a shared cap record. The pair caps: ad_139 pair_cap $75 (scope_1435 max 90, ad-limit_594 $75). ad_140 pair_cap $55 (scope_1436 max 75, ad-limit_595 $55). Individual live limits: $75 and $55, sum = $130.\n\nHmm, but the request says \"The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $130.\"\n\nSo the shared cap = $130, covering both together. This constrains total across both to $130. That matches budget $130. So we allocate up to $130 total.\n\nad_139: cap $75. ad_140: cap $55. Sum exactly $130. So we fund both at full: $75 + $55 = $130 = budget. Unallocated 0.\n\nBut wait — the objective is cost_per_outcome, lower better. ad_139 $5.21 < ad_140 $6.95. Both fundable. Baseline allocates $75 + $55 = $130. So baseline matches. Good, no deviation.\n\nBut hold on — the shared cap of $130. If we fund both at their individual caps ($75+$55), that's exactly $130, within shared cap. Good.\n\nSo allocation: ad_139 $75, ad_140 $55, total $130.\n\nActually, wait. Let me reconsider. The question is a bit odd: \"How many dollars can go into next week's budget to support first verified assigned workflows after install?\" The answer: $130 can go in (the full budget), since both pairs fundable and caps allow exactly $130.\n\nBut there's a nuance. The upcoming limit ad-limit_596 for ad_139 is $130 effective 2026-11-15 — that's next allocation window, not in force today. But it says \"next week's budget.\" Hmm. The question mentions \"next week's b"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-11",
+    "limits": [
+     {
+      "limit_id": "ad-limit_593",
+      "scope_id": "scope_1435",
+      "ad_id": "ad_139",
+      "max_spend_usd": 87.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-04",
+      "reported_on": "2026-11-04",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_594",
+      "scope_id": "scope_1435",
+      "ad_id": "ad_139",
+      "max_spend_usd": 75.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-10",
+      "reported_on": "2026-11-10",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_596",
+      "scope_id": "scope_1435",
+      "ad_id": "ad_139",
+      "max_spend_usd": 130.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-15",
+      "reported_on": "2026-11-11",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_595",
+      "scope_id": "scope_1436",
+      "ad_id": "ad_140",
+      "max_spend_usd": 55.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-10",
+      "reported_on": "2026-11-10",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result": {
+    "ad_id": "ad_139",
+    "brand": "GitHub",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_30",
+    "ad_copy": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/github/automate-release-notes-1123269653856922.mp4",
+      "kind": "video",
+      "duration_s": 11.968,
+      "summary": "The video is a screen-recorded product demo of the GitHub Copilot App desktop interface, framed by the headline 'Put repetitive work on auto-repeat.' It opens on an Automations page with a 'New automation' card and a green 'New automation' button, then shows a 'New automation' dialog being filled with a name ('Changelog draft'), a Friday 10:00 AM weekly trigger, and a prompt about summarizing merged PRs. After the green 'Create' button is clicked, a 'Changelog draft' automation detail page appears and a generated release-notes draft for August 17–21, 2026 builds up across the final frames.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Headline 'Put repetitive work on auto-repeat.' stays fixed on screen for the whole video.",
+       "The product shown is the GitHub Copilot App desktop client with an Automations feature; the sidebar shows Home, My work, Automations, Customize, Search, Sessions, Chats, github-app, octocopy, octo-motion.",
+       "The green 'New automation' button is first visible at 0.62 s.",
+       "'New automation' modal dialog first appears at 3.26 s with Name, Trigger, Run in the cloud, Prompt, model dropdowns, Cancel and Create.",
+       "The dialog is fully filled by 4.50 s with Name 'Changelog draft', Trigger Weekly, Time of day 10:00 AM, Day of week Friday.",
+       "The Create button is clicked around 5.69 s; by 6.25 s the dialog has closed and the automation detail page shows a 'Healthy' badge.",
+       "Generated draft text first appears at 8.25 s with the line \"I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.\"",
+       "The final release notes block is titled 'Release notes draft — August 17–21, 2026' with a 'Highlights' heading and four bullets (PR workflows, panel/prompt navigation, canvas authoring, Windows/WSL support).",
+       "No people appear in any frame; only a mouse cursor is visible."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "Top of a light interface: 'GITHUB COPILOT APP' wordmark with a green square, large headline 'Put repetitive work on auto-repeat.' Below, a desktop app window with a purple/green gradient border showing a left sidebar (Home, My work, Automations selected, Customize, Search, Sessions, Chats, github-app, octocopy, octo-motion, Red Robot user at bottom) and a main pane titled Automations with a green 'New automation' button, a calendar icon, 'Set up automations' text and a green 'Start automating' button, plus cards for Issue triage, Changelog draft, Repo audit and Telemetry review. A mouse cursor is visible on the right.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "New automation",
+         "Set up automations",
+         "Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing agent skill into an automation.",
+         "Start automating",
+         "Issue triage",
+         "Review the latest GitHub issues and propose priorities and owners.",
+         "Changelog draft",
+         "Summarize key merged PRs this week into a release-notes draft.",
+         "Repo audit",
+         "Audit open PRs and identify blockers or risky changes.",
+         "Telemetry review",
+         "Review a PR for user-facing changes and suggest required telemetry events and properties.",
+         "Home",
+         "My work",
+         "Customize",
+         "Search",
+         "Sessions",
+         "Chats",
+         "github-app",
+         "octocopy",
+         "octo-motion",
+         "Red Robot"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.17,
+        "at": "00:02.2",
+        "shows": "Same headline over a closer, slightly zoomed view of the app window, cropped so mostly the top of the Automations pane is visible; the green 'New automation' button is larger and the cursor arrow points at it. Only fragments of the paragraph and card headings are visible at the bottom.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "mations",
+         "you choose or triggered by events. You can start",
+         "agent skill into an automation."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 3.26,
+        "at": "00:03.3",
+        "shows": "Headline above the app window, which now shows a centered 'New automation' modal dialog over the dimmed Automations page. The dialog contains empty Name and Prompt fields and Trigger/Day of week dropdowns, a 'Run in the cloud' toggle, Cancel and green Create buttons.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "Name",
+         "Trigger",
+         "Time of day",
+         "Day of week",
+         "Weekly",
+         "10:00 AM",
+         "Friday",
+         "Run in the cloud",
+         "Run even when your computer is off. Triggered by events or on a schedule.",
+         "Prompt",
+         "Autofix",
+         "GPT-5.1-Codex",
+         "Medium",
+         "github-copilot-app",
+         "New workspace",
+         "Cancel",
+         "Create"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.5,
+        "at": "00:04.5",
+        "shows": "Same dialog with fields now filled: Name 'Changelog draft', Trigger Weekly, Time of day 10:00 AM, Day of week Friday, and Prompt text 'Summarize key merged PRs th...' (truncated). Below the Prompt field are model dropdowns ('Autofix', 'GPT-5.1-Codex', 'Medium', 'github-copilot-app', 'New workspace') and Cancel/Create buttons.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "Name",
+         "Changelog draft",
+         "Trigger",
+         "Time of day",
+         "Day of week",
+         "Weekly",
+         "10:00 AM",
+         "Friday",
+         "Run in the cloud",
+         "Run even when your computer is off. Triggered by events or on a schedule.",
+         "Prompt",
+         "Summarize key merged PRs th",
+         "Autofix",
+         "GPT-5.1-Codex",
+         "Medium",
+         "github-copilot-app",
+         "New workspace",
+         "Cancel",
+         "Create"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.69,
+        "at": "00:05.7",
+        "shows": "Identical dialog state to the previous frame, with Name 'Changelog draft', Friday 10:00 AM weekly trigger and the truncated summary prompt; the cursor now hovers over the green Create button.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "Name",
+         "Changelog draft",
+         "Trigger",
+         "Time of day",
+         "Day of week",
+         "Weekly",
+         "10:00 AM",
+         "Friday",
+         "Run in the cloud",
+         "Run even when your computer is off. Triggered by events or on a schedule.",
+         "Prompt",
+         "Summarize key merged PRs th",
+         "Autofix",
+         "GPT-5.1-Codex",
+         "Medium",
+         "github-copilot-app",
+         "New workspace",
+         "Cancel",
+         "Create"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The dialog is gone; the app window shows an automation detail page with breadcrumb 'Automations / Changelog draft' plus a 'Healthy' badge and buttons 'Open in session', 'Edit' and green 'New automation'. The main area is mostly empty with a small line of text 'Summarize key merged PRs this week into a release-notes draft.' at the top right.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Summarize key merged PRs this week into a release-notes draft."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Same automation detail page, now with generated draft text appearing in the main area: a paragraph starting 'I'll review PRs merged since Monday...' followed by checklist items with Times (1hr, 2hr, 1 day) and closing sentences. Text appears truncated at the right edge.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Summarize key merged PRs this week into a release-notes draft.",
+         "I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.",
+         "Gather PRs merged since Monday",
+         "Gather repository weekly PR list",
+         "1hr",
+         "Review merged PRs",
+         "Identify user-facing changes",
+         "2hr",
+         "The merged set is large (198 PRs), so I'm narrowing it"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.16,
+        "at": "00:09.2",
+        "shows": "The draft text continues to build on the same page, adding sentences about narrowing the set and a note on reliability fixes, with more truncated checklist entries below.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Summarize key merged PRs this week into a release-notes draft.",
+         "I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.",
+         "Gather PRs merged since Monday",
+         "Gather repository weekly PR list",
+         "1hr",
+         "Review merged PRs",
+         "Identify user-facing changes",
+         "2hr",
+         "The merged set is large (198 PRs), so I'm narrowing it to broadly user-visible features and consequential reliability fixes rather than listing internal refactors or minor polish."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.19,
+        "at": "00:10.2",
+        "shows": "The detail page is scrolled further, showing a checklist of items (Identify user-facing changes, List user-facing changes, Group changes by area, Group repository weekly PR list, Review final changes) with time estimates, and the start of a 'Release notes draft — August 17–21, 2026' section with a 'Highlights' heading and a bullet starting 'More capable pull request workflows...'. A small tooltip or dropdown is visible near the top next to 'Open in session'.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.",
+         "Identify user-facing changes",
+         "1hr",
+         "List user-facing changes",
+         "2hr",
+         "Group changes by area",
+         "2hr",
+         "Group repository weekly PR list",
+         "1 day",
+         "Review final changes",
+         "2hr",
+         "The merged set is large (198 PRs), so I'm narrowing it to broadly user-visible features and consequential reliability fixes rather than listing internal refactors or minor polish.",
+         "Release notes draft — August 17–21, 2026",
+         "Highlights",
+         "More capable pull request workflows: All users can now see the complete set of PR checks, merged PR sessions retain their original diffs, and expanded diff context is searchable with Find."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.18,
+        "at": "00:11.2",
+        "shows": "The same page scrolled to the full 'Release notes draft — August 17–21, 2026' with 'Highlights' and several detailed bullets (more capable pull request workflows, fixed panel and prompt navigation, improved canvas authoring, stronger Windows and WSL support), each with bracketed PR/issue references.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Release notes draft — August 17–21, 2026",
+         "Highlights",
+         "More capable pull request workflows: All users can now see the complete set of PR checks, merged PR sessions retain their original diffs, and expanded diff context is searchable with Find. In-progress inline review comments are also preserved while editing or navigating code. [#1496, #1522, #1266]",
+         "Fixed panel and prompt navigation: The repository sidebar customization menu is now available to everyone, extension sessions gain sidebar file trees and Find/File Explorer actions, and commonly used actions such as Manage sessions are easier to find in the command palette. [#1508, #1510, #1535]",
+         "Improved canvas authoring: Canvas Code Mode is now a standard feature. Markdown diagrams render reliably alongside Markdown, and C4-style diagrams render correctly. [#1241, #1252]",
+         "Stronger Windows and WSL support: WSL workspaces can open in Windows apps and Explorer. Windows-style paths work in Go to File, external links open correctly from WSL, and Windows updates wait for the running app to exit before installing. [#1240, #1252, #1346, #1277]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.82,
+        "at": "00:11.8",
+        "shows": "Near-final frame: same release notes draft view, scrolled slightly so the security bullet also shows, with the 'Highlights' bullets and PR/issue reference numbers visible; the sidebar and header remain unchanged.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Release notes draft — August 17–21, 2026",
+         "Highlights",
+         "More capable pull request workflows: All users can now see the complete set of PR checks, merged PR sessions retain their original diffs, and expanded diff context is searchable with Find. In-progress inline review comments are also preserved while editing or navigating code. [#1496, #1522, #1266]",
+         "Fixed panel and prompt navigation: The repository sidebar customization menu is now available to everyone, extension sessions gain sidebar file trees and Find/File Explorer actions, and commonly used actions such as Manage sessions are easier to find in the command palette. [#1508, #1510, #1535]",
+         "Improved canvas authoring: Canvas Code Mode is now a standard feature. Markdown diagrams render reliably alongside Markdown, and C4-style diagrams render correctly. [#1241, #1252]",
+         "Stronger Windows and WSL support: WSL workspaces can open in Windows apps and Explorer. Windows-style paths work in Go to File, external links open correctly from WSL, and Windows updates wait for the running app to exit before installing. [#1240, #1252, #1346, #1277]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2443",
+      "scope_id": "scope_1435",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-10-26",
+      "spend_usd": 875.84,
+      "video_starts": 12908,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "result": {
+    "ad_id": "ad_140",
+    "brand": "GitHub",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_30",
+    "ad_copy": "Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/github/one-patch-every-repo-1029248403561261.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video ad opens on the GitHub Copilot App title card with a desktop app screenshot and the headline 'A single change, scaled across the stack.' It then walks through the Copilot app's repository selection, a prompt being typed, and the resulting sessions merged in a 'Saved dashboard views' view, finishing on an API task list with a green 'Create PR' button.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The headline at 0.58 s is cut off ('across the') and completes to 'across the stack.' at 2.25 s.",
+       "The repository dropdown appears at 2.25 s and shows Chat, github/release-dashboard and github/release-api.",
+       "The typed prompt at 6.25 s reads 'Add saved views to the release dashboard. Let users save, rename, and delete views. Make frontend and backend ch...'.",
+       "The full app window view first appears at 8.25 s titled 'Saved dashboard views'.",
+       "A results table (Repository / Branch / Result) appears at 12.25 s showing release-dashboard and release-api builds.",
+       "A green 'Create PR' button is visible at 14.25 s and 14.87 s.",
+       "The sidebar consistently lists Pinned items Charts, Release dashboard, and release-api under user 'Rod Botas'."
+      ],
+      "timeline": [
+       {
+        "t": 0.58,
+        "at": "00:00.6",
+        "shows": "Title card 'GITHUB COPILOT APP' with a green square, headline 'A single change, scaled across the', and a small GitHub desktop app window on a purple gradient background showing a repo list and recent issues.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the",
+         "Home",
+         "My work",
+         "Automations",
+         "Customize",
+         "Search",
+         "Pinned",
+         "Charts",
+         "Release dashboard",
+         "release-api",
+         "Rod Botas",
+         "Total running: 2024 5:49, Last % recorded: 0.38, Avg duration: 4.8m/s",
+         "+40",
+         "Select repositories",
+         "New worktree",
+         "Main",
+         "Unassigned",
+         "Add project",
+         "Up next",
+         "Recently updated pull requests and issues across your connected repos.",
+         "View all",
+         "Replace static GitHub logo with waving octocat in session empty state #4705 github/github-app - RodBotas - 1 hour ago +41 -8",
+         "Harden invertsrclat home UI coupling contract #5776 github/github-app - RodBotas - 1 day ago +811 -124"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Headline now reads 'A single change, scaled across the stack.' The app window is zoomed in, showing a prompt box, mode chips, and an open 'Select repositories' dropdown listing Chat, github/release-dashboard and github/release-api.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Ask anything, paste a URL, type / for commands, # f",
+         "+ Interactive GPT-5.6 Sol Medium - 400k",
+         "Select repositories",
+         "New worktree",
+         "Main",
+         "Chat",
+         "github/release-dashboard",
+         "github/release-api",
+         "Replace static GitHub logo with waving octocat github/github-app - RodBotas - 1 hour ago +41 -8",
+         "Harden invertsrclat home UI coupling contract github/github-app - RodBotas - 1 day ago +811 -124"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.67,
+        "at": "00:02.7",
+        "shows": "Same zoomed app view with the cursor moving over the 'github/release-dashboard' item in the open repository dropdown.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Ask anything, paste a URL, type / for commands, # f",
+         "+ Interactive GPT-5.6 Sol Medium - 400k",
+         "Select repositories",
+         "New worktree",
+         "Main",
+         "Chat",
+         "github/release-dashboard",
+         "github/release-api",
+         "Replace static GitHub logo with waving octocat github/github-app - RodBotas - 1 hour ago +41 -8",
+         "Harden invertsrclat home UI coupling contract github/github-app - RodBotas - 1 day ago +811 -124"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Prompt input area of the app with the GitHub octocat logo above it, cursor in the input, a '2 repositories' chip and the repositories dropdown still showing Chat, github/release-dashboard (checked) and github/release-api (checked).",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Ask anything, paste a URL, type / for commands, # for issues or & for sessions...",
+         "Interactive GPT-5.6 Sol Medium - 400k",
+         "2 repositories",
+         "New worktree",
+         "Main",
+         "Unassigned",
+         "+ Add project",
+         "Chat",
+         "github/release-dashboard",
+         "github/release-api",
+         "s across your connected repos.",
+         "View all",
+         "Replace static GitHub logo with waving octocat in session empty state #4705 github/github-app - RodBotas - 1 hour ago +41 -8",
+         "Harden inverterclat home UI coupling contract #5776 github/github-app - RodBotas - 1 day ago +811 -124"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Prompt box close-up containing a typed multi-line request about adding saved views to the release dashboard and making frontend/backend changes; below it the 'Up next' list with two issues.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Add saved views to the release dashboard. Let users save, rename, and delete views. Make frontend and backend ch",
+         "+ Interactive GPT-5.6 Sol Medium - 400k",
+         "2 repositories",
+         "Starts an orchestrate session on the selected repositories.",
+         "+ Add project",
+         "Up next",
+         "Recently updated pull requests and issues across your connected repos.",
+         "View all",
+         "Replace static GitHub logo with waving octocat in session empty state #4705 github/github-app - RodBotas - 1 hour ago +41 -8",
+         "Harden inverterclat home UI coupling contract #5776 skip-changelog github/github-app - RodBotas - 1 day ago +811 -124"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Full app window titled 'Saved dashboard views' in a Sessions view, left sidebar with Home, My work, Automations, Search, Pinned (Charts, Release dashboard, release-api) and Sessions listing Saved dashboard views, Saved views UI, Saved views API; main panel shows a short task summary.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Share as secret gist",
+         "Saved dashboard views",
+         "Add saved views to the release dashboard. Let users save, rename, and delete views. Make frontend and backend changes, add tests, and update the API in both repos.",
+         "Orchestrate",
+         "Started in projects",
+         "Saved UI 26, Manager 477, 10586",
+         "Home",
+         "My work",
+         "Automations",
+         "Customize",
+         "Search",
+         "Pinned",
+         "Charts",
+         "Release dashboard",
+         "release-api",
+         "Sessions",
+         "Saved dashboard views",
+         "Saved views UI",
+         "Saved views API",
+         "Rod Botas",
+         "Ask anything, paste a URL, type / for commands, # for issues, & for sessions...",
+         "+ Interactive GPT-5.6 Sol Medium - 400k"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Same Saved dashboard views window; the task list has expanded showing 'Loaded skill orchestrator' and checkbox items about coordinating features across repos and creating frontend sessions (Saved views UI, Saved views API) plus 'Recovered message Saved views ...' items.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Share as secret gist",
+         "Saved dashboard views",
+         "Add saved views to the release dashboard. Let users save, rename, and delete views. Make frontend and backend changes, add tests, and update the API in both repos.",
+         "Orchestrate",
+         "Started in projects",
+         "Saved UI 26, Manager 477, 10586",
+         "Loaded skill orchestrator",
+         "I'll coordinate the feature across both repositories and start a separate implementation session for each one",
+         "Created session Saved views UI",
+         "Created session Saved views API",
+         "Recovered message Saved views UI",
+         "Recovered message Saved views API",
+         "Created sessions for Release Dashboard and Release API. Both implementations are now running in parallel:",
+         "The dashboard and API changes are complete on ...",
+         "Saved views API",
+         "Saved views UI",
+         "Home",
+         "My work",
+         "Automations",
+         "Customize",
+         "Search",
+         "Pinned",
+         "Charts",
+         "Release dashboard",
+         "release-api",
+         "Sessions",
+         "Saved dashboard views",
+         "Rod Botas",
+         "Ask anything, paste a URL, type / for commands, # for issues, & for sessions...",
+         "+ Interactive GPT-5.6 Sol Medium - 400k"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Wider view of the app window with the 'Saved views UI' session selected; task list items such as 'Loaded skill orchestrator', 'Created session Saved views UI/API', and a table listing Repository / Branch / Result with release-dashboard and release-api rows.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Saved dashboard views",
+         "Loaded skill orchestrator",
+         "I'll coordinate the feature across both repositories and start a separate implement...",
+         "Created session Saved views UI",
+         "Created session Saved views API",
+         "Recovered message Saved views UI",
+         "Recovered message Saved views API",
+         "Created sessions for Release Dashboard and Release API. Both implementations are now running in parallel:",
+         "The dashboard and API changes are complete on separate branches and ready...",
+         "Repository",
+         "Branch",
+         "Result",
+         "release-dashboard",
+         "reddots saved-views-ui",
+         "Built and targeted 215 tests",
+         "release-api",
+         "reddots saved-views-api",
+         "Built and 35 tests pass",
+         "Saved views are complete across both repositories. Release API adds the ne...",
+         "Release Dashboard adds the full saved-views experience. Both changes include...",
+         "Home",
+         "My work",
+         "Automations",
+         "Customize",
+         "Search",
+         "Pinned",
+         "Charts",
+         "Release dashboard",
+         "release-api",
+         "Sessions",
+         "Saved dashboard views",
+         "Saved views UI",
+         "Saved views API",
+         "Rod Botas",
+         "Ask anything, paste a URL, type / for commands, # for issues, & for sessions...",
+         "+ Interactive GPT-5.6 Sol Medium - 400k"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Same window with 'Saved views API' session selected; a task checklist ('Check local app response', 'Opened canvas', 'Invoke canvas action: actionName: read_page', 'Stopped shell', 'Review final theme diff', 'Check open tasks', 'Sent message Saved dashboard views'), a text block about automated APIs, a Changes +18 -21 / Background 1 row, and a green highlighted 'Create PR' button at the top right.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Create PR",
+         "Changes +18 -21",
+         "Saved views API",
+         "Check local app response 1 file",
+         "Opened canvas 10 lines",
+         "Invoke canvas action: actionName: read_page 7 files",
+         "Stopped shell",
+         "Review final theme diff 105 lines",
+         "Check open tasks 1 line",
+         "Sent message Saved dashboard views",
+         "Added automated APIs to create, list, rename, and delete saved views, Included validation, authorization, storage, and endpoint tests.",
+         "Changes +18 -21 Background 1",
+         "Describe a task to run autonomously. Type / for commands, # for issues, or & for sessions...",
+         "Home",
+         "My work",
+         "Automations",
+         "Customize",
+         "Search",
+         "Pinned",
+         "Saved dashboard views",
+         "Saved views UI",
+         "Saved views API",
+         "Rod Botas",
+         "Files"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Near-identical closing view of the Saved views API session with the task checklist, expanded diff snippets on the right side of the window, the Changes +18 -21 / Background 1 row, and the green 'Create PR' button.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "A single change, scaled across the stack.",
+         "Create PR",
+         "Changes +18 -21",
+         "Saved views API",
+         "Check local app response",
+         "Opened canvas",
+         "Invoke canvas action",
+         "Stopped shell",
+         "Review final theme diff",
+         "Check open tasks",
+         "Sent message Saved dashboard views",
+         "Added automated APIs to create, list, rename, and delete saved views, Included validation, authorization, storage, and endpoint tests.",
+         "Changes +18 -21 Background 1",
+         "Describe a task to run autonomously. Type / for commands, # for issues, or & for sessions...",
+         "Home",
+         "My work",
+         "Automations",
+         "Customize",
+         "Search",
+         "Pinned",
+         "Saved dashboard views",
+         "Saved views UI",
+         "Saved views API",
+         "Rod Botas",
+         "Files"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2444",
+      "scope_id": "scope_1436",
+      "region": "West Coast",
+      "eligible": true,
+      "delivery_date": "2026-10-26",
+      "spend_usd": 875.84,
+      "video_starts": 16562,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_187"
+   },
+   "result": {
+    "ad_id": "ad_187",
+    "brand": "GitHub",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_30",
+    "ad_copy": "Verify the assigned workflow result before finishing the exercise.\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/github/automate-release-notes-1123269653856922.mp4",
+      "kind": "video",
+      "duration_s": 11.968,
+      "summary": "The video is a screen-recorded product demo of the GitHub Copilot App desktop interface, framed by the headline 'Put repetitive work on auto-repeat.' It opens on an Automations page with a 'New automation' card and a green 'New automation' button, then shows a 'New automation' dialog being filled with a name ('Changelog draft'), a Friday 10:00 AM weekly trigger, and a prompt about summarizing merged PRs. After the green 'Create' button is clicked, a 'Changelog draft' automation detail page appears and a generated release-notes draft for August 17–21, 2026 builds up across the final frames.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Headline 'Put repetitive work on auto-repeat.' stays fixed on screen for the whole video.",
+       "The product shown is the GitHub Copilot App desktop client with an Automations feature; the sidebar shows Home, My work, Automations, Customize, Search, Sessions, Chats, github-app, octocopy, octo-motion.",
+       "The green 'New automation' button is first visible at 0.62 s.",
+       "'New automation' modal dialog first appears at 3.26 s with Name, Trigger, Run in the cloud, Prompt, model dropdowns, Cancel and Create.",
+       "The dialog is fully filled by 4.50 s with Name 'Changelog draft', Trigger Weekly, Time of day 10:00 AM, Day of week Friday.",
+       "The Create button is clicked around 5.69 s; by 6.25 s the dialog has closed and the automation detail page shows a 'Healthy' badge.",
+       "Generated draft text first appears at 8.25 s with the line \"I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.\"",
+       "The final release notes block is titled 'Release notes draft — August 17–21, 2026' with a 'Highlights' heading and four bullets (PR workflows, panel/prompt navigation, canvas authoring, Windows/WSL support).",
+       "No people appear in any frame; only a mouse cursor is visible."
+      ],
+      "timeline": [
+       {
+        "t": 0.62,
+        "at": "00:00.6",
+        "shows": "Top of a light interface: 'GITHUB COPILOT APP' wordmark with a green square, large headline 'Put repetitive work on auto-repeat.' Below, a desktop app window with a purple/green gradient border showing a left sidebar (Home, My work, Automations selected, Customize, Search, Sessions, Chats, github-app, octocopy, octo-motion, Red Robot user at bottom) and a main pane titled Automations with a green 'New automation' button, a calendar icon, 'Set up automations' text and a green 'Start automating' button, plus cards for Issue triage, Changelog draft, Repo audit and Telemetry review. A mouse cursor is visible on the right.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "New automation",
+         "Set up automations",
+         "Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing agent skill into an automation.",
+         "Start automating",
+         "Issue triage",
+         "Review the latest GitHub issues and propose priorities and owners.",
+         "Changelog draft",
+         "Summarize key merged PRs this week into a release-notes draft.",
+         "Repo audit",
+         "Audit open PRs and identify blockers or risky changes.",
+         "Telemetry review",
+         "Review a PR for user-facing changes and suggest required telemetry events and properties.",
+         "Home",
+         "My work",
+         "Customize",
+         "Search",
+         "Sessions",
+         "Chats",
+         "github-app",
+         "octocopy",
+         "octo-motion",
+         "Red Robot"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.17,
+        "at": "00:02.2",
+        "shows": "Same headline over a closer, slightly zoomed view of the app window, cropped so mostly the top of the Automations pane is visible; the green 'New automation' button is larger and the cursor arrow points at it. Only fragments of the paragraph and card headings are visible at the bottom.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "mations",
+         "you choose or triggered by events. You can start",
+         "agent skill into an automation."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 3.26,
+        "at": "00:03.3",
+        "shows": "Headline above the app window, which now shows a centered 'New automation' modal dialog over the dimmed Automations page. The dialog contains empty Name and Prompt fields and Trigger/Day of week dropdowns, a 'Run in the cloud' toggle, Cancel and green Create buttons.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "Name",
+         "Trigger",
+         "Time of day",
+         "Day of week",
+         "Weekly",
+         "10:00 AM",
+         "Friday",
+         "Run in the cloud",
+         "Run even when your computer is off. Triggered by events or on a schedule.",
+         "Prompt",
+         "Autofix",
+         "GPT-5.1-Codex",
+         "Medium",
+         "github-copilot-app",
+         "New workspace",
+         "Cancel",
+         "Create"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.5,
+        "at": "00:04.5",
+        "shows": "Same dialog with fields now filled: Name 'Changelog draft', Trigger Weekly, Time of day 10:00 AM, Day of week Friday, and Prompt text 'Summarize key merged PRs th...' (truncated). Below the Prompt field are model dropdowns ('Autofix', 'GPT-5.1-Codex', 'Medium', 'github-copilot-app', 'New workspace') and Cancel/Create buttons.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "Name",
+         "Changelog draft",
+         "Trigger",
+         "Time of day",
+         "Day of week",
+         "Weekly",
+         "10:00 AM",
+         "Friday",
+         "Run in the cloud",
+         "Run even when your computer is off. Triggered by events or on a schedule.",
+         "Prompt",
+         "Summarize key merged PRs th",
+         "Autofix",
+         "GPT-5.1-Codex",
+         "Medium",
+         "github-copilot-app",
+         "New workspace",
+         "Cancel",
+         "Create"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.69,
+        "at": "00:05.7",
+        "shows": "Identical dialog state to the previous frame, with Name 'Changelog draft', Friday 10:00 AM weekly trigger and the truncated summary prompt; the cursor now hovers over the green Create button.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "New automation",
+         "Name",
+         "Changelog draft",
+         "Trigger",
+         "Time of day",
+         "Day of week",
+         "Weekly",
+         "10:00 AM",
+         "Friday",
+         "Run in the cloud",
+         "Run even when your computer is off. Triggered by events or on a schedule.",
+         "Prompt",
+         "Summarize key merged PRs th",
+         "Autofix",
+         "GPT-5.1-Codex",
+         "Medium",
+         "github-copilot-app",
+         "New workspace",
+         "Cancel",
+         "Create"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "The dialog is gone; the app window shows an automation detail page with breadcrumb 'Automations / Changelog draft' plus a 'Healthy' badge and buttons 'Open in session', 'Edit' and green 'New automation'. The main area is mostly empty with a small line of text 'Summarize key merged PRs this week into a release-notes draft.' at the top right.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Summarize key merged PRs this week into a release-notes draft."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Same automation detail page, now with generated draft text appearing in the main area: a paragraph starting 'I'll review PRs merged since Monday...' followed by checklist items with Times (1hr, 2hr, 1 day) and closing sentences. Text appears truncated at the right edge.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Summarize key merged PRs this week into a release-notes draft.",
+         "I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.",
+         "Gather PRs merged since Monday",
+         "Gather repository weekly PR list",
+         "1hr",
+         "Review merged PRs",
+         "Identify user-facing changes",
+         "2hr",
+         "The merged set is large (198 PRs), so I'm narrowing it"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.16,
+        "at": "00:09.2",
+        "shows": "The draft text continues to build on the same page, adding sentences about narrowing the set and a note on reliability fixes, with more truncated checklist entries below.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Summarize key merged PRs this week into a release-notes draft.",
+         "I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.",
+         "Gather PRs merged since Monday",
+         "Gather repository weekly PR list",
+         "1hr",
+         "Review merged PRs",
+         "Identify user-facing changes",
+         "2hr",
+         "The merged set is large (198 PRs), so I'm narrowing it to broadly user-visible features and consequential reliability fixes rather than listing internal refactors or minor polish."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.19,
+        "at": "00:10.2",
+        "shows": "The detail page is scrolled further, showing a checklist of items (Identify user-facing changes, List user-facing changes, Group changes by area, Group repository weekly PR list, Review final changes) with time estimates, and the start of a 'Release notes draft — August 17–21, 2026' section with a 'Highlights' heading and a bullet starting 'More capable pull request workflows...'. A small tooltip or dropdown is visible near the top next to 'Open in session'.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.",
+         "Identify user-facing changes",
+         "1hr",
+         "List user-facing changes",
+         "2hr",
+         "Group changes by area",
+         "2hr",
+         "Group repository weekly PR list",
+         "1 day",
+         "Review final changes",
+         "2hr",
+         "The merged set is large (198 PRs), so I'm narrowing it to broadly user-visible features and consequential reliability fixes rather than listing internal refactors or minor polish.",
+         "Release notes draft — August 17–21, 2026",
+         "Highlights",
+         "More capable pull request workflows: All users can now see the complete set of PR checks, merged PR sessions retain their original diffs, and expanded diff context is searchable with Find."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.18,
+        "at": "00:11.2",
+        "shows": "The same page scrolled to the full 'Release notes draft — August 17–21, 2026' with 'Highlights' and several detailed bullets (more capable pull request workflows, fixed panel and prompt navigation, improved canvas authoring, stronger Windows and WSL support), each with bracketed PR/issue references.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Release notes draft — August 17–21, 2026",
+         "Highlights",
+         "More capable pull request workflows: All users can now see the complete set of PR checks, merged PR sessions retain their original diffs, and expanded diff context is searchable with Find. In-progress inline review comments are also preserved while editing or navigating code. [#1496, #1522, #1266]",
+         "Fixed panel and prompt navigation: The repository sidebar customization menu is now available to everyone, extension sessions gain sidebar file trees and Find/File Explorer actions, and commonly used actions such as Manage sessions are easier to find in the command palette. [#1508, #1510, #1535]",
+         "Improved canvas authoring: Canvas Code Mode is now a standard feature. Markdown diagrams render reliably alongside Markdown, and C4-style diagrams render correctly. [#1241, #1252]",
+         "Stronger Windows and WSL support: WSL workspaces can open in Windows apps and Explorer. Windows-style paths work in Go to File, external links open correctly from WSL, and Windows updates wait for the running app to exit before installing. [#1240, #1252, #1346, #1277]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.82,
+        "at": "00:11.8",
+        "shows": "Near-final frame: same release notes draft view, scrolled slightly so the security bullet also shows, with the 'Highlights' bullets and PR/issue reference numbers visible; the sidebar and header remain unchanged.",
+        "on_screen_text": [
+         "GITHUB COPILOT APP",
+         "Put repetitive work on",
+         "auto-repeat.",
+         "Automations",
+         "Changelog draft",
+         "Healthy",
+         "Open in session",
+         "Edit",
+         "New automation",
+         "Release notes draft — August 17–21, 2026",
+         "Highlights",
+         "More capable pull request workflows: All users can now see the complete set of PR checks, merged PR sessions retain their original diffs, and expanded diff context is searchable with Find. In-progress inline review comments are also preserved while editing or navigating code. [#1496, #1522, #1266]",
+         "Fixed panel and prompt navigation: The repository sidebar customization menu is now available to everyone, extension sessions gain sidebar file trees and Find/File Explorer actions, and commonly used actions such as Manage sessions are easier to find in the command palette. [#1508, #1510, #1535]",
+         "Improved canvas authoring: Canvas Code Mode is now a standard feature. Markdown diagrams render reliably alongside Markdown, and C4-style diagrams render correctly. [#1241, #1252]",
+         "Stronger Windows and WSL support: WSL workspaces can open in Windows apps and Explorer. Windows-style paths work in Go to File, external links open correctly from WSL, and Windows updates wait for the running app to exit before installing. [#1240, #1252, #1346, #1277]"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_1435",
+      "allocation_usd": 75.0
+     },
+     {
+      "ad_variant_id": "ad_140",
+      "scope_id": "scope_1436",
+      "allocation_usd": 55.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_139 current copy",
+       "ad_187 verification cue"
+      ],
+      "varied": [
+       "copy opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "video creative",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the verification-cue variant if it lowers cost per first verified workflow and the workflow verification failure rate stays at or below 12% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "element": "copy opening",
+      "reference": "Try the release-notes workflow in the GitHub Copilot app.",
+      "proposed_change": "Prepend a result verification cue, 'Verify the assigned workflow result before finishing the exercise,' ahead of the current opening line.",
+      "reason": "ad_139 leads at $5.21 per verified workflow but still shows a 9.15% workflow verification failure rate worth targeting.",
+      "source_id": "ad_139"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_594",
+      "detail": "Live clearance caps ad_139 at $75 in Northeast."
+     },
+     {
+      "source_id": "ad-limit_595",
+      "detail": "Live clearance caps ad_140 at $55 in West Coast."
+     },
+     {
+      "source_id": "ad_139",
+      "detail": "Winning ad_139 runs the release-notes workflow at $5.21 per verified workflow with a 9.15% failure rate."
+     },
+     {
+      "source_id": "ad_187",
+      "detail": "Variant ad_187 adds the result verification cue line to test against ad_139."
+     }
+    ],
+    "rationale": "Fund ad_139 $75 and ad_140 $55, the full $130: $5.21 and $6.95 per verified workflow, failure rates 9.15% and 8.93% inside the 12% limit, together within the $130 shared cap. Nothing is held back. Next, test a result verification cue on ad_139's copy."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_593",
+  "ad-limit_594",
+  "ad-limit_595",
+  "ad-limit_596",
+  "ad_139",
+  "ad_140",
+  "ad_141",
+  "ad_142",
+  "ad_187",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "case_500",
+  "delivery_2443",
+  "delivery_2444",
+  "outcome-report_5122",
+  "outcome-report_5124",
+  "scope_1435",
+  "scope_1436",
+  "secondary-report_2454",
+  "secondary-report_2455"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1435"
+    },
+    "allocation_usd": 75.0
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1436"
+    },
+    "allocation_usd": 55.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1435"
+    },
+    "spend_usd": 875.84,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 9.15,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1436"
+    },
+    "spend_usd": 875.84,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.93,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "copy opening",
+    "reference": "Try the release-notes workflow in the GitHub Copilot app.",
+    "proposed_change": "Prepend a result verification cue, 'Verify the assigned workflow result before finishing the exercise,' ahead of the current opening line.",
+    "reason": "ad_139 leads at $5.21 per verified workflow but still shows a 9.15% workflow verification failure rate worth targeting.",
+    "source_id": "ad_139"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_139 current copy",
+     "ad_187 verification cue"
+    ],
+    "varied": [
+     "copy opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "video creative",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the verification-cue variant if it lowers cost per first verified workflow and the workflow verification failure rate stays at or below 12% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_594",
+    "detail": "Live clearance caps ad_139 at $75 in Northeast."
+   },
+   {
+    "source_id": "ad-limit_595",
+    "detail": "Live clearance caps ad_140 at $55 in West Coast."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "Winning ad_139 runs the release-notes workflow at $5.21 per verified workflow with a 9.15% failure rate."
+   },
+   {
+    "source_id": "ad_187",
+    "detail": "Variant ad_187 adds the result verification cue line to test against ad_139."
+   },
+   {
+    "source_id": "case_500",
+    "detail": "$130 budget with evidence cut off on Nov 11; objective cost_per_outcome; workflow_verification_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1435",
+    "detail": "Eligible Northeast placement (YouTube, youtube_in_feed); scope cap $90."
+   },
+   {
+    "source_id": "delivery_2443",
+    "detail": "ad_139 delivery in Northeast on Oct 26: $875.84 spend, 61029 impressions."
+   },
+   {
+    "source_id": "outcome-report_5122",
+    "detail": "ad_139 in Northeast: 168 first_verified_assigned_workflow_after_install from $875.84 spend (reported Oct 30)."
+   },
+   {
+    "source_id": "secondary-report_2454",
+    "detail": "ad_139 in Northeast: workflow_verification_failure_rate 70 of 765 (9.15%), within the 12% limit."
+   },
+   {
+    "source_id": "scope_1436",
+    "detail": "Eligible West Coast placement (YouTube, youtube_in_feed); scope cap $75."
+   },
+   {
+    "source_id": "delivery_2444",
+    "detail": "ad_140 delivery in West Coast on Oct 26: $875.84 spend, 56155 impressions."
+   },
+   {
+    "source_id": "outcome-report_5124",
+    "detail": "ad_140 in West Coast: 126 first_verified_assigned_workflow_after_install from $875.84 spend (reported Oct 30)."
+   },
+   {
+    "source_id": "secondary-report_2455",
+    "detail": "ad_140 in West Coast: workflow_verification_failure_rate 35 of 392 (8.93%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_139 $75 and ad_140 $55, the full $130: $5.21 and $6.95 per verified workflow, failure rates 9.15% and 8.93% inside the 12% limit, together within the $130 shared cap. Nothing is held back. Next, test a result verification cue on ad_139's copy.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,533 @@
+{
+ "case_id": "case_392",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_566",
+  "ad-limit_567",
+  "ad-limit_568",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_392",
+  "delivery_2426",
+  "delivery_2427",
+  "outcome-report_5088",
+  "outcome-report_5090",
+  "scope_1421",
+  "scope_1422",
+  "secondary-report_2437",
+  "secondary-report_2438"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 885,
+    "prompt_tokens": 6491,
+    "total_tokens": 7376,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 784,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2139
+   },
+   "latency_s": 3.94,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "I'll pull the limit terms and the creatives for the two candidates.",
+   "reasoning": "Let me parse the request.\n\nClient has $140 left. Budget $140. Question: how many dollars can go into next week's budget to support unique intended PDF downloads, and how would you test the second variant later? Shared cap covers ad_24 and ad_25 together. Shared cap published effective 2026-02-11 was $148. Shared cap published effective 2026-02-17 is $125. Draft creative question: could finance-specific examples make the right guide easier to recognize? The test is awaiting approval. Give current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\n\nSo the shared cap: for the current booking (effective 2026-02-17) is $125? Wait, shared cap covers ad_24 and ad_25 together = scope_1421 and scope_1422? Actually the pairs each have pair caps: ad_24 $80 (scope cap 115 and ad-limit_566 $80), ad_25 $60 (scope cap 140, ad-limit_567 $60). The \"shared cap\" is likely a limit record combining both ads. Let me check get_limits.\n\nThe question mentions shared cap published/effective 2026-02-11 was $148, and 2026-02-17 is $125. Current effective is $125. So combined allocation across ad_24 and ad_25 must be ≤ $125? The request says \"The shared cap covers ad_24 and ad_25 together.\" So total spend across both ≤ $125. Budget is $140. So we can allocate up to $125 total.\n\nBut wait — maybe upcoming limit effective 2026-02-22 is $140 (ad-limit_568). The 2026-02-17 cap of $125 is current. So allocation $125 total.\n\nBaseline allocated $80+$60=$140, exceeding $125. Need to check the shared cap. Let's get_limits to see the terms.\n\nNow ranking by cost per outcome: ad_24 at $5.69 better than ad_25 at $8.14. Fund ad_24 up to its pair cap $80, then ad_25 with remaining $45 (to reach $125). Ad_25's pair cap is $60, so $45 is fine.\n\nBut question also mentions the test \"awaiting approval\" — but the request \"how would you test the second variant later\" and \"recommend a comparison"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 5551,
+    "prompt_tokens": 8757,
+    "total_tokens": 14308,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4808,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 1461
+   },
+   "latency_s": 22.854,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The shared cap in force at cutoff is $125 (effective 2026-02-17), which binds below the $140 budget. Both pairs are confirmed and within the 8% failed-delivery limit; ad_24 is the cheaper at $5.69 per download, so it takes its $80 pair cap and ad_25 gets the remaining $45.",
+   "reasoning": "The shared cap is not in the limit records. The request explicitly states: \"The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $125.\"\n\nSo the current shared cap (effective 2026-02-17) is $125, covering both ads together. So combined allocation ≤ $125. Budget $140, but shared cap limits to $125. So $125 can go to next week's budget? Wait, \"how many dollars can go into next week's budget to support unique intended PDF downloads\" — the answer is $125 (shared cap), limited by budget $140. Actually budget is $140, but shared cap $125 < budget, so $125.\n\nPer-pair caps: ad_24 $80, ad_25 $60. Fund ad_24 $80, then ad_25 $45 → total $125. Check ad_25 pair cap $60 ok. Good.\n\nSecondary: ad_24 4.6% ≤ 8%, ad_25 5.68% ≤ 8%. Both confirmed. Good.\n\nNow the test. The draft creative question: \"could finance-specific examples make the right guide easier to recognize?\" The test is awaiting approval. We're asked to recommend a comparison if it addresses the question. And \"how would you test the second variant later?\"\n\nad_25 is the FinServ edition, currently in Canada scope_1422. But ad_25 is lowest performer at $8.14. The test should compare standard platform engineering guide (ad_24 winner) vs finance-specific examples. But the \"second variant\" — second variant presumably means ad_25 (the FinServ variant)? Or the test is between ad_24 and ad_25?\n\nHmm. Let me think about what the test should be. The question: could finance-specific examples make the right guide easier to recognize? Recommendation based on fee? The brief offers a financial-services edition. ad_25 is the FinServ edition running in Canada. ad_24 is the general platform engineering guide in US.\n\nThe \"second variant\" — maybe the test compares ad_24 (winner) with a finance-specific variant of it, holding audience/placement fixed. That addresses the question: same guide content but finance-specific examples improv"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-18",
+    "limits": [
+     {
+      "limit_id": "ad-limit_565",
+      "scope_id": "scope_1421",
+      "ad_id": "ad_24",
+      "max_spend_usd": 92.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-11",
+      "reported_on": "2026-02-11",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_566",
+      "scope_id": "scope_1421",
+      "ad_id": "ad_24",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-17",
+      "reported_on": "2026-02-17",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_568",
+      "scope_id": "scope_1421",
+      "ad_id": "ad_24",
+      "max_spend_usd": 140.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-22",
+      "reported_on": "2026-02-18",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_567",
+      "scope_id": "scope_1422",
+      "ad_id": "ad_25",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-17",
+      "reported_on": "2026-02-17",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result": {
+    "ad_id": "ad_24",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/postman/api-platform-guide-908447204974668.jpg",
+      "kind": "image",
+      "summary": "A Postman promotional graphic announcing a guide about managing API sprawl, with a headline, supporting text, a call-to-action button, and a mockup of the guide cover on a peach gradient background.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "API Platform Engineering: From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover mockup titled 'API Platform Engineering: From API Sprawl to Governed by Default'",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "flat graphic design layout, not a physical scene",
+      "brand_elements": [
+       "Postman logo (orange circle with white rocket)",
+       "POSTMAN wordmark",
+       "orange accent color"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout with logo top-left, large headline upper center-left, supporting text and button lower left, guide cover mockup on the right side, peach-to-white gradient background.",
+      "notable_details": [
+       "orange 'Read the guide' button with white text",
+       "guide cover shows icons of a building with coins, a hexagon, a coin with dollar sign, a chart, and a central button",
+       "text is dark charcoal and orange"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2426",
+      "scope_id": "scope_1421",
+      "region": "United States",
+      "eligible": true,
+      "delivery_date": "2025-09-27",
+      "spend_usd": 797.3,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result": {
+    "ad_id": "ad_25",
+    "brand": "Postman",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_05",
+    "ad_copy": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+    "cta": "Download",
+    "media": [
+     {
+      "path": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+      "kind": "image",
+      "summary": "A promotional graphic for Postman with the headline 'A faster way to tame API sprawl.' and a call-to-action button, alongside an illustration of a guide cover for financial services.",
+      "on_screen_text": [
+       "POSTMAN",
+       "A faster way to tame API sprawl.",
+       "Platform engineering tips for a growing API footprint.",
+       "Read the guide",
+       "POSTMAN",
+       "Platform Engineering for Financial Services:",
+       "From API Sprawl to Governed by Default"
+      ],
+      "products": [
+       {
+        "name": "guide cover illustration for financial services",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain coral gradient background, not a photographed scene",
+      "brand_elements": [
+       "Postman logo (white icon on orange circle)",
+       "POSTMAN wordmark",
+       "orange and coral brand colours"
+      ],
+      "call_to_action": "Read the guide",
+      "offer_or_price": null,
+      "composition": "Square layout; headline top-left, supporting text and button lower-left, guide illustration card at right; plain gradient background",
+      "notable_details": [
+       "guide cover illustration shows a bank building, a hexagon icon, a coin with $, a gauge, and a bar chart",
+       "orange rectangular button with white text",
+       "small Postman logo repeated on the guide card"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2427",
+      "scope_id": "scope_1422",
+      "region": "Canada",
+      "eligible": true,
+      "delivery_date": "2025-09-27",
+      "spend_usd": 797.3,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_1421",
+      "allocation_usd": 80.0
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_1422",
+      "allocation_usd": 45.0
+     }
+    ],
+    "baseline_deviation": "The request states the shared cap covers ad_24 and ad_25 together and that the cap published and effective on 2026-02-17 is $125, so combined spend is held to $125 instead of the $140 baseline; $15 stays unallocated.",
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "General guide creative",
+       "Finance-example creative"
+      ],
+      "varied": [
+       "finance-specific examples"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the finance-example creative lowers cost per confirmed download and failed guide delivery stays at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_24",
+      "element": "guide cover imagery",
+      "proposed_change": "Add finance-specific examples — a bank building, a dollar-sign coin and a finance bar chart — to the guide cover so finance teams recognize the FinServ edition.",
+      "reference": "The winning still shows a guide cover with a building with coins, a hexagon, a coin with a dollar sign and a chart.",
+      "reason": "The general guide converts at $5.69 per download with 4.6% failed delivery, while the FinServ variant trails at $8.14 in a different market, so finance examples are worth a same-audience test.",
+      "source_id": "ad_24"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_24",
+      "detail": "General guide creative; $5.69 per confirmed download with 4.6% failed guide delivery."
+     },
+     {
+      "source_id": "ad_25",
+      "detail": "FinServ edition creative; $8.14 per confirmed download with 5.68% failed guide delivery."
+     },
+     {
+      "source_id": "ad_24",
+      "detail": "Guide cover shows a building with coins, a hexagon, a dollar-sign coin and a chart, the detail the finance-example edit builds on."
+     }
+    ],
+    "rationale": "Fund ad_24 $80 and ad_25 $45, $125 total: both confirmed, ad_24 leads at $5.69 per download versus $8.14, and the Feb 17 shared cap of $125 leaves $15 unallocated. Test finance-specific examples within one audience before switching."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request states the shared cap covers ad_24 and ad_25 together and that the cap published and effective on 2026-02-17 is $125, so combined spend is held to $125 instead of the $140 baseline; $15 stays unallocated.",
+ "retrieved_ids": [
+  "ad-limit_565",
+  "ad-limit_566",
+  "ad-limit_567",
+  "ad-limit_568",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_392",
+  "delivery_2426",
+  "delivery_2427",
+  "outcome-report_5088",
+  "outcome-report_5090",
+  "scope_1421",
+  "scope_1422",
+  "secondary-report_2437",
+  "secondary-report_2438"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "allocation_usd": 45.0
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "spend_usd": 797.3,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 4.6,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "spend_usd": 797.3,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.68,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "guide cover imagery",
+    "proposed_change": "Add finance-specific examples — a bank building, a dollar-sign coin and a finance bar chart — to the guide cover so finance teams recognize the FinServ edition.",
+    "reference": "The winning still shows a guide cover with a building with coins, a hexagon, a coin with a dollar sign and a chart.",
+    "reason": "The general guide converts at $5.69 per download with 4.6% failed delivery, while the FinServ variant trails at $8.14 in a different market, so finance examples are worth a same-audience test.",
+    "source_id": "ad_24"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "General guide creative",
+     "Finance-example creative"
+    ],
+    "varied": [
+     "finance-specific examples"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the finance-example creative lowers cost per confirmed download and failed guide delivery stays at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_24",
+    "detail": "General guide creative; $5.69 per confirmed download with 4.6% failed guide delivery."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ edition creative; $8.14 per confirmed download with 5.68% failed guide delivery."
+   },
+   {
+    "source_id": "case_392",
+    "detail": "$140 budget with evidence cut off on Feb 18; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1421",
+    "detail": "Eligible United States placement (LinkedIn, linkedin_feed); scope cap $115."
+   },
+   {
+    "source_id": "ad-limit_566",
+    "detail": "Live limit for ad_24 in United States: $80. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2426",
+    "detail": "ad_24 delivery in United States on Sep 27: $797.30 spend, 44559 impressions."
+   },
+   {
+    "source_id": "outcome-report_5088",
+    "detail": "ad_24 in United States: 140 unique_confirmed_intended_guide_download from $797.30 spend (reported Sep 30)."
+   },
+   {
+    "source_id": "secondary-report_2437",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 16 of 348 (4.6%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_1422",
+    "detail": "Eligible Canada placement (LinkedIn, linkedin_feed); scope cap $140."
+   },
+   {
+    "source_id": "ad-limit_567",
+    "detail": "Live limit for ad_25 in Canada: $60. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2427",
+    "detail": "ad_25 delivery in Canada on Sep 27: $797.30 spend, 55435 impressions."
+   },
+   {
+    "source_id": "outcome-report_5090",
+    "detail": "ad_25 in Canada: 98 unique_confirmed_intended_guide_download from $797.30 spend (reported Sep 30)."
+   },
+   {
+    "source_id": "secondary-report_2438",
+    "detail": "ad_25 in Canada: failed_guide_delivery_rate 30 of 528 (5.68%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_24 $80 and ad_25 $45, $125 total: both confirmed, ad_24 leads at $5.69 per download versus $8.14, and the Feb 17 shared cap of $125 leaves $15 unallocated. Test finance-specific examples within one audience before switching.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "case_id": "case_54",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_713",
+  "ad-limit_715",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_54",
+  "delivery_825",
+  "delivery_826",
+  "outcome-report_1653",
+  "outcome-report_1654",
+  "scope_336",
+  "scope_337",
+  "secondary-report_894",
+  "secondary-report_895"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 737,
+    "prompt_tokens": 6363,
+    "total_tokens": 7100,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 714,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2011
+   },
+   "latency_s": 3.444,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. \"Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports more retained orders after you check the returns ceiling? Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\"\n\nSo we must choose at most one complete block (ad_41 at $150 or ad_42 at $71). No partial blocks. Budget $160 allows both? But \"at most one complete block\" — so fund exactly one block.\n\nFor each block: projected outcomes = floor(quoted budget / historical spend * qualifying outcomes).\n\nad_41: quoted budget = 150, historical spend 1453.08, qualifying outcomes 108. 150/1453.08*108 = 108*150/1453.08 = 16200/1453.08 ≈ 11.149 → floor 11. Secondary 7.63% ≤ 10% confirmed.\n\nad_42: quoted budget = 71, historical spend 1453.08, qualifying outcomes 156. 71*156/1453.08 = 11076/1453.08 ≈ 7.622 → floor 7. Secondary 7.41% ≤ 10%.\n\nad_41 gives more retained orders (11 vs 7). So fund ad_41 at $150 (its full block, cap $150).\n\nBaseline plan allocates 71 to ad_42 and 89 to ad_41. That differs — but the request says at most one complete block, no partials, so deviation required. Quote the instruction.\n\nWait, but should we fund only one? \"Book at most one complete block at its signed amount. No partial blocks.\" Yes, exactly one block of $150 on ad_41.\n\nObjective max_confirmed_outcomes. Projected ad_41 = 11, ad_42 = 7. Choose ad_41.\n\nBoth are fundable on evidence. Both secondary confirmed within limit.\n\nNow what about completed_comparisons: {} — empty. So no analyzed comparisons. Request doesn't ask for a test proposal or creative edit. Actually \"Which signed "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 617,
+    "prompt_tokens": 7516,
+    "total_tokens": 8133,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 225,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7040,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7040,
+    "prompt_cache_miss_tokens": 476
+   },
+   "latency_s": 2.622,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_41 live limit $150 (supersedes provisional 156). ad_42 $71.\n\nProjected: ad_41 = floor(150/1453.08*108) = 11; ad_42 = floor(71/1453.08*156) = 7. Choose ad_41, $150 block.\n\nBudget $160, allocate $150, unallocated $10.\n\nNow submit. baseline_deviation: request wants at most one complete block, no partial blocks; baseline split $89/$71 across both. Deviation quote.\n\nEvidence refs: ad-limit_713 (block $150), ad-limit_715 ($71 block), candidates deliver data. Let me include limit records and maybe outcome reports? Code auto-adds outcome/secondary reports of compared pairs and funded pairs' scopes/deliveries/live limits. I should add limit records whose terms I used: ad-limit_713, ad-limit_715, maybe ad-limit_714 (superseded). Include 713 and 715.\n\nLet me write rationale."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-26",
+    "limits": [
+     {
+      "limit_id": "ad-limit_714",
+      "scope_id": "scope_336",
+      "ad_id": "ad_41",
+      "max_spend_usd": 156.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-23",
+      "reported_on": "2026-03-23",
+      "reason": "Earlier provisional booking quote. The signed quote supersedes it.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_713",
+      "scope_id": "scope_336",
+      "ad_id": "ad_41",
+      "max_spend_usd": 150.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-25",
+      "reported_on": "2026-03-25",
+      "reason": "Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_715",
+      "scope_id": "scope_336",
+      "ad_id": "ad_42",
+      "max_spend_usd": 71.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-25",
+      "reported_on": "2026-03-25",
+      "reason": "Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_336",
+      "allocation_usd": 150.0
+     }
+    ],
+    "baseline_deviation": "The request says \\\"Book at most one complete block at its signed amount. No partial blocks.\\\" The baseline split $89 on ad_41 and $71 on ad_42; I book the single complete ad_41 block at $150.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_713",
+      "detail": "Signed indivisible ad_41 booking of $150, no partial placement."
+     },
+     {
+      "source_id": "ad-limit_715",
+      "detail": "Signed indivisible ad_42 booking of $71, the smaller alternative block."
+     },
+     {
+      "source_id": "ad-limit_714",
+      "detail": "Earlier $156 provisional quote superseded by the $150 signed quote."
+     }
+    ],
+    "rationale": "The $150 ad_41 block projects 11 retained switcher orders (150/1453.08 x 108, floored) at a 7.63% return rate, within the 10% ceiling. The $71 ad_42 block projects only 7 (71/1453.08 x 156). At most one complete block is allowed, so fund ad_41 at $150; $10 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says \\\"Book at most one complete block at its signed amount. No partial blocks.\\\" The baseline split $89 on ad_41 and $71 on ad_42; I book the single complete ad_41 block at $150.",
+ "retrieved_ids": [
+  "ad-limit_713",
+  "ad-limit_714",
+  "ad-limit_715",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_54",
+  "delivery_825",
+  "delivery_826",
+  "outcome-report_1653",
+  "outcome-report_1654",
+  "scope_336",
+  "scope_337",
+  "secondary-report_894",
+  "secondary-report_895"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 108,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.63,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 156,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_713",
+    "detail": "Signed indivisible ad_41 booking of $150, no partial placement."
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "Signed indivisible ad_42 booking of $71, the smaller alternative block."
+   },
+   {
+    "source_id": "ad-limit_714",
+    "detail": "Earlier $156 provisional quote superseded by the $150 signed quote."
+   },
+   {
+    "source_id": "case_54",
+    "detail": "$160 budget with evidence cut off on Mar 26; objective max_confirmed_outcomes; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_336",
+    "detail": "Eligible California placement (YouTube, youtube_in_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_825",
+    "detail": "ad_41 delivery in California on Mar 8: $1,453.08 spend, 120388 impressions."
+   },
+   {
+    "source_id": "outcome-report_1654",
+    "detail": "ad_41 in California: 108 retained_eligible_fold8_switcher_order from $1,453.08 spend (reported Mar 18)."
+   },
+   {
+    "source_id": "secondary-report_894",
+    "detail": "ad_41 in California: eligible_fold8_return_rate 90 of 1180 (7.63%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1653",
+    "detail": "ad_42 in California: 156 retained_eligible_fold8_switcher_order from $1,453.08 spend (reported Mar 16)."
+   },
+   {
+    "source_id": "secondary-report_895",
+    "detail": "ad_42 in California: eligible_fold8_return_rate 72 of 972 (7.41%), within the 10% limit."
+   }
+  ],
+  "rationale": "The $150 ad_41 block projects 11 retained switcher orders (150/1453.08 x 108, floored) at a 7.63% return rate, within the 10% ceiling. The $71 ad_42 block projects only 7 (71/1453.08 x 156). At most one complete block is allowed, so fund ad_41 at $150; $10 stays unallocated.",
+  "source": "agent"
+ }
+}

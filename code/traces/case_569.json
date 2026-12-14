@@ -1,0 +1,303 @@
+{
+ "case_id": "case_569",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_569",
+  "delivery_2454",
+  "delivery_2455",
+  "outcome-report_5144",
+  "outcome-report_5146",
+  "scope_1444",
+  "secondary-report_2465",
+  "secondary-report_2466"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 578,
+    "prompt_tokens": 5859,
+    "total_tokens": 6437,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 409,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1507
+   },
+   "latency_s": 2.708,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "The request: maximize contribution from retained eligible units, one more $125 block. Both candidates have primary net_value unavailable. But the request gives contribution per qualifying unit: $18 for ad_50, $25 for ad_51. We need to compute_value for each pair with contribution terms.\n\nObjective net_value. So we compute net value via compute_value. This makes the pair's primary metric. Then fund the one with higher net value (within cap $125).\n\nLet me compute value for both.\n\nAlso check limits records (limit_records_by_cutoff: 0, but get_limits to confirm any signed terms). Actually request mentions signed contribution terms effective 2026-12-15. Let me call get_limits to check.\n\nLet me do compute_value for both and get_limits.\n\nBoth pairs same spend 921.05, outcomes 260 vs 208. ad_50: contribution $18 × 260 = $4680 net value... but it's a historical value. Wait compute_value: net value from per-outcome contribution terms. Result becomes primary metric. Let me just call it.\n\nFor ad_50: contribution_per_outcome 18, outcomes 260, spend 921.05. Net value = 18*260 - 921.05? = 4680 - 921.05 = 3758.95. For ad_51: 25*208 = 5200 - 921.05 = 4278.95. ad_51 higher.\n\nWait but need to check if compute_value subtracts spend or uses contribution. The tool description: \"Net value for one funded pair from per-outcome contribution terms.\" Let me just call it.\n\nAlso secondary metrics: both confirmed, meet limit (4.29 and 4.84 <= 8%).\n\nSo both would be fundable once primary computed. ad_51 has higher net value. Fund ad_51 at $125 (the full block, cap is $125).\n\nLet me call tools."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 926,
+    "prompt_tokens": 6657,
+    "total_tokens": 7583,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 477,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 257
+   },
+   "latency_s": 4.044,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "ad_51 has higher net value: $4278.95, $4.65 per dollar. ad_50: $3758.95, $4.08 per dollar. Both confirmed, secondary within limit.\n\nFund ad_51 in scope_1444 at $125 (cap $125). This deviates from baseline (which was empty). baseline_deviation should quote the instruction requiring change: the request provides signed contribution terms and asks to maximize contribution, so ad_51 becomes fundable with the highest net value.\n\nSecondary metric: ad_51 late_gift_delivery_rate 4.84% <= 8%. Good.\n\nThe request asks \"Which product should lead?\" — no test requested, no creative edit. completed_comparisons empty. So comparisons [].\n\nCreative recommendations: none requested. [].\n\nLet me build evidence_refs. Code auto-adds request, outcome/secondary reports, funded pairs' scopes/deliveries/live limits. I add limits record? No limit records. I used compute_value results — I should cite the outcome reports? Those auto-added. Maybe cite nothing extra beyond compute. Actually I can add evidence_refs for compute_value source — but no source_id for compute. Let me add outcome-report_5144/5146? Those are auto-added as compared pairs' reports. Hmm. I'll add nothing extra, or add ad_50/ad_51 delivery? Auto-added for funded pair only ad_51. I relied on ad_50's outcome too. Let me add outcome-report_5144 detail. Actually the reports are auto-added for \"every compared pair\". Both pairs compared on net value. So both auto-added. I'll keep evidence_refs minimal, maybe add ad_50 for the comparison.\n\nLet me provide evidence_refs with the outcome reports details to be safe. But avoid duplicating? Duplicates should be fine. I'll add the two outcome reports with numbers.\n\nActually code auto-adds \"the outcome and secondary reports of every compared pair.\" So both are added. I'll add nothing to avoid fabrication issues, but schema requires evidence_refs array (can't be empty ideally). I'll add entries for the outcome reports.\n\nLet me craft rationale 30-45 words.\n\nAllocation: ad_51, scope_1444, $125."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1444",
+    "contribution_per_outcome_usd": 18
+   },
+   "result": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1444",
+    "outcomes": 260,
+    "net_value_usd": 3758.95,
+    "net_value_per_dollar": 4.08,
+    "status": "confirmed",
+    "formula": "260 x (18 - 0) - 921.05",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1444",
+    "contribution_per_outcome_usd": 25
+   },
+   "result": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1444",
+    "outcomes": 208,
+    "net_value_usd": 4278.95,
+    "net_value_per_dollar": 4.65,
+    "status": "confirmed",
+    "formula": "208 x (25 - 0) - 921.05",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-16",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1444",
+      "allocation_usd": 125.0
+     }
+    ],
+    "baseline_deviation": "The request supplies signed contribution terms ($18/unit for ad_50, $25 for ad_51) and asks to maximize contribution from retained units, so on net value ad_51 ($4278.95, $4.65 per dollar) beats ad_50 ($3758.95, $4.08) and should be funded instead of leaving the block empty.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5144",
+      "detail": "ad_50: 260 retained orders x $18 contribution = $3758.95 net value, $4.08 per dollar."
+     },
+     {
+      "source_id": "outcome-report_5146",
+      "detail": "ad_51: 208 retained orders x $25 contribution = $4278.95 net value, $4.65 per dollar."
+     },
+     {
+      "source_id": "secondary-report_2466",
+      "detail": "ad_51 late gift delivery rate 4.84%, within the 8% limit."
+     }
+    ],
+    "rationale": "Fund ad_51 at the full $125 block: $4278.95 net value ($4.65 per dollar) on 208 retained orders at $25 contribution, and its 4.84% late gift delivery rate is inside the 8% limit. Ad_50 clears the limit too but earns less ($3758.95, $4.08 per dollar). Both caps keep this within the $125 scope cap."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request supplies signed contribution terms ($18/unit for ad_50, $25 for ad_51) and asks to maximize contribution from retained units, so on net value ad_51 ($4278.95, $4.65 per dollar) beats ad_50 ($3758.95, $4.08) and should be funded instead of leaving the block empty.",
+ "retrieved_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_569",
+  "delivery_2454",
+  "delivery_2455",
+  "outcome-report_5144",
+  "outcome-report_5146",
+  "scope_1444",
+  "secondary-report_2465",
+  "secondary-report_2466"
+ ],
+ "computed_primary": {
+  "ad_50|scope_1444": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3758.95,
+   "status": "confirmed"
+  },
+  "ad_51|scope_1444": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 4278.95,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "spend_usd": 921.05,
+    "qualifying_outcomes": 260,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3758.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.29,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "spend_usd": 921.05,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4278.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_5144",
+    "detail": "ad_50: 260 retained orders x $18 contribution = $3758.95 net value, $4.08 per dollar."
+   },
+   {
+    "source_id": "outcome-report_5146",
+    "detail": "ad_51: 208 retained orders x $25 contribution = $4278.95 net value, $4.65 per dollar."
+   },
+   {
+    "source_id": "secondary-report_2466",
+    "detail": "ad_51 late gift delivery rate 4.84%, within the 8% limit."
+   },
+   {
+    "source_id": "case_569",
+    "detail": "$125 budget with evidence cut off on Dec 16; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1444",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2455",
+    "detail": "ad_51 delivery in Northeast on Dec 3: $921.05 spend, 80201 impressions."
+   },
+   {
+    "source_id": "secondary-report_2465",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 36 of 840 (4.29%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_51 at the full $125 block: $4278.95 net value ($4.65 per dollar) on 208 retained orders at $25 contribution, and its 4.84% late gift delivery rate is inside the 8% limit. Ad_50 clears the limit too but earns less ($3758.95, $4.08 per dollar). Both caps keep this within the $125 scope cap.",
+  "source": "agent"
+ }
+}

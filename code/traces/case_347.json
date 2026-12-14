@@ -1,0 +1,592 @@
+{
+ "case_id": "case_347",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_347",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "arm_01",
+  "arm_02",
+  "campaign_08",
+  "case_347",
+  "delivery_570",
+  "delivery_571",
+  "outcome-report_1196",
+  "outcome-report_1198",
+  "scope_158",
+  "scope_159",
+  "secondary-report_661",
+  "secondary-report_662"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 246,
+    "prompt_tokens": 6020,
+    "total_tokens": 6266,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 124,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1668
+   },
+   "latency_s": 1.311,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The question: account team credits a single creative edit for improvement in first completed trade-in estimates. What can we claim and where could we repeat it? This calls for analyzing completed comparison ab-test_347, plus creative recommendation.\n\nLet me fetch the A/B test and creative for ads involved. Also get_limits maybe (0 records). Let me call get_ab_test and get_creative for ad_155 and ad_37.\n\nBudget: 155. Baseline funds ad_155 at $155. Request is about analyzing test and repetition. Likely fund same.\n\nLet me get the test."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3120,
+    "prompt_tokens": 7828,
+    "total_tokens": 10948,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2339,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6144,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 1684
+   },
+   "latency_s": 13.943,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The test changed TWO things: opening copy line AND CTA (Check trade-in value → Learn More). So cannot credit a single element. The account team credits a single creative edit for the improvement — we must say the test changed two elements (added opening line and changed CTA), so it doesn't isolate one element. We can say the combined change lowered cost per outcome from $7.21 to $3.17 and invalid rate within limit.\n\nWhere could we repeat it? Scope_158 is California iOS. scope_159 is New York Android, not eligible. So the only eligible scope is scope_158. But \"where could we repeat\" - we have ad_214/ad_215 same copy as each other, different from ad_155. Actually the eligible scope is only California. Can't fund scope_159 (ineligible). Hmm.\n\nWait, but the campaign ads include ad_214/215 which are \"Check your current phone model and condition for an eligible trade-in estimate.\" Those aren't in candidates for any eligible scope. delivered ads in scope_158 are ad_155 and ad_37 only.\n\nSo the plan: fund ad_155 at $155 (baseline). Also creative recommendation: since the request asks for a creative edit/repeat, propose a test on the current winner ad_155, changing one element to isolate: e.g., test the opening line vs CTA separately.\n\nActually the request: \"The account team credits a single creative edit for the improvement... What can we claim and where could we repeat it?\" So we analyze the completed test and propose a new test that isolates one element, and give a creative recommendation.\n\nThe completed test changed two things: opening copy line and CTA. So credit cannot be assigned to a single element. To repeat, propose a test that changes only the opening line while holding CTA fixed (both arms \"Learn More\" or use ad_155 vs ad_37 but CTA same). \n\nProposed test: Arm A = ad_155 current (opening line + Learn More), Arm B = same but with original \"Save on...\" opening and Learn More CTA. That isolates the opening line. Held fixed: CTA, audience, placement, media, offer, spe"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_347"
+   },
+   "result": {
+    "comparison_id": "ab-test_347",
+    "reported_on": "2026-10-29",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_570"
+      ],
+      "ad_id": "ad_37",
+      "scope_ids": [
+       "scope_158"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Phone owners checking an upgrade trade-in estimate”. Apple ran this ad in California on 2026-10-20.",
+      "changed_element": "This is the Apple control in California. The caption opens with “Save on a new iPhone 18 Pro by trading in your Android phone.” The button reads “Check trade-in value”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Check trade-in value” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Apple control ran on Google display in California on 2026-10-20.",
+      "spend_usd": 475.92,
+      "qualifying_outcomes": 66,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.21,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "invalid_estimate_rate",
+       "unit": "percent",
+       "value": 7.02,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       28,
+       399
+      ],
+      "report_ids": [
+       "outcome-report_1196",
+       "secondary-report_661"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_571"
+      ],
+      "ad_id": "ad_155",
+      "scope_ids": [
+       "scope_158"
+      ],
+      "regions": [
+       "California"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Phone owners checking an upgrade trade-in estimate”. Apple ran this ad in California on 2026-10-20.",
+      "changed_element": "This is the Apple treatment in California. The caption opens with “Check whether your Android model qualifies before starting an estimate.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Check trade-in value” to “Learn More”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Apple treatment ran on Google display in California on 2026-10-20.",
+      "spend_usd": 475.92,
+      "qualifying_outcomes": 150,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 3.17,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "invalid_estimate_rate",
+       "unit": "percent",
+       "value": 6.8,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       515
+      ],
+      "report_ids": [
+       "outcome-report_1198",
+       "secondary-report_662"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_155"
+   },
+   "result": {
+    "ad_id": "ad_155",
+    "brand": "Apple",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_08",
+    "ad_copy": "Check whether your Android model qualifies before starting an estimate.\nSave on a new iPhone 18 Pro by trading in your Android phone.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/apple/android-trade-in-1059952120380116.jpg",
+      "kind": "image",
+      "summary": "Two dark grey smartphones are shown side by side against a plain white background: one showing its back with camera lenses and one showing its patterned screen.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "dark grey smartphone shown from the back with a triple-lens camera module",
+        "count": 1
+       },
+       {
+        "name": "dark grey smartphone shown from the front with an abstract curved-line wallpaper",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "Apple logo on the back of the left phone"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot; the back of one phone is in front on the left, partly overlapping the front of a second phone behind it on the right; no text anywhere in the frame",
+      "notable_details": [
+       "two phones shown",
+       "left phone displays a three-lens camera array plus a small flash",
+       "right phone screen shows an abstract wallpaper of stacked curved white lines",
+       "no text or buttons visible on screen"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_571",
+      "scope_id": "scope_158",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-10-20",
+      "spend_usd": 475.92,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result": {
+    "ad_id": "ad_37",
+    "brand": "Apple",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_08",
+    "ad_copy": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+    "cta": "Check trade-in value",
+    "media": [
+     {
+      "path": "media/apple/android-trade-in-1059952120380116.jpg",
+      "kind": "image",
+      "summary": "Two dark grey smartphones are shown side by side against a plain white background: one showing its back with camera lenses and one showing its patterned screen.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "dark grey smartphone shown from the back with a triple-lens camera module",
+        "count": 1
+       },
+       {
+        "name": "dark grey smartphone shown from the front with an abstract curved-line wallpaper",
+        "count": 1
+       }
+      ],
+      "people": "none",
+      "setting": "plain white studio background",
+      "brand_elements": [
+       "Apple logo on the back of the left phone"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up product shot; the back of one phone is in front on the left, partly overlapping the front of a second phone behind it on the right; no text anywhere in the frame",
+      "notable_details": [
+       "two phones shown",
+       "left phone displays a three-lens camera array plus a small flash",
+       "right phone screen shows an abstract wallpaper of stacked curved white lines",
+       "no text or buttons visible on screen"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_570",
+      "scope_id": "scope_158",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-10-20",
+      "spend_usd": 475.92,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-07",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_155",
+      "scope_id": "scope_158",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_347",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "spend per arm"
+      ],
+      "finding": "Ad_155 cut cost per completed trade-in estimate to $3.17 (150 outcomes from $475.92) against the control's $7.21 (66 from $475.92), with invalid estimate rate 6.8% vs 7.02%, both under the 8% limit. The arms changed two things at once, an added opening copy line and the CTA (Check trade-in value to Learn More), so the test does not isolate a single element. The team can claim only the combined edit, not one creative change."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Qualifying-model opening",
+       "Original opening"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "CTA",
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if the qualifying-model opening lowers cost per completed trade-in estimate and invalid estimate rate stays at or below 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_155",
+      "element": "opening copy line",
+      "proposed_change": "Use the qualifying-model opening line 'Check whether your Android model qualifies before starting an estimate.' as the sole change against the original opening, holding the Learn More CTA fixed.",
+      "reference": "Check whether your Android model qualifies before starting an estimate.",
+      "reason": "Ad_155 records $3.17 per outcome versus $7.21 for the original opening, but the CTA also changed, so this repeat isolates the opening line alone.",
+      "source_id": "ad_155"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_347",
+      "detail": "Completed test changed opening line and CTA together; ad_155 recorded $3.17 per outcome (150) and 6.8% invalid rate vs $7.21 (66) and 7.02%."
+     },
+     {
+      "source_id": "ad_155",
+      "detail": "Funded California ad; opening copy line reads 'Check whether your Android model qualifies before starting an estimate.'"
+     },
+     {
+      "source_id": "ad_37",
+      "detail": "Control ad with the original opening 'Save on a new iPhone 18 Pro by trading in your Android phone.' at $7.21 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_155 in California at $155: $3.17 per completed trade-in estimate and 6.8% invalid estimate rate, inside the 8% limit; the $7.21 control stays unfunded. The completed test changed opening and CTA together, so claim only the combined edit and repeat it only in California, since New York is ineligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_347",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "arm_01",
+  "arm_02",
+  "campaign_08",
+  "case_347",
+  "delivery_570",
+  "delivery_571",
+  "outcome-report_1196",
+  "outcome-report_1198",
+  "scope_158",
+  "scope_159",
+  "secondary-report_661",
+  "secondary-report_662"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.8,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_155",
+    "element": "opening copy line",
+    "proposed_change": "Use the qualifying-model opening line 'Check whether your Android model qualifies before starting an estimate.' as the sole change against the original opening, holding the Learn More CTA fixed.",
+    "reference": "Check whether your Android model qualifies before starting an estimate.",
+    "reason": "Ad_155 records $3.17 per outcome versus $7.21 for the original opening, but the CTA also changed, so this repeat isolates the opening line alone.",
+    "source_id": "ad_155"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_347",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "spend per arm"
+    ],
+    "finding": "Ad_155 cut cost per completed trade-in estimate to $3.17 (150 outcomes from $475.92) against the control's $7.21 (66 from $475.92), with invalid estimate rate 6.8% vs 7.02%, both under the 8% limit. The arms changed two things at once, an added opening copy line and the CTA (Check trade-in value to Learn More), so the test does not isolate a single element. The team can claim only the combined edit, not one creative change."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Qualifying-model opening",
+     "Original opening"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "CTA",
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch if the qualifying-model opening lowers cost per completed trade-in estimate and invalid estimate rate stays at or below 8% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_347",
+    "detail": "Completed test changed opening line and CTA together; ad_155 recorded $3.17 per outcome (150) and 6.8% invalid rate vs $7.21 (66) and 7.02%."
+   },
+   {
+    "source_id": "ad_155",
+    "detail": "Funded California ad; opening copy line reads 'Check whether your Android model qualifies before starting an estimate.'"
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "Control ad with the original opening 'Save on a new iPhone 18 Pro by trading in your Android phone.' at $7.21 per outcome."
+   },
+   {
+    "source_id": "case_347",
+    "detail": "$155 budget with evidence cut off on Nov 7; objective cost_per_outcome; invalid_estimate_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_158",
+    "detail": "Eligible California placement (Google Ads, google_display); scope cap $155."
+   },
+   {
+    "source_id": "delivery_571",
+    "detail": "ad_155 delivery in California on Oct 20: $475.92 spend, 39889 impressions."
+   },
+   {
+    "source_id": "outcome-report_1198",
+    "detail": "ad_155 in California: 150 first_completed_eligible_trade_in_estimate from $475.92 spend (reported Oct 23)."
+   },
+   {
+    "source_id": "secondary-report_662",
+    "detail": "ad_155 in California: invalid_estimate_rate 35 of 515 (6.8%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1196",
+    "detail": "ad_37 in California: 66 first_completed_eligible_trade_in_estimate from $475.92 spend (reported Oct 23)."
+   },
+   {
+    "source_id": "secondary-report_661",
+    "detail": "ad_37 in California: invalid_estimate_rate 28 of 399 (7.02%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_155 in California at $155: $3.17 per completed trade-in estimate and 6.8% invalid estimate rate, inside the 8% limit; the $7.21 control stays unfunded. The completed test changed opening and CTA together, so claim only the combined edit and repeat it only in California, since New York is ineligible.",
+  "source": "agent"
+ }
+}

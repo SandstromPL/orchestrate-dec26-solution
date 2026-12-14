@@ -1,0 +1,306 @@
+{
+ "case_id": "case_520",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_722",
+  "ad-limit_724",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_520",
+  "delivery_1221",
+  "delivery_1222",
+  "outcome-report_2557",
+  "outcome-report_2558",
+  "scope_596",
+  "scope_597",
+  "secondary-report_1290",
+  "secondary-report_1291"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1147,
+    "prompt_tokens": 6447,
+    "total_tokens": 7594,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1124,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2095
+   },
+   "latency_s": 5.242,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nClient: Starbucks. Wants to turn one Seattle placement booking into as many fulfilled first orders as possible. \"Book at most one complete block at its signed amount. No partial blocks.\"\n\nSo we must pick at most ONE block. Two candidates: ad_12 ($60 block) and ad_13 ($123 block).\n\nThe projection rule: \"For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome.\"\n\nSo projected outcomes = floor(quoted_budget / historical_spend * qualifying_outcomes).\n\nad_12: 60 / 811.3 * 119 = 60*119/811.3 = 7140/811.3 = 8.80... floor = 8.\nad_13: 123 / 811.3 * 91 = 123*91/811.3 = 11193/811.3 = 13.79... floor = 13.\n\nObjective is max_confirmed_outcomes, so ad_13 gives 13 projected outcomes vs 8 for ad_12. So book ad_13 at $123.\n\nBut wait: secondary metric seven-day uninstall rate: ad_12 = 7.14%, ad_13 = 7.89%, both within 10%. Use settled historical secondary rate to check eligibility. Both meet.\n\n\"Book at most one complete block at its signed amount. No partial blocks.\" So we allocate exactly $123 to ad_13.\n\nBudget is $130. ad_13 block is $123. ad_12 block is $60. We can only book one, so $123.\n\nLet me verify the projection is the primary metric here. The object uses the projection rule. We should compute value? Actually objective is max_confirmed_outcomes, not net value. The request gives the projection rule explicitly. compute_value is for net value from contribution terms — not applicable here since objective is max_confirmed_outcomes. Actually let me reconsider: the projection rule \"divide quoted budget by historical spend, multiply by qualifying outcomes, floor\" — this is a projection of outcomes. This is the primary decision metric.\n\nSo we need to compute projected outcomes for each. Let me do it carefully. But rules say \"Every number in the candidates was computed by code... do not recompute\" — but projection is a new c"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 896,
+    "prompt_tokens": 8010,
+    "total_tokens": 8906,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 544,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7552,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7552,
+    "prompt_cache_miss_tokens": 458
+   },
+   "latency_s": 4.058,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_12's live limit is $60 (signed), ad_13's is $123 (signed). Both indivisible blocks.\n\nProjection:\nad_12: floor(60/811.3 * 119) = floor(8.80) = 8\nad_13: floor(123/811.3 * 91) = floor(13.80) = 13\n\nPick ad_13 at $123. Book one complete block, no partial.\n\nBoth secondary within 10%.\n\nAllocations: [{ad_13, scope_596, 123}]. Unallocated $7.\n\nEvidence refs: ad-limit_724 (signed $123 block), ad-limit_722 maybe. outcome reports? Code auto adds. I'll add limit records I relied on.\n\nRationale: 30-45 words.\n\nLet me write.\n\nNo comparisons, no creative recs.\n\nbaseline_deviation: quote \"Book at most one complete block at its signed amount. No partial blocks.\" — because baseline funds two blocks and a partial $70.\n\nRationale: \"Book one complete block: ad_13 at its signed $123, projecting floor(123/811.3×91)=13 first fulfilled orders, with a settled 7.89% seven-day uninstall rate inside the 10% limit. ad_12's $60 block projects only 8. Booking two blocks or a partial is barred, so $7 stays unallocated.\"\n\nThat's about 45 words. Let me count: \"Book one complete block: ad_13 at its signed $123, projecting 13 first fulfilled orders, with a settled 7.89% seven-day uninstall rate inside the 10% limit. ad_12's $60 block projects only 8, so it is held back. $7 stays unallocated.\" ~42 words. Good.\n\nEvidence refs:\n- ad-limit_724: \"$123 signed indivisible block for ad_13 in scope_596.\"\n- ad-limit_722: \"$60 signed indivisible block for ad_12 in scope_596.\"\n\nMaybe include outcome report? Code auto adds outcome and secondary reports of compared pairs. But I'm not \"comparing\" via a comparison object. Hmm, the note says \"Code automatically adds the request, the outcome and secondary reports of every compared pair, and the funded pairs' scopes, deliveries and live limits.\" So funded pair ad_13's scope, delivery, live limit auto-added. I add limit records terms used.\n\nLet me add ad-limit_724 and ad-limit_722.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-04",
+    "limits": [
+     {
+      "limit_id": "ad-limit_723",
+      "scope_id": "scope_596",
+      "ad_id": "ad_12",
+      "max_spend_usd": 66.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-01",
+      "reported_on": "2026-06-01",
+      "reason": "Earlier provisional booking quote. The signed quote supersedes it.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_722",
+      "scope_id": "scope_596",
+      "ad_id": "ad_12",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-03",
+      "reported_on": "2026-06-03",
+      "reason": "Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_724",
+      "scope_id": "scope_596",
+      "ad_id": "ad_13",
+      "max_spend_usd": 123.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-03",
+      "reported_on": "2026-06-03",
+      "reason": "Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_596",
+      "allocation_usd": 123.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_724",
+      "detail": "Signed indivisible $123 block for ad_13 in Seattle, no partial placement."
+     },
+     {
+      "source_id": "ad-limit_722",
+      "detail": "Signed indivisible $60 block for ad_12, the alternative one-block option."
+     }
+    ],
+    "rationale": "Book one complete block: ad_13 at its signed $123, projecting floor(123/811.3 x 91) = 13 first fulfilled orders, with a settled 7.89% seven-day uninstall rate inside the 10% limit. ad_12's $60 block projects only 8, so it is held back. $7 stays unallocated.",
+    "baseline_deviation": "Request says \"Book at most one complete block at its signed amount. No partial blocks.\" Baseline funded both ad_12 and a partial $70 on ad_13; I book only the single complete ad_13 block at its signed $123."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request says \"Book at most one complete block at its signed amount. No partial blocks.\" Baseline funded both ad_12 and a partial $70 on ad_13; I book only the single complete ad_13 block at its signed $123.",
+ "retrieved_ids": [
+  "ad-limit_722",
+  "ad-limit_723",
+  "ad-limit_724",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_520",
+  "delivery_1221",
+  "delivery_1222",
+  "outcome-report_2557",
+  "outcome-report_2558",
+  "scope_596",
+  "scope_597",
+  "secondary-report_1290",
+  "secondary-report_1291"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "allocation_usd": 123.0
+   }
+  ],
+  "unallocated_budget_usd": 7.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "spend_usd": 811.3,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 119,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "spend_usd": 811.3,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_724",
+    "detail": "Signed indivisible $123 block for ad_13 in Seattle, no partial placement."
+   },
+   {
+    "source_id": "ad-limit_722",
+    "detail": "Signed indivisible $60 block for ad_12, the alternative one-block option."
+   },
+   {
+    "source_id": "case_520",
+    "detail": "$130 budget with evidence cut off on Jun 4; objective max_confirmed_outcomes; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_596",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1221",
+    "detail": "ad_13 delivery in Seattle on Apr 2: $811.30 spend, 72430 impressions."
+   },
+   {
+    "source_id": "outcome-report_2558",
+    "detail": "ad_13 in Seattle: 91 first_fulfilled_attributed_app_order from $811.30 spend (reported Apr 12)."
+   },
+   {
+    "source_id": "secondary-report_1290",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 63 of 798 (7.89%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2557",
+    "detail": "ad_12 in Seattle: 119 first_fulfilled_attributed_app_order from $811.30 spend (reported Apr 6)."
+   },
+   {
+    "source_id": "secondary-report_1291",
+    "detail": "ad_12 in Seattle: seven_day_uninstall_rate 35 of 490 (7.14%), within the 10% limit."
+   }
+  ],
+  "rationale": "Book one complete block: ad_13 at its signed $123, projecting floor(123/811.3 x 91) = 13 first fulfilled orders, with a settled 7.89% seven-day uninstall rate inside the 10% limit. ad_12's $60 block projects only 8, so it is held back. $7 stays unallocated.",
+  "source": "agent"
+ }
+}

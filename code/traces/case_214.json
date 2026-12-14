@@ -1,0 +1,233 @@
+{
+ "case_id": "case_214",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_214",
+  "delivery_1507",
+  "delivery_1508",
+  "outcome-report_3170",
+  "outcome-report_3172",
+  "scope_777",
+  "scope_778",
+  "scope_779",
+  "secondary-report_1576",
+  "secondary-report_1577"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 924,
+    "prompt_tokens": 6616,
+    "total_tokens": 7540,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 606,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2264
+   },
+   "latency_s": 4.559,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks: \"Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters.\"\n\nBudget $120. Eligible scope only scope_778. Two candidates ad_85 ($9.56) and ad_86 ($4.16). ad_86 is better. Baseline funds ad_86 $120. The question asks \"which breakdown matters\" - likely asking about breakdown dimension (region, platform, etc.). But no explicit instruction to change. Baseline keeps ad_86 at $120.\n\nWait, pair_cap is $120 shared? cap_sources scope_778, scope max 120. Both ads share scope cap of 120. So allocate 120 to ad_86.\n\nDo I need any tools? The request doesn't mention tests, creative edits. But \"Explain which breakdown matters.\" No creative change needed. Let me check whether there's anything about breakdown. The candidates only have scope_778 (Hyderabad, Android, Facebook). The breakdown that matters... region? audience? platform? Actually the question is about efficiency; the breakdown matters because scope differences (OS, channel) change delivery. But only one eligible scope.\n\nShould I call tools? Maybe get_limits (0 records), get_ab_test (none). Completed_comparisons empty. Peer ads? No mention of competitor. The question doesn't require creative. So minimal tools.\n\nActually the instructions say call tools for what you need. I think the plan is straightforward: fund ad_86 scope_778 $120. No creative rec. Evidence refs include the outcome and secondary reports (auto-added). Maybe I don't need extra.\n\nBut let me double-check: could there be a discount/contribution? No incentive, outcome_value null. So compute_value not needed.\n\nLet me consider whether I should verify anything. The baseline already correct. I'll submit.\n\nRationale: Fund ad_86 $120 at $4.16 per outcome (230 outcomes from $956.30), secondary 7.73% within 10%. ad_85 costs $9.56, not funded. Unallocated 0.\n\nActually budget is 120, so full budget allocated. unallocated 0.\n\nBreakdown that m"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_778",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_86",
+      "detail": "Costs $4.16 per first paid delivered eligible app order (230 outcomes from $956.30), 7.73% delivery failure."
+     },
+     {
+      "source_id": "ad_85",
+      "detail": "Costs $9.56 per outcome on the same scope, more than double ad_86."
+     }
+    ],
+    "rationale": "Fund ad_86 in scope_778 at the full $120 cap: $4.16 per first paid delivered eligible app order (230 from $956.30) with 7.73% delivery failure, inside the 10% limit. ad_85 costs $9.56 per outcome on the same scope, so it stays out. Only the Hyderabad Android Facebook app scope (scope_778) is eligible, so that breakdown, not iOS or Pune, decides where spend goes."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_214",
+  "delivery_1507",
+  "delivery_1508",
+  "outcome-report_3170",
+  "outcome-report_3172",
+  "scope_777",
+  "scope_778",
+  "scope_779",
+  "secondary-report_1576",
+  "secondary-report_1577"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "spend_usd": 956.3,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 6.9,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "spend_usd": 956.3,
+    "qualifying_outcomes": 230,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.73,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_86",
+    "detail": "Costs $4.16 per first paid delivered eligible app order (230 outcomes from $956.30), 7.73% delivery failure."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Costs $9.56 per outcome on the same scope, more than double ad_86."
+   },
+   {
+    "source_id": "case_214",
+    "detail": "$120 budget with evidence cut off on Nov 20; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_778",
+    "detail": "Eligible Hyderabad placement (Facebook, app_acquisition); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1508",
+    "detail": "ad_86 delivery in Hyderabad on Apr 19: $956.30 spend, 203549 impressions."
+   },
+   {
+    "source_id": "outcome-report_3172",
+    "detail": "ad_86 in Hyderabad: 230 first_paid_delivered_eligible_app_order from $956.30 spend (reported Apr 24)."
+   },
+   {
+    "source_id": "secondary-report_1577",
+    "detail": "ad_86 in Hyderabad: first_order_delivery_failure_rate 150 of 1940 (7.73%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3170",
+    "detail": "ad_85 in Hyderabad: 100 first_paid_delivered_eligible_app_order from $956.30 spend (reported Apr 24)."
+   },
+   {
+    "source_id": "secondary-report_1576",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 40 of 580 (6.9%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_86 in scope_778 at the full $120 cap: $4.16 per first paid delivered eligible app order (230 from $956.30) with 7.73% delivery failure, inside the 10% limit. ad_85 costs $9.56 per outcome on the same scope, so it stays out. Only the Hyderabad Android Facebook app scope (scope_778) is eligible, so that breakdown, not iOS or Pune, decides where spend goes.",
+  "source": "agent"
+ }
+}

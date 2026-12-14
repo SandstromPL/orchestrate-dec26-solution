@@ -1,0 +1,274 @@
+{
+ "case_id": "case_621",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_128",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_621",
+  "delivery_1302",
+  "delivery_1303",
+  "outcome-report_2741",
+  "outcome-report_2743",
+  "scope_648",
+  "secondary-report_1371",
+  "secondary-report_1372"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 556,
+    "prompt_tokens": 6481,
+    "total_tokens": 7037,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 533,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2129
+   },
+   "latency_s": 4.297,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $120, one scope scope_648 with max spend $120. Candidates ad_85 ($4.46 per outcome, 22 outcomes, secondary 7.08% meets limit, cap $120) and ad_86 ($7.54, 13 outcomes, secondary 8.22%, cap $60).\n\nRequest: commit last $120. Require at least 11 confirmed outcomes before funding an unproven option. Both have ≥11 outcomes (22, 13) so both proven. Objective cost per outcome lower better → ad_85 leads.\n\nBaseline funds ad_85 $120. Question adds \"at least 11 confirmed outcomes\" — both qualify, so baseline holds. ad_85 has 22 outcomes, cap 120. Scope cap 120. So $120 to ad_85.\n\nWait, scope cap is $120 shared. ad_85 pair cap $120. So allocate all $120 to ad_85. That's baseline.\n\nBut should we consider funding ad_86 too? Its cost per outcome is worse, so no. With only $120 and one scope cap $120, ad_85 gets all.\n\nDo we need to check limits? get_limits maybe. The live_limit for ad_86 is $60. ad_85 has no live limit. Fine.\n\nNo tests, no creative edits asked. Question just asks to commit budget. So comparisons [], creative [].\n\nLet me verify there aren't contribution terms. outcome_value_usd null, incentive null. So no compute_value needed.\n\nLet me do a quick get_limits to be safe, and maybe get_creative? Not needed. Actually the request doesn't mention terms. But limits could carry conditions on creative. Let me check get_limits since there's 1 limit record by cutoff — that's ad-limit_128 already shown. Fine.\n\nLet me just submit. Baseline holds. No baseline_deviation needed.\n\nEvidence refs: outcome-report and secondary-report of funded pair are auto-added. I could add ad-limit_128? Only if relied upon. I rely on it to not fund ad_86? Actually I don't fund ad_86 due to higher cost. Let me add evidence_refs minimal.\n\nActually let me look at what to cite. The candidates are auto? Code automatically adds request, outcome and secondary reports of every compared pair, funded pairs' scopes, deliveries and live limits. I add other records. I don't really need more."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 263,
+    "prompt_tokens": 7169,
+    "total_tokens": 7432,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 39,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 257
+   },
+   "latency_s": 2.428,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both candidates proven (22 and 13 ≥ 11). ad_85 lower cost per outcome, cap $120 = scope cap = budget. Fund ad_85 $120. Baseline holds."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-17",
+    "limits": [
+     {
+      "limit_id": "ad-limit_128",
+      "scope_id": "scope_648",
+      "ad_id": "ad_86",
+      "max_spend_usd": 60.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_648",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_128",
+      "detail": "ad_86 carries a live $60 ceiling, and its $7.54 cost per outcome trails ad_85's $4.46."
+     }
+    ],
+    "rationale": "Fund ad_85 in Hyderabad at the full $120: 22 confirmed outcomes at $4.46 each and 7.08% delivery-failure, inside the 10% limit and within the $120 scope cap. ad_86 also clears the 11-outcome bar (13) but costs $7.54 per outcome, so it is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_128",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "campaign_19",
+  "case_621",
+  "delivery_1302",
+  "delivery_1303",
+  "outcome-report_2741",
+  "outcome-report_2743",
+  "scope_648",
+  "secondary-report_1371",
+  "secondary-report_1372"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.54,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 8.22,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_128",
+    "detail": "ad_86 carries a live $60 ceiling, and its $7.54 cost per outcome trails ad_85's $4.46."
+   },
+   {
+    "source_id": "case_621",
+    "detail": "$120 budget with evidence cut off on Nov 17; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_648",
+    "detail": "Eligible Hyderabad placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1302",
+    "detail": "ad_85 delivery in Hyderabad on Nov 6: $98.05 spend, 22198 impressions."
+   },
+   {
+    "source_id": "outcome-report_2743",
+    "detail": "ad_85 in Hyderabad: 22 first_paid_delivered_eligible_app_order from $98.05 spend (reported Nov 16)."
+   },
+   {
+    "source_id": "secondary-report_1371",
+    "detail": "ad_85 in Hyderabad: first_order_delivery_failure_rate 8 of 113 (7.08%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2741",
+    "detail": "ad_86 in Hyderabad: 13 first_paid_delivered_eligible_app_order from $98.05 spend (reported Nov 11)."
+   },
+   {
+    "source_id": "secondary-report_1372",
+    "detail": "ad_86 in Hyderabad: first_order_delivery_failure_rate 6 of 73 (8.22%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_85 in Hyderabad at the full $120: 22 confirmed outcomes at $4.46 each and 7.08% delivery-failure, inside the 10% limit and within the $120 scope cap. ad_86 also clears the 11-outcome bar (13) but costs $7.54 per outcome, so it is held back.",
+  "source": "agent"
+ }
+}

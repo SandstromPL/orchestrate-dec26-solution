@@ -1,0 +1,550 @@
+{
+ "case_id": "case_550",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_550",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "arm_01",
+  "arm_02",
+  "campaign_02",
+  "case_550",
+  "delivery_529",
+  "delivery_530",
+  "outcome-report_1114",
+  "outcome-report_1116",
+  "scope_131",
+  "scope_132",
+  "secondary-report_618",
+  "secondary-report_619"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 291,
+    "prompt_tokens": 6035,
+    "total_tokens": 6326,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 169,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1683
+   },
+   "latency_s": 1.408,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. The question asks about reviewing the A/B report for net fulfilled featured Apple units, and whether the team can apply the proposed creative edit in Twin Cities before the next flight.\n\nThere's a completed comparison ab-test_550 with arms arm_01, arm_02. I need to get the A/B test. Also candidates ad_09 and ad_145 in scope_131. Both fundable. Baseline funds ad_145 at $125 (the best objective: 154 outcomes vs 91).\n\nThe question mentions \"proposed creative edit\" - I need to propose a test/recommend a creative edit. Let me fetch the A/B test, creative for the ads, and limits.\n\nLet me call get_ab_test, get_creative for ad_09 and ad_145, get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 6453,
+    "prompt_tokens": 8136,
+    "total_tokens": 14589,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5881,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 1864
+   },
+   "latency_s": 29.745,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The A/B test: arm_01 ad_09 control (no opening line), 91 outcomes, 5.49% late rate. arm_02 ad_145 treatment (opening line \"Check holiday pickup availability...\"), 154 outcomes, 5.36% late rate. The test isolates one element: opening line added. Both secondary within 6%. So the opening line change wins.\n\nThe request: \"Can the team apply the proposed creative edit in Twin Cities before the next flight?\" This asks to review the A/B report and recommend a creative edit (the opening line). And propose... well the request asks about applying the edit, so we propose a creative edit recommendation.\n\nFunding: budget $125, max one scope eligible (scope_131). Fund ad_145 at $125 (154 outcomes, best). Baseline matches.\n\nNow the \"proposed creative edit\" - the treatment already applied the opening line. Wait, ad_145 already has the opening line \"Check holiday pickup availability for this Apple Watch before you order.\" So the winning arm already has it. The proposed creative edit... Hmm.\n\nLet me re-read. The question: \"Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight?\"\n\nSo maybe the \"proposed creative edit\" is the opening line that ad_145 already carries. The team wants to apply it in Twin Cities. The answer: yes, funded with the ad_145. But the creative recommendation should describe the edit.\n\nWait - but ad_145 already IS the treatment with the opening line. So the ad we fund (ad_145) already has the opening line. The creative edit is to apply that opening line broadly. Hmm. But the recommendation should be based on the ad we keep funding. Since ad_145 already has the opening line, what edit do we recommend?\n\nActually maybe the \"proposed creative edit\" being tested is the opening line, and the question is whether we can apply it. The winning arm has it. The creative recommendation element: \"opening line\" / \"first sentence of the copy\". reference: the control's opening, quoted word fo"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_550"
+   },
+   "result": {
+    "comparison_id": "ab-test_550",
+    "reported_on": "2026-12-16",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_529"
+      ],
+      "ad_id": "ad_09",
+      "scope_ids": [
+       "scope_131"
+      ],
+      "regions": [
+       "Twin Cities"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Holiday shoppers browsing Apple gifts at Target”. Target ran this ad in Twin Cities on 2026-12-07.",
+      "changed_element": "This is the Target control in Twin Cities. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-07.",
+      "spend_usd": 864.64,
+      "qualifying_outcomes": 91,
+      "primary": {
+       "name": "max_confirmed_outcomes",
+       "unit": "count",
+       "value": 91,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "late_gift_fulfillment_rate",
+       "unit": "percent",
+       "value": 5.49,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 6.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       637
+      ],
+      "report_ids": [
+       "outcome-report_1114",
+       "secondary-report_618"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_530"
+      ],
+      "ad_id": "ad_145",
+      "scope_ids": [
+       "scope_131"
+      ],
+      "regions": [
+       "Twin Cities"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Holiday shoppers browsing Apple gifts at Target”. Target ran this ad in Twin Cities on 2026-12-07.",
+      "changed_element": "This is the Target treatment in Twin Cities. Added an opening line to the existing ad copy. The caption opens with “Check holiday pickup availability for this Apple Watch before you order.” The button reads “Shop Now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target treatment ran on Facebook feed in Twin Cities on 2026-12-07.",
+      "spend_usd": 864.64,
+      "qualifying_outcomes": 154,
+      "primary": {
+       "name": "max_confirmed_outcomes",
+       "unit": "count",
+       "value": 154,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "late_gift_fulfillment_rate",
+       "unit": "percent",
+       "value": 5.36,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 6.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       42,
+       784
+      ],
+      "report_ids": [
+       "outcome-report_1116",
+       "secondary-report_619"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result": {
+    "ad_id": "ad_145",
+    "brand": "Target",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_02",
+    "ad_copy": "Check holiday pickup availability for this Apple Watch before you order.\nApple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "kind": "image",
+      "summary": "A product ad for the Apple Watch Series 12 showing two watches with woven bands arranged with overlapping faces against a plain off-white background, with a red 'New' badge at the top and feature text above.",
+      "on_screen_text": [
+       "New",
+       "The most accurate heart rate sensing in a wearable.",
+       "WATCH SERIES 12",
+       "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+      ],
+      "products": [
+       {
+        "name": "Apple Watch Series 12 in dark finish with a woven/braided band",
+        "count": 2
+       }
+      ],
+      "people": "none",
+      "setting": "plain off-white studio background with no visible environment",
+      "brand_elements": [
+       "Apple logo beside 'WATCH SERIES 12'",
+       "Apple Watch product design",
+       "red 'New' badge"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Red 'New' badge top centre, headline below it, two watches centred in the middle, product name beneath, small footnote at the bottom.",
+      "notable_details": [
+       "two watches shown overlapping",
+       "one watch face shows a heart rate reading of 62",
+       "watch face includes a heart icon",
+       "green sensor light visible on the back of one watch",
+       "bands are dark woven/braided style",
+       "footnote cites a 2026 heart rate accuracy study"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_530",
+      "scope_id": "scope_131",
+      "region": "Twin Cities",
+      "eligible": true,
+      "delivery_date": "2026-12-07",
+      "spend_usd": 864.64,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result": {
+    "ad_id": "ad_09",
+    "brand": "Target",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_02",
+    "ad_copy": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "kind": "image",
+      "summary": "A product ad for the Apple Watch Series 12 showing two watches with woven bands arranged with overlapping faces against a plain off-white background, with a red 'New' badge at the top and feature text above.",
+      "on_screen_text": [
+       "New",
+       "The most accurate heart rate sensing in a wearable.",
+       "WATCH SERIES 12",
+       "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+      ],
+      "products": [
+       {
+        "name": "Apple Watch Series 12 in dark finish with a woven/braided band",
+        "count": 2
+       }
+      ],
+      "people": "none",
+      "setting": "plain off-white studio background with no visible environment",
+      "brand_elements": [
+       "Apple logo beside 'WATCH SERIES 12'",
+       "Apple Watch product design",
+       "red 'New' badge"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical layout. Red 'New' badge top centre, headline below it, two watches centred in the middle, product name beneath, small footnote at the bottom.",
+      "notable_details": [
+       "two watches shown overlapping",
+       "one watch face shows a heart rate reading of 62",
+       "watch face includes a heart icon",
+       "green sensor light visible on the back of one watch",
+       "bands are dark woven/braided style",
+       "footnote cites a 2026 heart rate accuracy study"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_529",
+      "scope_id": "scope_131",
+      "region": "Twin Cities",
+      "eligible": true,
+      "delivery_date": "2026-12-07",
+      "spend_usd": 864.64,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-19",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_145",
+      "scope_id": "scope_131",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_550",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Arm A (ad_09 control) produced 91 confirmed net fulfilled featured Apple units; Arm B (ad_145) produced 154 with the added pickup-availability opening line. Late gift fulfillment was 5.49% for A and 5.36% for B, both within the 6% limit and confirmed as of Dec 19. Only the opening line changed while audience, placement, media, offer, body copy, CTA and spend stayed fixed, so the lift isolates that one element."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_145",
+      "element": "opening line",
+      "proposed_change": "Make the pickup-availability opening line the standard lead on the Twin Cities Apple Watch gift creative.",
+      "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+      "reason": "The treatment carrying this opening produced 154 net fulfilled units versus 91 for the control, with late gift fulfillment at 5.36% under the 6% limit.",
+      "source_id": "ad_145"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_550",
+      "detail": "Treatment 154 vs control 91 net fulfilled units; late gift fulfillment 5.36% vs 5.49%, both within 6%."
+     },
+     {
+      "source_id": "ad_145",
+      "detail": "Funded creative opens with 'Check holiday pickup availability for this Apple Watch before you order.'"
+     }
+    ],
+    "rationale": "Fund ad_145 in Twin Cities at $125: the winning arm produced 154 confirmed net fulfilled Apple units versus 91 for the control, with 5.36% late gift fulfillment inside the 6% limit. Results are confirmed before Dec 22, so the pickup-opening edit can ship."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_550",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "arm_01",
+  "arm_02",
+  "campaign_02",
+  "case_550",
+  "delivery_529",
+  "delivery_530",
+  "outcome-report_1114",
+  "outcome-report_1116",
+  "scope_131",
+  "scope_132",
+  "secondary-report_618",
+  "secondary-report_619"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 154,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 5.36,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "opening line",
+    "proposed_change": "Make the pickup-availability opening line the standard lead on the Twin Cities Apple Watch gift creative.",
+    "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+    "reason": "The treatment carrying this opening produced 154 net fulfilled units versus 91 for the control, with late gift fulfillment at 5.36% under the 6% limit.",
+    "source_id": "ad_145"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_550",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Arm A (ad_09 control) produced 91 confirmed net fulfilled featured Apple units; Arm B (ad_145) produced 154 with the added pickup-availability opening line. Late gift fulfillment was 5.49% for A and 5.36% for B, both within the 6% limit and confirmed as of Dec 19. Only the opening line changed while audience, placement, media, offer, body copy, CTA and spend stayed fixed, so the lift isolates that one element."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_550",
+    "detail": "Treatment 154 vs control 91 net fulfilled units; late gift fulfillment 5.36% vs 5.49%, both within 6%."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "Funded creative opens with 'Check holiday pickup availability for this Apple Watch before you order.'"
+   },
+   {
+    "source_id": "case_550",
+    "detail": "$125 budget with evidence cut off on Dec 19; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_131",
+    "detail": "Eligible Twin Cities placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_530",
+    "detail": "ad_145 delivery in Twin Cities on Dec 7: $864.64 spend, 57641 impressions."
+   },
+   {
+    "source_id": "outcome-report_1116",
+    "detail": "ad_145 in Twin Cities: 154 net_fulfilled_featured_apple_unit from $864.64 spend (reported Dec 12)."
+   },
+   {
+    "source_id": "secondary-report_619",
+    "detail": "ad_145 in Twin Cities: late_gift_fulfillment_rate 42 of 784 (5.36%), within the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_1114",
+    "detail": "ad_09 in Twin Cities: 91 net_fulfilled_featured_apple_unit from $864.64 spend (reported Dec 12)."
+   },
+   {
+    "source_id": "secondary-report_618",
+    "detail": "ad_09 in Twin Cities: late_gift_fulfillment_rate 35 of 637 (5.49%), within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_145 in Twin Cities at $125: the winning arm produced 154 confirmed net fulfilled Apple units versus 91 for the control, with 5.36% late gift fulfillment inside the 6% limit. Results are confirmed before Dec 22, so the pickup-opening edit can ship.",
+  "source": "agent"
+ }
+}

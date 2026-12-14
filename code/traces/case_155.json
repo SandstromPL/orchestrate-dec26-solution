@@ -1,0 +1,622 @@
+{
+ "case_id": "case_155",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_155",
+  "delivery_920",
+  "delivery_921",
+  "outcome-report_1872",
+  "outcome-report_1874",
+  "scope_398",
+  "scope_399",
+  "secondary-report_989",
+  "secondary-report_990"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 960,
+    "prompt_tokens": 5874,
+    "total_tokens": 6834,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 803,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1522
+   },
+   "latency_s": 4.597,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: \"why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n\nObjective net_value. Budget 155. Candidates ad_123 and ad_124 in scope_398 (eligible, cap 155). Scope cap 155 shared. Baseline funds ad_123 $155.\n\nBoth fundable. Rank by net value: ad_123 has 5863.12 net value, ad_124 has 3847.12. So ad_123 is best.\n\nBut the question asks \"why featured orders placed and the final result disagree\" — that suggests a gap between orders placed and fulfilled/retained. The success event is retained_eligible_coastal_collection_order (after returns). So the \"orders placed\" vs \"final result\" disagreement is about returns. Both candidates already use retained orders.\n\nAlso there is no completed comparison. We may need creative? The request asks \"why ... disagree\" which is analysis, and \"where should the next $155 go\". No explicit ask for creative edit or test. Let me check whether there are deliveries with funnel steps to explain the disagreement. The candidates show qualifying_outcomes (retained) vs secondary_counts [28, 488] = returns/total? secondary return rate 5.74% = 28/488. So 488 paid orders, 28 returns → but qualifying outcomes 160? Hmm interesting. Actually secondary_counts [28, 488] gives 5.74%. qualifying outcomes 160.\n\nThe question about \"why featured orders placed and final result disagree\" — we might look at delivery funnel. Let me get delivery_920 and delivery_921 to explain orders placed vs fulfilled. Possibly the \"featured\" refers to something. Actually ad_123 copy: \"Check availability for Bose Sport Open Earbuds\" — maybe the featured product differs. Hmm.\n\nLet me think about \"featured Coastal Collection orders\". Maybe there's a decoy event: orders placed (order_placed) vs qualifying retained orders. The disagreement could be cancellations/returns and ineligibility. The delivery record has "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2552,
+    "prompt_tokens": 9645,
+    "total_tokens": 12197,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2235,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 2861
+   },
+   "latency_s": 11.23,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now the question: \"why featured Coastal Collection orders placed and the final result disagree.\" Orders placed: ad_123 488 placed, 160 retained (33%); ad_124 190 placed, 112 retained (59%). The gap: returns and eligibility. Return rate 5.74% and 6.32%. But 488→160 is a bigger drop than 5.74% returns (28 returns). So there's more than returns — likely many \"placed\" orders were not paid/fulfilled or not for featured SKUs (ineligible). Hmm.\n\nThe question: \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\" So the final result (retained_eligible order) counts only paid, fulfilled orders for a *featured* Coastal Collection product, after returns. Orders placed (488) includes all coastal orders placed, some of which may be for non-featured products or not paid/fulfilled. ad_123 is Sport Open Earbuds — is that a featured product? The brief is about Coastal Collection headphones and earbuds. Hmm.\n\nThe disagreement: ad_123 has lots of orders placed (488) but only 160 retained eligible, a 67% drop; ad_124 has 190 placed →112 retained, 41% drop. The return rate alone (5.74%/6.32%) doesn't explain the gap. So the gap comes from unpaid/unfulfilled orders or orders for non-featured SKUs, i.e., orders placed ≠ valid outcome.\n\nWe don't have a \"paid\" or \"fulfilled\" event explicitly; only funnel event = coastal_order_placed and outcome event = retained_eligible. So the \"final result\" is the retained eligible order. The disagreement is because the qualifying outcome requires paid, fulfilled, featured-product orders after returns, not just orders placed. The gap is large (ad_123 only 33% of placed orders qualify; ad_124 59%).\n\nNow which to fund? Objective net_value. ad_123 net value 5863.12 (160 outcomes), ad_124 3847.12 (112). ad_123 higher. But wait, both on same spend 856.88. Net value per outcome: 5863.12/160 = 36.64; ad_124 3847.12/112 = 34.35. Similar. ad_123 higher total.\n\nBut the question emphasizes \"Use paid, fulfilled orders .."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_920"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_920",
+     "scope_id": "scope_398",
+     "delivery_date": "2026-06-05",
+     "impressions": 74486,
+     "clicks": 2071,
+     "interactions": 2552,
+     "video_starts": null,
+     "spend_usd": 856.88,
+     "ad_id": "ad_123"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_398",
+     "case_id": "case_155",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York",
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1871",
+      "event": "coastal_order_placed",
+      "stage": "funnel",
+      "count": 488,
+      "reported_on": "2026-06-09",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1872",
+      "event": "retained_eligible_coastal_collection_order",
+      "stage": "outcome",
+      "count": 160,
+      "reported_on": "2026-06-16",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_989",
+      "metric": "coastal_collection_return_rate",
+      "numerator": 28,
+      "denominator": 488,
+      "window_days": 7,
+      "reported_on": "2026-06-15",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_921"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_921",
+     "scope_id": "scope_398",
+     "delivery_date": "2026-06-05",
+     "impressions": 47662,
+     "clicks": 871,
+     "interactions": 1250,
+     "video_starts": 13144,
+     "spend_usd": 856.88,
+     "ad_id": "ad_124"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_398",
+     "case_id": "case_155",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York",
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1873",
+      "event": "coastal_order_placed",
+      "stage": "funnel",
+      "count": 190,
+      "reported_on": "2026-06-09",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1874",
+      "event": "retained_eligible_coastal_collection_order",
+      "stage": "outcome",
+      "count": 112,
+      "reported_on": "2026-06-16",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_990",
+      "metric": "coastal_collection_return_rate",
+      "numerator": 12,
+      "denominator": 190,
+      "window_days": 7,
+      "reported_on": "2026-06-15",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-19",
+    "limits": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "kind": "image",
+      "summary": "A two-panel ad for Bose Sport Open Earbuds. The top panel shows a young man wearing a dark blue open-ear earbud while lifting the collar of his navy jacket; the bottom panel is a close-up of the earbud hooked over his ear.",
+      "on_screen_text": [
+       "Flex a cool hue",
+       "BOSE",
+       "Sport Open Earbuds"
+      ],
+      "products": [
+       {
+        "name": "blue open-ear earbud hooked over the ear",
+        "count": 1
+       }
+      ],
+      "people": "one young man, shown from the chest up lifting his jacket collar in the top panel and in close-up ear view in the bottom panel",
+      "setting": "studio against a light blue background",
+      "brand_elements": [
+       "BOSE wordmark in white on the divider line",
+       "BOSE lettering on the earbud",
+       "dark blue product colour matching the jacket"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "split layout with a white divider line; top half is a closer portrait with the headline over the jacket, bottom half is a tight close-up of the ear with the product line to the right",
+      "notable_details": [
+       "only one earbud is clearly visible in each panel",
+       "headline sits over the jacket at chest level",
+       "product name is right-aligned above the ear close-up",
+       "small dark earring visible in the bottom panel",
+       "man wears a green t-shirt under the navy jacket"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_920",
+      "scope_id": "scope_398",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-05",
+      "spend_usd": 856.88,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_922",
+      "scope_id": "scope_399",
+      "region": "Osaka",
+      "eligible": false,
+      "delivery_date": "2026-06-05",
+      "spend_usd": 856.88,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "brand": "Bose",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_26",
+    "ad_copy": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+    "cta": "Check availability",
+    "media": [
+     {
+      "path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+      "kind": "video",
+      "duration_s": 13.141,
+      "summary": "A product still on a blue background shows a pair of light-blue Bose over-ear headphones with other matching Coastal accessories and the text COASTAL. The ad then cuts to a woman in a denim outfit wearing the headphones and moving dynamically, with the text Soak up epic sound and then QuietComfort. It closes with close-ups of the headphones on a folded denim jacket and on the model with the Bose logo across the frame.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Product first appears at 0.25 s as a group still with the words COASTAL and LIMITED-EDITION COLLECTION",
+       "The model first appears at 2.25 s wearing the headphones",
+       "The line 'Soak up epic sound' appears at 3.62 s and 4.25 s",
+       "The product name 'QuietComfort' appears at 6.25 s",
+       "The headphones are shown draped over a folded denim garment at 8.25 s",
+       "The Bose wordmark overlays the closing model shots from 10.25 s to 12.99 s",
+       "No phone or app is visible in any frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Product still on a blue surface: light-blue over-ear headphones standing upright at right, a stack of earbud cases and buds at left, with Bose logo top right and collection title centered at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.85,
+        "at": "00:00.8",
+        "shows": "Same product still as previous frame, with light-blue headphones and stacked earbud cases on blue background and title text at bottom.",
+        "on_screen_text": [
+         "BOSE",
+         "COASTAL",
+         "LIMITED-EDITION COLLECTION"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A young woman with long blonde hair wears the white-and-light-blue headphones over her head, gripping the collar of her denim jacket with both hands against a plain blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.62,
+        "at": "00:03.6",
+        "shows": "The woman in the denim jacket raises her arms above her head, jacket open over a bare midriff, head tilted back while wearing the headphones; Bose logo top right and slogan text at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Similar pose to the previous frame: woman with arms up and head tilted, wearing the headphones, denim jacket open; Bose logo top right and slogan at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "Soak up epic sound"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the woman holding her denim collar up, looking toward camera with the headphones on; Bose logo top right and product name at lower left.",
+        "on_screen_text": [
+         "BOSE",
+         "QuietComfort"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Product still: the light-blue headphones hang over a folded denim garment on a pale surface against a lavender-blue background; Bose logo top right.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Profile close-up of the woman wearing the headphones, hair blowing across her face, denim jacket collar prominent; Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Similar profile close-up of the woman in the headphones with hair blowing, denim jacket in view, and Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.99,
+        "at": "00:12.0",
+        "shows": "Final profile close-up of the woman wearing the headphones with windblown hair and the Bose wordmark across the lower area.",
+        "on_screen_text": [
+         "BOSE"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_921",
+      "scope_id": "scope_398",
+      "region": "New York",
+      "eligible": true,
+      "delivery_date": "2026-06-05",
+      "spend_usd": 856.88,
+      "video_starts": 13144,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_398",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_920",
+      "detail": "ad_123 placed 488 Coastal orders but only 160 became retained eligible orders; return rate 28/488 = 5.74%."
+     },
+     {
+      "source_id": "delivery_921",
+      "detail": "ad_124 placed 190 Coastal orders, 112 retained eligible; return rate 12/190 = 6.32%."
+     }
+    ],
+    "rationale": "Orders placed (488 vs 190) is a funnel step; only 160 and 112 paid, fulfilled, feature-eligible orders after returns qualify. ad_123 leads on net value, $5,863.12 vs $3,847.12, with returns 5.74% and 6.32% inside 8%. Fund ad_123 $155; ad_124 only if net value per dollar overtakes."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_155",
+  "delivery_920",
+  "delivery_921",
+  "delivery_922",
+  "outcome-report_1871",
+  "outcome-report_1872",
+  "outcome-report_1873",
+  "outcome-report_1874",
+  "scope_398",
+  "scope_399",
+  "secondary-report_989",
+  "secondary-report_990"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 5863.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.74,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3847.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.32,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_920",
+    "detail": "ad_123 placed 488 Coastal orders but only 160 became retained eligible orders; return rate 28/488 = 5.74%."
+   },
+   {
+    "source_id": "delivery_921",
+    "detail": "ad_124 placed 190 Coastal orders, 112 retained eligible; return rate 12/190 = 6.32%."
+   },
+   {
+    "source_id": "case_155",
+    "detail": "$155 budget with evidence cut off on Jun 19; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "Eligible New York placement (Instagram, instagram_feed); scope cap $155."
+   },
+   {
+    "source_id": "outcome-report_1872",
+    "detail": "ad_123 in New York: 160 retained_eligible_coastal_collection_order from $856.88 spend (reported Jun 16)."
+   },
+   {
+    "source_id": "secondary-report_989",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 28 of 488 (5.74%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1874",
+    "detail": "ad_124 in New York: 112 retained_eligible_coastal_collection_order from $856.88 spend (reported Jun 16)."
+   },
+   {
+    "source_id": "secondary-report_990",
+    "detail": "ad_124 in New York: coastal_collection_return_rate 12 of 190 (6.32%), within the 8% limit."
+   }
+  ],
+  "rationale": "Orders placed (488 vs 190) is a funnel step; only 160 and 112 paid, fulfilled, feature-eligible orders after returns qualify. ad_123 leads on net value, $5,863.12 vs $3,847.12, with returns 5.74% and 6.32% inside 8%. Fund ad_123 $155; ad_124 only if net value per dollar overtakes.",
+  "source": "agent"
+ }
+}

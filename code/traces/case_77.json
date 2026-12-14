@@ -1,0 +1,525 @@
+{
+ "case_id": "case_77",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_77",
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "arm_01",
+  "arm_02",
+  "campaign_10",
+  "case_77",
+  "delivery_584",
+  "delivery_585",
+  "outcome-report_1224",
+  "outcome-report_1226",
+  "scope_167",
+  "scope_168",
+  "secondary-report_675",
+  "secondary-report_676"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 296,
+    "prompt_tokens": 5988,
+    "total_tokens": 6284,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 174,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1636
+   },
+   "latency_s": 1.509,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Need to look at the completed comparison ab-test_77, arms arm_01, arm_02. Also creative for ads. The question: \"The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it?\"\n\nSo we need to analyze the A/B test: which ads are the arms? Probably ad_158 vs ad_46 (both in scope_167). Let's get the test and creatives.\n\nBaseline: fund ad_158 $120 with $4.45 per outcome, secondary 7.14% within limit. ad_46 has $9.23 per outcome; worse. So baseline stands. But question asks what can we claim about a single creative edit. Need to check whether the test isolates one element. Let's fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1868,
+    "prompt_tokens": 7949,
+    "total_tokens": 9817,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1396,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6272,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6272,
+    "prompt_cache_miss_tokens": 1677
+   },
+   "latency_s": 7.13,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The test changed two things: added an opening line AND changed the CTA from \"Learn more\" to \"See Details\". So cannot credit a single creative edit. That's the key finding: the test does not isolate one element. Cost per outcome improved from $9.23 to $4.45 (78 → 162 outcomes on same $720.12 spend). Secondary failed_guide_delivery_rate both 7.14%, within 8% limit.\n\nQuestion: \"What can we claim and where could we repeat it?\" So we fund ad_158 in scope_167 ($120, baseline). Can we repeat elsewhere? scope_168 is ineligible. ad_47 delivered in scope_168 (ineligible). So only eligible scope is scope_167, already funded at cap $120. So no further placement to repeat within this case. To repeat, would need a new eligible scope/audience; not available here.\n\nAlso, the account team credits \"a single creative edit\" — but test changed two elements (opening line + CTA). So we can't claim a single edit. We can claim the combined change lowered cost per outcome from $9.23 to $4.45, both within limit; but not isolate one element.\n\nNow what about creative recommendation? The request asks \"what can we claim and where could we repeat it?\" It asks where to repeat, not necessarily a creative edit. But it does say \"creative edit\" — do we need a creative recommendation? The instructions: \"Add one whenever the request asks for a creative edit, an opening, a timestamp, an image detail, a copy line or a new creative, and whenever your proposed test changes a creative element.\" The request asks what we can claim and where to repeat. It doesn't ask to propose a test or edit. Hmm. \"where could we repeat it\" is about placement, not a new creative edit. I think no creative recommendation needed unless we propose a test. But maybe we should propose a test to isolate the element? The instruction: \"Include a proposed entry whenever the request asks you to propose, recommend, design, draft, sketch, price or evaluate a test or an edit to try.\" The request doesn't ask to propose a test. It asks what ca"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_77"
+   },
+   "result": {
+    "comparison_id": "ab-test_77",
+    "reported_on": "2026-04-08",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_584"
+      ],
+      "ad_id": "ad_46",
+      "scope_ids": [
+       "scope_167"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Infrastructure leads planning their first AI factory build”. NVIDIA ran this ad in Northeast on 2026-03-30.",
+      "changed_element": "This is the NVIDIA control in Northeast. The caption opens with “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure…” The button reads “Learn more”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn more” to “See Details”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The NVIDIA control ran on Facebook feed in Northeast on 2026-03-30.",
+      "spend_usd": 720.12,
+      "qualifying_outcomes": 78,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 9.23,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "failed_guide_delivery_rate",
+       "unit": "percent",
+       "value": 7.14,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       36,
+       504
+      ],
+      "report_ids": [
+       "outcome-report_1224",
+       "secondary-report_675"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_585"
+      ],
+      "ad_id": "ad_158",
+      "scope_ids": [
+       "scope_167"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Infrastructure leads planning their first AI factory build”. NVIDIA ran this ad in Northeast on 2026-03-30.",
+      "changed_element": "This is the NVIDIA treatment in Northeast. The caption opens with “Start here if you are planning AI factory infrastructure.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn more” to “See Details”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The NVIDIA treatment ran on Facebook feed in Northeast on 2026-03-30.",
+      "spend_usd": 720.12,
+      "qualifying_outcomes": 162,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 4.45,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "failed_guide_delivery_rate",
+       "unit": "percent",
+       "value": 7.14,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       48,
+       672
+      ],
+      "report_ids": [
+       "outcome-report_1226",
+       "secondary-report_676"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result": {
+    "ad_id": "ad_158",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Start here if you are planning AI factory infrastructure.\nPlanning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "cta": "See Details",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "kind": "image",
+      "summary": "A person from behind is adjusting a door on a large, beige, server-rack-like unit in a data-center aisle. The scene is a close-up showing the person's hands on the door and stacked equipment behind.",
+      "on_screen_text": [
+       "BEING"
+      ],
+      "products": [
+       {
+        "name": "beige server-rack-style equipment unit with a door",
+        "count": 1
+       }
+      ],
+      "people": "one person, seen from behind and in profile, touching and opening a door on the equipment",
+      "setting": "a data center aisle with rows of tall equipment racks",
+      "brand_elements": [
+       "BEING (text on a vertical strip on the unit)"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, slightly angled from the left rear; the person occupies the left foreground, the beige unit fills the right, and stacked dark racks recede into the background",
+      "notable_details": [
+       "person has long reddish-brown braids with a black headband",
+       "small green earring visible",
+       "both hands are on the beige door",
+       "unit has a ridged beige surface and a vertical handle strip with text",
+       "dark equipment racks with circular openings are behind the person"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_585",
+      "scope_id": "scope_167",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-03-30",
+      "spend_usd": 720.12,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result": {
+    "ad_id": "ad_46",
+    "brand": "NVIDIA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_10",
+    "ad_copy": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "kind": "image",
+      "summary": "A person from behind is adjusting a door on a large, beige, server-rack-like unit in a data-center aisle. The scene is a close-up showing the person's hands on the door and stacked equipment behind.",
+      "on_screen_text": [
+       "BEING"
+      ],
+      "products": [
+       {
+        "name": "beige server-rack-style equipment unit with a door",
+        "count": 1
+       }
+      ],
+      "people": "one person, seen from behind and in profile, touching and opening a door on the equipment",
+      "setting": "a data center aisle with rows of tall equipment racks",
+      "brand_elements": [
+       "BEING (text on a vertical strip on the unit)"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "close-up, slightly angled from the left rear; the person occupies the left foreground, the beige unit fills the right, and stacked dark racks recede into the background",
+      "notable_details": [
+       "person has long reddish-brown braids with a black headband",
+       "small green earring visible",
+       "both hands are on the beige door",
+       "unit has a ridged beige surface and a vertical handle strip with text",
+       "dark equipment racks with circular openings are behind the person"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_584",
+      "scope_id": "scope_167",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-03-30",
+      "spend_usd": 720.12,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-08-22",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_158",
+      "scope_id": "scope_167",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_77",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "spend per arm"
+      ],
+      "finding": "On equal $720.12 spend, ad_158 (arm_02) returned 162 confirmed downloads at $4.45 versus ad_46's (arm_01) 78 at $9.23. Both arms held failed_guide_delivery_rate at 7.14%, inside the 8% limit. The test changed two things — it added an opening line and switched the CTA from Learn more to See Details — so it cannot credit a single creative edit."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_77",
+      "detail": "ad_158: 162 outcomes, $4.45 each, 7.14% failed delivery; ad_46: 78 outcomes, $9.23 each, 7.14%."
+     },
+     {
+      "source_id": "ad_158",
+      "detail": "Treatment copy adds the opening line and uses the See Details CTA."
+     },
+     {
+      "source_id": "ad_46",
+      "detail": "Control copy has no opening line and uses the Learn more CTA."
+     }
+    ],
+    "rationale": "Fund ad_158 at $120 in Northeast: $4.45 per confirmed download versus $9.23, failed delivery 7.14% within 8%. Claim the opening line plus CTA change, not a single edit. scope_168 is ineligible, so no second placement to repeat."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_77",
+  "ad_157",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "ad_48",
+  "ad_49",
+  "arm_01",
+  "arm_02",
+  "campaign_10",
+  "case_77",
+  "delivery_584",
+  "delivery_585",
+  "outcome-report_1224",
+  "outcome-report_1226",
+  "scope_167",
+  "scope_168",
+  "secondary-report_675",
+  "secondary-report_676"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "spend per arm"
+    ],
+    "finding": "On equal $720.12 spend, ad_158 (arm_02) returned 162 confirmed downloads at $4.45 versus ad_46's (arm_01) 78 at $9.23. Both arms held failed_guide_delivery_rate at 7.14%, inside the 8% limit. The test changed two things — it added an opening line and switched the CTA from Learn more to See Details — so it cannot credit a single creative edit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_77",
+    "detail": "ad_158: 162 outcomes, $4.45 each, 7.14% failed delivery; ad_46: 78 outcomes, $9.23 each, 7.14%."
+   },
+   {
+    "source_id": "ad_158",
+    "detail": "Treatment copy adds the opening line and uses the See Details CTA."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Control copy has no opening line and uses the Learn more CTA."
+   },
+   {
+    "source_id": "case_77",
+    "detail": "$120 budget with evidence cut off on Aug 22; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_585",
+    "detail": "ad_158 delivery in Northeast on Mar 30: $720.12 spend, 56279 impressions."
+   },
+   {
+    "source_id": "outcome-report_1226",
+    "detail": "ad_158 in Northeast: 162 unique_confirmed_ai_factory_guide_download from $720.12 spend (reported Apr 2)."
+   },
+   {
+    "source_id": "secondary-report_676",
+    "detail": "ad_158 in Northeast: failed_guide_delivery_rate 48 of 672 (7.14%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1224",
+    "detail": "ad_46 in Northeast: 78 unique_confirmed_ai_factory_guide_download from $720.12 spend (reported Apr 2)."
+   },
+   {
+    "source_id": "secondary-report_675",
+    "detail": "ad_46 in Northeast: failed_guide_delivery_rate 36 of 504 (7.14%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_158 at $120 in Northeast: $4.45 per confirmed download versus $9.23, failed delivery 7.14% within 8%. Claim the opening line plus CTA change, not a single edit. scope_168 is ineligible, so no second placement to repeat.",
+  "source": "agent"
+ }
+}

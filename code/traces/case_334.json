@@ -1,0 +1,694 @@
+{
+ "case_id": "case_334",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_280",
+  "ad-limit_281",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_334",
+  "delivery_1616",
+  "delivery_1617",
+  "delivery_1618",
+  "outcome-report_3399",
+  "outcome-report_3401",
+  "outcome-report_3403",
+  "scope_850",
+  "scope_851",
+  "secondary-report_1685",
+  "secondary-report_1686",
+  "secondary-report_1687"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1663,
+    "prompt_tokens": 6590,
+    "total_tokens": 8253,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1576,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2238
+   },
+   "latency_s": 7.452,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this request.\n\nThe client wants: \"The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it.\"\n\nBudget $135. Objective cost_per_outcome (lower better). Secondary rejected_eligible_area_claim_rate <= 8%.\n\nCandidates:\n- ad_21 in scope_850: $10.76 per outcome (104 outcomes from $1119.43), secondary 4.08%, cap 67.\n- ad_23 in scope_850: $6.15 per outcome (182), secondary 5.26%, cap 67.\n- ad_23 in scope_851: $18.30 per outcome (65), secondary 6.12%, cap 35.\n\nAll fundable. The request asks \"which version should we fund\" - suggesting a creative comparison. ad_21 and ad_23 have identical copy. There's a \"performance deck credits one creative.\" We need to determine which version. Both ad_21 and ad_23 appear identical in copy. Maybe the creative differs (video). Let me check get_creative for both.\n\nad_23 has best cost per outcome in both markets. The baseline funds ad_23 in both scopes. The question asks which version to fund — likely ad_23 wins over ad_21.\n\n\"Use the available room in each approved market where the delivery-level results support it.\" So fund up to scope caps in each market where supported.\n\nTotal budget $135. Scopes: scope_850 cap 67 (shared by ad_21 and ad_23), scope_851 cap 35.\n\nBaseline: 67 + 35 = 102, leaving 33 unallocated. But budget is 135. Hmm, why unallocated 33? Because caps reached - scope_850 max 67, scope_851 max 35, total 102. The remaining 33 can't be allocated because no room under caps.\n\nWait, but the request says use available room in each approved market. So we fund up to caps: 67 + 35 = 102. That's the max supportable. The remaining 33 stays unallocated because scopes are capped.\n\nBut wait — the question says \"Which version should we fund\". There are two versions (ad_21, ad_23) with same copy but likely different creative/video. The deck credits one c"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2311,
+    "prompt_tokens": 11901,
+    "total_tokens": 14212,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1856,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 8192,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 8192,
+    "prompt_cache_miss_tokens": 3709
+   },
+   "latency_s": 9.628,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "The two versions are clear: ad_21 is the 6-second kiosk-shutter video, ad_23 the 10-second shushing-Santa card. Same copy, but ad_23 is far cheaper per confirmed claim. Submitting.",
+   "reasoning": "Now I understand. ad_21 is the \"shutter/kiosk with man\" 6s video. ad_23 is the \"shushing Santa\" 10s static card. Both have same copy. ad_23 has better cost per outcome ($6.15 vs $10.76) in Greater London, and also funds in West Midlands.\n\nThe deck credits \"one creative\" — the data shows ad_23 wins. Fund ad_23 in both markets.\n\nQuestion: \"Use the available room in each approved market where the delivery-level results support it.\" So fund ad_23 in scope_850 up to $67, and scope_851 up to $35. Total 102.\n\nNow, the request asks \"Which version should we fund, where, and how much?\" It's asking to identify which creative version. This is not a creative edit request. But there is a mention \"which version.\" I think we should answer that ad_23. No creative recommendation needed since no edit asked.\n\nWait, but let me reconsider. Could there be a creative recommendation expected? The rules: \"Add one whenever the request asks for a creative edit, an opening, a timestamp, an image detail, a copy line or a new creative.\" The request doesn't ask for any of these. It asks which version to fund. So [].\n\nHowever, there's an interesting angle: ad_21 is the shorter video (6s) showing kiosk, ad_23 is 10s static Santa card. ad_23 converts better. The deck \"credits one creative.\" We need to identify the right one. No need for creative rec.\n\nNow, are there completed comparisons? completed_comparisons = {}. No A/B test. The request doesn't mention a test to analyze. So comparisons = [].\n\nWait—but the question says \"The latest performance deck credits one creative for confirmed free-gift claims.\" Maybe there's an implied A/B test between the two creatives? But completed_comparisons is empty. ad_21 vs ad_23 both delivered in scope_850 with same spend. This could be a comparison but there's no comparison_id. Without a recorded comparison, I don't analyze.\n\nNow let's decide allocations. Baseline already: ad_23 in scope_850 $67 and scope_851 $35. Keep it. Total 102. Unallocated 33.\n\nBut wait — th"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result": {
+    "ad_id": "ad_21",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "kind": "video",
+      "duration_s": 6.059,
+      "summary": "The video shows a Cadbury Secret Santa Postal Service kiosk window, initially with the shutter down and a purple Cadbury Secret Santa graphic. The shutter rises to reveal a man in a grey vest holding up a purple sign reading \"Send a free gift secretly\" against shelves of purple parcels and a decorated Christmas tree. The shutter then closes and the video ends on the kiosk signage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Shutter opens revealing the man between 0.28 s and 0.75 s",
+       "Man holds the \"Send a free gift secretly\" sign from 2.40 s to 4.05 s",
+       "Shutter closes again by 5.91 s",
+       "No chocolate product or phone is visible in any frame",
+       "Small-print terms text appears at the bottom of every frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.28,
+        "at": "00:00.3",
+        "shows": "A purple kiosk window with a closed shutter displaying the Cadbury Secret Santa logo; above it a sign reads Cadbury Secret Santa Postal Service with a Santa Claus drawing.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santee",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.75,
+        "at": "00:00.8",
+        "shows": "The shutter is raised revealing a man in a grey vest with a purple shirt underneath and a lanyard, standing inside the kiosk with one arm raised, shelves of purple parcels and a lit Christmas tree behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.4,
+        "at": "00:02.4",
+        "shows": "The man stands facing the camera holding a purple sign with the text \"Send a free gift secretly\"; shelves of purple parcels and a Christmas tree are behind him.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.62,
+        "at": "00:02.6",
+        "shows": "Similar view of the man holding the \"Send a free gift secretly\" purple sign in the kiosk.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.05,
+        "at": "00:04",
+        "shows": "The man still holds the sign; he appears to be speaking to the camera.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Send a free gift secretly",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 5.43,
+        "at": "00:05.4",
+        "shows": "The shutter is partly lowered, the man no longer visible, showing the Cadbury Secret Santa graphic on the shutter with the kiosk sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.91,
+        "at": "00:05.9",
+        "shows": "The kiosk window is fully shut with the Cadbury Secret Santa graphic visible and the Postal Service sign above.",
+        "on_screen_text": [
+         "Cadbury",
+         "Secret Santa",
+         "Postal Service",
+         "Cadbury Secret Santa",
+         "UK 18+. Ends 31/12/2025. Daily submission cap applies. Open 9 AM to 11 PM. Max 1 free gift per mobile number. Visit cadburygiftsdirect.co.uk/terms-and-conditions for full T&Cs. s.32. PROMOTER NOTICE."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1616",
+      "scope_id": "scope_850",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-23",
+      "spend_usd": 1119.43,
+      "video_starts": 17381,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result": {
+    "ad_id": "ad_23",
+    "brand": "Cadbury",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_04",
+    "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+      "kind": "video",
+      "duration_s": 10.005,
+      "summary": "The video is a static purple card with falling white dot snow, a headline asking viewers to send a free gift secretly, and the Cadbury Secret Santa logo. A Santa face gradually slides in from the right between 0.6 s and 2.6 s and ends centered, holding a finger to his lips in a shushing gesture, with an instruction to search 'Cadbury Secret Santa'.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "No chocolate product is shown anywhere; only the Cadbury Secret Santa logo.",
+       "Santa illustration begins entering from the right at 2.6 s.",
+       "Santa reaches center and shushing pose by 6.25 s.",
+       "Legal disclaimer text at the bottom is very small but readable at t=0.58 s.",
+       "Call to action is 'Search Cadbury Secret Santa'.",
+       "Frames at t=0.58 and t=0.60 are nearly identical, differing only in dot positions."
+      ],
+      "timeline": [
+       {
+        "t": 0.58,
+        "at": "00:00.6",
+        "shows": "Purple background with white dots, dashed border, headline at top, Cadbury Secret Santa logo at bottom with search prompt and small legal text.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 0.6,
+        "at": "00:00.6",
+        "shows": "Same purple card with headline and logo; only the white dots shift slightly. No Santa yet.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.6,
+        "at": "00:02.6",
+        "shows": "Santa face with red hat and white beard entering from the right edge, partly cropped.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 2.7,
+        "at": "00:02.7",
+        "shows": "Santa face further in from the right, still partly cropped, smile visible.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Santa face more visible on the right side, still partially off-frame.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Santa face centered above the logo, eyes closed, smiling, a red-gloved finger held up near his mouth (shushing).",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 7.0,
+        "at": "00:07",
+        "shows": "Same centered Santa with finger up, smiling, above the Cadbury Secret Santa logo.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Centered Santa face with red glove at mouth, purple background with white dots.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 9.86,
+        "at": "00:09.9",
+        "shows": "Final frame: same centered Santa with finger up, headline, logo, and legal text on purple card.",
+        "on_screen_text": [
+         "Send a free gift secretly to someone special.",
+         "Cadbury Secret Santa",
+         "Search Cadbury Secret Santa",
+         "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar per mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1617",
+      "scope_id": "scope_850",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-23",
+      "spend_usd": 1119.43,
+      "video_starts": 22672,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1618",
+      "scope_id": "scope_851",
+      "region": "West Midlands",
+      "eligible": true,
+      "delivery_date": "2026-11-23",
+      "spend_usd": 1189.5,
+      "video_starts": 15977,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-10",
+    "limits": [
+     {
+      "limit_id": "ad-limit_280",
+      "scope_id": "scope_850",
+      "ad_id": "ad_21",
+      "max_spend_usd": 67.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-09",
+      "reported_on": "2026-12-09",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_281",
+      "scope_id": "scope_850",
+      "ad_id": "ad_23",
+      "max_spend_usd": 67.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-09",
+      "reported_on": "2026-12-09",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_850",
+      "allocation_usd": 67
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_851",
+      "allocation_usd": 35
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_21",
+      "detail": "ad_21 is the 6-second kiosk-shutter video, $10.76 per confirmed claim and 4.08% rejected in Greater London."
+     },
+     {
+      "source_id": "ad_23",
+      "detail": "ad_23 is the 10-second shushing-Santa card, $6.15 per confirmed claim in Greater London and $18.30 in West Midlands."
+     },
+     {
+      "source_id": "ad-limit_280",
+      "detail": "ad_21 placement approval caps spend at $67 in scope_850."
+     },
+     {
+      "source_id": "ad-limit_281",
+      "detail": "ad_23 placement approval caps spend at $67 in scope_850."
+     }
+    ],
+    "rationale": "Fund ad_23 in Greater London at $67 ($6.15 per confirmed claim, 5.26% rejects) and West Midlands at $35 ($18.30, 6.12%); it beats ad_21's $10.76 in the shared London scope. $33 stays unallocated because scope caps total $102 against the $135 budget, with no further eligible room."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_280",
+  "ad-limit_281",
+  "ad_147",
+  "ad_148",
+  "ad_18",
+  "ad_19",
+  "ad_20",
+  "ad_21",
+  "ad_22",
+  "ad_23",
+  "campaign_04",
+  "case_334",
+  "delivery_1616",
+  "delivery_1617",
+  "delivery_1618",
+  "outcome-report_3399",
+  "outcome-report_3401",
+  "outcome-report_3403",
+  "scope_850",
+  "scope_851",
+  "secondary-report_1685",
+  "secondary-report_1686",
+  "secondary-report_1687"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "allocation_usd": 67.0
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 33.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "spend_usd": 1119.43,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 4.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "spend_usd": 1119.43,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "spend_usd": 1189.5,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 18.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.12,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_21",
+    "detail": "ad_21 is the 6-second kiosk-shutter video, $10.76 per confirmed claim and 4.08% rejected in Greater London."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "ad_23 is the 10-second shushing-Santa card, $6.15 per confirmed claim in Greater London and $18.30 in West Midlands."
+   },
+   {
+    "source_id": "ad-limit_280",
+    "detail": "ad_21 placement approval caps spend at $67 in scope_850."
+   },
+   {
+    "source_id": "ad-limit_281",
+    "detail": "ad_23 placement approval caps spend at $67 in scope_850."
+   },
+   {
+    "source_id": "case_334",
+    "detail": "$135 budget with evidence cut off on Dec 10; objective cost_per_outcome; rejected_eligible_area_claim_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_850",
+    "detail": "Eligible Greater London placement (Instagram, instagram_reels); scope cap $67."
+   },
+   {
+    "source_id": "delivery_1617",
+    "detail": "ad_23 delivery in Greater London on Nov 23: $1,119.43 spend, 114725 impressions."
+   },
+   {
+    "source_id": "outcome-report_3401",
+    "detail": "ad_23 in Greater London: 182 confirmed_eligible_gift_claim from $1,119.43 spend (reported Nov 26)."
+   },
+   {
+    "source_id": "secondary-report_1686",
+    "detail": "ad_23 in Greater London: rejected_eligible_area_claim_rate 52 of 988 (5.26%), within the 8% limit."
+   },
+   {
+    "source_id": "scope_851",
+    "detail": "Eligible West Midlands placement (Instagram, instagram_reels); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1618",
+    "detail": "ad_23 delivery in West Midlands on Nov 23: $1,189.50 spend, 78446 impressions."
+   },
+   {
+    "source_id": "outcome-report_3403",
+    "detail": "ad_23 in West Midlands: 65 confirmed_eligible_gift_claim from $1,189.50 spend (reported Nov 26)."
+   },
+   {
+    "source_id": "secondary-report_1687",
+    "detail": "ad_23 in West Midlands: rejected_eligible_area_claim_rate 39 of 637 (6.12%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3399",
+    "detail": "ad_21 in Greater London: 104 confirmed_eligible_gift_claim from $1,119.43 spend (reported Nov 26)."
+   },
+   {
+    "source_id": "secondary-report_1685",
+    "detail": "ad_21 in Greater London: rejected_eligible_area_claim_rate 26 of 637 (4.08%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_23 in Greater London at $67 ($6.15 per confirmed claim, 5.26% rejects) and West Midlands at $35 ($18.30, 6.12%); it beats ad_21's $10.76 in the shared London scope. $33 stays unallocated because scope caps total $102 against the $135 budget, with no further eligible room.",
+  "source": "agent"
+ }
+}

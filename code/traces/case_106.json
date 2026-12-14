@@ -1,0 +1,1599 @@
+{
+ "case_id": "case_106",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_106",
+  "delivery_2011",
+  "delivery_2012",
+  "delivery_2014",
+  "outcome-report_4225",
+  "outcome-report_4227",
+  "scope_1118",
+  "scope_1119",
+  "secondary-report_2074",
+  "secondary-report_2075"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 532,
+    "prompt_tokens": 6069,
+    "total_tokens": 6601,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 394,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1717
+   },
+   "latency_s": 2.221,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_peer_ads",
+    "get_delivery",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request. Question has several parts:\n1. Can we use Anker soundcore to set an engagement target for the next creative test? — peer ad reference.\n2. Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2014 as reference extract.\n3. Suggest one idea from the peer creative and cite the detail that inspired it.\n4. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.\n\nObjective: cost_per_outcome, success_event retained_eligible_soundgear_clips_order, secondary eligible_soundgear_clips_return_rate <= 10%.\n\nCandidates: ad_117 and ad_118 in scope_1118. ad_117 primary 5.15, ad_118 primary 7.02. Both fundable. Budget 150, scope cap 150. Baseline funds ad_117 $150.\n\nBut request says \"Use delivery_2014 as the reference extract for this review.\" Need to get delivery_2014. Also peer ads ad_122, ad_119 — Anker soundcore. Need get_peer_ads and get_creative for peer creative.\n\nAlso need \"count paid, fulfilled orders kept through return window\" — get_delivery shows funnel events. Let me fetch.\n\nLet me call: get_peer_ads, get_delivery(delivery_2014), get_creative(ad_117), get_creative(ad_118), get_limits maybe. Also get_ab_test not needed since no completed comparisons. Actually completed_comparisons empty. But request asks about \"next creative test\" — we should propose a test maybe. \"Can we use Anker soundcore to set an engagement target for the next creative test?\" and \"Suggest one idea from the peer creative and cite the detail that inspired it.\" That suggests proposing a test and a creative recommendation.\n\nLet me fetch data."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 6674,
+    "prompt_tokens": 16554,
+    "total_tokens": 23228,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5985,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 10026
+   },
+   "latency_s": 28.136,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me think about what the request is asking.\n\nThe question:\n1. \"Can we use Anker soundcore to set an engagement target for the next creative test?\" — peer benchmark. The peer ad_122 in delivery_2014: spend $338.36, 1104 outbound clicks, 32 retained_aeroclip_order, and 1428 interactions. But careful: peer ads are only benchmarks when goal, audience, and measurement window comparable. delivery_2014 is scope_1117: same audience \"Earbud shoppers looking at how Soundgear Clips fit\", California, Facebook feed, iOS, en-US — comparable to our scope_1118 (same audience, California, Facebook feed, iOS, en-US). Goal: retained order (aeroclip vs soundgear). Window 2026-07-01 to 2026-07-07, similar.\n\nBut \"engagement target\" — the question asks can we use Anker soundcore to set an engagement target for next creative test. Engagement interactions 1428, clicks 1104. Hmm. Actually delivery_2014 has outbound_click 1104 and retained orders 32. That's the reference extract. But not engagement_interaction. delivery_2203 has engagement_interaction 3036 with retained 88.\n\nWait — \"engagement target\". The question: \"Can we use Anker soundcore to set an engagement target for the next creative test?\" It's asking whether peer engagement data is a good benchmark. Need to compare goal/audience/window. delivery_2014 is the reference extract (same audience, region, window). Its primary event is retained_aeroclip_order, not engagement. So we can compute the peer's cost per retained order: $338.36 / 32 = $10.57 per retained order. That's worse than our ads ($5.15 and $7.02). So Anker is a weak benchmark for cost efficiency.\n\nBut \"engagement target\" might refer to using engagement rate (clicks/impressions or interactions). delivery_2014: 1104 clicks / 32484 impressions = 3.40% CTR; 1428 interactions / 32484 = 4.40%. Hmm.\n\nActually, the question might want us to set an engagement target from peer. But the peer ad_122 has an image (not video). And it's a reviewer/testimonial creative (\"Mrwhosetheboss"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_peer_ads",
+   "args": {},
+   "result": {
+    "peer_ads": [
+     {
+      "ad_id": "ad_122",
+      "brand": "Anker soundcore",
+      "ad_copy": "The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.",
+      "cta": "Shop now",
+      "media": [
+       {
+        "path": "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+        "kind": "image",
+        "summary": "A smiling man holds up a small black open-ear-style earbud toward the camera. The image is a close-up with a very shallow depth of field: the hand and earbud are sharp, while the man's face and the room behind are blurred.",
+        "on_screen_text": [
+         "The Anker",
+         "B SS"
+        ],
+        "products": [
+         {
+          "name": "black open-ear-style earbud held in hand",
+          "count": 1
+         }
+        ],
+        "people": "1 person, a man holding an earbud toward the camera and smiling; his face is out of focus",
+        "setting": "indoors, with a plain light wall and a circular gold-toned object behind him",
+        "brand_elements": [
+         "text reading 'The Anker'",
+         "letters 'B SS' printed on the dark t-shirt, partly obscured by the arm"
+        ],
+        "call_to_action": null,
+        "offer_or_price": null,
+        "composition": "Close-up, vertical framing. The hand and earbud are in the foreground center-left and in focus; the man and background are blurred behind. 'The Anker' text sits across the lower middle over the chest; the t-shirt lettering is behind the hand.",
+        "notable_details": [
+         "one earbud visible in the hand",
+         "the hand and earbud are in focus while the face is strongly blurred",
+         "plain light wall background",
+         "circular gold-toned ring shape behind the man's head",
+         "t-shirt lettering partly blocked by the hand"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_748",
+         "scope_id": "scope_285",
+         "delivery_date": "2026-07-07",
+         "impressions": 57761,
+         "clicks": 1035,
+         "interactions": 1422,
+         "video_starts": null,
+         "spend_usd": 509.49,
+         "ad_id": "ad_122"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_285",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "eligible open-ear earbud shoppers",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1097",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 306,
+          "reported_on": "2026-07-10",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1098",
+          "event": "retained_aeroclip_order",
+          "stage": "outcome",
+          "count": 153,
+          "reported_on": "2026-07-10",
+          "settles_on": null,
+          "measurement_definition": "A paid eligible AeroClip order remained after the return window."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_610",
+          "metric": "return_rate",
+          "numerator": 27,
+          "denominator": 189,
+          "window_days": 7,
+          "reported_on": "2026-07-15",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_749",
+         "scope_id": "scope_286",
+         "delivery_date": "2026-07-08",
+         "impressions": 64829,
+         "clicks": 792,
+         "interactions": 1008,
+         "video_starts": null,
+         "spend_usd": 805.56,
+         "ad_id": "ad_122"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_286",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Florida",
+         "audience": "eligible open-ear earbud shoppers",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1099",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 768,
+          "reported_on": "2026-07-11",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1100",
+          "event": "retained_aeroclip_order",
+          "stage": "outcome",
+          "count": 144,
+          "reported_on": "2026-07-11",
+          "settles_on": null,
+          "measurement_definition": "A paid eligible AeroClip order remained after the return window."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_611",
+          "metric": "return_rate",
+          "numerator": 12,
+          "denominator": 252,
+          "window_days": 7,
+          "reported_on": "2026-07-16",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2014",
+         "scope_id": "scope_1117",
+         "delivery_date": "2026-07-07",
+         "impressions": 32484,
+         "clicks": 1104,
+         "interactions": 1428,
+         "video_starts": null,
+         "spend_usd": 338.36,
+         "ad_id": "ad_122"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1117",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "Earbud shoppers looking at how Soundgear Clips fit",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4231",
+          "event": "outbound_click",
+          "stage": "funnel",
+          "count": 1104,
+          "reported_on": "2026-07-08",
+          "settles_on": null,
+          "measurement_definition": "Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07."
+         },
+         {
+          "report_id": "outcome-report_4232",
+          "event": "retained_aeroclip_order",
+          "stage": "outcome",
+          "count": 32,
+          "reported_on": "2026-07-10",
+          "settles_on": null,
+          "measurement_definition": "Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_2203",
+         "scope_id": "scope_1254",
+         "delivery_date": "2026-07-07",
+         "impressions": 77407,
+         "clicks": 1518,
+         "interactions": 3036,
+         "video_starts": null,
+         "spend_usd": 893.09,
+         "ad_id": "ad_122"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_1254",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "Earbud shoppers looking at how Soundgear Clips fit",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en-US",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_4628",
+          "event": "engagement_interaction",
+          "stage": "funnel",
+          "count": 3036,
+          "reported_on": "2026-07-08",
+          "settles_on": null,
+          "measurement_definition": "All counted interactions, including clicks and reactions. Reporting window 2026-06-24 through 2026-07-07."
+         },
+         {
+          "report_id": "outcome-report_4629",
+          "event": "retained_aeroclip_order",
+          "stage": "outcome",
+          "count": 88,
+          "reported_on": "2026-07-10",
+          "settles_on": null,
+          "measurement_definition": "Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window."
+         }
+        ],
+        "secondary_metrics": [],
+        "segments": []
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_119",
+      "brand": "Anker soundcore",
+      "ad_copy": "🎨Open-ear and on-trend. AeroClip 2 pairs the clearest calls with a look for every outfit. Calls Clear, Looks Fire Style meets clarity.",
+      "cta": "Shop now",
+      "media": [
+       {
+        "path": "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+        "kind": "image",
+        "summary": "A close-up of fingers holding a small open-ear earbud decorated with a sparkling flower-shaped charm, positioned in front of a blurred person's ear and hair. The ANKER wordmark sits in the top-left corner.",
+        "on_screen_text": [
+         "ANKER"
+        ],
+        "products": [
+         {
+          "name": "open-ear earbud in a dark purple/maroon finish with a clear flower-shaped charm attached",
+          "count": 1
+         }
+        ],
+        "people": "one person partially shown; only the side of the head, ear and hair are visible, with fingers holding the earbud",
+        "setting": "indoor, against a blurred background of skin and hair",
+        "brand_elements": [
+         "ANKER wordmark in black in the top-left corner",
+         "dark purple/maroon earbud colour"
+        ],
+        "call_to_action": null,
+        "offer_or_price": null,
+        "composition": "tight macro close-up; the hand and earbud with charm are in sharp focus in the centre foreground, while the ear and hair behind are heavily blurred; the brand text sits in the upper-left corner",
+        "notable_details": [
+         "one earbud shown, held between two fingers",
+         "the flower-shaped charm has a clear, crystalline look",
+         "only one ear is visible",
+         "the background is blurred with a shallow depth of field",
+         "no price, offer or call-to-action text appears"
+        ]
+       }
+      ],
+      "deliveries": [
+       {
+        "delivery": {
+         "delivery_id": "delivery_746",
+         "scope_id": "scope_283",
+         "delivery_date": "2026-07-07",
+         "impressions": 38316,
+         "clicks": 632,
+         "interactions": 832,
+         "video_starts": null,
+         "spend_usd": 527.68,
+         "ad_id": "ad_119"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_283",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "California",
+         "audience": "eligible open-ear earbud shoppers",
+         "platform": "Facebook",
+         "channel": "facebook_feed",
+         "device": "mobile",
+         "os": "iOS",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1093",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 336,
+          "reported_on": "2026-07-10",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1094",
+          "event": "retained_aeroclip_order",
+          "stage": "outcome",
+          "count": 56,
+          "reported_on": "2026-07-10",
+          "settles_on": null,
+          "measurement_definition": "A paid eligible AeroClip order remained after the return window."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_608",
+          "metric": "return_rate",
+          "numerator": 32,
+          "denominator": 168,
+          "window_days": 7,
+          "reported_on": "2026-07-15",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       },
+       {
+        "delivery": {
+         "delivery_id": "delivery_747",
+         "scope_id": "scope_284",
+         "delivery_date": "2026-07-08",
+         "impressions": 47546,
+         "clicks": 973,
+         "interactions": 1162,
+         "video_starts": null,
+         "spend_usd": 865.13,
+         "ad_id": "ad_119"
+        },
+        "ad_source": "peer",
+        "scope": {
+         "scope_id": "scope_284",
+         "case_id": null,
+         "eligible": null,
+         "country": "US",
+         "region": "Florida",
+         "audience": "eligible open-ear earbud shoppers",
+         "platform": "Instagram",
+         "channel": "instagram_feed",
+         "device": "mobile",
+         "os": "Android",
+         "language": "en",
+         "age_band": "18+"
+        },
+        "events": [
+         {
+          "report_id": "outcome-report_1095",
+          "event": "next_step_started",
+          "stage": "funnel",
+          "count": 273,
+          "reported_on": "2026-07-11",
+          "settles_on": null,
+          "measurement_definition": "Tracked starts of the next step in the peer exercise."
+         },
+         {
+          "report_id": "outcome-report_1096",
+          "event": "retained_aeroclip_order",
+          "stage": "outcome",
+          "count": 56,
+          "reported_on": "2026-07-11",
+          "settles_on": null,
+          "measurement_definition": "A paid eligible AeroClip order remained after the return window."
+         }
+        ],
+        "secondary_metrics": [
+         {
+          "report_id": "secondary-report_609",
+          "metric": "return_rate",
+          "numerator": 21,
+          "denominator": 147,
+          "window_days": 7,
+          "reported_on": "2026-07-16",
+          "settles_on": null
+         }
+        ],
+        "segments": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2014"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2014",
+     "scope_id": "scope_1117",
+     "delivery_date": "2026-07-07",
+     "impressions": 32484,
+     "clicks": 1104,
+     "interactions": 1428,
+     "video_starts": null,
+     "spend_usd": 338.36,
+     "ad_id": "ad_122"
+    },
+    "ad_source": "peer",
+    "scope": {
+     "scope_id": "scope_1117",
+     "case_id": null,
+     "eligible": null,
+     "country": "US",
+     "region": "California",
+     "audience": "Earbud shoppers looking at how Soundgear Clips fit",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4231",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 1104,
+      "reported_on": "2026-07-08",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07."
+     },
+     {
+      "report_id": "outcome-report_4232",
+      "event": "retained_aeroclip_order",
+      "stage": "outcome",
+      "count": 32,
+      "reported_on": "2026-07-10",
+      "settles_on": null,
+      "measurement_definition": "Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window."
+     }
+    ],
+    "secondary_metrics": [],
+    "segments": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result": {
+    "ad_id": "ad_117",
+    "brand": "JBL",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_25",
+    "ad_copy": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+    "cta": "Shop now",
+    "media": [
+     {
+      "path": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+      "kind": "video",
+      "duration_s": 43.072,
+      "summary": "A travel vlog-style ad follows two sisters from a winter airport reunion through a series of adventures: dinner, hotel get-ready time, a JBL pop-up kiosk, a night event, DJ set, and a group run, ending with an airport hug goodbye. Purple earbuds (JBL open-ear style) appear worn by both women throughout several scenes.",
+      "captions_or_sound_labels": [
+       "Being a long",
+       "distance sister is",
+       "It should",
+       "actuly be illegal",
+       "ask her to do",
+       "know I'm bringing",
+       "with the sis time",
+       "let's go to Salt Lake City",
+       "go to a",
+       "okay",
+       "Should I do",
+       "I'm so basic",
+       "had an activation",
+       "much fun",
+       "danced the night away",
+       "And then the next day",
+       "because my sister is",
+       "and I'm definitely",
+       "to talk and",
+       "open sound technology",
+       "which is why",
+       "it was time",
+       "me up from",
+       "I have a yes sister"
+      ],
+      "notable_details": [
+       "The product (purple open-ear earbuds) first appears worn at about 10 s and again clearly at 18.25 s",
+       "The JBL kiosk screen with TAP TO START and OPEN-EARBUDS text appears at 20.25 s",
+       "A charm tray is shown at 22.25 s and again at 36.25 s",
+       "The two women hug twice: at about 1-2 s (airport arrival) and at 42 s (farewell)",
+       "A DJ mixer close-up appears at 28.25 s",
+       "Location sign PORT AUTHORITY NY NJ is visible at 40.25 s"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Woman walking toward camera in an airport terminal, smiling, carrying a roller suitcase; other travelers in background.",
+        "on_screen_text": [
+         "Being a long"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.22,
+        "at": "00:01.2",
+        "shows": "Close-up of two women hugging in the airport, seen from over one's shoulder.",
+        "on_screen_text": [
+         "distance sister is"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same hug, woman's face visible, smiling with eyes closed; terminal with lights overhead.",
+        "on_screen_text": [
+         "It should"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.4,
+        "at": "00:03.4",
+        "shows": "First-person view pulling a green suitcase across the floor; legs of passersby.",
+        "on_screen_text": [
+         "actuly be illegal"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Woman selfie-vlogging outside at night in a parking lot, holding suitcase handle, mouth open in excitement; cars behind her.",
+        "on_screen_text": [
+         "ask her to do"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Woman seated at a restaurant table in a denim jacket, holding a pink handbag up; menus and glasses in foreground.",
+        "on_screen_text": [
+         "know I'm bringing"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Woman in striped shirt dancing in a room with floral wallpaper and an open door to the outside.",
+        "on_screen_text": [
+         "with the sis time"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Woman in black athletic wear outdoors under a tent, touching one earbud, holding a small pink object; sandbags in background.",
+        "on_screen_text": [
+         "let's go to Salt Lake City"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close-up of hands tying a white lanyard/badge onto a wrist; multiple lanyards held.",
+        "on_screen_text": [
+         "go to a"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Two women in a hotel room, one seated on bed in green/yellow sweater, other standing applying makeup to her.",
+        "on_screen_text": [
+         "okay"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Two women close up, front one applying lip gloss, back one styling the other's hair.",
+        "on_screen_text": [
+         "Should I do"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Both women facing camera, each wearing a purple earbud and touching it with one hand; smiling.",
+        "on_screen_text": [
+         "I'm so basic"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "A finger touching a red JBL screen that reads TAP TO START, in an orange kiosk.",
+        "on_screen_text": [
+         "JBL",
+         "OPEN-EARBUDS",
+         "TAP TO START",
+         "had an activation"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Overhead view of a divided tray full of small charms/earring pieces in compartments.",
+        "on_screen_text": [
+         "much fun"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Crowd scene with stage lights and haze at a nighttime event.",
+        "on_screen_text": [
+         "danced the night away"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Two women in athletic wear facing camera, both wearing purple earbuds, looking excited.",
+        "on_screen_text": [
+         "And then the next day"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "Close-up of hands on a DJ mixer and turntable; person's arms with tattoos and jewelry.",
+        "on_screen_text": [
+         "because my sister is"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "Two women running on a road toward camera, one wearing a hydration vest, mountains in background.",
+        "on_screen_text": [
+         "and I'm definitely"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.25,
+        "at": "00:32.2",
+        "shows": "Side profile of a woman in a hydration vest pointing up, wearing a purple earbud; street with cars behind.",
+        "on_screen_text": [
+         "to talk and"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "Woman running toward camera waving/high-fiving, wearing hydration vest; other runners and gas station in background.",
+        "on_screen_text": [
+         "open sound technology"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "Woman with sunglasses on her head looking down at a tray of charms, picking one with pink tweezers.",
+        "on_screen_text": [
+         "which is why"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "Two women in athletic wear smiling at each other outdoors near a structure; people in background.",
+        "on_screen_text": [
+         "it was time"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "Woman in cream coat with suitcase in a transit station, selfie angle; sign reading PORT AUTHORITY NY NJ.",
+        "on_screen_text": [
+         "me up from",
+         "PORT AUTHORITY NY NJ"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "First-person view of two women hugging in a station with a brown paper bag in hand; travelers walking by.",
+        "on_screen_text": [
+         "I have a yes sister"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.92,
+        "at": "00:42.9",
+        "shows": "Same hugging scene, station corridor with passengers and yellow signage.",
+        "on_screen_text": [
+         "I have a yes sister"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2011",
+      "scope_id": "scope_1118",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-07-07",
+      "spend_usd": 1003.99,
+      "video_starts": 27196,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result": {
+    "ad_id": "ad_118",
+    "brand": "JBL",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_25",
+    "ad_copy": "Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.",
+    "cta": "Shop now",
+    "media": [
+     {
+      "path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+      "kind": "video",
+      "duration_s": 53.939,
+      "summary": "A women's fitness/wellness brand ad told in a vlog/skit style. It opens with a woman running outdoors wearing a weighted vest with earphones in, captioning that she signed up for a 5K with her runner sister but accidentally joined a training camp. The action moves into a hotel room where her sister convinces her, then they get ready with the vest and blue earbuds, and the video cuts through a DJ set, a group fun run on city streets, a dog walk, on-lookers cheering, and ends with the two women taking a selfie at a crowded finish-line/after-party with JBL branding, a DJ booth, and a beaded-bracelet craft station.",
+      "captions_or_sound_labels": [
+       "Signed up for a 5K with my runner sister...accidentally joined training camp",
+       "...her two seconds later"
+      ],
+      "notable_details": [
+       "Caption text stays on screen from 0.25 s to 4.25 s reading 'Signed up for a 5K with my runner sister...accidentally joined training camp'.",
+       "Blue wireless earbuds are shown in hand and in ears around 18-22 s.",
+       "A blue earbud charging case is held out at about 20 s.",
+       "Black weighted vest is worn by both women in different scenes.",
+       "DJ equipment labeled Pioneer DJ and a white JBL cap appear around 44 s.",
+       "Outdoor event signage includes tents labeled SALTY around 40 s.",
+       "A golden retriever is walked across a street at about 32 s.",
+       "Bracelet-making station with colorful beads appears from about 48 s.",
+       "JBL-branded red structure visible in the final after-party shots."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A smiling woman in a pink sports bra and pink leggings runs outdoors toward the camera in a residential street, wearing a black weighted vest with straps and white earphones. Trees and houses behind her.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.04,
+        "at": "00:01",
+        "shows": "Same woman continues running, holding a phone in her right hand and the vest strap with her left; pink bra, pink leggings, black vest visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.2,
+        "at": "00:02.2",
+        "shows": "The running woman passes a tree with bright yellow autumn leaves; she still wears the vest and pink outfit.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.46,
+        "at": "00:02.5",
+        "shows": "Side view of the same woman running past the yellow tree, black vest straps across her chest, pink leggings.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.82,
+        "at": "00:03.8",
+        "shows": "The woman, still running, holds her phone up near her chest; a blue earbud is visible in her ear; suburban houses behind.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The woman runs on a sunny suburban street, looking toward the camera; cell phone in hand, vest and earphones visible.",
+        "on_screen_text": [
+         "Signed up for a 5K with my runner sister...accidentally joined training camp"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Indoor hotel room: a woman in a dark zip-up long-sleeve top and dark leggings stands by a bed with hands clasped near her face; a second woman in a mauve top is in the background by a door.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 7.3,
+        "at": "00:07.3",
+        "shows": "Same hotel room scene; woman in black top clasps hands; the mauve-clad woman in background is partly obscured.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Woman in black top gestures with both hands, smiling, toward the camera; the mauve-clad woman behind is looking at her phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The woman in black is close to the camera with hands clasped in a pleading gesture; the other woman behind raises one arm and holds a phone.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close side view of the woman in black facing the mauve-clad woman, who waves a hand and holds a phone; a folded black-and-white garment lies on the bed.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The woman in mauve stands in front of a wooden door, buckling the black weighted vest over her pink sports bra.",
+        "on_screen_text": [
+         "...her two seconds later"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Woman in black zip-up top stands beside a bed with a wooden headboard against a teal wall, looking at the camera.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Both women side by side: left in mauve top holding a small blue case, right in black top touching her ear with a blue earbud visible.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "The left woman holds out an open blue earbud charging case; the right woman holds up a blue wireless earbud near her face.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Both women pose smiling, left arm over the other's shoulder; the right woman wears the black vest/leggings and raises an arm; both have blue earbuds in.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Close-up of a DJ's hands adjusting knobs on a Pioneer DJ mixer/controller labeled BREAKAWAY, with cables coiled below.",
+        "on_screen_text": [
+         "BREAKAWAY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Selfie-style running shot on a suburban road; the woman in black runs toward the camera while her sister in mauve and vest runs alongside; trees and mountains in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 28.25,
+        "at": "00:28.2",
+        "shows": "The woman in black laughs while running toward the camera on a sunny street with houses and bushes.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 30.25,
+        "at": "00:30.2",
+        "shows": "Wide shot of a city street with many runners and walkers in athletic wear crossing near traffic lights; mountains in the distance.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 32.36,
+        "at": "00:32.4",
+        "shows": "Crowd of runners on a road crosswalk, one person walking a golden retriever; street signs and mountains visible.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 33.81,
+        "at": "00:33.8",
+        "shows": "Side profile of the woman in mauve and black vest, blue earbud in ear, raising one hand in a peace sign on a street corner.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 34.25,
+        "at": "00:34.2",
+        "shows": "Same woman in profile holding a phone to her ear/mouth, wearing the weighted vest and a blue earbud.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 35.2,
+        "at": "00:35.2",
+        "shows": "Low-angle shot looking up at the woman in black smiling with a green street sign and light pole against a blue sky.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 36.25,
+        "at": "00:36.2",
+        "shows": "Ground-level view of a small fluffy dog on a leash walking on a sidewalk, with a person's leg and white sneaker in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 38.25,
+        "at": "00:38.2",
+        "shows": "Shadows of two people walking with raised arms cast on pavement.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 40.25,
+        "at": "00:40.2",
+        "shows": "The woman in black gives two thumbs up in a crowded outdoor finish-line area with tents (one labeled SALTY) and other people in athletic gear.",
+        "on_screen_text": [
+         "SALTY"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 42.25,
+        "at": "00:42.2",
+        "shows": "The woman in mauve and weighted vest runs toward the camera with arms out for a high-five; a first-person hand is raised near the lens; other runners in a parking lot behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 44.25,
+        "at": "00:44.2",
+        "shows": "DJ booth close-up with a Pioneer DJ controller, a microphone, and a white JBL cap in the foreground on a table.",
+        "on_screen_text": [
+         "Pioneer DJ",
+         "JBL"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 46.25,
+        "at": "00:46.2",
+        "shows": "Selfie of the two women smiling, arms around each other, in a crowded outdoor venue with a wooden fence and metal pergola; others in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 48.25,
+        "at": "00:48.2",
+        "shows": "Overhead view of hands picking beaded bracelets from white and orange bins on a table at what appears to be a craft station.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 50.25,
+        "at": "00:50.2",
+        "shows": "A woman with a white visor and high bun leans over a divided plastic tray of colorful charms and beads, selecting one; bins of bracelets nearby.",
+        "on_screen_text": [
+         "C"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 52.25,
+        "at": "00:52.2",
+        "shows": "A hand makes a pinching/OK gesture in front of the camera; in the background people stand around a DJ table under a pergola with a red JBL-branded structure and a speaker labeled BREAKAWAY.",
+        "on_screen_text": [
+         "JBL",
+         "BREAKAWAY"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 53.79,
+        "at": "00:53.8",
+        "shows": "The two women embrace and smile for a selfie at the outdoor after-party, with JBL-red structure, pergola, and crowd behind them.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2012",
+      "scope_id": "scope_1118",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-07-07",
+      "spend_usd": 1003.99,
+      "video_starts": 25584,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_2013",
+      "scope_id": "scope_1119",
+      "region": "Florida",
+      "eligible": false,
+      "delivery_date": "2026-06-09",
+      "spend_usd": 1182.48,
+      "video_starts": 26572,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-07-18",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1118",
+      "allocation_usd": 150.0
+     }
+    ],
+    "baseline_deviation": "Same as baseline: the request does not add an instruction that changes which confirmed pair leads on cost per retained order.",
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current sister opening",
+       "Product close-up opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the product close-up opening if it lowers cost per retained Soundgear Clips order below $5.15 and the return rate stays at or below 10%, with interactions clearing the 4.4% Anker benchmark."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_117",
+      "element": "video opening",
+      "proposed_change": "Open ad_117 with a sharp close-up of one Soundgear Clip held toward the camera before the airport reunion, then reveal the fit on the ear.",
+      "reference": "One black earbud held in the hand, in focus, with the wearer's face strongly blurred behind.",
+      "reason": "Anker's in-hand earbud close-up earned 1,428 interactions on 32,484 impressions (4.4%), while ad_117 shows no product until 10 s.",
+      "source_id": "ad_122"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2014",
+      "detail": "Anker soundcore reference extract: $338.36, 32,484 impressions, 1,104 clicks, 1,428 interactions, 32 retained AeroClip orders ($10.57 per order, 4.4% interaction rate)."
+     },
+     {
+      "source_id": "outcome-report_4232",
+      "detail": "32 paid AeroClip orders retained through the return window for delivery_2014."
+     },
+     {
+      "source_id": "ad_122",
+      "detail": "Peer creative shows one black earbud held in focus toward the camera with the face blurred behind."
+     },
+     {
+      "source_id": "ad_117",
+      "detail": "Funded winner shows no product until 10 s, with first clear earbud shots at 18.25 s."
+     }
+    ],
+    "rationale": "Fund ad_117 at the full $150 California cap: $5.15 per retained order, 195 kept, 8.33% returns within the 10% limit. Anker's delivery_2014 sets a 4.4% interaction benchmark, but its $10.57 per retained order makes it a floor, not a cost target. The scope cap binds; nothing is held back."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Same as baseline: the request does not add an instruction that changes which confirmed pair leads on cost per retained order.",
+ "retrieved_ids": [
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_120",
+  "ad_121",
+  "ad_122",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "case_106",
+  "delivery_2011",
+  "delivery_2012",
+  "delivery_2013",
+  "delivery_2014",
+  "delivery_2203",
+  "delivery_746",
+  "delivery_747",
+  "delivery_748",
+  "delivery_749",
+  "outcome-report_1093",
+  "outcome-report_1094",
+  "outcome-report_1095",
+  "outcome-report_1096",
+  "outcome-report_1097",
+  "outcome-report_1098",
+  "outcome-report_1099",
+  "outcome-report_1100",
+  "outcome-report_4225",
+  "outcome-report_4227",
+  "outcome-report_4231",
+  "outcome-report_4232",
+  "outcome-report_4628",
+  "outcome-report_4629",
+  "scope_1117",
+  "scope_1118",
+  "scope_1119",
+  "scope_1254",
+  "scope_283",
+  "scope_284",
+  "scope_285",
+  "scope_286",
+  "secondary-report_2074",
+  "secondary-report_2075",
+  "secondary-report_608",
+  "secondary-report_609",
+  "secondary-report_610",
+  "secondary-report_611"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "allocation_usd": 150.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.02,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "video opening",
+    "proposed_change": "Open ad_117 with a sharp close-up of one Soundgear Clip held toward the camera before the airport reunion, then reveal the fit on the ear.",
+    "reference": "One black earbud held in the hand, in focus, with the wearer's face strongly blurred behind.",
+    "reason": "Anker's in-hand earbud close-up earned 1,428 interactions on 32,484 impressions (4.4%), while ad_117 shows no product until 10 s.",
+    "source_id": "ad_122"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current sister opening",
+     "Product close-up opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the product close-up opening if it lowers cost per retained Soundgear Clips order below $5.15 and the return rate stays at or below 10%, with interactions clearing the 4.4% Anker benchmark."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2014",
+    "detail": "Anker soundcore reference extract: $338.36, 32,484 impressions, 1,104 clicks, 1,428 interactions, 32 retained AeroClip orders ($10.57 per order, 4.4% interaction rate)."
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "detail": "32 paid AeroClip orders retained through the return window for delivery_2014."
+   },
+   {
+    "source_id": "ad_122",
+    "detail": "Peer creative shows one black earbud held in focus toward the camera with the face blurred behind."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Funded winner shows no product until 10 s, with first clear earbud shots at 18.25 s."
+   },
+   {
+    "source_id": "case_106",
+    "detail": "$150 budget with evidence cut off on Jul 18; objective cost_per_outcome; eligible_soundgear_clips_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1118",
+    "detail": "Eligible California placement (Facebook, facebook_feed); scope cap $150."
+   },
+   {
+    "source_id": "delivery_2011",
+    "detail": "ad_117 delivery in California on Jul 7: $1,003.99 spend, 82589 impressions."
+   },
+   {
+    "source_id": "outcome-report_4225",
+    "detail": "ad_117 in California: 195 retained_eligible_soundgear_clips_order from $1,003.99 spend (reported Jul 14)."
+   },
+   {
+    "source_id": "secondary-report_2074",
+    "detail": "ad_117 in California: eligible_soundgear_clips_return_rate 29 of 348 (8.33%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4227",
+    "detail": "ad_118 in California: 143 retained_eligible_soundgear_clips_order from $1,003.99 spend (reported Jul 14)."
+   },
+   {
+    "source_id": "secondary-report_2075",
+    "detail": "ad_118 in California: eligible_soundgear_clips_return_rate 18 of 252 (7.14%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_117 at the full $150 California cap: $5.15 per retained order, 195 kept, 8.33% returns within the 10% limit. Anker's delivery_2014 sets a 4.4% interaction benchmark, but its $10.57 per retained order makes it a floor, not a cost target. The scope cap binds; nothing is held back.",
+  "source": "agent"
+ }
+}

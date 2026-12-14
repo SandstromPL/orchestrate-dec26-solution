@@ -1,0 +1,223 @@
+{
+ "case_id": "case_295",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_295",
+  "delivery_1586",
+  "delivery_1587",
+  "outcome-report_3337",
+  "outcome-report_3339",
+  "scope_828",
+  "scope_829",
+  "scope_830",
+  "secondary-report_1655",
+  "secondary-report_1656"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 702,
+    "prompt_tokens": 6212,
+    "total_tokens": 6914,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 442,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1860
+   },
+   "latency_s": 3.277,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. The request asks where next spend would be backed by most efficient qualified delivery for verified eligible kit requests. Objective: cost_per_outcome. Budget 120. Scope 828 eligible, cap 120. Two candidates: ad_01 at $3.71, ad_05 at $7.00. Both confirmed, secondary within limit.\n\nBudget is 120, scope cap 120. Baseline funds ad_01 at $120. That's the best. Only one eligible scope and one pair can take $120.\n\nThe question also asks \"Explain which breakdown matters.\" This may relate to audience breakdown. But no completed comparisons exist. No peer ads. No test asked explicitly? Question doesn't ask to propose test. Let me re-read: \"Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n\nNo test proposal, no creative edit request. So creative_recommendations [] and comparisons [].\n\nThe ineligible scopes 829, 830 have no cap and candidates only in 828. So fund ad_01 at $120.\n\nWait, scope cap is 120 shared by all ads. Budget 120. Fund ad_01 at 120 max. Could split but ad_01 is more efficient. Fund ad_01 $120.\n\nActually \"next spend\" — the pair cap is 120, scope cap 120. So allocate $120 to ad_01.\n\nLet me consider whether to check things. Do I need creative? No creative edit requested. No comparison. Just submit baseline essentially.\n\nBut I should verify eligibility. The baseline matches. Let me just submit.\n\nEvidence refs: candidates are auto-added for funded pairs. I should add the ad record? Actually code adds funded pairs' scopes, deliveries, live limits, and request/outcome/secondary reports. I add other records I relied on. Candidate rows themselves... I relied on ad_01's numbers. Details with number.\n\nLet me submit with rationale. No deviations needed since matches baseline.\n\nRationale 30-45 words."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_828",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_01",
+      "detail": "Ad_01 delivers 119 confirmed eligible kit requests from $441.21, $3.71 per outcome."
+     },
+     {
+      "source_id": "ad_05",
+      "detail": "Ad_05 delivers 63 confirmed eligible kit requests from $441.21, $7.00 per outcome."
+     }
+    ],
+    "rationale": "Fund ad_01 in New York City mobile at the full $120: $3.71 per confirmed eligible kit request (119 outcomes) with a 9.24% rejection rate, inside the 12% limit. Ad_05 is confirmed but costs $7.00 per outcome, so it stays unfunded. Only scope_828 is eligible; desktop and Chicago Android scopes are not."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_295",
+  "delivery_1586",
+  "delivery_1587",
+  "outcome-report_3337",
+  "outcome-report_3339",
+  "scope_828",
+  "scope_829",
+  "scope_830",
+  "secondary-report_1655",
+  "secondary-report_1656"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "spend_usd": 441.21,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.24,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "spend_usd": 441.21,
+    "qualifying_outcomes": 63,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.59,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_01",
+    "detail": "Ad_01 delivers 119 confirmed eligible kit requests from $441.21, $3.71 per outcome."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "Ad_05 delivers 63 confirmed eligible kit requests from $441.21, $7.00 per outcome."
+   },
+   {
+    "source_id": "case_295",
+    "detail": "$120 budget with evidence cut off on Jan 30; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_828",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_1586",
+    "detail": "ad_01 delivery in New York City on Dec 1: $441.21 spend, 40183 impressions."
+   },
+   {
+    "source_id": "outcome-report_3337",
+    "detail": "ad_01 in New York City: 119 confirmed_eligible_kit_request from $441.21 spend (reported Dec 4)."
+   },
+   {
+    "source_id": "secondary-report_1655",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 77 of 833 (9.24%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3339",
+    "detail": "ad_05 in New York City: 63 confirmed_eligible_kit_request from $441.21 spend (reported Dec 4)."
+   },
+   {
+    "source_id": "secondary-report_1656",
+    "detail": "ad_05 in New York City: kit_eligibility_rejection_rate 49 of 511 (9.59%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_01 in New York City mobile at the full $120: $3.71 per confirmed eligible kit request (119 outcomes) with a 9.24% rejection rate, inside the 12% limit. Ad_05 is confirmed but costs $7.00 per outcome, so it stays unfunded. Only scope_828 is eligible; desktop and Chicago Android scopes are not.",
+  "source": "agent"
+ }
+}

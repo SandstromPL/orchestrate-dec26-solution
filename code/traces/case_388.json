@@ -1,0 +1,665 @@
+{
+ "case_id": "case_388",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_388",
+  "ad-limit_915",
+  "ad-limit_916",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_388",
+  "delivery_2226",
+  "delivery_2227",
+  "outcome-report_5266",
+  "outcome-report_5267",
+  "scope_1273",
+  "scope_1274",
+  "secondary-report_2254",
+  "secondary-report_2255"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 227,
+    "prompt_tokens": 6879,
+    "total_tokens": 7106,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 105,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2527
+   },
+   "latency_s": 1.289,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Need to fetch AB test, creative for ad_216 and ad_217, limits. Also peers? Request mentions \"two near-identical first-order assets\" — check actual delivered message and placement handoff. ad_216 is English copy, ad_217 is Telugu copy. Approved package: language en-IN, only English body copy signed off. So ad_217 is Telugu, not approved. ad_216 wins on cost per outcome too.\n\nLet me get AB test, creatives."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3705,
+    "prompt_tokens": 9301,
+    "total_tokens": 13006,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2896,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7040,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7040,
+    "prompt_cache_miss_tokens": 2261
+   },
+   "latency_s": 15.992,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The live limit (ad-limit_915 and 916) says the partner has signed off only the English body copy. ad_216 is English, ad_217 is Telugu. So ad_216 is approved; ad_217's Telugu body copy is NOT approved. Also ad_216 wins on cost per outcome (5.47 vs 7.38). So fund ad_216.\n\nBut wait — ad-limit_913 (superseded, not live) says requires Telugu body copy. That's superseded by 915. So English is approved for the current booking.\n\nSo fund ad_216 $120 (scope cap $120). Budget $120. Allocation $120.\n\nCompleted comparison: ab-test_388, arms arm_01 (ad_217 Telugu) and arm_02 (ad_216 English). Changed element: language of captions. Held fixed: audience, placement, delivery dates, cohort, offer, destination. Finding: English arm $5.47/outcome, 93 outcomes, secondary 7.46%; Telugu arm $7.38/outcome, 69 outcomes, secondary 7.81%; both within 10% limit; all confirmed. Isolates one element (language) — yes, only caption language changed.\n\nBut wait, the request says \"check actual delivered message and current placement handoff\". The request also says \"State what the comparison supports and a useful next test inside the approved language.\" So next test must be inside approved language (English). Propose a follow-up A/B test on the rollout-ready creative.\n\nRollout-ready creative = ad_216. Proposed test: change one creative element on ad_216, keeping audience, placement, offer, destination, CTA fixed. Since ad_216 is an image with copy, what could we test? An opening / copy line? The creative is a single image. Propose a test changing the copy's opening line, or testing the image detail. The instruction: \"Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\"\n\n\"the currently approved cue\" — cue could be the CTA? Ad_216 CTA is \"Shop Now\". Keep CTA fixed. So the single change should be something else, e.g., the copy line or the image.\n\nLet me think what test makes sense. Request asks \"cite the specific timest"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_388"
+   },
+   "result": {
+    "comparison_id": "ab-test_388",
+    "reported_on": "2026-11-18",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2227"
+      ],
+      "ad_id": "ad_217",
+      "scope_ids": [
+       "scope_1273"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2227 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 69,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.38,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 7.81,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       448
+      ],
+      "report_ids": [
+       "outcome-report_5267",
+       "secondary-report_2255"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2226"
+      ],
+      "ad_id": "ad_216",
+      "scope_ids": [
+       "scope_1273"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2226 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 93,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.47,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 7.46,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       469
+      ],
+      "report_ids": [
+       "outcome-report_5266",
+       "secondary-report_2254"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result": {
+    "ad_id": "ad_216",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2226",
+      "scope_id": "scope_1273",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-04-02",
+      "spend_usd": 509.04,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result": {
+    "ad_id": "ad_217",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2227",
+      "scope_id": "scope_1273",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-04-02",
+      "spend_usd": 509.04,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-19",
+    "limits": [
+     {
+      "limit_id": "ad-limit_911",
+      "scope_id": "scope_1273",
+      "ad_id": "ad_216",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_915",
+      "scope_id": "scope_1273",
+      "ad_id": "ad_216",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-18",
+      "reported_on": "2026-11-18",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_913",
+      "scope_id": "scope_1273",
+      "ad_id": "ad_217",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_916",
+      "scope_id": "scope_1273",
+      "ad_id": "ad_217",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-18",
+      "reported_on": "2026-11-18",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_216",
+      "scope_id": "scope_1273",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_388",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption language"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination"
+      ],
+      "finding": "Arm_02 (ad_216, English caption) delivered 93 first paid delivered eligible app orders at $5.47 each with a 7.46% delivery-failure rate. Arm_01 (ad_217, Telugu caption) delivered 69 such orders at $7.38 each with 7.81%. Both results are confirmed and inside the 10% limit; the test changed only the caption language, so it isolates that one element, and nothing is pending."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current opening",
+       "Delivery-first opening"
+      ],
+      "varied": [
+       "copy opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "image",
+       "English language"
+      ],
+      "decision_rule": "Switch to the new opening if it lowers cost per first paid delivered eligible app order and the delivery-failure rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_216",
+      "element": "first sentence of the copy",
+      "proposed_change": "Lead with the delivery check, e.g. 'Check delivery to your PIN code, then shop styles in the Flipkart app for the first-order offer,' keeping the offer, destination and Shop Now CTA unchanged.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "reason": "The approved English arm produced 93 first orders at $5.47 each (7.46% failure), making a sharper English opening the low-risk next lever.",
+      "source_id": "ad_216"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_388",
+      "detail": "English arm_02 (ad_216) reached $5.47 per outcome on 93 first orders vs $7.38 on 69 for the Telugu arm_01."
+     },
+     {
+      "source_id": "ad_216",
+      "detail": "Served English body copy and Shop Now CTA with a single white swoosh logo on a black polo, plain grey studio background, no on-screen text or price."
+     },
+     {
+      "source_id": "ad_217",
+      "detail": "Served caption is Telugu, not the English body copy the signed handoff approves."
+     },
+     {
+      "source_id": "ad-limit_915",
+      "detail": "Signed handoff approves only the English body copy for this booking at a $120 cap, keeping offer and button as served."
+     }
+    ],
+    "rationale": "Fund ad_216 in Hyderabad at the $120 cap: the approved English copy delivers first orders at $5.47 with 7.46% delivery failures, inside the 10% limit. Ad_217 is written in Telugu, which the signed handoff does not approve, and costs $7.38 anyway. The full budget is allocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_388",
+  "ad-limit_911",
+  "ad-limit_913",
+  "ad-limit_915",
+  "ad-limit_916",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_388",
+  "delivery_2226",
+  "delivery_2227",
+  "outcome-report_5266",
+  "outcome-report_5267",
+  "scope_1273",
+  "scope_1274",
+  "secondary-report_2254",
+  "secondary-report_2255"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.46,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.81,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "first sentence of the copy",
+    "proposed_change": "Lead with the delivery check, e.g. 'Check delivery to your PIN code, then shop styles in the Flipkart app for the first-order offer,' keeping the offer, destination and Shop Now CTA unchanged.",
+    "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "reason": "The approved English arm produced 93 first orders at $5.47 each (7.46% failure), making a sharper English opening the low-risk next lever.",
+    "source_id": "ad_216"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption language"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "qualifying cohort",
+     "offer",
+     "destination"
+    ],
+    "finding": "Arm_02 (ad_216, English caption) delivered 93 first paid delivered eligible app orders at $5.47 each with a 7.46% delivery-failure rate. Arm_01 (ad_217, Telugu caption) delivered 69 such orders at $7.38 each with 7.81%. Both results are confirmed and inside the 10% limit; the test changed only the caption language, so it isolates that one element, and nothing is pending."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening",
+     "Delivery-first opening"
+    ],
+    "varied": [
+     "copy opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA",
+     "image",
+     "English language"
+    ],
+    "decision_rule": "Switch to the new opening if it lowers cost per first paid delivered eligible app order and the delivery-failure rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_388",
+    "detail": "English arm_02 (ad_216) reached $5.47 per outcome on 93 first orders vs $7.38 on 69 for the Telugu arm_01."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Served English body copy and Shop Now CTA with a single white swoosh logo on a black polo, plain grey studio background, no on-screen text or price."
+   },
+   {
+    "source_id": "ad_217",
+    "detail": "Served caption is Telugu, not the English body copy the signed handoff approves."
+   },
+   {
+    "source_id": "ad-limit_915",
+    "detail": "Signed handoff approves only the English body copy for this booking at a $120 cap, keeping offer and button as served."
+   },
+   {
+    "source_id": "case_388",
+    "detail": "$120 budget with evidence cut off on Nov 19; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1273",
+    "detail": "Eligible Hyderabad placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_2226",
+    "detail": "ad_216 delivery in Hyderabad on Apr 2: $509.04 spend, 83940 impressions."
+   },
+   {
+    "source_id": "outcome-report_5266",
+    "detail": "ad_216 in Hyderabad: 93 first_paid_delivered_eligible_app_order from $509.04 spend (reported Nov 19)."
+   },
+   {
+    "source_id": "secondary-report_2254",
+    "detail": "ad_216 in Hyderabad: first_order_delivery_failure_rate 35 of 469 (7.46%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5267",
+    "detail": "ad_217 in Hyderabad: 69 first_paid_delivered_eligible_app_order from $509.04 spend (reported Nov 19)."
+   },
+   {
+    "source_id": "secondary-report_2255",
+    "detail": "ad_217 in Hyderabad: first_order_delivery_failure_rate 35 of 448 (7.81%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_216 in Hyderabad at the $120 cap: the approved English copy delivers first orders at $5.47 with 7.46% delivery failures, inside the 10% limit. Ad_217 is written in Telugu, which the signed handoff does not approve, and costs $7.38 anyway. The full budget is allocated.",
+  "source": "agent"
+ }
+}

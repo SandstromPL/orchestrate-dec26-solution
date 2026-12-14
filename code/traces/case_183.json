@@ -1,0 +1,303 @@
+{
+ "case_id": "case_183",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_183",
+  "delivery_1461",
+  "delivery_1462",
+  "delivery_1463",
+  "delivery_1464",
+  "outcome-report_3074",
+  "outcome-report_3076",
+  "outcome-report_3078",
+  "outcome-report_3080",
+  "scope_749",
+  "scope_750",
+  "scope_751",
+  "secondary-report_1530",
+  "secondary-report_1531",
+  "secondary-report_1532",
+  "secondary-report_1533"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 2065,
+    "prompt_tokens": 6453,
+    "total_tokens": 8518,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1662,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2101
+   },
+   "latency_s": 9.347,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this. The request asks: \"Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters.\"\n\nObjective is net_value. But \"most efficient qualified delivery\" suggests net value per dollar of spend efficiency ranking rather than total net value. The baseline funds ad_50 scope_749 at $125.\n\nLet me think. Candidates:\n- ad_50, scope_749: spend 606.42, outcomes 132, net_value 2825.58, secondary 3.57% meets, cap 125, fundable. Net value per dollar = 2825.58/606.42 = 4.66\n- ad_51, scope_749: spend 606.42, outcomes 84, net 1577.58, secondary 5.88%, cap 125. per dollar = 2.60\n- ad_50, scope_750: cap 0, so can't fund (scope cap 0)\n- ad_51, scope_750: cap 0, can't fund (scope cap 0), despite high net value 3449.58\n\nSo scope_750 has max_spend_usd 0.0 — can't allocate. Only scope_749 eligible to fund (scope_751 ineligible).\n\nWithin scope_749, ad_50 has higher net value (2825.58 vs 1577.58) and better efficiency. So fund ad_50 at $125 (the cap and budget). Budget 125, scope cap 125, pair cap 125.\n\nWait but the question asks \"most efficient qualified delivery for net contribution\". Both interpret to ad_50. Net value per dollar: ad_50 4.66 per dollar, ad_51 2.60. Also net value total ad_50 higher. So ad_50 either way.\n\nBut note scope_750 ad_51 has net value 3449.58 but cap 0, cannot fund. Explain which breakdown matters: The breakdown by scope matters — desktop scope_750 has zero cap so it can't take spend; the mobile Northeast scope_749 is where funding is possible. Actually \"which breakdown matters\" — the scope/placement breakdown matters. The higher net value in scope_750 is unfundable due to zero cap.\n\nSo the plan: fund ad_50 scope_749 $125. Same as baseline. baseline_deviation not needed.\n\nDo I need compute_value? The primary is already net_value confirmed. Contribution terms? The request mentions incentive_cost_usd null, outcome_value 26.0. The candidates already h"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_749",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "scope_749",
+      "detail": "Northeast mobile iOS scope caps spend at $125, matching the budget."
+     },
+     {
+      "source_id": "scope_750",
+      "detail": "Desktop scope has a $0.0 cap, so ad_51's $3,449.58 net value cannot take new spend."
+     },
+     {
+      "source_id": "scope_751",
+      "detail": "Midwest mobile scope is not eligible."
+     },
+     {
+      "source_id": "outcome-report_3074",
+      "detail": "ad_50 in scope_749: 132 retained playset orders, $2,825.58 confirmed net value."
+     },
+     {
+      "source_id": "secondary-report_1530",
+      "detail": "ad_50 late_gift_delivery_rate 3.57%, within the 8% limit."
+     }
+    ],
+    "rationale": "The placement/device breakdown is what matters: the desktop scope has a $0 cap and Midwest is ineligible, so only Northeast mobile is bookable. Fund ad_50 there at $125: 132 retained orders give $2,825.58 net value ($4.66 per dollar) and late-gift rate 3.57%, inside 8%. ad_51 is less efficient at $2.60 per dollar.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_183",
+  "delivery_1461",
+  "delivery_1462",
+  "delivery_1463",
+  "delivery_1464",
+  "outcome-report_3074",
+  "outcome-report_3076",
+  "outcome-report_3078",
+  "outcome-report_3080",
+  "scope_749",
+  "scope_750",
+  "scope_751",
+  "secondary-report_1530",
+  "secondary-report_1531",
+  "secondary-report_1532",
+  "secondary-report_1533"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 2825.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 3.57,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1577.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_750"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1421.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 6.02,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_750"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3449.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.55,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "scope_749",
+    "detail": "Northeast mobile iOS scope caps spend at $125, matching the budget."
+   },
+   {
+    "source_id": "scope_750",
+    "detail": "Desktop scope has a $0.0 cap, so ad_51's $3,449.58 net value cannot take new spend."
+   },
+   {
+    "source_id": "scope_751",
+    "detail": "Midwest mobile scope is not eligible."
+   },
+   {
+    "source_id": "outcome-report_3074",
+    "detail": "ad_50 in scope_749: 132 retained playset orders, $2,825.58 confirmed net value."
+   },
+   {
+    "source_id": "secondary-report_1530",
+    "detail": "ad_50 late_gift_delivery_rate 3.57%, within the 8% limit."
+   },
+   {
+    "source_id": "case_183",
+    "detail": "$125 budget with evidence cut off on Dec 19; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "delivery_1461",
+    "detail": "ad_50 delivery in Northeast on Nov 30: $606.42 spend, 32420 impressions."
+   },
+   {
+    "source_id": "outcome-report_3076",
+    "detail": "ad_51 in Northeast: 84 retained_eligible_playset_order from $606.42 spend (reported Dec 7)."
+   },
+   {
+    "source_id": "secondary-report_1531",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 18 of 306 (5.88%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3078",
+    "detail": "ad_50 in Northeast: 78 retained_eligible_playset_order from $606.42 spend (reported Dec 7)."
+   },
+   {
+    "source_id": "secondary-report_1532",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 60 of 996 (6.02%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3080",
+    "detail": "ad_51 in Northeast: 156 retained_eligible_playset_order from $606.42 spend (reported Dec 7)."
+   },
+   {
+    "source_id": "secondary-report_1533",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 18 of 396 (4.55%), within the 8% limit."
+   }
+  ],
+  "rationale": "The placement/device breakdown is what matters: the desktop scope has a $0 cap and Midwest is ineligible, so only Northeast mobile is bookable. Fund ad_50 there at $125: 132 retained orders give $2,825.58 net value ($4.66 per dollar) and late-gift rate 3.57%, inside 8%. ad_51 is less efficient at $2.60 per dollar.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,576 @@
+{
+ "case_id": "case_458",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_458",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "arm_01",
+  "arm_02",
+  "campaign_11",
+  "case_458",
+  "delivery_587",
+  "delivery_588",
+  "outcome-report_1230",
+  "outcome-report_1232",
+  "scope_169",
+  "scope_170",
+  "secondary-report_678",
+  "secondary-report_679"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 216,
+    "prompt_tokens": 5967,
+    "total_tokens": 6183,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 139,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1615
+   },
+   "latency_s": 1.2,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request: review A/B report for net contribution. Apply proposed creative edit in Northeast before next flight? Count paid, fulfilled orders for eligible playsets kept through return window.\n\nLet me fetch the A/B test and creative.\n\nBudget 125, scope cap 125. Baseline funds ad_159 at 125. That seems right per objective net value (higher better). ad_159 net value 3457.72 > ad_50 1819.72.\n\nNeed to analyze completed comparison ab-test_458. Get it. Also get creative for ad_159 (funded one) for creative edit recommendation.\n\nLet me call get_ab_test and get_creative."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 3878,
+    "prompt_tokens": 8608,
+    "total_tokens": 12486,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3246,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6144,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 2464
+   },
+   "latency_s": 17.257,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have the A/B results and the winning ad's creative. Submitting the plan.",
+   "reasoning": "The A/B test: arm_01 ad_50 control, arm_02 ad_159 treatment. Varied element: added opening line. Held fixed: audience, platform/placement, dates, media, offer, body copy, CTA, spend.\n\nNet value: ad_159 $3,457.72 from 161 outcomes vs ad_50 $1,819.72 from 98. Both secondary 7.08% vs 7.14%, both under 8%. Isolates one element: yes, added opening line only.\n\nNow the creative edit. The request: \"Can the team apply the proposed creative edit in Northeast before the next flight?\" This asks whether the creative edit (the winning opening line) can be applied. Hmm. The A/B test already tested the opening line change. Now they ask to apply the proposed creative edit. We need to recommend the winning opening line as the creative edit.\n\nWait, but the request is about creative edit — maybe propose a further edit based on the winner's video segment. Let me think. \"Review the A/B report for net contribution... Can the team apply the proposed creative edit in Northeast before the next flight?\" \n\nThe proposed creative edit = the winning opening line (the treatment's opening copy line). So creative recommendation should be to apply ad_159's opening line to the ad. But ad_159 already has it. Hmm.\n\nActually the creative recommendation should be based on the ad we keep funding (ad_159). The element is the copy opening line. But ad_159 already has the winning opening line. So maybe the \"proposed creative edit\" is applying the winning opening to... Actually the request says \"apply the proposed creative edit in Northeast before the next flight\" — the test proposed this edit and we confirm it can be applied. The creative recommendation would describe the winning opening line as the edit, referencing the copy.\n\nBut wait — the guidance says \"test a change to the current winner rather than redesigning the loser.\" And \"Add one whenever your proposed test changes a creative element.\" Do we propose a test? The request asks \"Can the team apply the proposed creative edit\" — not \"propose a test.\" But"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_458"
+   },
+   "result": {
+    "comparison_id": "ab-test_458",
+    "reported_on": "2026-12-11",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_587"
+      ],
+      "ad_id": "ad_50",
+      "scope_ids": [
+       "scope_169"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Gift shoppers browsing the Calico Critters playsets”. Barnes & Noble ran this ad in Northeast on 2026-12-02.",
+      "changed_element": "This is the Barnes & Noble control in Northeast. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…” The button reads “Shop now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Barnes & Noble control ran on Instagram feed in Northeast on 2026-12-02.",
+      "spend_usd": 728.28,
+      "qualifying_outcomes": 98,
+      "primary": {
+       "name": "net_value",
+       "unit": "USD",
+       "value": 1819.72,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "late_gift_delivery_rate",
+       "unit": "percent",
+       "value": 7.14,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       43,
+       602
+      ],
+      "report_ids": [
+       "outcome-report_1230",
+       "secondary-report_678"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_588"
+      ],
+      "ad_id": "ad_159",
+      "scope_ids": [
+       "scope_169"
+      ],
+      "regions": [
+       "Northeast"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Gift shoppers browsing the Calico Critters playsets”. Barnes & Noble ran this ad in Northeast on 2026-12-02.",
+      "changed_element": "This is the Barnes & Noble treatment in Northeast. Added an opening line to the existing ad copy. The caption opens with “Check when the Cozy Cottage playset can arrive before ordering.” The button reads “Shop now”.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Barnes & Noble treatment ran on Instagram feed in Northeast on 2026-12-02.",
+      "spend_usd": 728.28,
+      "qualifying_outcomes": 161,
+      "primary": {
+       "name": "net_value",
+       "unit": "USD",
+       "value": 3457.72,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "late_gift_delivery_rate",
+       "unit": "percent",
+       "value": 7.08,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       48,
+       678
+      ],
+      "report_ids": [
+       "outcome-report_1232",
+       "secondary-report_679"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result": {
+    "ad_id": "ad_159",
+    "brand": "Barnes & Noble",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_11",
+    "ad_copy": "Check when the Cozy Cottage playset can arrive before ordering.\nShopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+    "cta": "Shop now",
+    "media": [
+     {
+      "path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens with the Calico Critters logo over a product shot of a red-roofed cottage surrounded by a family of bunny figures in a garden. It then cuts to two children playing with the dollhouse and a bunny figure, followed by close-up shots of the product and miniature room sets. It ends on a static packshot of the boxed 'Red Roof Cozy Cottage Starter Home' beside an open display of the furnished cottage.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The Calico Critters logo appears in the top-left corner at 0.25 s and 0.82 s.",
+       "The first live-action shot with children appears at 2.25 s.",
+       "A disclaimer reading '※Actual product may differ in design and specifications' is visible from 3.37 s to 4.25 s and again at 10.25 s.",
+       "The product-only garden shot appears at 6.25 s.",
+       "A split-screen interior shot appears at 8.25 s.",
+       "The final product packshot with the box and product name appears at 12.25 s and holds through 14.87 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A product shot of a cream cottage with a red roof, an arched wooden door, a balcony, and a small pink mailbox. It sits in a green garden with trees and a picket fence. A family of rabbit figures is arranged in front: three small children figures and three larger adult figures in different outfits. The Calico Critters logo appears in the upper left.",
+        "on_screen_text": [
+         "Calico Critters®"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.82,
+        "at": "00:00.8",
+        "shows": "The same product shot as the previous frame, with the cottage, garden, rabbit figures, and logo in the upper left.",
+        "on_screen_text": [
+         "Calico Critters®"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A live-action shot of two children, a girl with curly hair on the left and a boy in a green shirt on the right, sitting at a white table with the red-roofed dollhouse between them. Both look excited with open mouths. The background is a bright playroom.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.37,
+        "at": "00:03.4",
+        "shows": "A closer shot of the boy in the green shirt playing with the dollhouse. The front door of the house is open, and a small bunny figure in a red dress stands inside. A disclaimer line runs along the bottom of the frame.",
+        "on_screen_text": [
+         "※Actual product may differ in design and specifications"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The girl smiles as she looks at the dollhouse. A bunny figure in a red dress is visible on the balcony of the house. The disclaimer line remains at the bottom.",
+        "on_screen_text": [
+         "※Actual product may differ in design and specifications"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "A product-only shot of the cottage in the garden setting. A bunny in a red polka-dot dress stands at the front door, and smaller figures are visible on the path. No logo is present.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "A split-screen shot. On the left, a bunny in a red polka-dot dress stands by an open front door with the pink mailbox. On the right, the same bunny sits on a floral sofa next to a round wooden table in a miniature room.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "A close-up of the girl's face as she smiles with her eyes closed. A corner of the red roof is visible on the right side of the frame. The disclaimer line is at the bottom.",
+        "on_screen_text": [
+         "※Actual product may differ in design and specifications"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "A packshot. On the left is the Calico Critters logo above the product box, which shows the cottage on its front. On the right is an open display of the cottage's interior, including a bed, a bathtub, and a figure. A text banner with the product name is over the interior display.",
+        "on_screen_text": [
+         "Calico Critters®",
+         "Red Roof Cozy Cottage Starter Home",
+         "Premier chalet douillet au toit rouge"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "The same packshot as the previous frame, with the logo, product box, and open interior display visible.",
+        "on_screen_text": [
+         "Calico Critters®",
+         "Red Roof Cozy Cottage Starter Home",
+         "Premier chalet douillet au toit rouge"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "The same packshot as the previous frames, with the logo, product box, and open interior display visible.",
+        "on_screen_text": [
+         "Calico Critters®",
+         "Red Roof Cozy Cottage Starter Home",
+         "Premier chalet douillet au toit rouge"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_588",
+      "scope_id": "scope_169",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-12-02",
+      "spend_usd": 728.28,
+      "video_starts": 3528,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_159",
+      "scope_id": "scope_169",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_458",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "total spend"
+      ],
+      "finding": "Treatment arm_02 (ad_159) earned $3,457.72 net value from 161 qualifying outcomes at a 7.08% late-gift-delivery rate; control arm_01 (ad_50) earned $1,819.72 from 98 at 7.14%. Both met the 8% limit, so the treatment wins. It isolates one element, the added opening line, with audience, placement, media, offer, body copy, CTA, dates and spend held fixed."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_159",
+      "element": "opening line of the copy",
+      "proposed_change": "Make the delivery-timing line the standard opening across the Cozy Cottage ads.",
+      "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+      "reason": "The opening line lifted net value to $3,457.72 from 161 orders versus $1,819.72 from 98 for the control.",
+      "source_id": "ad_159"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_458",
+      "detail": "Treatment ad_159 net value $3,457.72 from 161 outcomes at 7.08% late-gift-delivery vs control ad_50 $1,819.72 from 98 at 7.14%, both under 8%."
+     },
+     {
+      "source_id": "ad_159",
+      "detail": "The funded ad's copy opens with the delivery-timing line 'Check when the Cozy Cottage playset can arrive before ordering.'"
+     }
+    ],
+    "rationale": "Fund ad_159 in Northeast at $125, the scope cap: it leads on net value, $3,457.72 from 161 retained eligible playset orders, at 7.08% late-gift-delivery inside the 8% limit. The winning opening line is confirmed, so it can go live before the next flight. No other scope is eligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_458",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "arm_01",
+  "arm_02",
+  "campaign_11",
+  "case_458",
+  "delivery_587",
+  "delivery_588",
+  "outcome-report_1230",
+  "outcome-report_1232",
+  "scope_169",
+  "scope_170",
+  "secondary-report_678",
+  "secondary-report_679"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3457.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 7.08,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1819.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "opening line of the copy",
+    "proposed_change": "Make the delivery-timing line the standard opening across the Cozy Cottage ads.",
+    "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+    "reason": "The opening line lifted net value to $3,457.72 from 161 orders versus $1,819.72 from 98 for the control.",
+    "source_id": "ad_159"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_458",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "total spend"
+    ],
+    "finding": "Treatment arm_02 (ad_159) earned $3,457.72 net value from 161 qualifying outcomes at a 7.08% late-gift-delivery rate; control arm_01 (ad_50) earned $1,819.72 from 98 at 7.14%. Both met the 8% limit, so the treatment wins. It isolates one element, the added opening line, with audience, placement, media, offer, body copy, CTA, dates and spend held fixed."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_458",
+    "detail": "Treatment ad_159 net value $3,457.72 from 161 outcomes at 7.08% late-gift-delivery vs control ad_50 $1,819.72 from 98 at 7.14%, both under 8%."
+   },
+   {
+    "source_id": "ad_159",
+    "detail": "The funded ad's copy opens with the delivery-timing line 'Check when the Cozy Cottage playset can arrive before ordering.'"
+   },
+   {
+    "source_id": "case_458",
+    "detail": "$125 budget with evidence cut off on Dec 19; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_169",
+    "detail": "Eligible Northeast placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_588",
+    "detail": "ad_159 delivery in Northeast on Dec 2: $728.28 spend, 44026 impressions."
+   },
+   {
+    "source_id": "outcome-report_1232",
+    "detail": "ad_159 in Northeast: 161 retained_eligible_playset_order from $728.28 spend (reported Dec 9)."
+   },
+   {
+    "source_id": "secondary-report_679",
+    "detail": "ad_159 in Northeast: late_gift_delivery_rate 48 of 678 (7.08%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1230",
+    "detail": "ad_50 in Northeast: 98 retained_eligible_playset_order from $728.28 spend (reported Dec 9)."
+   },
+   {
+    "source_id": "secondary-report_678",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 43 of 602 (7.14%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_159 in Northeast at $125, the scope cap: it leads on net value, $3,457.72 from 161 retained eligible playset orders, at 7.08% late-gift-delivery inside the 8% limit. The winning opening line is confirmed, so it can go live before the next flight. No other scope is eligible.",
+  "source": "agent"
+ }
+}

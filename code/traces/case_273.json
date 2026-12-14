@@ -1,0 +1,384 @@
+{
+ "case_id": "case_273",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_273",
+  "delivery_2125",
+  "delivery_2126",
+  "delivery_2128",
+  "outcome-report_4463",
+  "outcome-report_4465",
+  "scope_1198",
+  "scope_1199",
+  "scope_1200",
+  "secondary-report_2173",
+  "secondary-report_2174"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 531,
+    "prompt_tokens": 6082,
+    "total_tokens": 6613,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 485,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1730
+   },
+   "latency_s": 2.681,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks: past campaign report looks stronger, does it give a usable benchmark, and where to spend for net contribution from retained eligible playsets. Use delivery_2128 as reference extract. Count paid, fulfilled orders for eligible playsets kept through return window.\n\nLet me look at the case. Candidates: ad_50 and ad_51 both in scope_1199, both fundable. Baseline funds ad_50 at $125 (scope cap). ad_50 net value $5450.88 from 288 outcomes, secondary 4.44% within limit. ad_51 net value $3786.88 from 224 outcomes, secondary 6.52% within limit but lower net value.\n\nObjective is net_value (higher better). So fund best net value first, ad_50, up to cap $125. There's only one scope eligible (scope_1199). Budget $125, so $125 spends.\n\nThe request mentions delivery_2128 as reference extract, and asks about benchmark from a past campaign report. Need to check delivery_2128. Also mention nothing about computed contribution? outcome_value_usd 26.0 already used in net value. Baseline uses precomputed net value.\n\nLet me check delivery_2128 - the request names it. Also there is \"past campaign report\" benchmark. Let me call get_delivery on delivery_2128. Also maybe need get_limits? limit_records_by_cutoff is 0, so no limits. But request mentions nothing about terms. Let me fetch delivery_2128 to understand the benchmark question.\n\nThe question: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2128 as the reference extract for this review.\"\n\nSo I need to look at delivery_2128. Let me get it.\n\nAlso need to consider whether it's a peer delivery or from another brand. The benchmark comparison requires comparable goal, audience, measurement window. Let me fetch.\n\nLet me also get creative of ad_50 perhaps for creative recommendation? The request doesn't explicitly ask for a creative edit. It asks \"where should we spend\" and be"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 821,
+    "prompt_tokens": 7004,
+    "total_tokens": 7825,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 661,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 476
+   },
+   "latency_s": 3.665,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "The delivery_2128 is in scope_1198, which is ineligible (eligible: 0). It's an ad_50 delivery, but it's a \"campaign\" delivery not peer. Wait, ad_source \"campaign\". It's the same campaign. But scope_1198 is ineligible. The delivery shows funnel events only (landing_engaged_session 512, landing_page_session 15552), spend $1924, no outcomes. So this is a \"past campaign report\" that \"looks stronger\" but it's from an ineligible scope and reports only funnel events, no retained eligible playset orders. Also the final day is incomplete/partial export. So it's NOT a usable benchmark — no qualifying outcome measured, ineligible scope, incomplete window.\n\nActually the benchmark question: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client?\" The delivery_2128 shows strong funnel numbers (512 engaged sessions) but no retained playset outcomes, in an ineligible scope (scope_1198 eligible=0). So no usable benchmark — the extract reports only funnel steps, not the qualifying retained order, and the scope isn't eligible.\n\nSo answer: benchmark not usable. Spend in scope_1199 (the only eligible scope) on ad_50 at $125.\n\nLet me double check: is delivery_2128's scope eligible? scope_1198 eligible 0. Yes ineligible. The delivery is for ad_50 in scope_1198. But candidates only include scope_1199 for ad_50/ad_51. So we can't fund scope_1198.\n\nSo the allocation stays baseline: ad_50 scope_1199 $125.\n\nDo I need compute_value? The net value is already computed ($5450.88). The request asks \"net contribution\". outcome_value 26.0, incentive null. The primary already is net_value confirmed at 5450.88. That's given. I don't need to recompute. But the rules say call compute_value for every pair I compare on net value when contribution comes from question or limit reasons. Here contribution = 26 per outcome from question. But the candidates already provide confirmed net_value. Hmm. The baseline already uses 5450.88. I think the precomputed primary is sufficien"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 777,
+    "prompt_tokens": 8023,
+    "total_tokens": 8800,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 491,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7808,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7808,
+    "prompt_cache_miss_tokens": 215
+   },
+   "latency_s": 3.562,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both confirmed. ad_50 wins on net value ($5450.88 vs $3786.88). Fund ad_50 at $125 scope cap.\n\nNow, does the request ask to propose a test or creative edit? \"Does it give us a usable benchmark for this client, and where should we spend for net contribution\" — no test proposal, no creative edit. So comparisons [] and creative_recommendations []. But I need to report benchmark finding in rationale. There's no completed comparison bearing on the ads (completed_comparisons empty). So comparisons [].\n\nEvidence refs: delivery_2128 (benchmark extract), maybe the outcome below. The code auto-adds funded pairs' scopes, deliveries, live limits and outcome/secondary reports. I add delivery_2128. Also maybe delivery_2125 for ad_50? Auto-added for funded pairs. ad_50's delivery_id is delivery_2125. Code adds it.\n\nAdd evidence_ref for delivery_2128 describing it reports only funnel events and sits in ineligible scope_1198.\n\nBaseline unchanged, so no baseline_deviation needed.\n\nRationale: 30-45 words. Mention fund ad_50 at $125 net value $5450.88 from 288 outcomes, secondary 4.44% within 8%; ad_51 lower at $3786.88; delivery_2128 not a usable benchmark (ineligible scope, funnel events only). That's a lot. Keep 30-45 words.\n\nLet me write rationale: \"Fund ad_50 in scope_1199 at the $125 cap: $5,450.88 net value from 288 retained playset orders, 4.44% late-gift rate inside the 8% limit. ad_51 also qualifies but lower at $3,786.88. delivery_2128 is no benchmark: ineligible scope_1198, funnel events only, no retained-order outcome.\"\n\nCount words ~45. Good.\n\nEvidence refs: delivery_2128 detail. Maybe also scope_1198 eligibility? That's the scope. I'll add delivery_2128. Could add ad_50/ad_51? Auto handles outcome/secondary. I'll add delivery_2128 only.\n\nActually should I include evidence_ref for the candidates? The auto adds compared pairs' outcome and secondary reports. Fine.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2128"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2128",
+     "scope_id": "scope_1198",
+     "delivery_date": "2026-11-18",
+     "impressions": 122272,
+     "clicks": 3200,
+     "interactions": 5664,
+     "video_starts": 38784,
+     "spend_usd": 1924.0,
+     "ad_id": "ad_50"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1198",
+     "case_id": "case_273",
+     "eligible": 0,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Playset shoppers checking delivery before the holiday",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4469",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 512,
+      "reported_on": "2026-11-19",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-11-12 through 2026-11-18."
+     },
+     {
+      "report_id": "outcome-report_4470",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 15552,
+      "reported_on": "2026-11-19",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1199",
+    "contribution_per_outcome_usd": 26.0
+   },
+   "result": {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1199",
+    "outcomes": 288,
+    "net_value_usd": 5450.88,
+    "net_value_per_dollar": 2.68,
+    "status": "confirmed",
+    "formula": "288 x (26 - 0) - 2037.12",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1199",
+    "contribution_per_outcome_usd": 26.0
+   },
+   "result": {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1199",
+    "outcomes": 224,
+    "net_value_usd": 3786.88,
+    "net_value_per_dollar": 1.86,
+    "status": "confirmed",
+    "formula": "224 x (26 - 0) - 2037.12",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1199",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2128",
+      "detail": "Past-campaign extract sits in ineligible scope_1198 (eligible 0) and reports only funnel events (512 engaged sessions), no retained eligible playset orders, so it is not a usable benchmark."
+     }
+    ],
+    "rationale": "Fund ad_50 in scope_1199 at the $125 cap: $5,450.88 net value from 288 retained playset orders, 4.44% late-gift rate inside the 8% limit. ad_51 qualifies but is lower at $3,786.88. delivery_2128 is no benchmark: ineligible scope_1198, funnel events only, no retained-order outcome."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "ad_52",
+  "ad_53",
+  "campaign_11",
+  "case_273",
+  "delivery_2125",
+  "delivery_2126",
+  "delivery_2128",
+  "outcome-report_4463",
+  "outcome-report_4465",
+  "outcome-report_4469",
+  "outcome-report_4470",
+  "scope_1198",
+  "scope_1199",
+  "scope_1200",
+  "secondary-report_2173",
+  "secondary-report_2174"
+ ],
+ "computed_primary": {
+  "ad_50|scope_1199": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 5450.88,
+   "status": "confirmed"
+  },
+  "ad_51|scope_1199": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 3786.88,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "spend_usd": 2037.12,
+    "qualifying_outcomes": 288,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 5450.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.44,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "spend_usd": 2037.12,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3786.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2128",
+    "detail": "Past-campaign extract sits in ineligible scope_1198 (eligible 0) and reports only funnel events (512 engaged sessions), no retained eligible playset orders, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "case_273",
+    "detail": "$125 budget with evidence cut off on Dec 20; objective net_value; late_gift_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1199",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2125",
+    "detail": "ad_50 delivery in Northeast on Dec 9: $2,037.12 spend, 119840 impressions."
+   },
+   {
+    "source_id": "outcome-report_4463",
+    "detail": "ad_50 in Northeast: 288 retained_eligible_playset_order from $2,037.12 spend (reported Dec 16)."
+   },
+   {
+    "source_id": "secondary-report_2173",
+    "detail": "ad_50 in Northeast: late_gift_delivery_rate 32 of 720 (4.44%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4465",
+    "detail": "ad_51 in Northeast: 224 retained_eligible_playset_order from $2,037.12 spend (reported Dec 16)."
+   },
+   {
+    "source_id": "secondary-report_2174",
+    "detail": "ad_51 in Northeast: late_gift_delivery_rate 48 of 736 (6.52%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_50 in scope_1199 at the $125 cap: $5,450.88 net value from 288 retained playset orders, 4.44% late-gift rate inside the 8% limit. ad_51 qualifies but is lower at $3,786.88. delivery_2128 is no benchmark: ineligible scope_1198, funnel events only, no retained-order outcome.",
+  "source": "agent"
+ }
+}

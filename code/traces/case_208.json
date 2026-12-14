@@ -1,0 +1,462 @@
+{
+ "case_id": "case_208",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_208",
+  "delivery_1484",
+  "delivery_1485",
+  "delivery_1486",
+  "delivery_1487",
+  "outcome-report_3123",
+  "outcome-report_3125",
+  "outcome-report_3127",
+  "outcome-report_3129",
+  "scope_766",
+  "scope_767",
+  "scope_768",
+  "secondary-report_1553",
+  "secondary-report_1554",
+  "secondary-report_1555",
+  "secondary-report_1556"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 607,
+    "prompt_tokens": 6672,
+    "total_tokens": 7279,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 525,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2320
+   },
+   "latency_s": 3.137,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request asks where next spend would be backed by most efficient qualified delivery, explaining which breakdown matters. Budget $145, scope cap $145.\n\nCandidates: scope_766 (mobile) eligible. scope_767 has max_spend 0 (cap 0), so can't fund there. scope_768 not eligible.\n\nWithin scope_766: ad_28 cost per outcome $5.58 confirmed, ad_29 $8.78 confirmed. Best is ad_28. Secondary both meet limit.\n\nSo baseline already funds ad_28 in scope_766 with $145. But there's a \"which breakdown matters\" — the request asks to explain which breakdown matters. Hmm. The question mentions \"breakdown\" maybe a funnel step? Let me think. The request: \"Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters.\"\n\nThis might require looking at delivery funnel to see where the breakdown (drop-off) matters. Perhaps need get_delivery to find funnel steps. Let me check deliveries.\n\nActually the \"breakdown\" might refer to breakdown of funnel events. Let me get the delivery records to explain. Let me fetch get_delivery for delivery_1484 and delivery_1485 maybe.\n\nAlso the budget is $145 total but the request says budget_usd 145.0 while brief says 700. The case budget is 145.\n\nWait—the request says budget $145. Baseline funds ad_28 scope_766 $145. That's the max. But deskop scope_767 has cap $0 so can't fund even though ad_29 there is cheap ($4.73). Since cap is 0, can't allocate.\n\nScope_766 pair cap 145, both ads share scope cap 145. If we fund ad_28 fully 145, nothing left for ad_29. Since ad_28 cheaper ($5.58 < $8.78), fund ad_28.\n\nSo baseline seems right. But request asks \"which breakdown matters\" — maybe funnel step breakdown. Let's look at delivery to explain. I'll get delivery 1484 and 1485.\n\nAlso get_creative? The request doesn't ask for creative edit explicitly. It asks \"Explain which breakdown matters.\" That's analysis, not creative. No completed comparisons. No "
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1672,
+    "prompt_tokens": 8113,
+    "total_tokens": 9785,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1364,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 945
+   },
+   "latency_s": 6.324,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Interesting. ad_28: 175 switch starts → 132 complete outcomes (75% conversion). ad_29: 345 starts → 84 outcomes (24%). So ad_28 is much more efficient at converting started switches to completed four-line households. The \"breakdown\" matters: the funnel step from household_switch_started to completed outcome. ad_29 gets more clicks and starts but breaks down converting to completions.\n\nActually \"Explain which breakdown matters\" — likely asking which funnel breakdown (drop-off) matters. ad_29 has more volume but poor completion conversion; ad_28 has high completion rate. Cost per outcome: ad_28 $5.58 vs ad_29 $8.78. So fund ad_28.\n\nThe breakdown that matters is household_switch_started → four distinct lines active and ports complete (completion), not top-of-funnel clicks/starts.\n\nScope_766 is the only fundable scope (mobile iOS). Scope_767 desktop has cap 0, so no spend. Also desktop cheaper per outcome but cap $0.\n\nBaseline already correct: ad_28 scope_766 $145.\n\nBudget 145, pair cap 145. Allocate full 145 to ad_28.\n\nNow no creative recommendation needed? Request says \"Explain which breakdown matters\" — analysis. No test proposal. No creative edit. So creative_recommendations [].\n\nBut wait—could \"which breakdown matters\" imply a creative element? Unlikely. It's funnel.\n\nLet me double-check whether funding ad_28 in scope_766 is best. Both same scope, share scope cap 145. Yes fund ad_28.\n\nActually, should I consider splitting to also test ad_29? No, budget limited and objective says most efficient. Fund ad_28.\n\nNo completed comparisons. comparisons [].\n\nBaseline matches, so no baseline_deviation needed.\n\nEvidence refs: deliveries I looked up (delivery_1484, delivery_1485) — but code auto-adds funded pairs' scopes, deliveries and live limits. Actually funded pair ad_28 scope_766 delivery_1484 gets auto-added. ad_29 delivery_1485 is not funded, so I add it as evidence for the comparison/funnel breakdown. Add outcome reports maybe auto-added. Add delivery_1485.\n\nLet me wr"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1484"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1484",
+     "scope_id": "scope_766",
+     "delivery_date": "2025-10-04",
+     "impressions": 33601,
+     "clicks": 546,
+     "interactions": 949,
+     "video_starts": null,
+     "spend_usd": 737.16,
+     "ad_id": "ad_28"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_766",
+     "case_id": "case_208",
+     "eligible": 1,
+     "country": "US",
+     "region": "Dallas–Fort Worth",
+     "audience": "Households pricing a switch while keeping their four phones",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3123",
+      "event": "four_distinct_lines_active_and_ports_complete",
+      "stage": "outcome",
+      "count": 132,
+      "reported_on": "2025-10-12",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3122",
+      "event": "household_switch_started",
+      "stage": "funnel",
+      "count": 175,
+      "reported_on": "2025-10-05",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1553",
+      "metric": "number_transfer_failure_rate",
+      "numerator": 10,
+      "denominator": 175,
+      "window_days": 3,
+      "reported_on": "2025-10-07",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1485"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1485",
+     "scope_id": "scope_766",
+     "delivery_date": "2025-10-04",
+     "impressions": 57677,
+     "clicks": 1435,
+     "interactions": 1966,
+     "video_starts": 16518,
+     "spend_usd": 737.16,
+     "ad_id": "ad_29"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_766",
+     "case_id": "case_208",
+     "eligible": 1,
+     "country": "US",
+     "region": "Dallas–Fort Worth",
+     "audience": "Households pricing a switch while keeping their four phones",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_3125",
+      "event": "four_distinct_lines_active_and_ports_complete",
+      "stage": "outcome",
+      "count": 84,
+      "reported_on": "2025-10-12",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_3124",
+      "event": "household_switch_started",
+      "stage": "funnel",
+      "count": 345,
+      "reported_on": "2025-10-05",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1554",
+      "metric": "number_transfer_failure_rate",
+      "numerator": 25,
+      "denominator": 345,
+      "window_days": 3,
+      "reported_on": "2025-10-08",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_766",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1485",
+      "detail": "ad_29 drew 345 switch starts but only 84 four-line completions (24%), versus 132 of 175 for ad_28."
+     },
+     {
+      "source_id": "outcome-report_3124",
+      "detail": "ad_29's mid-funnel household_switch_started count of 345 shows the completion step, not clicks, is where it breaks down."
+     }
+    ],
+    "rationale": "Fund ad_28 in Dallas–Fort Worth mobile at $145: $5.58 per outcome, 132 outcomes, transfer failure 5.71% within 10%. It converts 132 of 175 switch starts while ad_29 converts 84 of 345, so completion, not clicks, is the key breakdown. Desktop is capped at $0."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_208",
+  "delivery_1484",
+  "delivery_1485",
+  "delivery_1486",
+  "delivery_1487",
+  "outcome-report_3122",
+  "outcome-report_3123",
+  "outcome-report_3124",
+  "outcome-report_3125",
+  "outcome-report_3127",
+  "outcome-report_3129",
+  "scope_766",
+  "scope_767",
+  "scope_768",
+  "secondary-report_1553",
+  "secondary-report_1554",
+  "secondary-report_1555",
+  "secondary-report_1556"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 5.71,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_767"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_767"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.47,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1485",
+    "detail": "ad_29 drew 345 switch starts but only 84 four-line completions (24%), versus 132 of 175 for ad_28."
+   },
+   {
+    "source_id": "outcome-report_3124",
+    "detail": "ad_29's mid-funnel household_switch_started count of 345 shows the completion step, not clicks, is where it breaks down."
+   },
+   {
+    "source_id": "case_208",
+    "detail": "$145 budget with evidence cut off on Mar 14; objective cost_per_outcome; number_transfer_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_766",
+    "detail": "Eligible Dallas–Fort Worth placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_1484",
+    "detail": "ad_28 delivery in Dallas–Fort Worth on Oct 4: $737.16 spend, 33601 impressions."
+   },
+   {
+    "source_id": "outcome-report_3123",
+    "detail": "ad_28 in Dallas–Fort Worth: 132 four_distinct_lines_active_and_ports_complete from $737.16 spend (reported Oct 12)."
+   },
+   {
+    "source_id": "secondary-report_1553",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 10 of 175 (5.71%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3125",
+    "detail": "ad_29 in Dallas–Fort Worth: 84 four_distinct_lines_active_and_ports_complete from $737.16 spend (reported Oct 12)."
+   },
+   {
+    "source_id": "secondary-report_1554",
+    "detail": "ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 25 of 345 (7.25%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3127",
+    "detail": "ad_28 in Dallas–Fort Worth: 78 four_distinct_lines_active_and_ports_complete from $737.16 spend (reported Oct 12)."
+   },
+   {
+    "source_id": "secondary-report_1555",
+    "detail": "ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 9 of 135 (6.67%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3129",
+    "detail": "ad_29 in Dallas–Fort Worth: 156 four_distinct_lines_active_and_ports_complete from $737.16 spend (reported Oct 12)."
+   },
+   {
+    "source_id": "secondary-report_1556",
+    "detail": "ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 39 of 522 (7.47%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_28 in Dallas–Fort Worth mobile at $145: $5.58 per outcome, 132 outcomes, transfer failure 5.71% within 10%. It converts 132 of 175 switch starts while ad_29 converts 84 of 345, so completion, not clicks, is the key breakdown. Desktop is capped at $0.",
+  "source": "agent"
+ }
+}

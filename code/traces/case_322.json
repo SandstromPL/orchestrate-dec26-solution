@@ -1,0 +1,204 @@
+{
+ "case_id": "case_322",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_322",
+  "delivery_1058",
+  "delivery_1059",
+  "outcome-report_2191",
+  "outcome-report_2193",
+  "scope_488",
+  "scope_489",
+  "secondary-report_1127",
+  "secondary-report_1128"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 671,
+    "prompt_tokens": 6112,
+    "total_tokens": 6783,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 452,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1760
+   },
+   "latency_s": 3.131,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: budget $135, optimize cost per fulfilled order, cap cancellation 8%. Candidates: ad_101 cost $5.69, secondary 6.0%; ad_102 cost $4.34, secondary 8.0% (meets limit). Both in scope_488, cap $135 shared across ads. Baseline funds ad_102 $135.\n\nNo completed comparisons. Question doesn't explicitly ask for a test or creative edit? \"Which creative earns the next $135\" — just allocation. But is there a hidden test? Let me check limits and creative maybe.\n\nThe instruction says \"Where the request asks, you also analyse a completed A/B test, propose a new test, and recommend a creative edit.\" This request doesn't ask. So comparisons [], creative_recommendations [].\n\nBut wait, cap shared: scope_488 max $135. ad_102 fundable at 8.0% equals limit (<=8) so meets. Fund ad_102 $135. That's the answer.\n\nLet me check limits to confirm no terms. limit_records_by_cutoff: 0, so no limit records. No need.\n\nActually careful: secondary ad_102 is exactly 8.0% which meets <=8. Yes fundable.\n\nBut should I consider ad_101? It has worse cost per outcome. Budget only $135 which fills ad_102 fully. So fund ad_102.\n\nShould I call tools? The rules say cite only IDs from case/tools. I can just submit baseline. But maybe check limits? limit_records_by_cutoff is 0, so no records. Fine.\n\nNo creative change requested. So evidence_refs: maybe include outcome-report and secondary-report? Code automatically adds those for compared pairs. I can add nothing else. But I need evidence_refs array — could be empty? Probably fine. Let me add the candidate references? Instructions: \"You add the other records you relied on\". Code auto-adds funded pairs' outcome and secondary reports. So evidence_refs can be empty.\n\nLet me submit.\n\nbaseline_deviation: not required since same as baseline.\n\nrationale: 30-45 words."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_488",
+      "allocation_usd": 135.0
+     }
+    ],
+    "evidence_refs": [],
+    "rationale": "Fund ad_102 in Los Angeles with the full $135: $4.34 per fulfilled featured-drink order (231 outcomes from $1,002.10), cheaper than ad_101 at $5.69, and its 8.0% paid pickup cancellation rate meets the 8% cap. The shared scope cap is $135, so nothing is left to allocate.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_103",
+  "ad_104",
+  "ad_105",
+  "ad_106",
+  "ad_175",
+  "ad_176",
+  "campaign_22",
+  "case_322",
+  "delivery_1058",
+  "delivery_1059",
+  "outcome-report_2191",
+  "outcome-report_2193",
+  "scope_488",
+  "scope_489",
+  "secondary-report_1127",
+  "secondary-report_1128"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.69,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.34,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_322",
+    "detail": "$135 budget with evidence cut off on Jul 26; objective cost_per_outcome; paid_pickup_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_488",
+    "detail": "Eligible Los Angeles placement (Facebook, facebook_feed); scope cap $135."
+   },
+   {
+    "source_id": "delivery_1058",
+    "detail": "ad_102 delivery in Los Angeles on Jul 12: $1,002.10 spend, 60707 impressions."
+   },
+   {
+    "source_id": "outcome-report_2191",
+    "detail": "ad_102 in Los Angeles: 231 fulfilled_paid_featured_tiramisu_drink_order from $1,002.10 spend (reported Jul 15)."
+   },
+   {
+    "source_id": "secondary-report_1127",
+    "detail": "ad_102 in Los Angeles: paid_pickup_cancellation_rate 70 of 875 (8%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2193",
+    "detail": "ad_101 in Los Angeles: 176 fulfilled_paid_featured_tiramisu_drink_order from $1,002.10 spend (reported Jul 15)."
+   },
+   {
+    "source_id": "secondary-report_1128",
+    "detail": "ad_101 in Los Angeles: paid_pickup_cancellation_rate 54 of 900 (6%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_102 in Los Angeles with the full $135: $4.34 per fulfilled featured-drink order (231 outcomes from $1,002.10), cheaper than ad_101 at $5.69, and its 8.0% paid pickup cancellation rate meets the 8% cap. The shared scope cap is $135, so nothing is left to allocate.",
+  "source": "agent"
+ }
+}

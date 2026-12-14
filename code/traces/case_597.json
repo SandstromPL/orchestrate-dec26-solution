@@ -1,0 +1,274 @@
+{
+ "case_id": "case_597",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_125",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_597",
+  "delivery_1293",
+  "delivery_1294",
+  "outcome-report_2719",
+  "outcome-report_2720",
+  "scope_642",
+  "secondary-report_1362",
+  "secondary-report_1363"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 696,
+    "prompt_tokens": 6044,
+    "total_tokens": 6740,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 673,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1692
+   },
+   "latency_s": 3.645,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $125, objective max confirmed outcomes, success event net fulfilled featured Apple units. Require at least 10 confirmed outcomes before funding an unproven option.\n\nCandidates:\n- ad_09: pending primary (settles 2026-12-20, after deadline 2026-12-19), not fundable.\n- ad_11: 12 confirmed outcomes, secondary 3.54% ≤ 6%, fundable, pair cap $62 (scope cap 125, live limit 62). So max $62.\n\nBaseline funds ad_11 at $62, leaving $63 unallocated.\n\nRequest: \"Can we commit the last $125 today?\" Wait budget is $125. Hmm. Question asks commit last $125. But only ad_11 fundable up to $62. ad_09 pending until 2026-12-20, after deadline. So we cannot fund ad_09.\n\nnet value: objective is max_confirmed_outcomes, no contribution terms. So no compute_value needed.\n\nNo completed comparisons. No test requested? \"wants a plan before the booking deadline.\" Not asking to propose test. completed_comparisons empty. So comparisons [].\n\nCreative recommendation: not asked. So [].\n\nWait \"Require at least 10 confirmed outcomes before funding an unproven option.\" ad_11 has 12 confirmed. Fine.\n\nSo allocation: ad_11 scope_642 $62. Same as baseline, so no baseline_deviation needed.\n\nBut question \"Can we commit the last $125 today?\" The answer: no, only $62 is supportable today; $63 cannot be committed because ad_09's results settle 2026-12-20 after the deadline and it's the only other option.\n\nActually should we allocate more to ad_11? Cap is $62. No.\n\nLet me double check limit records maybe there's a signed condition. limit_records_by_cutoff: 1 (ad-limit_125). Already shown. But let me call get_limits to be safe? Maybe there's an upcoming limit not in force. The candidate live_limit is ad-limit_125. I'll fetch get_limits briefly to check terms. Also possibly the question mentions nothing about contribution. No compute needed.\n\nLet me just check get_limits to be thorough and confirm no other conditions. Also get_creative? No creative claim requested. But evidence: maybe not neede"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 351,
+    "prompt_tokens": 6872,
+    "total_tokens": 7223,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 19,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 216
+   },
+   "latency_s": 1.67,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only one limit, ad_11 capped at $62. So allocation as planned. Submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-16",
+    "limits": [
+     {
+      "limit_id": "ad-limit_125",
+      "scope_id": "scope_642",
+      "ad_id": "ad_11",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-12-15",
+      "reported_on": "2026-12-15",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_642",
+      "allocation_usd": 62.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2719",
+      "detail": "ad_11 has 12 confirmed net fulfilled featured Apple units."
+     },
+     {
+      "source_id": "secondary-report_1363",
+      "detail": "ad_11 late gift fulfillment rate is 3.54%, within the 6% limit."
+     },
+     {
+      "source_id": "ad-limit_125",
+      "detail": "ad_11's live approved ceiling is $62, capping the funded pair."
+     },
+     {
+      "source_id": "outcome-report_2720",
+      "detail": "ad_09's primary result is pending until 2026-12-20, after the 2026-12-19 deadline."
+     }
+    ],
+    "rationale": "Fund ad_11 in Twin Cities at $62: 12 confirmed net fulfilled units and 3.54% late gift fulfillment, inside the 6% limit. It hits the ad's $62 live ceiling, so $63 stays unallocated. ad_09 cannot take the rest: its outcome settles 2026-12-20, after the booking deadline, so no unproven option qualifies."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_125",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_597",
+  "delivery_1293",
+  "delivery_1294",
+  "outcome-report_2719",
+  "outcome-report_2720",
+  "scope_642",
+  "secondary-report_1362",
+  "secondary-report_1363"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62.0
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 2.96,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.54,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2719",
+    "detail": "ad_11 has 12 confirmed net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "secondary-report_1363",
+    "detail": "ad_11 late gift fulfillment rate is 3.54%, within the 6% limit."
+   },
+   {
+    "source_id": "ad-limit_125",
+    "detail": "ad_11's live approved ceiling is $62, capping the funded pair."
+   },
+   {
+    "source_id": "outcome-report_2720",
+    "detail": "ad_09's primary result is pending until 2026-12-20, after the 2026-12-19 deadline."
+   },
+   {
+    "source_id": "case_597",
+    "detail": "$125 budget with evidence cut off on Dec 16; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_642",
+    "detail": "Eligible Twin Cities placement (Instagram, instagram_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1294",
+    "detail": "ad_11 delivery in Twin Cities on Dec 5: $87.76 spend, 7336 impressions."
+   },
+   {
+    "source_id": "secondary-report_1362",
+    "detail": "ad_09 in Twin Cities: late_gift_fulfillment_rate 4 of 135 (2.96%), within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_11 in Twin Cities at $62: 12 confirmed net fulfilled units and 3.54% late gift fulfillment, inside the 6% limit. It hits the ad's $62 live ceiling, so $63 stays unallocated. ad_09 cannot take the rest: its outcome settles 2026-12-20, after the booking deadline, so no unproven option qualifies.",
+  "source": "agent"
+ }
+}

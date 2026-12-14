@@ -1,0 +1,231 @@
+{
+ "case_id": "case_115",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_155",
+  "ad-limit_156",
+  "ad-limit_157",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_115",
+  "delivery_1391",
+  "delivery_1392",
+  "outcome-report_2930",
+  "outcome-report_2932",
+  "scope_704",
+  "scope_705",
+  "secondary-report_1460",
+  "secondary-report_1461"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 702,
+    "prompt_tokens": 6231,
+    "total_tokens": 6933,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 369,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1879
+   },
+   "latency_s": 3.052,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $125. Two candidates: ad_09 scope_704 cap 125, 128 outcomes, secondary 1.96% meets ≤6%. ad_11 scope_705 cap 62, 80 outcomes. Objective max_confirmed_outcomes. Both fundable.\n\nBaseline funds ad_09 at 125 (uses full budget). Since budget is 125, we can't fund both. ad_09 cap is 125 exactly. So baseline is optimal for max outcomes. Keep baseline.\n\nBut wait, the question: \"Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff?\" Budget 125. ad_09 has 128 outcomes, ad_11 80. Max outcomes: fund ad_09's full cap 125 → 128 outcomes. Can't fund ad_11 too (budget exhausted). So keep baseline.\n\nThe request doesn't ask for A/B test or creative edit. completed_comparisons empty. So comparisons [], creative_recommendations [].\n\nLet me verify: do we need get_limits? The limit reason for ad_09 is a cap, no signed contribution terms. secondary limits. I think the case is simple.\n\nActually, should I check limits to confirm secondary limits? The candidates already show secondary meets_limit true. So no.\n\nHowever, note phrase \"net fulfilled featured Apple units\" — the outcome. No contribution terms so compute_value not needed (objective max_confirmed_outcomes).\n\nLet me just submit. Evidence refs: maybe the live limit for ad_09.\n\nLet me include evidence_refs for ad-limit_155 and ad-limit_157? The one I use is ad-limit_155. Also scopes.\n\nBaseline deviation: none needed since matches baseline.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_704",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_155",
+      "detail": "Live cap of $125 with local-only availability in force from 2026-12-16; the $125 limit on ad-limit_156 starts 2026-12-21 and is not in force today."
+     },
+     {
+      "source_id": "ad_09",
+      "detail": "ad_09 delivered 128 confirmed net fulfilled featured Apple units at 1.96% late gift fulfillment, within the 6% limit."
+     },
+     {
+      "source_id": "ad_11",
+      "detail": "ad_11 would add 80 outcomes but its $62 cap plus ad_09's $125 exceeds the $125 budget, so it is held back."
+     }
+    ],
+    "rationale": "Fund ad_09 in Twin Cities at its full $125 cap: 128 confirmed net fulfilled featured Apple units at 1.96% late gift fulfillment, inside the 6% limit. That uses the whole $125 budget, so ad_11's 80 outcomes cannot be added. A larger budget or a released cap on 2026-12-21 would change the plan."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_155",
+  "ad-limit_156",
+  "ad-limit_157",
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_115",
+  "delivery_1391",
+  "delivery_1392",
+  "outcome-report_2930",
+  "outcome-report_2932",
+  "scope_704",
+  "scope_705",
+  "secondary-report_1460",
+  "secondary-report_1461"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "spend_usd": 801.44,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 128,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 1.96,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_705"
+    },
+    "spend_usd": 801.44,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 80,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 2.53,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_155",
+    "detail": "Live cap of $125 with local-only availability in force from 2026-12-16; the $125 limit on ad-limit_156 starts 2026-12-21 and is not in force today."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "ad_09 delivered 128 confirmed net fulfilled featured Apple units at 1.96% late gift fulfillment, within the 6% limit."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "ad_11 would add 80 outcomes but its $62 cap plus ad_09's $125 exceeds the $125 budget, so it is held back."
+   },
+   {
+    "source_id": "case_115",
+    "detail": "$125 budget with evidence cut off on Dec 17; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_704",
+    "detail": "Eligible Twin Cities placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_1391",
+    "detail": "ad_09 delivery in Twin Cities on Dec 4: $801.44 spend, 47949 impressions."
+   },
+   {
+    "source_id": "outcome-report_2930",
+    "detail": "ad_09 in Twin Cities: 128 net_fulfilled_featured_apple_unit from $801.44 spend (reported Dec 9)."
+   },
+   {
+    "source_id": "secondary-report_1460",
+    "detail": "ad_09 in Twin Cities: late_gift_fulfillment_rate 8 of 408 (1.96%), within the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_2932",
+    "detail": "ad_11 in Chicago: 80 net_fulfilled_featured_apple_unit from $801.44 spend (reported Dec 9)."
+   },
+   {
+    "source_id": "secondary-report_1461",
+    "detail": "ad_11 in Chicago: late_gift_fulfillment_rate 14 of 553 (2.53%), within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_09 in Twin Cities at its full $125 cap: 128 confirmed net fulfilled featured Apple units at 1.96% late gift fulfillment, inside the 6% limit. That uses the whole $125 budget, so ad_11's 80 outcomes cannot be added. A larger budget or a released cap on 2026-12-21 would change the plan.",
+  "source": "agent"
+ }
+}

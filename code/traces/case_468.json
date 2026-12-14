@@ -1,0 +1,365 @@
+{
+ "case_id": "case_468",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_365",
+  "ad-limit_366",
+  "ad-limit_367",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_468",
+  "delivery_1764",
+  "delivery_1765",
+  "outcome-report_3707",
+  "outcome-report_3709",
+  "scope_947",
+  "scope_948",
+  "secondary-report_1833",
+  "secondary-report_1834"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1310,
+    "prompt_tokens": 6103,
+    "total_tokens": 7413,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1143,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1751
+   },
+   "latency_s": 5.85,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: net contribution from retained orders, budget 155 (but brief total budget 690; request budget_usd 155). Objective net_value. Secondary return rate <= 8%.\n\nCandidates: ad_123 scope_947, net value 9821.9, 253 outcomes, return 4.76%, cap 155, fundable. ad_124 scope_948, net value 7049.9, 187 outcomes, 4.35%, but pair_cap 77.\n\nBudget is 155. Baseline funds ad_123 at 155. Question: \"Which additional spend can we actually use for net contribution...\" The question asks net contribution. Both are fundable, but budget 155 total. Best objective first: ad_123 has higher net value. Fund ad_123 at 155. That fills budget. Can't fund more.\n\nBut wait — maybe consider net value per dollar? The request says \"Which additional spend can we actually use for net contribution from retained Coastal Collection orders\". Objective is net_value (higher better). Budget 155. Baseline fills ad_123 155 → unallocated 0.\n\nHmm, but the question might want net value per dollar of spend. Let's think. ad_123: 9821.9 / 804.1 = 12.22. ad_124: 7049.9/804.1 = 8.77. ad_123 better both total and per dollar. So fund ad_123 fully at 155.\n\nShould we consider funding ad_124's cap 77 too? Budget 155 only. ad_123 uses all 155. So no.\n\nActually wait, is there incentive or contribution terms? The request mentions outcome_value_usd 42.0. contribution per outcome = 42? The primary already computed net_value 9821.9. That's likely from contribution. No incentive. So just use as-is.\n\nActually the instructions say \"Call compute_value for every pair you compare on net value when the contribution comes from the question or from limit reasons.\" The outcome_value_usd=42. But primary is already net_value confirmed. Hmm. The request says \"after accounting for returns\". Maybe need to compute value with contribution 42 per outcome. But candidate primary value already 9821.9 confirmed. Let me check: 253 outcomes * 42 = 10626. Minus returns? Hmm. 9821.9... 253*42 = 10626. Returns 16 out of 336? Hmm. 42*(253-"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 514,
+    "prompt_tokens": 8070,
+    "total_tokens": 8584,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 212,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7296,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7296,
+    "prompt_cache_miss_tokens": 774
+   },
+   "latency_s": 2.319,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both fundable. Budget 155. Rank by net value (objective). ad_123 higher net value and higher net value per dollar. Fund ad_123 at 155 (cap 155). ad_124 cap 77 but no budget left. So allocations: ad_123 155.\n\nBaseline already same. So no baseline_deviation needed. Funds ad_123 $155, unallocated 0.\n\nNo creative, no test. comparisons [].\n\nEvidence refs: need to add records I relied on: limits (ad-limit_365, ad-limit_367), compute_value results maybe. add outcome reports? Code auto-adds request, outcome and secondary reports of compared pairs. Add limit records.\n\nLet me write rationale 30-45 words.\n\nEvidence refs: ad-limit_365 (New York cap 155 for ad_123), ad-limit_367 (Massachusetts cap 77 for ad_124). Also maybe compare compute. And candidate data. I'll add limit records.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-18",
+    "limits": [
+     {
+      "limit_id": "ad-limit_364",
+      "scope_id": "scope_947",
+      "ad_id": "ad_123",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-12",
+      "reported_on": "2026-06-12",
+      "reason": "Provisional allocation before review of stock and contribution by Coastal Collection SKU.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_365",
+      "scope_id": "scope_947",
+      "ad_id": "ad_123",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-17",
+      "reported_on": "2026-06-17",
+      "reason": "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_366",
+      "scope_id": "scope_947",
+      "ad_id": "ad_123",
+      "max_spend_usd": 155.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-22",
+      "reported_on": "2026-06-18",
+      "reason": "Next release for stock and contribution by Coastal Collection SKU.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_367",
+      "scope_id": "scope_948",
+      "ad_id": "ad_124",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-17",
+      "reported_on": "2026-06-17",
+      "reason": "Approved local backup capacity.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_947",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_947",
+    "outcomes": 253,
+    "net_value_usd": 9821.9,
+    "net_value_per_dollar": 12.21,
+    "status": "confirmed",
+    "formula": "253 x (42 - 0) - 804.1",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_948",
+    "contribution_per_outcome_usd": 42
+   },
+   "result": {
+    "ad_id": "ad_124",
+    "scope_id": "scope_948",
+    "outcomes": 187,
+    "net_value_usd": 7049.9,
+    "net_value_per_dollar": 8.77,
+    "status": "confirmed",
+    "formula": "187 x (42 - 0) - 804.1",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_947",
+      "allocation_usd": 155.0
+     }
+    ],
+    "baseline_deviation": "",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_365",
+      "detail": "Live New York cap for ad_123 is $155, approved Jun 17."
+     },
+     {
+      "source_id": "ad-limit_367",
+      "detail": "Live Massachusetts cap for ad_124 is $77 local backup capacity."
+     }
+    ],
+    "rationale": "Fund ad_123 in New York at the full $155 cap: $9,821.90 net value from 253 retained orders at 12.21 per dollar, return rate 4.76% inside 8%. ad_124 is also fundable but earns less (8.77 per dollar) and the $155 budget is exhausted, so its $77 cap stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_364",
+  "ad-limit_365",
+  "ad-limit_366",
+  "ad-limit_367",
+  "ad_123",
+  "ad_124",
+  "ad_125",
+  "ad_126",
+  "ad_182",
+  "campaign_26",
+  "case_468",
+  "delivery_1764",
+  "delivery_1765",
+  "outcome-report_3707",
+  "outcome-report_3709",
+  "scope_947",
+  "scope_948",
+  "secondary-report_1833",
+  "secondary-report_1834"
+ ],
+ "computed_primary": {
+  "ad_123|scope_947": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 9821.9,
+   "status": "confirmed"
+  },
+  "ad_124|scope_948": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 7049.9,
+   "status": "confirmed"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 253,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 9821.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_948"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7049.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_365",
+    "detail": "Live New York cap for ad_123 is $155, approved Jun 17."
+   },
+   {
+    "source_id": "ad-limit_367",
+    "detail": "Live Massachusetts cap for ad_124 is $77 local backup capacity."
+   },
+   {
+    "source_id": "case_468",
+    "detail": "$155 budget with evidence cut off on Jun 18; objective net_value; coastal_collection_return_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_947",
+    "detail": "Eligible New York placement (Instagram, instagram_stories); scope cap $155."
+   },
+   {
+    "source_id": "delivery_1764",
+    "detail": "ad_123 delivery in New York on Jun 2: $804.10 spend, 53763 impressions."
+   },
+   {
+    "source_id": "outcome-report_3707",
+    "detail": "ad_123 in New York: 253 retained_eligible_coastal_collection_order from $804.10 spend (reported Jun 10)."
+   },
+   {
+    "source_id": "secondary-report_1833",
+    "detail": "ad_123 in New York: coastal_collection_return_rate 16 of 336 (4.76%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3709",
+    "detail": "ad_124 in Massachusetts: 187 retained_eligible_coastal_collection_order from $804.10 spend (reported Jun 10)."
+   },
+   {
+    "source_id": "secondary-report_1834",
+    "detail": "ad_124 in Massachusetts: coastal_collection_return_rate 11 of 253 (4.35%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_123 in New York at the full $155 cap: $9,821.90 net value from 253 retained orders at 12.21 per dollar, return rate 4.76% inside 8%. ad_124 is also fundable but earns less (8.77 per dollar) and the $155 budget is exhausted, so its $77 cap stays unallocated.",
+  "source": "agent"
+ }
+}

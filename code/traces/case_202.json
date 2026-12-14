@@ -1,0 +1,394 @@
+{
+ "case_id": "case_202",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_202",
+  "delivery_955",
+  "delivery_956",
+  "outcome-report_1952",
+  "outcome-report_1954",
+  "scope_421",
+  "scope_422",
+  "secondary-report_1024",
+  "secondary-report_1025"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 378,
+    "prompt_tokens": 6022,
+    "total_tokens": 6400,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 298,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1670
+   },
+   "latency_s": 2.182,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request asks why checkout starts, gross orders, and final result disagree — funnel question, and where should next $125 go. Objective max_confirmed_outcomes. Secondary late_gift_fulfillment_rate <= 6%. Candidates: ad_09 105 confirmed, 3.85%; ad_11 75, 4.17%. Scope cap 125 shared. Budget 125. Baseline funds ad_09 125.\n\nQuestion: where should next $125 go? Baseline already ad_09. But question also asks why the funnel metrics disagree. Maybe need get_delivery to explain funnel. Let me fetch delivery_955 and delivery_956, maybe creative. Also there's no completed comparisons, no limits. Peer ad maybe. The question mentions \"why checkout starts and gross orders and the final result disagree\" — need funnel events. get_delivery for both.\n\nAlso possibly need to inspect creative? No creative request. No test request. So creative_recommendations [].\n\nLet's fetch deliveries and maybe get_limits (0 records, no need). get_peer_ads only if request mentions peer — not. So fetch two deliveries.\n\nObjective max_confirmed_outcomes: ad_09 has more outcomes (105 vs 75), so fund ad_09 up to cap 125. Baseline same. Answer funnel: checkout starts > gross orders > net fulfilled due to cancellations/returns deduction.\n\nLet's fetch delivery records."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 710,
+    "prompt_tokens": 7234,
+    "total_tokens": 7944,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 288,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 834
+   },
+   "latency_s": 3.154,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The funnel: ad_09 ordered 520 units, net fulfilled 105. Wait difference is large. \"checkout starts and gross orders and final result disagree\" — checkout starts maybe interactions or clicks; gross orders = featured_units_ordered 520, final = 105. Deductions from cancellations/returns. ad_09: 520 ordered -> 105 net. ad_11: 360 -> 75.\n\nWhere next $125: ad_09 has more net confirmed outcomes and higher conversion of gross to net (105/520=20.2% vs 75/360=20.8%) — ad_11 actually slightly better ratio but primary is count. Both same spend 590. ad_09 105 outcomes vs 75. Fund ad_09 at cap 125.\n\nBoth fundable, scope cap shared 125. ad_09 gets 125, ad_11 gets 0.\n\nNo completed comparisons. No test request (question doesn't ask to propose test). \"Where should the next $125 go?\" no test. So comparisons []. Creative recommendations [] (no creative edit asked).\n\nEvidence refs: deliveries, outcome reports. Let me submit.\n\nRationale 30-45 words.\n\nNote ad_09 pair cap 125, scope cap 125, budget 125. Good.\n\nBaseline matches, so no baseline_deviation needed.\n\nEvidence refs details with numbers."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_955"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_955",
+     "scope_id": "scope_421",
+     "delivery_date": "2026-12-05",
+     "impressions": 44478,
+     "clicks": 1137,
+     "interactions": 1544,
+     "video_starts": null,
+     "spend_usd": 590.05,
+     "ad_id": "ad_09"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_421",
+     "case_id": "case_202",
+     "eligible": 1,
+     "country": "US",
+     "region": "Twin Cities",
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "tablet",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1951",
+      "event": "featured_units_ordered",
+      "stage": "funnel",
+      "count": 520,
+      "reported_on": "2026-12-08",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1952",
+      "event": "net_fulfilled_featured_apple_unit",
+      "stage": "outcome",
+      "count": 105,
+      "reported_on": "2026-12-12",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1024",
+      "metric": "late_gift_fulfillment_rate",
+      "numerator": 20,
+      "denominator": 520,
+      "window_days": 3,
+      "reported_on": "2026-12-10",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_956"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_956",
+     "scope_id": "scope_421",
+     "delivery_date": "2026-12-05",
+     "impressions": 44895,
+     "clicks": 1355,
+     "interactions": 1671,
+     "video_starts": null,
+     "spend_usd": 590.05,
+     "ad_id": "ad_11"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_421",
+     "case_id": "case_202",
+     "eligible": 1,
+     "country": "US",
+     "region": "Twin Cities",
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "platform": "Instagram",
+     "channel": "instagram_feed",
+     "device": "tablet",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1953",
+      "event": "featured_units_ordered",
+      "stage": "funnel",
+      "count": 360,
+      "reported_on": "2026-12-08",
+      "settles_on": null,
+      "measurement_definition": null
+     },
+     {
+      "report_id": "outcome-report_1954",
+      "event": "net_fulfilled_featured_apple_unit",
+      "stage": "outcome",
+      "count": 75,
+      "reported_on": "2026-12-12",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_1025",
+      "metric": "late_gift_fulfillment_rate",
+      "numerator": 15,
+      "denominator": 360,
+      "window_days": 3,
+      "reported_on": "2026-12-10",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_421",
+      "allocation_usd": 125.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_955",
+      "detail": "ad_09 drew 520 featured units ordered against only 105 net fulfilled, the gap being cancellations and returns."
+     },
+     {
+      "source_id": "outcome-report_1952",
+      "detail": "ad_09's confirmed outcome is 105 net fulfilled featured Apple units."
+     },
+     {
+      "source_id": "secondary-report_1024",
+      "detail": "ad_09's late gift fulfillment rate is 20/520, or 3.85%, inside the 6% limit."
+     },
+     {
+      "source_id": "delivery_956",
+      "detail": "ad_11 drew 360 gross orders against 75 net fulfilled units, a smaller base than ad_09."
+     },
+     {
+      "source_id": "outcome-report_1954",
+      "detail": "ad_11's confirmed outcome is 75 net fulfilled units, below ad_09's 105."
+     },
+     {
+      "source_id": "secondary-report_1025",
+      "detail": "ad_11's late gift fulfillment rate is 15/360, or 4.17%, inside the 6% limit."
+     }
+    ],
+    "rationale": "Fund ad_09 with the full $125: it delivers 105 confirmed net fulfilled units versus ad_11's 75, with a 3.85% late gift fulfillment rate inside the 6% limit. Gross orders overstate results because cancellations and returns are deducted; neither pair's numbers reconcile gross to net on their own. ad_11 stays unfunded as the weaker count in the shared scope."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_06",
+  "ad_07",
+  "ad_08",
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "case_202",
+  "delivery_955",
+  "delivery_956",
+  "outcome-report_1951",
+  "outcome-report_1952",
+  "outcome-report_1953",
+  "outcome-report_1954",
+  "scope_421",
+  "scope_422",
+  "secondary-report_1024",
+  "secondary-report_1025"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "spend_usd": 590.05,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 105,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.85,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "spend_usd": 590.05,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 4.17,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_955",
+    "detail": "ad_09 drew 520 featured units ordered against only 105 net fulfilled, the gap being cancellations and returns."
+   },
+   {
+    "source_id": "outcome-report_1952",
+    "detail": "ad_09's confirmed outcome is 105 net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "secondary-report_1024",
+    "detail": "ad_09's late gift fulfillment rate is 20/520, or 3.85%, inside the 6% limit."
+   },
+   {
+    "source_id": "delivery_956",
+    "detail": "ad_11 drew 360 gross orders against 75 net fulfilled units, a smaller base than ad_09."
+   },
+   {
+    "source_id": "outcome-report_1954",
+    "detail": "ad_11's confirmed outcome is 75 net fulfilled units, below ad_09's 105."
+   },
+   {
+    "source_id": "secondary-report_1025",
+    "detail": "ad_11's late gift fulfillment rate is 15/360, or 4.17%, inside the 6% limit."
+   },
+   {
+    "source_id": "case_202",
+    "detail": "$125 budget with evidence cut off on Dec 18; objective max_confirmed_outcomes; late_gift_fulfillment_rate must be <= 6%."
+   },
+   {
+    "source_id": "scope_421",
+    "detail": "Eligible Twin Cities placement (Instagram, instagram_feed); scope cap $125."
+   }
+  ],
+  "rationale": "Fund ad_09 with the full $125: it delivers 105 confirmed net fulfilled units versus ad_11's 75, with a 3.85% late gift fulfillment rate inside the 6% limit. Gross orders overstate results because cancellations and returns are deducted; neither pair's numbers reconcile gross to net on their own. ad_11 stays unfunded as the weaker count in the shared scope.",
+  "source": "agent"
+ }
+}

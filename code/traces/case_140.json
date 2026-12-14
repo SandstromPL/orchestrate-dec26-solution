@@ -1,0 +1,331 @@
+{
+ "case_id": "case_140",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_140",
+  "delivery_2032",
+  "delivery_2033",
+  "delivery_2035",
+  "outcome-report_4270",
+  "outcome-report_4272",
+  "scope_1132",
+  "scope_1133",
+  "scope_1134",
+  "secondary-report_2092",
+  "secondary-report_2093"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 422,
+    "prompt_tokens": 6130,
+    "total_tokens": 6552,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 363,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1778
+   },
+   "latency_s": 2.093,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The client asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2035 as the reference extract for this review.\"\n\nSo I need to look at delivery_2035. Also need to check peers? No peer_ad_ids is empty. The past campaign report — delivery_2035 is a reference extract. Let me get_delivery(delivery_2035). It might be a peer or old delivery not in candidates. Let me check.\n\nAlso there are completed_comparisons {} empty. So no A/B test to analyze. The request doesn't explicitly ask to propose a test. It asks whether the past report gives a usable benchmark, and where to spend.\n\nObjective cost_per_outcome lower better. Candidates ad_113 ($4.52) and ad_114 ($5.91), both in scope_1133 (eligible). budget 145, scope cap 145. baseline funds ad_113 at $145.\n\nThe question also mentions \"A past campaign report looks stronger\" - delivery_2035. Need to assess if it's a usable benchmark. Probably it's from a different goal/audience/window, so not comparable. Let me fetch it.\n\nLet me call get_delivery(2035), and maybe get_limits, get_peer_ads? No peers. get_limits might have relevant info. Let me call get_delivery and get_limits together.\n\nActually let me also check creative for ad_113 since maybe recommendation? The request doesn't ask for creative edit. It asks benchmark and where to spend. So probably no creative recommendation.\n\nLet me get delivery_2035 and limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1028,
+    "prompt_tokens": 6965,
+    "total_tokens": 7993,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 696,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 437
+   },
+   "latency_s": 4.313,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "delivery_2035 is on scope_1132 which is ineligible. It's ad_113 in a Northeast iOS scope, same region/audience/platform but the delivery is from Jan 7, and only has funnel events landing_engaged_session and landing_page_session, no qualifying outcome (verified_first_published_working_project). So it does not provide a usable benchmark for the qualifying outcome. It's a past campaign report showing engaged sessions at 84 from 2778, but not the outcome metric. So can't benchmark cost per verified first published project.\n\nActually the question: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend...\" So answer: no, because delivery_2035 reports only funnel events (landing page sessions and engaged sessions), no qualifying outcome or secondary metric, and it sits in an ineligible scope. So not comparable/usable.\n\nFunding: ad_113 $4.52 confirmed, secondary 7.32% within 10% limit, fundable. Fund it up to scope cap 145 = budget. So baseline stays same.\n\nBut wait — budget in request is 145, scope cap 145. ad_113 spend already 460.86, but pair cap 145 applies to new booking. So allocate $145 to ad_113 scope_1133.\n\nDo we need to compare ad_113 vs ad_114 on net value? No, objective cost_per_outcome, ad_113 cheaper. baseline funds ad_113 only. Keep baseline.\n\nNo completed comparisons. No proposal requested. Creative not requested. So allocations same as baseline, no baseline_deviation needed.\n\nevidence_refs: need delivery_2035, its report IDs maybe. And scope, etc. Code auto-adds funded pair reports. I'll add delivery_2035 and its report_4276/4277. Also maybe the scope_1132 ineligible detail.\n\nLet me construct rationale 30-45 words.\n\nLet me submit.\n\ncomparisons: [] since none completed and no proposal requested.\n\ncreative_recommendations: [].\n\nevidence_refs: delivery_2035 detail: \"delivery_2035 reports only 84 engaged sessions from 2,778 landing sessions and no verified-project outcome.\" and outcome-report_4276 /"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2035"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2035",
+     "scope_id": "scope_1132",
+     "delivery_date": "2026-01-07",
+     "impressions": 37980,
+     "clicks": 708,
+     "interactions": 1560,
+     "video_starts": 9432,
+     "spend_usd": 435.24,
+     "ad_id": "ad_113"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1132",
+     "case_id": "case_140",
+     "eligible": 0,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "First-time builders getting a project ready to publish",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4276",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 84,
+      "reported_on": "2026-01-08",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2026-01-01 through 2026-01-07."
+     },
+     {
+      "report_id": "outcome-report_4277",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 2778,
+      "reported_on": "2026-01-08",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-08",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_1133",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2035",
+      "detail": "Reference extract ran in ineligible scope_1132 and reports only funnel events, no verified published projects."
+     },
+     {
+      "source_id": "outcome-report_4276",
+      "detail": "delivery_2035 shows 84 engaged sessions, a funnel step, not the qualifying outcome."
+     },
+     {
+      "source_id": "outcome-report_4277",
+      "detail": "delivery_2035 shows 2,778 landing-page sessions, a denominator, not verified projects."
+     }
+    ],
+    "rationale": "No usable benchmark: delivery_2035 sits in ineligible scope_1132 and reports only funnel events, not verified projects. Fund ad_113 in scope_1133 at $145: $4.52 per verified project (102 from $460.86) and 7.32% failure, inside 10%. ad_114 is dearer at $5.91."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "ad_115",
+  "ad_116",
+  "ad_179",
+  "ad_180",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "case_140",
+  "delivery_2032",
+  "delivery_2033",
+  "delivery_2035",
+  "outcome-report_4270",
+  "outcome-report_4272",
+  "outcome-report_4276",
+  "outcome-report_4277",
+  "scope_1132",
+  "scope_1133",
+  "scope_1134",
+  "secondary-report_2092",
+  "secondary-report_2093"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 102,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.32,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2035",
+    "detail": "Reference extract ran in ineligible scope_1132 and reports only funnel events, no verified published projects."
+   },
+   {
+    "source_id": "outcome-report_4276",
+    "detail": "delivery_2035 shows 84 engaged sessions, a funnel step, not the qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_4277",
+    "detail": "delivery_2035 shows 2,778 landing-page sessions, a denominator, not verified projects."
+   },
+   {
+    "source_id": "case_140",
+    "detail": "$145 budget with evidence cut off on Feb 8; objective cost_per_outcome; post_publish_verification_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1133",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_2032",
+    "detail": "ad_113 delivery in Northeast on Jan 28: $460.86 spend, 43908 impressions."
+   },
+   {
+    "source_id": "outcome-report_4270",
+    "detail": "ad_113 in Northeast: 102 verified_first_published_working_project from $460.86 spend (reported Feb 1)."
+   },
+   {
+    "source_id": "secondary-report_2092",
+    "detail": "ad_113 in Northeast: post_publish_verification_failure_rate 18 of 246 (7.32%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4272",
+    "detail": "ad_114 in Northeast: 78 verified_first_published_working_project from $460.86 spend (reported Feb 1)."
+   },
+   {
+    "source_id": "secondary-report_2093",
+    "detail": "ad_114 in Northeast: post_publish_verification_failure_rate 18 of 282 (6.38%), within the 10% limit."
+   }
+  ],
+  "rationale": "No usable benchmark: delivery_2035 sits in ineligible scope_1132 and reports only funnel events, not verified projects. Fund ad_113 in scope_1133 at $145: $4.52 per verified project (102 from $460.86) and 7.32% failure, inside 10%. ad_114 is dearer at $5.91.",
+  "source": "agent"
+ }
+}

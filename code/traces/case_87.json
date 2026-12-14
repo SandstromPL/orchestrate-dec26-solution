@@ -1,0 +1,274 @@
+{
+ "case_id": "case_87",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_77",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_87",
+  "delivery_861",
+  "delivery_862",
+  "outcome-report_1737",
+  "outcome-report_1738",
+  "scope_360",
+  "secondary-report_930",
+  "secondary-report_931"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 392,
+    "prompt_tokens": 6134,
+    "total_tokens": 6526,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 369,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1782
+   },
+   "latency_s": 2.16,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Budget $130, deadline Jun 4, as_of Jun 2. Candidates: ad_12 fundable, cap $65. ad_13 pending until Jun 5, not fundable. Request: \"Require at least 11 confirmed outcomes before funding an unproven option.\" ad_12 has 13 outcomes confirmed, but already spent $77.87 and cap $65. Wait pair_cap is $65 for ad_12, spend already $77.87 exceeds cap. Cap limits only new booking; past spend above cap doesn't disqualify. So we can allocate up to $65 to ad_12. Budget $130, scope cap $130 shared.\n\nad_13 pending until Jun 5, after deadline Jun 4, so cannot fund.\n\nCan we fund anything else? Only two candidates in one scope. ad_13 not fundable. So allocation = ad_12 $65. Rest unallocated $65.\n\nWait \"unproven option\" — require 11 confirmed outcomes. ad_12 has 13, proven. ad_13 is pending (unproven) with 0 confirmed outcomes, so fails the 11 threshold anyway and pending.\n\nSo baseline stands. Let me check limits to confirm no other terms. Also should I check creative? Request doesn't ask creative edit or test. It says \"wants a plan before the booking deadline.\" No test, no creative. completed_comparisons empty. So comparisons [].\n\nLet me check get_limits for any signed terms. The reason given is just ceiling. But let me call get_limits to be safe. Also maybe get_creative not needed.\n\nActually, no need for compute_value since no contribution terms. objective is cost_per_outcome.\n\nLet me call get_limits to confirm."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 303,
+    "prompt_tokens": 6658,
+    "total_tokens": 6961,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 58,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 258
+   },
+   "latency_s": 1.48,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms. So allocation: ad_12 $65. Baseline matches. No deviation needed.\n\nad_13 pending Jun 5 (after deadline Jun 4) — report that. Also only 0 confirmed outcomes, unproven, fails 11-outcome threshold.\n\nSubmit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-06-02",
+    "limits": [
+     {
+      "limit_id": "ad-limit_77",
+      "scope_id": "scope_360",
+      "ad_id": "ad_12",
+      "max_spend_usd": 65.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-06-01",
+      "reported_on": "2026-06-01",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_360",
+      "allocation_usd": 65
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_77",
+      "detail": "Approved ceiling of $65 for ad_12; the binding pair cap."
+     },
+     {
+      "source_id": "delivery_861",
+      "detail": "ad_13 primary result pending until 2026-06-05, after the booking deadline."
+     }
+    ],
+    "rationale": "Fund ad_12 in Seattle at its $65 cap: $5.99 per first fulfilled order (13 confirmed) with 7.84% seven-day uninstalls, inside the 10% limit. ad_13 is unproven with 0 confirmed outcomes and its result settles Jun 5, after the deadline. The other $65 stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_77",
+  "ad_12",
+  "ad_13",
+  "ad_14",
+  "ad_146",
+  "ad_15",
+  "ad_16",
+  "ad_17",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "case_87",
+  "delivery_861",
+  "delivery_862",
+  "outcome-report_1737",
+  "outcome-report_1738",
+  "scope_360",
+  "secondary-report_930",
+  "secondary-report_931"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "allocation_usd": 65.0
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.99,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.38,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_77",
+    "detail": "Approved ceiling of $65 for ad_12; the binding pair cap."
+   },
+   {
+    "source_id": "delivery_861",
+    "detail": "ad_13 primary result pending until 2026-06-05, after the booking deadline."
+   },
+   {
+    "source_id": "case_87",
+    "detail": "$130 budget with evidence cut off on Jun 2; objective cost_per_outcome; seven_day_uninstall_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_360",
+    "detail": "Eligible Seattle placement (Facebook, facebook_feed); scope cap $130."
+   },
+   {
+    "source_id": "delivery_862",
+    "detail": "ad_12 delivery in Seattle on May 22: $77.87 spend, 6585 impressions."
+   },
+   {
+    "source_id": "outcome-report_1737",
+    "detail": "ad_12 in Seattle: 13 first_fulfilled_attributed_app_order from $77.87 spend (reported May 26)."
+   },
+   {
+    "source_id": "secondary-report_931",
+    "detail": "ad_12 in Seattle: seven_day_uninstall_rate 8 of 102 (7.84%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1738",
+    "detail": "ad_13 in Seattle: first_fulfilled_attributed_app_order still pending at the cutoff; settles Jun 5."
+   },
+   {
+    "source_id": "secondary-report_930",
+    "detail": "ad_13 in Seattle: seven_day_uninstall_rate 9 of 122 (7.38%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_12 in Seattle at its $65 cap: $5.99 per first fulfilled order (13 confirmed) with 7.84% seven-day uninstalls, inside the 10% limit. ad_13 is unproven with 0 confirmed outcomes and its result settles Jun 5, after the deadline. The other $65 stays unallocated.",
+  "source": "agent"
+ }
+}

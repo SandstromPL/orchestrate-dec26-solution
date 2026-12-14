@@ -1,0 +1,1635 @@
+{
+ "case_id": "case_82",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_490",
+  "ad-limit_491",
+  "ad-limit_492",
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_82",
+  "delivery_2376",
+  "delivery_2377",
+  "outcome-report_4988",
+  "outcome-report_4990",
+  "scope_1381",
+  "scope_1382",
+  "secondary-report_2387",
+  "secondary-report_2388"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 786,
+    "prompt_tokens": 6499,
+    "total_tokens": 7285,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 699,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2147
+   },
+   "latency_s": 2.949,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me parse the request carefully.\n\nThe client has $125 left. Question: \"How many dollars can go into next week's budget to support first submitted reviews of passing agent changes, and how would you test the second variant later?\"\n\nKey details:\n- Shared cap covers ad_135 and ad_136 together.\n- Shared cap published and effective on 2026-09-29 was $133.\n- Shared cap published and effective on 2026-10-05 is $110.\n\nWait, this is important. The shared cap on 2026-10-05 is $110, effective now. as_of 2026-10-06. So the shared cap for ad_135 and ad_136 together is $110? Or is $110 the cap published for next week?\n\nLet me re-read: \"The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110.\"\n\nGiven as_of 2026-10-06, the effective one is $110 (published 2026-10-05). So the shared cap is $110.\n\nWait, but candidate pair caps: ad_135 pair_cap $72 (from scope_1381 and ad-limit_490), ad_136 pair_cap $53 (scope_1382 and ad-limit_491). Sum = $125. That matches budget $125.\n\nHmm. But the question mentions a \"shared cap\" of $110 effective 2026-10-05. This may be an upcoming limit. Let's check get_limits to understand.\n\nActually, let me think. The question says \"next week's budget\". The shared cap published and effective on 2026-10-05 is $110. Wait, 2026-10-05 is before as_of (2026-10-06). So it's in force.\n\nBut the candidates have live_limit ad-limit_490 $72 and ad-limit_491 $53. There might be a shared limit record. Let me call get_limits.\n\nAlso the \"next week's budget\" - the upcoming_limits_not_in_force has ad-limit_492 max_spend $125 effective 2026-10-10 \"Next allocation window after the current booking closes.\" Hmm, that's $125.\n\nSo the question is about how many dollars can go into next week's budget. Maybe the answer relates to the shared cap $110.\n\nLet me get the limits and creative info. Also there's a test mention: \"The draft creative question is 'should the ad show a passing test result before the demo previe"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 2918,
+    "prompt_tokens": 11611,
+    "total_tokens": 14529,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2780,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 4443
+   },
+   "latency_s": 12.344,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_creative",
+    "get_creative",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Now I need to understand the shared cap. The candidates list pair caps ad_135 $72 (scope_1381 + ad-limit_490), ad_136 $53 (scope_1382 + ad-limit_491). But the request mentions a shared cap covering both together: $133 on 2026-09-29, $110 on 2026-10-05.\n\nHmm. Where is the shared cap record? It's not in get_limits. The limits list only per-ad. But the request states the shared cap values directly. Wait — perhaps the shared cap is a scope-level cap. scope_1381 max_spend 125, scope_1382 max_spend 125. Those are per-scope. The shared cap is separate and covers both together.\n\nThe request says: \"The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110.\" This is data given in the request. We use it. As of 2026-10-06, the effective shared cap is $110.\n\nNow, \"How many dollars can go into next week's budget to support first submitted reviews of passing agent changes\" — the total across ad_135 and ad_136 combined cannot exceed the shared cap of $110. But individual pair caps: $72 + $53 = $125. Budget is $125.\n\nSo the plan: fund ad_135 up to $72 and ad_136 up to $53, but shared cap $110 limits the combined total. Baseline allocated $125 ($72+$53). We must reduce to $110 total due to shared cap.\n\nWhich to prioritize? Objective: cost_per_outcome lower is better. ad_135 has $5.09, ad_136 has $8.15. So fund ad_135 first (cheaper). Ad_135 cap $72. Remaining shared cap: $110 - $72 = $38 for ad_136 (its cap is $53, so limited to $38).\n\nSo allocations: ad_135 $72, ad_136 $38. Total $110. Unallocated $15.\n\nWait, but the question is \"How many dollars can go into next week's budget\". Hmm \"next week's budget\" - maybe referring to next week's allocation window (ad-limit_492 effective 2026-10-10, max $125). But no — the shared cap $110 is effective now (2026-10-05). Let me reconsider.\n\nActually the question may be asking: given the shared cap dropped to $110, how much of the $125 can go to next week's budget? The answer: $110"
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 7341,
+    "prompt_tokens": 21974,
+    "total_tokens": 29315,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 6592,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 14464,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 14464,
+    "prompt_cache_miss_tokens": 7510
+   },
+   "latency_s": 31.605,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have the caps and creatives. Now I'll allocate $110 across the two ads (respecting the current shared cap of $110, prioritizing the cheaper ad_135) and propose the opening test.",
+   "reasoning": "All creatives have no segment results (no video segment windows with IDs). So the creative recommendation cannot cite a segment ID from video segments. Hmm.\n\nWait, the creative recommendation instructions: \"For video, use the reported segment `window` from `get_creative` (for example \"00:03–00:04\") where the shot or moment you build the change around plays now... Set `source_id` to that segment's ID.\"\n\nBut there are no segments with results. However, the get_creative timeline provides \"at\" times. But instruction says never use frame times.\n\nHmm, this is a problem. Maybe there ARE segment results but only for some ad. The candidates' deliveries have segments: []. Actually all four ads I checked have deliveries segments empty and no segment results.\n\nWait, maybe the relevant ad to base the creative recommendation on is one that has video segment results. But none of the campaign ads seem to. Since none have segments, maybe the creative check for this case doesn't require a real segment ID, or the reference should be based on a timeline moment. But rules say \"never use frame times.\"\n\nLet me reconsider. Maybe the creative recommendation for this case doesn't require a video segment because there are none; instead I can use the ad copy reference? But the question is about showing a passing test result before the demo preview — a video opening change.\n\nActually, let me reconsider whether the check even requires creative_recommendations. The request: \"The draft creative question is 'should the ad show a passing test result before the demo preview?' The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question.\"\n\n\"recommend a comparison if it addresses the question\" — this asks for a proposed test (comparison), not necessarily a creative recommendation. But \"whenever your proposed test changes a creative element\" we add a creative recommendation. The proposed test changes the video opening, a creative element. So "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-06",
+    "limits": [
+     {
+      "limit_id": "ad-limit_489",
+      "scope_id": "scope_1381",
+      "ad_id": "ad_135",
+      "max_spend_usd": 84.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-29",
+      "reported_on": "2026-09-29",
+      "reason": "Earlier provisional allocation limit.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_490",
+      "scope_id": "scope_1381",
+      "ad_id": "ad_135",
+      "max_spend_usd": 72.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-05",
+      "reported_on": "2026-10-05",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_492",
+      "scope_id": "scope_1381",
+      "ad_id": "ad_135",
+      "max_spend_usd": 125.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-10",
+      "reported_on": "2026-10-06",
+      "reason": "Next allocation window after the current booking closes.",
+      "in_force_at_cutoff": false,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_491",
+      "scope_id": "scope_1382",
+      "ad_id": "ad_136",
+      "max_spend_usd": 53.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-10-05",
+      "reported_on": "2026-10-05",
+      "reason": "Current signed spend clearance for this placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result": {
+    "ad_id": "ad_135",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+    "cta": "Open the starter exercise",
+    "media": [
+     {
+      "path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+      "kind": "video",
+      "duration_s": 27.861,
+      "summary": "The video opens on a man in a green sweater looking down at a desk, then cuts to a close-up of a second man in a dark navy sweater speaking to camera. He alternates between talking-head close-ups and wider shots seated behind an open Apple laptop on a wooden desk, and the ad ends on a white screen with a dark cube logo and the word CURSOR.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Two different men appear: a light-haired man in a green sweater in the opening frames, and a curly-haired man in a navy sweater from about 4.25 s onward.",
+       "The green-sweater man is shown only from about 0.5 s to 2.5 s and does not appear in the laptop shots.",
+       "Product/brand logo first becomes visible at about 8.25 s on the open Apple laptop lid, and the Apple logo recurs in the later desk shots (14.25 s, 16.25 s, 22.25 s, 24.25 s).",
+       "The laptop is open and being looked at by the speaker in the desk shots, but no app UI or screen content is visible from the camera angle.",
+       "The CURSOR cube logo appears alone at 26.25 s and with the word CURSOR at 27.71 s on the final end card.",
+       "No text or captions appear in any of the live-action frames; on-screen text is limited to the CURSOR wordmark at 27.71 s.",
+       "Background in the opening frames includes a framed map-like print and a dark chalkboard with faint diagrams; the close-up frames use a plain grey wall."
+      ],
+      "timeline": [
+       {
+        "t": 0.47,
+        "at": "00:00.5",
+        "shows": "A man with light brown hair in a green crew-neck sweater sits at a wooden desk, looking down and slightly to his right; behind him is a framed print of a map-like image and a dark chalkboard with faint diagrams.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "Same man in the green sweater at the desk, head tilted, looking down to his right with a slight smile; the framed print and chalkboard remain in the background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Nearly identical framing to the previous frame: the man in green at the desk, gaze lowered to his right, framed print and chalkboard behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.49,
+        "at": "00:02.5",
+        "shows": "The man in the green sweater at the desk again, looking to his right, lips slightly parted; same background with framed map print and chalkboard.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Cut to a close-up of a different man with curly dark hair in a dark navy sweater, facing camera and speaking, his hands raised near the bottom of the frame; plain grey wall behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.17,
+        "at": "00:05.2",
+        "shows": "Tight head-and-shoulders close-up of the curly-haired man in the navy sweater speaking, mouth open, against a plain light grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Same close-up of the curly-haired man in navy, speaking, eyes slightly lowered, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Wider shot of the curly-haired man in navy seated at a wooden desk behind an open dark-grey Apple laptop, its logo facing the camera; he gestures with one hand and looks down at the screen, chalkboard and framed prints on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Close-up of the curly-haired man in the navy sweater, speaking toward camera, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close-up of the curly-haired man in navy, mouth open mid-sentence, looking slightly off to his right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Wider shot of the curly-haired man in navy at the wooden desk behind the open Apple laptop, looking up toward the viewer; chalkboard and framed pictures on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Wide shot of the man in navy at the desk with the open Apple laptop, looking down toward the screen and appearing to speak; chalkboard and framed art in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the curly-haired man in navy looking off to his left, speaking, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the curly-haired man in navy speaking directly toward the camera, mouth open, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Wide shot of the man in navy at the wooden desk behind the open Apple laptop, gesturing with one hand and looking down at the screen; chalkboard and framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Wide shot of the man in navy at the desk looking sharply to his left with his mouth open, the Apple laptop in the foreground on the wooden desk.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Cut to a plain off-white screen with a small black cube logo with a white angular cutout at the centre.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 27.71,
+        "at": "00:27.7",
+        "shows": "End card on an off-white background: the black cube logo at left with the word CURSOR in bold black capitals beside it.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2376",
+      "scope_id": "scope_1381",
+      "region": "Northeast",
+      "eligible": true,
+      "delivery_date": "2026-09-09",
+      "spend_usd": 407.45,
+      "video_starts": 13210,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result": {
+    "ad_id": "ad_136",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/cursor/demo-first-review-1533986461599660.mp4",
+      "kind": "video",
+      "duration_s": 26.368,
+      "summary": "The video shows a man in a navy sweater sitting at a wooden desk with a closed Apple laptop, speaking to camera in a room with a chalkboard and framed art. The shots alternate between medium shots including the laptop and close-ups of his face, then the video ends with a white screen showing the Cursor logo and wordmark.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Apple logo visible on the closed laptop in the medium shots at 0.48-2.57 s, 10.25 s, 12.25 s, and 14.25 s.",
+       "The laptop remains closed in every shot where it appears.",
+       "A chalkboard with white writing and drawings is visible behind the man in the medium shots.",
+       "Framed grid artwork is visible at the left edge in the close-ups at 4.25 s and 6.25 s.",
+       "The Cursor logo is fully revealed with the wordmark 'CURSOR' at 26.22 s.",
+       "No captions or sound labels appear in any frame."
+      ],
+      "timeline": [
+       {
+        "t": 0.48,
+        "at": "00:00.5",
+        "shows": "A man in a dark navy crewneck sweater sits at a wooden desk behind a closed dark Apple laptop, looking down toward the laptop; behind him are a chalkboard with writing, framed artwork, a small plant, and a plant on the right.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.55,
+        "at": "00:01.6",
+        "shows": "Same medium shot; the man looks down toward the closed Apple laptop, mouth slightly open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.86,
+        "at": "00:01.9",
+        "shows": "Same framing; the man looks slightly downward, lips together, with the closed laptop in the foreground.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.57,
+        "at": "00:02.6",
+        "shows": "Same setup; the man looks forward with mouth open, speaking, the Apple laptop lid still closed in front of him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Close-up of the man's head and shoulders against a light wall; a framed grid artwork is partly visible on the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man looking slightly to his left, mouth slightly open; framed grid artwork visible at the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.99,
+        "at": "00:06.0",
+        "shows": "Close-up of the man speaking, head tilted slightly, with a hand gesture starting at the bottom right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the man looking down and slightly to his right, mouth open mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Medium shot again; the man behind the closed Apple laptop has both hands raised in a gesture, looking forward.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Medium shot; the man looks forward and gestures with his right hand, palm up, beside the laptop.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Medium shot; the man sits up straighter behind the closed laptop, looking slightly to his left.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Close-up of the man looking down and to his left, speaking, with a hand partly visible at the bottom.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the man looking down, brow slightly furrowed, mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the man looking slightly down and to his left, gesturing with his right hand in the lower part of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Close-up of the man in profile, looking to his left, mouth slightly open.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "A plain white screen with a small dark geometric logo shape in the center.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.22,
+        "at": "00:26.2",
+        "shows": "White screen with the black cube-style logo and the wordmark 'CURSOR' to its right.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2377",
+      "scope_id": "scope_1382",
+      "region": "West Coast",
+      "eligible": true,
+      "delivery_date": "2026-09-09",
+      "spend_usd": 407.45,
+      "video_starts": 9920,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result": {
+    "ad_id": "ad_206",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Open the assigned starter repository, run the tests, then submit your first review.",
+    "cta": "Open the starter exercise",
+    "media": [
+     {
+      "path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+      "kind": "video",
+      "duration_s": 27.861,
+      "summary": "The video opens on a man in a green sweater looking down at a desk, then cuts to a close-up of a second man in a dark navy sweater speaking to camera. He alternates between talking-head close-ups and wider shots seated behind an open Apple laptop on a wooden desk, and the ad ends on a white screen with a dark cube logo and the word CURSOR.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Two different men appear: a light-haired man in a green sweater in the opening frames, and a curly-haired man in a navy sweater from about 4.25 s onward.",
+       "The green-sweater man is shown only from about 0.5 s to 2.5 s and does not appear in the laptop shots.",
+       "Product/brand logo first becomes visible at about 8.25 s on the open Apple laptop lid, and the Apple logo recurs in the later desk shots (14.25 s, 16.25 s, 22.25 s, 24.25 s).",
+       "The laptop is open and being looked at by the speaker in the desk shots, but no app UI or screen content is visible from the camera angle.",
+       "The CURSOR cube logo appears alone at 26.25 s and with the word CURSOR at 27.71 s on the final end card.",
+       "No text or captions appear in any of the live-action frames; on-screen text is limited to the CURSOR wordmark at 27.71 s.",
+       "Background in the opening frames includes a framed map-like print and a dark chalkboard with faint diagrams; the close-up frames use a plain grey wall."
+      ],
+      "timeline": [
+       {
+        "t": 0.47,
+        "at": "00:00.5",
+        "shows": "A man with light brown hair in a green crew-neck sweater sits at a wooden desk, looking down and slightly to his right; behind him is a framed print of a map-like image and a dark chalkboard with faint diagrams.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "Same man in the green sweater at the desk, head tilted, looking down to his right with a slight smile; the framed print and chalkboard remain in the background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Nearly identical framing to the previous frame: the man in green at the desk, gaze lowered to his right, framed print and chalkboard behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.49,
+        "at": "00:02.5",
+        "shows": "The man in the green sweater at the desk again, looking to his right, lips slightly parted; same background with framed map print and chalkboard.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Cut to a close-up of a different man with curly dark hair in a dark navy sweater, facing camera and speaking, his hands raised near the bottom of the frame; plain grey wall behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.17,
+        "at": "00:05.2",
+        "shows": "Tight head-and-shoulders close-up of the curly-haired man in the navy sweater speaking, mouth open, against a plain light grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Same close-up of the curly-haired man in navy, speaking, eyes slightly lowered, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Wider shot of the curly-haired man in navy seated at a wooden desk behind an open dark-grey Apple laptop, its logo facing the camera; he gestures with one hand and looks down at the screen, chalkboard and framed prints on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Close-up of the curly-haired man in the navy sweater, speaking toward camera, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close-up of the curly-haired man in navy, mouth open mid-sentence, looking slightly off to his right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Wider shot of the curly-haired man in navy at the wooden desk behind the open Apple laptop, looking up toward the viewer; chalkboard and framed pictures on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Wide shot of the man in navy at the desk with the open Apple laptop, looking down toward the screen and appearing to speak; chalkboard and framed art in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the curly-haired man in navy looking off to his left, speaking, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the curly-haired man in navy speaking directly toward the camera, mouth open, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Wide shot of the man in navy at the wooden desk behind the open Apple laptop, gesturing with one hand and looking down at the screen; chalkboard and framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Wide shot of the man in navy at the desk looking sharply to his left with his mouth open, the Apple laptop in the foreground on the wooden desk.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Cut to a plain off-white screen with a small black cube logo with a white angular cutout at the centre.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 27.71,
+        "at": "00:27.7",
+        "shows": "End card on an off-white background: the black cube logo at left with the word CURSOR in bold black capitals beside it.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result": {
+    "ad_id": "ad_207",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Open the assigned starter repository, run the tests, then submit your first review.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/cursor/demo-first-review-1533986461599660.mp4",
+      "kind": "video",
+      "duration_s": 26.368,
+      "summary": "The video shows a man in a navy sweater sitting at a wooden desk with a closed Apple laptop, speaking to camera in a room with a chalkboard and framed art. The shots alternate between medium shots including the laptop and close-ups of his face, then the video ends with a white screen showing the Cursor logo and wordmark.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Apple logo visible on the closed laptop in the medium shots at 0.48-2.57 s, 10.25 s, 12.25 s, and 14.25 s.",
+       "The laptop remains closed in every shot where it appears.",
+       "A chalkboard with white writing and drawings is visible behind the man in the medium shots.",
+       "Framed grid artwork is visible at the left edge in the close-ups at 4.25 s and 6.25 s.",
+       "The Cursor logo is fully revealed with the wordmark 'CURSOR' at 26.22 s.",
+       "No captions or sound labels appear in any frame."
+      ],
+      "timeline": [
+       {
+        "t": 0.48,
+        "at": "00:00.5",
+        "shows": "A man in a dark navy crewneck sweater sits at a wooden desk behind a closed dark Apple laptop, looking down toward the laptop; behind him are a chalkboard with writing, framed artwork, a small plant, and a plant on the right.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.55,
+        "at": "00:01.6",
+        "shows": "Same medium shot; the man looks down toward the closed Apple laptop, mouth slightly open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.86,
+        "at": "00:01.9",
+        "shows": "Same framing; the man looks slightly downward, lips together, with the closed laptop in the foreground.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.57,
+        "at": "00:02.6",
+        "shows": "Same setup; the man looks forward with mouth open, speaking, the Apple laptop lid still closed in front of him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Close-up of the man's head and shoulders against a light wall; a framed grid artwork is partly visible on the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man looking slightly to his left, mouth slightly open; framed grid artwork visible at the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.99,
+        "at": "00:06.0",
+        "shows": "Close-up of the man speaking, head tilted slightly, with a hand gesture starting at the bottom right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the man looking down and slightly to his right, mouth open mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Medium shot again; the man behind the closed Apple laptop has both hands raised in a gesture, looking forward.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Medium shot; the man looks forward and gestures with his right hand, palm up, beside the laptop.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Medium shot; the man sits up straighter behind the closed laptop, looking slightly to his left.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Close-up of the man looking down and to his left, speaking, with a hand partly visible at the bottom.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the man looking down, brow slightly furrowed, mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the man looking slightly down and to his left, gesturing with his right hand in the lower part of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Close-up of the man in profile, looking to his left, mouth slightly open.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "A plain white screen with a small dark geometric logo shape in the center.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.22,
+        "at": "00:26.2",
+        "shows": "White screen with the black cube-style logo and the wordmark 'CURSOR' to its right.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result": {
+    "ad_id": "ad_137",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/cursor/demo-first-review-1533986461599660.mp4",
+      "kind": "video",
+      "duration_s": 26.368,
+      "summary": "The video shows a man in a navy sweater sitting at a wooden desk with a closed Apple laptop, speaking to camera in a room with a chalkboard and framed art. The shots alternate between medium shots including the laptop and close-ups of his face, then the video ends with a white screen showing the Cursor logo and wordmark.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Apple logo visible on the closed laptop in the medium shots at 0.48-2.57 s, 10.25 s, 12.25 s, and 14.25 s.",
+       "The laptop remains closed in every shot where it appears.",
+       "A chalkboard with white writing and drawings is visible behind the man in the medium shots.",
+       "Framed grid artwork is visible at the left edge in the close-ups at 4.25 s and 6.25 s.",
+       "The Cursor logo is fully revealed with the wordmark 'CURSOR' at 26.22 s.",
+       "No captions or sound labels appear in any frame."
+      ],
+      "timeline": [
+       {
+        "t": 0.48,
+        "at": "00:00.5",
+        "shows": "A man in a dark navy crewneck sweater sits at a wooden desk behind a closed dark Apple laptop, looking down toward the laptop; behind him are a chalkboard with writing, framed artwork, a small plant, and a plant on the right.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.55,
+        "at": "00:01.6",
+        "shows": "Same medium shot; the man looks down toward the closed Apple laptop, mouth slightly open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.86,
+        "at": "00:01.9",
+        "shows": "Same framing; the man looks slightly downward, lips together, with the closed laptop in the foreground.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.57,
+        "at": "00:02.6",
+        "shows": "Same setup; the man looks forward with mouth open, speaking, the Apple laptop lid still closed in front of him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Close-up of the man's head and shoulders against a light wall; a framed grid artwork is partly visible on the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man looking slightly to his left, mouth slightly open; framed grid artwork visible at the left edge.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.99,
+        "at": "00:06.0",
+        "shows": "Close-up of the man speaking, head tilted slightly, with a hand gesture starting at the bottom right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the man looking down and slightly to his right, mouth open mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Medium shot again; the man behind the closed Apple laptop has both hands raised in a gesture, looking forward.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Medium shot; the man looks forward and gestures with his right hand, palm up, beside the laptop.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Medium shot; the man sits up straighter behind the closed laptop, looking slightly to his left.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Close-up of the man looking down and to his left, speaking, with a hand partly visible at the bottom.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the man looking down, brow slightly furrowed, mid-speech.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the man looking slightly down and to his left, gesturing with his right hand in the lower part of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Close-up of the man in profile, looking to his left, mouth slightly open.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "A plain white screen with a small dark geometric logo shape in the center.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.22,
+        "at": "00:26.2",
+        "shows": "White screen with the black cube-style logo and the wordmark 'CURSOR' to its right.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result": {
+    "ad_id": "ad_138",
+    "brand": "Cursor",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_29",
+    "ad_copy": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+    "cta": "Sign Up",
+    "media": [
+     {
+      "path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+      "kind": "video",
+      "duration_s": 27.861,
+      "summary": "The video opens on a man in a green sweater looking down at a desk, then cuts to a close-up of a second man in a dark navy sweater speaking to camera. He alternates between talking-head close-ups and wider shots seated behind an open Apple laptop on a wooden desk, and the ad ends on a white screen with a dark cube logo and the word CURSOR.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Two different men appear: a light-haired man in a green sweater in the opening frames, and a curly-haired man in a navy sweater from about 4.25 s onward.",
+       "The green-sweater man is shown only from about 0.5 s to 2.5 s and does not appear in the laptop shots.",
+       "Product/brand logo first becomes visible at about 8.25 s on the open Apple laptop lid, and the Apple logo recurs in the later desk shots (14.25 s, 16.25 s, 22.25 s, 24.25 s).",
+       "The laptop is open and being looked at by the speaker in the desk shots, but no app UI or screen content is visible from the camera angle.",
+       "The CURSOR cube logo appears alone at 26.25 s and with the word CURSOR at 27.71 s on the final end card.",
+       "No text or captions appear in any of the live-action frames; on-screen text is limited to the CURSOR wordmark at 27.71 s.",
+       "Background in the opening frames includes a framed map-like print and a dark chalkboard with faint diagrams; the close-up frames use a plain grey wall."
+      ],
+      "timeline": [
+       {
+        "t": 0.47,
+        "at": "00:00.5",
+        "shows": "A man with light brown hair in a green crew-neck sweater sits at a wooden desk, looking down and slightly to his right; behind him is a framed print of a map-like image and a dark chalkboard with faint diagrams.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.5,
+        "at": "00:01.5",
+        "shows": "Same man in the green sweater at the desk, head tilted, looking down to his right with a slight smile; the framed print and chalkboard remain in the background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.61,
+        "at": "00:01.6",
+        "shows": "Nearly identical framing to the previous frame: the man in green at the desk, gaze lowered to his right, framed print and chalkboard behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.49,
+        "at": "00:02.5",
+        "shows": "The man in the green sweater at the desk again, looking to his right, lips slightly parted; same background with framed map print and chalkboard.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "Cut to a close-up of a different man with curly dark hair in a dark navy sweater, facing camera and speaking, his hands raised near the bottom of the frame; plain grey wall behind him.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.17,
+        "at": "00:05.2",
+        "shows": "Tight head-and-shoulders close-up of the curly-haired man in the navy sweater speaking, mouth open, against a plain light grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Same close-up of the curly-haired man in navy, speaking, eyes slightly lowered, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Wider shot of the curly-haired man in navy seated at a wooden desk behind an open dark-grey Apple laptop, its logo facing the camera; he gestures with one hand and looks down at the screen, chalkboard and framed prints on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "Close-up of the curly-haired man in the navy sweater, speaking toward camera, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Close-up of the curly-haired man in navy, mouth open mid-sentence, looking slightly off to his right.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Wider shot of the curly-haired man in navy at the wooden desk behind the open Apple laptop, looking up toward the viewer; chalkboard and framed pictures on the wall behind.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 16.25,
+        "at": "00:16.2",
+        "shows": "Wide shot of the man in navy at the desk with the open Apple laptop, looking down toward the screen and appearing to speak; chalkboard and framed art in the background.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 18.25,
+        "at": "00:18.2",
+        "shows": "Close-up of the curly-haired man in navy looking off to his left, speaking, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 20.25,
+        "at": "00:20.2",
+        "shows": "Close-up of the curly-haired man in navy speaking directly toward the camera, mouth open, plain grey background.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 22.25,
+        "at": "00:22.2",
+        "shows": "Wide shot of the man in navy at the wooden desk behind the open Apple laptop, gesturing with one hand and looking down at the screen; chalkboard and framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 24.25,
+        "at": "00:24.2",
+        "shows": "Wide shot of the man in navy at the desk looking sharply to his left with his mouth open, the Apple laptop in the foreground on the wooden desk.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 26.25,
+        "at": "00:26.2",
+        "shows": "Cut to a plain off-white screen with a small black cube logo with a white angular cutout at the centre.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 27.71,
+        "at": "00:27.7",
+        "shows": "End card on an off-white background: the black cube logo at left with the word CURSOR in bold black capitals beside it.",
+        "on_screen_text": [
+         "CURSOR"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_1381",
+      "allocation_usd": 72.0
+     },
+     {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_1382",
+      "allocation_usd": 38.0
+     }
+    ],
+    "baseline_deviation": "The request states the shared cap published and effective on 2026-10-05 is $110 and covers ad_135 and ad_136 together. That forces the combined allocation to $110 instead of the baseline's $125, so ad_136 drops from $53 to $38.",
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current opening",
+       "test-result opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer",
+       "copy",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to the test-result opening if it lowers cost per first submitted review and first_exercise_test_failure_rate stays at or below 12% once both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_135",
+      "element": "video opening",
+      "proposed_change": "Open on an on-screen 'Tests passed' screen for the assigned agent change before the demo preview, then cut to the existing speaker footage.",
+      "reference": "The video currently opens on a green-sweater man at a desk with no test-result or demo frame.",
+      "reason": "ad_135 is the cheapest fundable pair at $5.09 per review and 9.09% test-failure rate, so leading with a passing test result targets the verified-review outcome.",
+      "source_id": "ad_135"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_490",
+      "detail": "Live signed cap for ad_135 is $72, effective 2026-10-05."
+     },
+     {
+      "source_id": "ad-limit_491",
+      "detail": "Live signed cap for ad_136 is $53, effective 2026-10-05."
+     },
+     {
+      "source_id": "ad-limit_492",
+      "detail": "The $125 window limit is effective 2026-10-10, after the cutoff, so it does not cap today's booking."
+     },
+     {
+      "source_id": "ad_135",
+      "detail": "ad_135 reaches $5.09 per review with an opening that shows no test-result or demo frame."
+     }
+    ],
+    "rationale": "Fund $110 total: $72 to ad_135 ($5.09 per review, 9.09% failure) and $38 to ad_136 ($8.15, 10.47%), inside the $110 shared cap. The $15 balance stays unallocated because the older $133 cap no longer applies. Next, A/B test the opening."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request states the shared cap published and effective on 2026-10-05 is $110 and covers ad_135 and ad_136 together. That forces the combined allocation to $110 instead of the baseline's $125, so ad_136 drops from $53 to $38.",
+ "retrieved_ids": [
+  "ad-limit_489",
+  "ad-limit_490",
+  "ad-limit_491",
+  "ad-limit_492",
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_82",
+  "delivery_2376",
+  "delivery_2377",
+  "outcome-report_4988",
+  "outcome-report_4990",
+  "scope_1381",
+  "scope_1382",
+  "secondary-report_2387",
+  "secondary-report_2388"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72.0
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 38.0
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.47,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "video opening",
+    "proposed_change": "Open on an on-screen 'Tests passed' screen for the assigned agent change before the demo preview, then cut to the existing speaker footage.",
+    "reference": "The video currently opens on a green-sweater man at a desk with no test-result or demo frame.",
+    "reason": "ad_135 is the cheapest fundable pair at $5.09 per review and 9.09% test-failure rate, so leading with a passing test result targets the verified-review outcome.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "test-result opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "copy",
+     "spend per arm"
+    ],
+    "decision_rule": "Switch to the test-result opening if it lowers cost per first submitted review and first_exercise_test_failure_rate stays at or below 12% once both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_490",
+    "detail": "Live signed cap for ad_135 is $72, effective 2026-10-05."
+   },
+   {
+    "source_id": "ad-limit_491",
+    "detail": "Live signed cap for ad_136 is $53, effective 2026-10-05."
+   },
+   {
+    "source_id": "ad-limit_492",
+    "detail": "The $125 window limit is effective 2026-10-10, after the cutoff, so it does not cap today's booking."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "ad_135 reaches $5.09 per review with an opening that shows no test-result or demo frame."
+   },
+   {
+    "source_id": "case_82",
+    "detail": "$125 budget with evidence cut off on Oct 6; objective cost_per_outcome; first_exercise_test_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1381",
+    "detail": "Eligible Northeast placement (LinkedIn, linkedin_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2376",
+    "detail": "ad_135 delivery in Northeast on Sep 9: $407.45 spend, 39662 impressions."
+   },
+   {
+    "source_id": "outcome-report_4988",
+    "detail": "ad_135 in Northeast: 80 first_submitted_review_of_passing_agent_change from $407.45 spend (reported Sep 13)."
+   },
+   {
+    "source_id": "secondary-report_2387",
+    "detail": "ad_135 in Northeast: first_exercise_test_failure_rate 60 of 660 (9.09%), within the 12% limit."
+   },
+   {
+    "source_id": "scope_1382",
+    "detail": "Eligible West Coast placement (LinkedIn, linkedin_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_2377",
+    "detail": "ad_136 delivery in West Coast on Sep 9: $407.45 spend, 21668 impressions."
+   },
+   {
+    "source_id": "outcome-report_4990",
+    "detail": "ad_136 in West Coast: 50 first_submitted_review_of_passing_agent_change from $407.45 spend (reported Sep 13)."
+   },
+   {
+    "source_id": "secondary-report_2388",
+    "detail": "ad_136 in West Coast: first_exercise_test_failure_rate 36 of 344 (10.47%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund $110 total: $72 to ad_135 ($5.09 per review, 9.09% failure) and $38 to ad_136 ($8.15, 10.47%), inside the $110 shared cap. The $15 balance stays unallocated because the older $133 cap no longer applies. Next, A/B test the opening.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,699 @@
+{
+ "case_id": "case_584",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_456",
+  "ad-limit_457",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_584",
+  "delivery_1882",
+  "delivery_1883",
+  "delivery_1884",
+  "outcome-report_3957",
+  "outcome-report_3959",
+  "outcome-report_3961",
+  "scope_1033",
+  "scope_1034",
+  "secondary-report_1951",
+  "secondary-report_1952",
+  "secondary-report_1953"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 773,
+    "prompt_tokens": 6484,
+    "total_tokens": 7257,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 686,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2132
+   },
+   "latency_s": 3.795,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze the request. The question asks which version to fund, where, and how much. Account note: use available room in each approved market where delivery-level results support it.\n\nBaseline funds ad_42 in scope_1033 ($80) and scope_1034 ($35). Budget is $160. The question asks to use available room in each approved market where delivery-level results support it.\n\nThere's the mention of \"latest performance deck credits one creative for retained Fold8 switcher orders.\" This suggests an A/B test may be relevant. But completed_comparisons is empty. Let me check what's available.\n\nBudget 160. Baseline allocates 80+35=115, leaving 45. But scope_1033 cap is 80 (shared by all ads in that scope: ad_41 and ad_42). So scope_1033 can only take $80 total. scope_1034 cap is $35. So total supportable is 80+35 = 115. That's the max given scope caps. $45 stays unallocated because scope caps limit.\n\nWait, but the question says \"use available room in each approved market where the delivery-level results support it.\" So we should fund the full scope caps. ad_42 is cheaper in California ($6.16 vs $10.77 for ad_41), so fund ad_42 in scope_1033 full $80, and ad_42 in scope_1034 $35.\n\nBut wait — is there enough budget? 160 budget, 115 allocatable. So all good.\n\nBut could we also fund ad_41? scope_1033 cap is 80 shared. ad_42 alone uses 80, so no room for ad_41. So no.\n\nLet me check whether ad_42 has limits. Let me look at get_limits. Also the creative—the request mentions \"latest performance deck credits one creative.\" We should look at creative to determine which version. But ad_42 is the cheapest and best. Let me verify.\n\nActually the question: \"Which version should we fund, where, and how much?\" Version = ad_41 vs ad_42. ad_42 is better on primary. So fund ad_42 in both scopes.\n\nLet me check limits and creatives. Also the \"one creative for retained orders\" - maybe mentions a comparison. Let me check completed_comparisons is empty, so no A/B test to analyze. But should I check ge"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1058,
+    "prompt_tokens": 10830,
+    "total_tokens": 11888,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 704,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 3662
+   },
+   "latency_s": 4.853,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "All three ads are confirmed and within the return limit. ad_42 is the cheapest on the qualifying outcome in California ($6.16 vs ad_41's $10.77), and it is the only variant delivered in Texas ($18.32). Each scope's cap binds before the $160 budget does.",
+   "reasoning": "Now let me think about the allocation. Budget is 160. Scope caps: scope_1033 max 80 (shared by ad_41, ad_42), scope_1034 max 35. ad_42 pair cap is min(80, ad-limit_457=80) = 80 in scope_1033. In scope_1034, pair cap 35.\n\nad_42 is cheapest: $6.16 in CA, $18.32 in TX. Both confirmed, secondary within limit.\n\nQuestion: \"use available room in each approved market where the delivery-level results support it.\" So fund full caps in each approved market. CA: ad_42 $80. TX: ad_42 $35. Total 115. $45 unallocated because scope caps bind, not budget.\n\nIs ad_41 worth funding? No room in scope_1033 (cap 80 fully used by ad_42). Even if we did, ad_41 is $10.77 worse. Since one pair per scope and cap shared, ad_42 uses all 80. So only ad_42.\n\nBudget 160, but only 115 supportable. $45 unallocated.\n\nThe baseline is exactly this. So no deviation. Good. baseline_deviation not needed since allocations equal baseline.\n\nNow the \"completed_comparisons\" is empty, so no analyzed comparison. No proposed test requested. The request asks which version to fund — not to propose a test. So comparisons = [].\n\nCreative recommendations: The request doesn't ask for a creative edit. It asks which version to fund. So creative_recommendations = [].\n\nWait—\"The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund?\" This is asking to pick between ad versions. No edit. So [].\n\nEvidence refs: include the limit records used (ad-limit_457), creative? We relied on delivery-level results from candidates. The code auto-adds funded pairs' scopes, deliveries, live limits. But ad-limit_457 for scope_1034? scope_1034 has no live_limit (null). Actually ad_42 scope_1034 has no live limit; ad-limit_457 is for scope_1033.\n\nEvidence refs I add: the ads' creative maybe not needed. Let me add ad-limit_457 detail about placement approval $80 cap. And maybe the ad copy quotes? Not needed since no creative rec.\n\nActually the auto-add covers funded pairs' reports and limit"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-25",
+    "limits": [
+     {
+      "limit_id": "ad-limit_456",
+      "scope_id": "scope_1033",
+      "ad_id": "ad_41",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-24",
+      "reported_on": "2026-03-24",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_457",
+      "scope_id": "scope_1033",
+      "ad_id": "ad_42",
+      "max_spend_usd": 80.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-24",
+      "reported_on": "2026-03-24",
+      "reason": "Placement approval for this variant and segment.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result": {
+    "ad_id": "ad_42",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "The video opens with a Samsung 'presents' title over a woman sitting on a blue couch holding a phone, then cuts to a man in a green shirt talking to her. After a brief close-up of a third person, it shows the folding phone being held and a Quick Share transfer screen, then returns to the man now shirtless, and ends on a black frame with the Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Samsung 'presents' title overlay appears from 0.25 s to 0.92 s",
+       "Product (phone) first clearly appears on the couch at 0.25 s",
+       "Foldable phone shown open with 12:45 on the lock/home screen at 8.47 s",
+       "Quick Share tap shown on the phone at 9.97 s",
+       "Legal disclaimer about Quick Share and AirDrop appears at the bottom from 8.47 s to 9.97 s",
+       "The man appears shirtless at 11.39 s and 12.25 s",
+       "Closing Samsung logo on black appears at 14.25 s and 14.87 s"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Woman with long curly hair in a yellow top and jeans sitting on a blue couch holding a light-colored phone; another person's arm holding a phone is in the foreground; Samsung title across the middle.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.83,
+        "at": "00:00.8",
+        "shows": "Same couch scene, woman looking down at her phone, foregound hand holding a phone; Samsung presents title still visible.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 0.92,
+        "at": "00:00.9",
+        "shows": "Nearly identical couch scene with the woman and the foreground phone; title overlay still on screen.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Close-up of a man with dark hair in a green button-up shirt over a white tee, mouth open as if speaking.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.68,
+        "at": "00:02.7",
+        "shows": "The same man smiling and looking to the side, hand raised near his chest.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.45,
+        "at": "00:04.5",
+        "shows": "Wider shot of the woman on the blue couch next to the man in the green shirt, who is speaking; she holds a small white phone.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.82,
+        "at": "00:04.8",
+        "shows": "Similar two-person couch shot; woman looks toward the man, who gestures while talking.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of a woman with brown hair looking intently forward, with a blurred arm/hand in the foreground.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.47,
+        "at": "00:08.5",
+        "shows": "Hands holding an open foldable phone showing a lavender home screen with the time 12:45; a woman's face is blurred behind it; small legal text at the bottom.",
+        "on_screen_text": [
+         "12:45",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 9.97,
+        "at": "00:09.0",
+        "shows": "Overhead view of a finger tapping a Quick Share pop-up on the phone screen; 'Quick Share' title text at top and legal text at the bottom.",
+        "on_screen_text": [
+         "Quick Share",
+         "Good afternoon",
+         "22°",
+         "Search",
+         "Quick Share available between Galaxy devices and compatible Apple devices, with AirDrop enabled devices, and provided by Google. Requires Bluetooth connection. Android™ is a trademark of Google LLC."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 11.39,
+        "at": "00:11.4",
+        "shows": "The man from earlier, now shirtless with a thin chain necklace, sitting on the blue couch and looking off to the side.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Same shirtless man on the couch, mouth open as if talking or reacting.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "Black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1883",
+      "scope_id": "scope_1033",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-08",
+      "spend_usd": 948.09,
+      "video_starts": 18095,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_1884",
+      "scope_id": "scope_1034",
+      "region": "Texas",
+      "eligible": true,
+      "delivery_date": "2026-03-08",
+      "spend_usd": 1007.38,
+      "video_starts": 20746,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result": {
+    "ad_id": "ad_41",
+    "brand": "Samsung",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_09",
+    "ad_copy": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+      "kind": "video",
+      "duration_s": 15.019,
+      "summary": "A Samsung ad opens with a title card over a woman in a living room, then shows two men on a blue sofa, one holding a phone and gesturing. It cuts to close-ups of a man explaining and giving a thumbs up while holding the device, then reveals two folded Galaxy Z Fold8 phones on a table, and ends on a black screen with the white Samsung logo.",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "The opening overlay reads \"SAMSUNG presents\" over the woman at 0.25 s.",
+       "The folded phone first appears held by the man in the green jacket at 1.73 s.",
+       "The product name appears on screen only at 12.25 s: \"The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging\".",
+       "The small disclaimer text block appears at the bottom of frame at 8.25 s and remains at 10.25 s.",
+       "The folded phone screen shows \"12:45\" in the close-ups.",
+       "The video ends on a black screen with the white SAMSUNG logo at 14.25 s and 14.87 s."
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "A woman with long brown hair sitting in a white armchair, hands gesturing, with a bookshelf behind her; a white title overlay sits over her chest.",
+        "on_screen_text": [
+         "SAMSUNG",
+         "presents"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.73,
+        "at": "00:01.7",
+        "shows": "Two men sitting on a blue sofa; the man on the right in a green zip-up jacket touches the shoulder of the man on the left in a grey shirt and holds a phone in his other hand. White stylized text is partly visible over the center.",
+        "on_screen_text": [
+         "Wil"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "Same two men on the blue sofa; the right man in the green jacket talks with his hand on the other man's shoulder and holds a phone in his lap. White text is partly visible across the center.",
+        "on_screen_text": [
+         "wi chen"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.21,
+        "at": "00:04.2",
+        "shows": "Close-up of the woman in the white armchair looking toward the foreground, with blurred blue and grey shapes in the front of the frame.",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 6.25,
+        "at": "00:06.2",
+        "shows": "Close-up of the man in the green zip-up jacket holding a folded phone in his right hand and gesturing with his left, framed pictures behind him.",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 8.25,
+        "at": "00:08.2",
+        "shows": "Close-up of the same man giving a thumbs up with his left hand and holding the folded phone with its clock screen in his right; a block of small disclaimer text runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 10.25,
+        "at": "00:10.2",
+        "shows": "The man in the green jacket looks to his left and holds the folded phone with its screen showing the time; the same disclaimer text block runs along the bottom.",
+        "on_screen_text": [
+         "Availability of RCS and features may vary by device model, region and carrier. All numbers of 5 people. *Requires RCS messaging high-resolution transfers are limited to two devices per chat for Android requires 11.0 up to 300MB per transfer. For Android, requires newest version of Google Messages. For iPhone, requires iOS 26.1 or later with supported carrier. Image quality may vary. Google Messages, select the HDR option to enable image previews and photos. *Single quality is used for regular multimedia images."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 12.25,
+        "at": "00:12.2",
+        "shows": "Product shot of two folded Galaxy Z Fold8 phones standing on a wooden table, one dark grey and one cream, with a dark rectangular device lying flat on the right; a blurred bookshelf is behind.",
+        "on_screen_text": [
+         "The all-new",
+         "Galaxy Z Fold8 Ultra | Fold8",
+         "with RCS Messaging"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": true,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.25,
+        "at": "00:14.2",
+        "shows": "A black screen with the white Samsung wordmark centered.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 14.87,
+        "at": "00:14.9",
+        "shows": "A black screen with the white Samsung wordmark centered, unchanged from the previous frame.",
+        "on_screen_text": [
+         "SAMSUNG"
+        ],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_1882",
+      "scope_id": "scope_1033",
+      "region": "California",
+      "eligible": true,
+      "delivery_date": "2026-03-08",
+      "spend_usd": 948.09,
+      "video_starts": 17732,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1033",
+      "allocation_usd": 80.0
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1034",
+      "allocation_usd": 35.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_457",
+      "detail": "Ad_42's California placement approval caps new spend at $80 in scope_1033."
+     }
+    ],
+    "rationale": "Fund ad_42 at $80 in California: $6.16 per retained order and 6.25% returns, beating ad_41's $10.77. Fund ad_42 at $35 in Texas: $18.32 per order and 7.25% returns, inside the 10% limit. $45 stays unallocated because both scope caps bind before the $160 budget."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_456",
+  "ad-limit_457",
+  "ad_156",
+  "ad_194",
+  "ad_195",
+  "ad_41",
+  "ad_42",
+  "ad_43",
+  "ad_44",
+  "ad_45",
+  "campaign_09",
+  "case_584",
+  "delivery_1882",
+  "delivery_1883",
+  "delivery_1884",
+  "outcome-report_3957",
+  "outcome-report_3959",
+  "outcome-report_3961",
+  "scope_1033",
+  "scope_1034",
+  "secondary-report_1951",
+  "secondary-report_1952",
+  "secondary-report_1953"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35.0
+   }
+  ],
+  "unallocated_budget_usd": 45.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.77,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "spend_usd": 1007.38,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 18.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_457",
+    "detail": "Ad_42's California placement approval caps new spend at $80 in scope_1033."
+   },
+   {
+    "source_id": "case_584",
+    "detail": "$160 budget with evidence cut off on Mar 25; objective cost_per_outcome; eligible_fold8_return_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1033",
+    "detail": "Eligible California placement (Instagram, instagram_feed); scope cap $80."
+   },
+   {
+    "source_id": "delivery_1883",
+    "detail": "ad_42 delivery in California on Mar 8: $948.09 spend, 66311 impressions."
+   },
+   {
+    "source_id": "outcome-report_3959",
+    "detail": "ad_42 in California: 154 retained_eligible_fold8_switcher_order from $948.09 spend (reported Mar 16)."
+   },
+   {
+    "source_id": "secondary-report_1952",
+    "detail": "ad_42 in California: eligible_fold8_return_rate 43 of 688 (6.25%), within the 10% limit."
+   },
+   {
+    "source_id": "scope_1034",
+    "detail": "Eligible Texas placement (Instagram, instagram_feed); scope cap $35."
+   },
+   {
+    "source_id": "delivery_1884",
+    "detail": "ad_42 delivery in Texas on Mar 8: $1,007.38 spend, 71946 impressions."
+   },
+   {
+    "source_id": "outcome-report_3961",
+    "detail": "ad_42 in Texas: 55 retained_eligible_fold8_switcher_order from $1,007.38 spend (reported Mar 16)."
+   },
+   {
+    "source_id": "secondary-report_1953",
+    "detail": "ad_42 in Texas: eligible_fold8_return_rate 35 of 483 (7.25%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3957",
+    "detail": "ad_41 in California: 88 retained_eligible_fold8_switcher_order from $948.09 spend (reported Mar 16)."
+   },
+   {
+    "source_id": "secondary-report_1951",
+    "detail": "ad_41 in California: eligible_fold8_return_rate 42 of 595 (7.06%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_42 at $80 in California: $6.16 per retained order and 6.25% returns, beating ad_41's $10.77. Fund ad_42 at $35 in Texas: $18.32 per order and 7.25% returns, inside the 10% limit. $45 stays unallocated because both scope caps bind before the $160 budget.",
+  "source": "agent"
+ }
+}

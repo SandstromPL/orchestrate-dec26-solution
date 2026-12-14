@@ -1,0 +1,219 @@
+{
+ "case_id": "case_351",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_351",
+  "delivery_1641",
+  "delivery_1642",
+  "outcome-report_3452",
+  "outcome-report_3454",
+  "scope_864",
+  "scope_865",
+  "scope_866",
+  "secondary-report_1710",
+  "secondary-report_1711"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1003,
+    "prompt_tokens": 6118,
+    "total_tokens": 7121,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 681,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1766
+   },
+   "latency_s": 4.486,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. Simple: only eligible scope is scope_865 with cap $155. Two candidates ad_37 and ad_38, both fundable. Objective cost_per_outcome lower is better. ad_38 is $3.91, ad_37 is $12.39. So fund ad_38 at $155. Budget is 155, so full budget used. Baseline plan matches.\n\nThe question asks \"Explain which breakdown matters.\" Doesn't ask for test or creative. No completed comparisons. So comparisons [].\n\nLet me check if I need tools. The request mentions \"which breakdown matters\" - breakdown of scope? Only eligible scope is scope_865 (California desktop). Maybe I should check the scopes: only one eligible. The \"breakdown\" might refer to device/scope dimension. Let me think - the question is about \"where would the next spend be backed by the most efficient qualified delivery.\" The breakdown that matters is placement/device (desktop California eligible vs mobile not eligible).\n\nActually, do I need to call tools? The candidates are already computed. I might not need any tool calls. But let me consider whether creative recommendation needed - no, request doesn't ask for creative edit.\n\nBut wait, \"Explain which breakdown matters.\" This might just be part of rationale. No extra tool needed.\n\nHowever, let me double check the fundable pairs. Both fundable, secondary met. ad_38 best. Fund $155 in scope_865.\n\nSince baseline equals my allocation, no baseline_deviation needed.\n\nDo I need get_creative? No creative claim. Not needed.\n\nLet me just verify there are no limits affecting things. limit_records_by_cutoff: 0. So no.\n\nI think I can submit directly. But maybe I should call get_limits to be safe? It says 0 records. Not needed.\n\nLet me submit.\n\nevidence_refs: I should add the records I relied on. Code auto-adds request, outcome/secondary reports of compared pairs, funded pairs' scopes/deliveries/limits. I can add candidates? evidence_refs source_ids: I'll add outcome-report_3454 and secondary-report_1711? Those are auto-added for funded pairs. Maybe add ad_38 c"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_865",
+      "allocation_usd": 155.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3454",
+      "detail": "ad_38 delivered 190 completed trade-in estimates from $743.30, $3.91 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1711",
+      "detail": "ad_38 invalid_estimate_rate 6.06%, inside the 8% limit."
+     },
+     {
+      "source_id": "scope_865",
+      "detail": "Only eligible scope: California desktop, spend cap $155."
+     }
+    ],
+    "rationale": "Fund ad_38 in California desktop (scope_865) at the full $155 cap: $3.91 per completed trade-in estimate from 190 outcomes far beats ad_37's $12.39, with invalid estimate rate 6.06% inside the 8% limit. Scope is the breakdown that matters: only desktop California is eligible, mobile and Android scopes are not.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_351",
+  "delivery_1641",
+  "delivery_1642",
+  "outcome-report_3452",
+  "outcome-report_3454",
+  "scope_864",
+  "scope_865",
+  "scope_866",
+  "secondary-report_1710",
+  "secondary-report_1711"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "spend_usd": 743.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.39,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.3,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "spend_usd": 743.3,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.06,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_3454",
+    "detail": "ad_38 delivered 190 completed trade-in estimates from $743.30, $3.91 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1711",
+    "detail": "ad_38 invalid_estimate_rate 6.06%, inside the 8% limit."
+   },
+   {
+    "source_id": "scope_865",
+    "detail": "Only eligible scope: California desktop, spend cap $155."
+   },
+   {
+    "source_id": "case_351",
+    "detail": "$155 budget with evidence cut off on Nov 7; objective cost_per_outcome; invalid_estimate_rate must be <= 8%."
+   },
+   {
+    "source_id": "delivery_1642",
+    "detail": "ad_38 delivery in California on Oct 19: $743.30 spend, 67811 impressions."
+   },
+   {
+    "source_id": "outcome-report_3452",
+    "detail": "ad_37 in California: 60 first_completed_eligible_trade_in_estimate from $743.30 spend (reported Oct 22)."
+   },
+   {
+    "source_id": "secondary-report_1710",
+    "detail": "ad_37 in California: invalid_estimate_rate 49 of 924 (5.3%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_38 in California desktop (scope_865) at the full $155 cap: $3.91 per completed trade-in estimate from 190 outcomes far beats ad_37's $12.39, with invalid estimate rate 6.06% inside the 8% limit. Scope is the breakdown that matters: only desktop California is eligible, mobile and Android scopes are not.",
+  "source": "agent"
+ }
+}

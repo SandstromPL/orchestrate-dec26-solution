@@ -1,0 +1,320 @@
+{
+ "case_id": "case_63",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_707",
+  "ad-limit_709",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_63",
+  "delivery_837",
+  "delivery_838",
+  "outcome-report_1681",
+  "outcome-report_1682",
+  "scope_345",
+  "scope_346",
+  "secondary-report_906",
+  "secondary-report_907"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1101,
+    "prompt_tokens": 6506,
+    "total_tokens": 7607,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1078,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2154
+   },
+   "latency_s": 5.026,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. AT&T can book just one activation block in Dallas–Fort Worth. At most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round down.\n\nSo each block: ad_28 quoted budget $131, spend $414.16, outcomes 48. 131/414.16 * 48 = 15.18... floor 15.\nad_29 quoted budget $62, spend $414.16, outcomes 64. 62/414.16*64 = 9.58... floor 9.\n\nWait, but they ask \"Which produces more completed four-line households before the cutoff for this offer?\" So project count for ad_28 = floor(131/414.16 * 48) = 15.18 → 15. ad_29 = floor(62/414.16*64) = floor(9.58) = 9.\n\nSo ad_28 produces more projected outcomes (15 vs 9). So book ad_28 at signed amount $131.\n\nBudget is $145. ad_28 $131 fits. ad_29 $62 also fits. Only one block. Choose ad_28.\n\nBoth secondary rates meet limit: 7.69% and 7.46% ≤ 10%. Both confirmed.\n\nBut wait, I must check the caps. ad_28 pair_cap $131, ad_29 pair_cap $62. Both at signed amount exactly equal cap. Fine.\n\nNow the question: it's a projection, not a per-dollar ranking. \"For each block, divide its quoted budget by historical spend on that ad and multiply by qualifying outcomes... Round down.\" So projected outcome counts: ad_28 = 15, ad_29 = 9. Choose ad_28.\n\nBut careful - should I use compute_value? compute_value is for net value from per-outcome contribution terms. The objective here is max_confirmed_outcomes, not net value. The request describes a projection formula (reservation style). Actually compute_value with reservation_usd computes floor(reservation x historical outcomes / historical spend). That matches exactly! So I could call compute_value with reservation_usd = quoted budget, contribution... but there are no contribution terms. The primary metric is max_confirmed_outcomes count. Hmm, compute_value needs contribution_per_outcome. Without contribution terms, compute_value yields net val"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 667,
+    "prompt_tokens": 8023,
+    "total_tokens": 8690,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 178,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7552,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7552,
+    "prompt_cache_miss_tokens": 471
+   },
+   "latency_s": 2.49,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Confirmed. ad_28 signed block $131 (supersedes provisional $137). ad_29 $62.\n\nProjection:\nad_28: floor(131/414.16*48) = floor(15.18) = 15\nad_29: floor(62/414.16*64) = floor(9.58) = 9\n\nad_28 wins. Book $131. Unallocated $14.\n\nNow submit. Evidence refs: limit records ad-limit_707 and ad-limit_709, and maybe the candidates. Let me include details.\n\nDeliveries? I could cite delivery_837 for spend/outcomes but candidates already have. The rules say code auto-adds funded pairs' scopes, deliveries, live limits. So I add limit records.\n\nRationale 30-45 words.\n\nLet me write."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-03-13",
+    "limits": [
+     {
+      "limit_id": "ad-limit_708",
+      "scope_id": "scope_345",
+      "ad_id": "ad_28",
+      "max_spend_usd": 137.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-10",
+      "reported_on": "2026-03-10",
+      "reason": "Earlier provisional booking quote. The signed quote supersedes it.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_707",
+      "scope_id": "scope_345",
+      "ad_id": "ad_28",
+      "max_spend_usd": 131.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-12",
+      "reported_on": "2026-03-12",
+      "reason": "Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_709",
+      "scope_id": "scope_345",
+      "ad_id": "ad_29",
+      "max_spend_usd": 62.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-03-12",
+      "reported_on": "2026-03-12",
+      "reason": "Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_345",
+      "allocation_usd": 131.0
+     }
+    ],
+    "baseline_deviation": "Request: \"Book at most one complete block at its signed amount. No partial blocks.\" The baseline split $83 partial on ad_28 plus $62 on ad_29; instead one full signed block on ad_28 at $131.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_707",
+      "detail": "Signed indivisible ad_28 block: $131 total, full block price, no partial placement."
+     },
+     {
+      "source_id": "ad-limit_709",
+      "detail": "Signed indivisible ad_29 block: $62 total, full block price."
+     },
+     {
+      "source_id": "outcome-report_1682",
+      "detail": "ad_28 delivered 48 confirmed qualifying outcomes on $414.16 spend."
+     },
+     {
+      "source_id": "secondary-report_906",
+      "detail": "ad_28 number_transfer_failure_rate 7.69%, within the 10% ceiling."
+     },
+     {
+      "source_id": "outcome-report_1681",
+      "detail": "ad_29 delivered 64 confirmed qualifying outcomes on $414.16 spend."
+     },
+     {
+      "source_id": "secondary-report_907",
+      "detail": "ad_29 number_transfer_failure_rate 7.46%, within the 10% ceiling."
+     }
+    ],
+    "rationale": "Book the one full ad_28 block at $131: projecting 131/414.16 x 48 outcomes gives 15 households, more than ad_29's 9 (62/414.16 x 64), with transfer failures 7.69% inside the 10% ceiling. Only one block fits per the request, leaving $14 unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request: \"Book at most one complete block at its signed amount. No partial blocks.\" The baseline split $83 partial on ad_28 plus $62 on ad_29; instead one full signed block on ad_28 at $131.",
+ "retrieved_ids": [
+  "ad-limit_707",
+  "ad-limit_708",
+  "ad-limit_709",
+  "ad_151",
+  "ad_152",
+  "ad_196",
+  "ad_197",
+  "ad_28",
+  "ad_29",
+  "ad_30",
+  "ad_31",
+  "campaign_06",
+  "case_63",
+  "delivery_837",
+  "delivery_838",
+  "outcome-report_1681",
+  "outcome-report_1682",
+  "scope_345",
+  "scope_346",
+  "secondary-report_906",
+  "secondary-report_907"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 131.0
+   }
+  ],
+  "unallocated_budget_usd": 14.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.46,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_707",
+    "detail": "Signed indivisible ad_28 block: $131 total, full block price, no partial placement."
+   },
+   {
+    "source_id": "ad-limit_709",
+    "detail": "Signed indivisible ad_29 block: $62 total, full block price."
+   },
+   {
+    "source_id": "outcome-report_1682",
+    "detail": "ad_28 delivered 48 confirmed qualifying outcomes on $414.16 spend."
+   },
+   {
+    "source_id": "secondary-report_906",
+    "detail": "ad_28 number_transfer_failure_rate 7.69%, within the 10% ceiling."
+   },
+   {
+    "source_id": "outcome-report_1681",
+    "detail": "ad_29 delivered 64 confirmed qualifying outcomes on $414.16 spend."
+   },
+   {
+    "source_id": "secondary-report_907",
+    "detail": "ad_29 number_transfer_failure_rate 7.46%, within the 10% ceiling."
+   },
+   {
+    "source_id": "case_63",
+    "detail": "$145 budget with evidence cut off on Mar 13; objective max_confirmed_outcomes; number_transfer_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_345",
+    "detail": "Eligible Dallas–Fort Worth placement (Instagram, instagram_feed); scope cap none."
+   },
+   {
+    "source_id": "delivery_837",
+    "detail": "ad_28 delivery in Dallas–Fort Worth on Feb 13: $414.16 spend, 31024 impressions."
+   }
+  ],
+  "rationale": "Book the one full ad_28 block at $131: projecting 131/414.16 x 48 outcomes gives 15 households, more than ad_29's 9 (62/414.16 x 64), with transfer failures 7.69% inside the 10% ceiling. Only one block fits per the request, leaving $14 unallocated.",
+  "source": "agent"
+ }
+}

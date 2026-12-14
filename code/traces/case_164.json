@@ -1,0 +1,542 @@
+{
+ "case_id": "case_164",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_164",
+  "delivery_923",
+  "delivery_924",
+  "outcome-report_1881",
+  "outcome-report_5212",
+  "scope_400",
+  "scope_401",
+  "secondary-report_992",
+  "secondary-report_993"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 726,
+    "prompt_tokens": 6144,
+    "total_tokens": 6870,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 582,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1792
+   },
+   "latency_s": 3.213,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_delivery",
+    "get_creative",
+    "get_creative"
+   ],
+   "text": "",
+   "reasoning": "Let me understand this case. There's a lot of text about \"newer result than eligibility team's signed seven-day reconciliation\", \"dashboard export marked operational can help explain demand\", \"latest signed seven-day reconciliation available at cutoff replaces earlier signed snapshots.\"\n\nThis is a case about data provenance / which reported counts to use. But the candidates already hold computed numbers by code. Let me look at what tools I need.\n\nThe question: \"IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team's signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n\nHmm, this is a \"what reported counts support the plan\" question. But candidates already computed. But there might be delivery records showing multiple snapshots (dashboard vs signed reconciliation). The rule: use the latest signed seven-day reconciliation available at cutoff, which replaces earlier signed snapshots. Dashboard export marked operational \"can help explain demand\" — i.e., don't use dashboard for the count, only signed reconciliation.\n\nSo the candidates' numbers may already reflect correct counts? Actually the candidates are computed by code from records. But wait — the question emphasizes a discrepancy. Maybe the candidate numbers use the dashboard (newer) instead of the signed reconciliation. Hmm. But the instruction says \"Every number in the candidates was computed by code from the records. Use those numbers; do not recompute them by hand.\" So I trust the candidates.\n\nBut the question asks \"which reported cou"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4644,
+    "prompt_tokens": 8717,
+    "total_tokens": 13361,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 4104,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6784,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 1933
+   },
+   "latency_s": 18.171,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Now this is the crux. ad_01's outcome-report_5212 is measured from \"Operational dashboard export. Rolling 14-day request submissions at refresh time. Includes repeated household submissions and pending model checks.\" That is NOT the signed seven-day reconciliation. The question explicitly says: \"The delivery dashboard has a newer result than the eligibility team's signed seven-day reconciliation. The account counts one eligible request per household within seven days... A dashboard export marked operational can help explain demand.\" And \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n\nSo ad_01's count of 27 is from the operational dashboard, not the signed reconciliation — it includes repeated household submissions and pending model checks. That does NOT support the plan. The candidate says primary status confirmed, fundable true. But the question asks \"which reported counts support the plan?\" The count 27 is invalid per the counting definition (unique household, after fulfillment confirms).\n\nHmm, but rule 2 says fund only when its primary result is confirmed. The candidate says confirmed. But the request is specifically about data provenance — the \"confirmed\" status of ad_01 might be misleading because it's an operational dashboard export.\n\nWait — the question: \"For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots.\" So ad_01 delivery_923 does NOT have a signed seven-day reconciliation in its events. Only the dashboard export (outcome-report_5212). Ad_05 has outcome-report_1881 which IS \"Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.\" count 17.\n\nSo the question is guiding us: ad_01's 27 count comes from an operational dashboard export that includes repeated household submissions and pending model checks — it does NOT count each eligible request once after fulfillment. So the 27 is not a valid confirmed outc"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_923"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_923",
+     "scope_id": "scope_400",
+     "delivery_date": "2026-01-18",
+     "impressions": 11022,
+     "clicks": 363,
+     "interactions": 422,
+     "video_starts": null,
+     "spend_usd": 111.83,
+     "ad_id": "ad_01"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_400",
+     "case_id": "case_164",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York City",
+     "audience": "eligible dresser owners",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_5212",
+      "event": "confirmed_eligible_kit_request",
+      "stage": "outcome",
+      "count": 27,
+      "reported_on": "2026-01-29",
+      "settles_on": null,
+      "measurement_definition": "Operational dashboard export. Rolling 14-day request submissions at refresh time. Includes repeated household submissions and pending model checks."
+     },
+     {
+      "report_id": "outcome-report_1878",
+      "event": "kit_request_started",
+      "stage": "funnel",
+      "count": 129,
+      "reported_on": "2026-01-19",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_992",
+      "metric": "kit_eligibility_rejection_rate",
+      "numerator": 12,
+      "denominator": 129,
+      "window_days": 3,
+      "reported_on": "2026-01-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_924"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_924",
+     "scope_id": "scope_400",
+     "delivery_date": "2026-01-18",
+     "impressions": 7798,
+     "clicks": 333,
+     "interactions": 360,
+     "video_starts": null,
+     "spend_usd": 111.83,
+     "ad_id": "ad_05"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_400",
+     "case_id": "case_164",
+     "eligible": 1,
+     "country": "US",
+     "region": "New York City",
+     "audience": "eligible dresser owners",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_1881",
+      "event": "confirmed_eligible_kit_request",
+      "stage": "outcome",
+      "count": 17,
+      "reported_on": "2026-01-26",
+      "settles_on": null,
+      "measurement_definition": "Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort."
+     },
+     {
+      "report_id": "outcome-report_1880",
+      "event": "kit_request_started",
+      "stage": "funnel",
+      "count": 104,
+      "reported_on": "2026-01-19",
+      "settles_on": null,
+      "measurement_definition": null
+     }
+    ],
+    "secondary_metrics": [
+     {
+      "report_id": "secondary-report_993",
+      "metric": "kit_eligibility_rejection_rate",
+      "numerator": 10,
+      "denominator": 104,
+      "window_days": 3,
+      "reported_on": "2026-01-21",
+      "settles_on": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result": {
+    "ad_id": "ad_01",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "kind": "image",
+      "summary": "A woman stands with her arms crossed holding a power drill in the foreground, while a young child plays with colorful blocks on the floor behind her. White text about anchoring furniture appears at the top.",
+      "on_screen_text": [
+       "Anchoring furniture",
+       "keeps homes safer"
+      ],
+      "products": [
+       {
+        "name": "black power drill held by the woman",
+        "count": 1
+       },
+       {
+        "name": "white chest of drawers with a lamp on top",
+        "count": 1
+       },
+       {
+        "name": "colorful building blocks on the floor",
+        "count": 1
+       }
+      ],
+      "people": "2: an adult woman standing and holding a drill, and a young child sitting on the floor playing with blocks",
+      "setting": "an indoor room with a light grey wall and floor, in front of a white chest of drawers",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical portrait composition; the woman is central and in the foreground, the child is smaller in the background at lower left, and the text sits at the top against a plain light grey wall",
+      "notable_details": [
+       "the woman holds the drill with both hands across her chest",
+       "a lamp with a round white shade sits on the chest of drawers",
+       "the chest of drawers has three visible drawers with handles",
+       "the child is sitting on the floor with blocks scattered in front",
+       "the background wall is plain and uncluttered"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_923",
+      "scope_id": "scope_400",
+      "region": "New York City",
+      "eligible": true,
+      "delivery_date": "2026-01-18",
+      "spend_usd": 111.83,
+      "video_starts": null,
+      "segments": []
+     },
+     {
+      "delivery_id": "delivery_925",
+      "scope_id": "scope_401",
+      "region": "Toronto",
+      "eligible": false,
+      "delivery_date": "2026-01-18",
+      "spend_usd": 111.83,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result": {
+    "ad_id": "ad_05",
+    "brand": "IKEA",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_01",
+    "ad_copy": "Anchoring furniture keeps homes safer Make your home safer Safer homes start here",
+    "cta": "Learn More",
+    "media": [
+     {
+      "path": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+      "kind": "image",
+      "summary": "A woman stands beside a white chest of drawers whose lower drawers have been pulled out to show anti-tip wall anchoring, with items like a lamp and teddy bear on top.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "white chest of drawers with multiple drawers",
+        "count": 1
+       }
+      ],
+      "people": "One woman standing to the right of the dresser, gesturing toward it with one hand and pointing at the camera with the other.",
+      "setting": "A plain light-grey studio backdrop with a pale floor.",
+      "brand_elements": [],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "Vertical, medium-wide shot. The dresser is on the left with the lower drawers open; the woman stands on the right. No text overlay.",
+      "notable_details": [
+       "Lower drawers are pulled open and angled out to show the anti-tip strap or anchoring",
+       "A lamp, a picture frame and a teddy bear sit on top of the dresser",
+       "A pink scarf and yellow fabric are visible in the open drawers",
+       "The woman wears a red cardigan over a blue floral top and maroon trousers"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_924",
+      "scope_id": "scope_400",
+      "region": "New York City",
+      "eligible": true,
+      "delivery_date": "2026-01-18",
+      "spend_usd": 111.83,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_400",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1881",
+      "detail": "Signed seven-day reconciliation for ad_05 counts 17 eligible kit requests, one per household, after fulfillment."
+     },
+     {
+      "source_id": "secondary-report_993",
+      "detail": "ad_05 kit eligibility rejection is 10/104 = 9.62%, under the 12% limit."
+     },
+     {
+      "source_id": "outcome-report_5212",
+      "detail": "ad_01's 27 comes from an operational dashboard export with rolling 14-day repeat submissions and pending model checks."
+     },
+     {
+      "source_id": "secondary-report_992",
+      "detail": "ad_01 rejection rate is 12/129 = 9.3%."
+     },
+     {
+      "source_id": "outcome-report_1878",
+      "detail": "ad_01 logged 129 kit requests started, but no signed seven-day reconciliation exists at cutoff."
+     },
+     {
+      "source_id": "outcome-report_1880",
+      "detail": "ad_05 logged 104 kit requests started in its delivery."
+     },
+     {
+      "source_id": "delivery_923",
+      "detail": "ad_01's delivery reported 27 outcomes only via the operational dashboard export, not a signed reconciliation."
+     }
+    ],
+    "rationale": "Fund ad_05 at $120 in New York City: its signed seven-day reconciliation gives 17 eligible requests at $6.58 each, 9.62% rejection, within 12%. Hold ad_01: its 27 comes from an operational dashboard counting repeats and pending checks, so no signed count supports it.",
+    "baseline_deviation": "The request says the latest signed seven-day reconciliation at cutoff replaces earlier signed snapshots and to count each eligible request once after fulfillment confirms it; ad_01's only count is an operational dashboard export including repeated and pending submissions, so I fund the signed ad_05 instead of the baseline's ad_01.",
+    "comparisons": [],
+    "creative_recommendations": []
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says the latest signed seven-day reconciliation at cutoff replaces earlier signed snapshots and to count each eligible request once after fulfillment confirms it; ad_01's only count is an operational dashboard export including repeated and pending submissions, so I fund the signed ad_05 instead of the baseline's ad_01.",
+ "retrieved_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_164",
+  "delivery_923",
+  "delivery_924",
+  "delivery_925",
+  "outcome-report_1878",
+  "outcome-report_1880",
+  "outcome-report_1881",
+  "outcome-report_5212",
+  "scope_400",
+  "scope_401",
+  "secondary-report_992",
+  "secondary-report_993"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_400"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_400"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.3,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_400"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.62,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_1881",
+    "detail": "Signed seven-day reconciliation for ad_05 counts 17 eligible kit requests, one per household, after fulfillment."
+   },
+   {
+    "source_id": "secondary-report_993",
+    "detail": "ad_05 kit eligibility rejection is 10/104 = 9.62%, under the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_5212",
+    "detail": "ad_01's 27 comes from an operational dashboard export with rolling 14-day repeat submissions and pending model checks."
+   },
+   {
+    "source_id": "secondary-report_992",
+    "detail": "ad_01 rejection rate is 12/129 = 9.3%."
+   },
+   {
+    "source_id": "outcome-report_1878",
+    "detail": "ad_01 logged 129 kit requests started, but no signed seven-day reconciliation exists at cutoff."
+   },
+   {
+    "source_id": "outcome-report_1880",
+    "detail": "ad_05 logged 104 kit requests started in its delivery."
+   },
+   {
+    "source_id": "delivery_923",
+    "detail": "ad_01's delivery reported 27 outcomes only via the operational dashboard export, not a signed reconciliation."
+   },
+   {
+    "source_id": "case_164",
+    "detail": "$120 budget with evidence cut off on Jan 29; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_400",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_924",
+    "detail": "ad_05 delivery in New York City on Jan 18: $111.83 spend, 7798 impressions."
+   }
+  ],
+  "rationale": "Fund ad_05 at $120 in New York City: its signed seven-day reconciliation gives 17 eligible requests at $6.58 each, 9.62% rejection, within 12%. Hold ad_01: its 27 comes from an operational dashboard counting repeats and pending checks, so no signed count supports it.",
+  "source": "agent"
+ }
+}

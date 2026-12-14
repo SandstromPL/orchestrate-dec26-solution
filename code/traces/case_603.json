@@ -1,0 +1,217 @@
+{
+ "case_id": "case_603",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_603",
+  "delivery_1911",
+  "delivery_1912",
+  "outcome-report_4018",
+  "outcome-report_4020",
+  "scope_1050",
+  "scope_1051",
+  "scope_1052",
+  "secondary-report_1980",
+  "secondary-report_1981"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1379,
+    "prompt_tokens": 6021,
+    "total_tokens": 7400,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1107,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1669
+   },
+   "latency_s": 5.885,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: fund most efficient qualified delivery for fulfilled featured multipack orders. Budget $145. Objective cost_per_outcome. Only scope_1050 eligible. Two candidates: ad_67 at $5.06, ad_68 at $9.56. ad_67 is best. Baseline already funds ad_67 at $145. Budget is $145, scope cap $145, pair cap $145. So allocate $145 to ad_67 in scope_1050.\n\nQuestion also asks \"Explain which breakdown matters.\" Hmm, maybe about breakdown (region/device/etc). The request says \"which breakdown matters\" - perhaps just in rationale. No test, no creative edit asked? The question asks \"Where would the next spend be backed by the most efficient qualified delivery... Explain which breakdown matters.\"\n\nNo completed comparisons. No test proposal requested. No creative edit requested. So comparisons [], creative_recommendations [].\n\nBut wait, \"Explain which breakdown matters\" — maybe I should look at scopes to determine which breakdown (device/region eligibility). Only scope_1050 is eligible (mobile iOS), others eligible=0. So the breakdown that matters is eligibility: device/os. The desktop and Android scopes are ineligible.\n\nShould I call tools? Let me check limits maybe to be safe. limit_records_by_cutoff is 0, so nothing. Candidates are clear. I could just submit.\n\nLet me verify baseline matches my allocation — yes identical, so no baseline_deviation needed.\n\nLet me just double check whether there's a trick: spend above cap doesn't disqualify. Pair cap $145, scope cap $145, budget $145. Allocate $145.\n\nNo comparisons completed. Question doesn't ask for test. But wait — \"Explain which breakdown matters.\" Maybe there could be peer ads? peer_ad_ids empty.\n\nI think I can submit without tools, but let me quickly get limits and maybe creative? Not needed. The task says use numbers code computed. I'll submit directly.\n\nActually, maybe I should check get_limits since request mentions nothing about terms. limit_records_by_cutoff 0 means none. Fine.\n\nLet me write evidence_refs: can"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1050",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "scope_1051",
+      "detail": "Ineligible desktop web scope, so no booking is possible there."
+     },
+     {
+      "source_id": "scope_1052",
+      "detail": "Ineligible Android mobile scope, so no booking is possible there."
+     }
+    ],
+    "rationale": "Fund ad_67 in Greater London at the $145 cap: $5.06 per fulfilled multipack order from 85 outcomes, with 5.35% stock cancellations inside the 8% limit. ad_68 costs $9.56, so it stays unfunded. The decisive breakdown is eligibility: desktop and Android scopes are ineligible."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "campaign_15",
+  "case_603",
+  "delivery_1911",
+  "delivery_1912",
+  "outcome-report_4018",
+  "outcome-report_4020",
+  "scope_1050",
+  "scope_1051",
+  "scope_1052",
+  "secondary-report_1980",
+  "secondary-report_1981"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.06,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.35,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.33,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1051",
+    "detail": "Ineligible desktop web scope, so no booking is possible there."
+   },
+   {
+    "source_id": "scope_1052",
+    "detail": "Ineligible Android mobile scope, so no booking is possible there."
+   },
+   {
+    "source_id": "case_603",
+    "detail": "$145 budget with evidence cut off on Dec 19; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_1050",
+    "detail": "Eligible Greater London placement (Facebook, facebook_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_1911",
+    "detail": "ad_67 delivery in Greater London on Dec 6: $430.25 spend, 40813 impressions."
+   },
+   {
+    "source_id": "outcome-report_4018",
+    "detail": "ad_67 in Greater London: 85 fulfilled_featured_multipack_order from $430.25 spend (reported Dec 11)."
+   },
+   {
+    "source_id": "secondary-report_1980",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 50 of 935 (5.35%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4020",
+    "detail": "ad_68 in Greater London: 45 fulfilled_featured_multipack_order from $430.25 spend (reported Dec 11)."
+   },
+   {
+    "source_id": "secondary-report_1981",
+    "detail": "ad_68 in Greater London: stock_related_cancellation_rate 20 of 375 (5.33%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_67 in Greater London at the $145 cap: $5.06 per fulfilled multipack order from 85 outcomes, with 5.35% stock cancellations inside the 8% limit. ad_68 costs $9.56, so it stays unfunded. The decisive breakdown is eligibility: desktop and Android scopes are ineligible.",
+  "source": "agent"
+ }
+}

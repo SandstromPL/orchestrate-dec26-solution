@@ -1,0 +1,280 @@
+{
+ "case_id": "case_421",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_110",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_421",
+  "delivery_1144",
+  "delivery_1145",
+  "outcome-report_2386",
+  "outcome-report_2388",
+  "scope_546",
+  "secondary-report_1213",
+  "secondary-report_1214"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 1010,
+    "prompt_tokens": 6092,
+    "total_tokens": 7102,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 987,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1740
+   },
+   "latency_s": 4.614,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the case. Budget $140, one scope max $140. Two candidates: ad_24 (cost per outcome $5.38, 20 outcomes, cap $140) and ad_25 ($9.79, 11 outcomes, cap $70). Baseline funds ad_24 $140.\n\nThe request: \"Can we commit the last $140 today? The client needs unique intended PDF downloads... Require at least 9 confirmed outcomes before funding an unproven option.\"\n\nBoth candidates are fundable. Objective is cost_per_outcome (lower better). ad_24 is cheaper. Baseline funds ad_24 at $140. But ad_24 cap is $140 (scope cap). ad_25 pair cap is $70.\n\nThe instruction \"Require at least 9 confirmed outcomes before funding an unproven option\" — both have 20 and 11 outcomes, so both qualify.\n\nQuestion: what does \"the last $140\" mean? Budget is $140. Baseline already funds ad_24 at $140. So keep baseline unless instruction requires change.\n\nIs there any reason to split? The question asks \"can we commit the last $140 today?\" Budget $140. Baseline allocates $140 to ad_24. That seems fine.\n\nBut the \"at least 9 confirmed outcomes before funding an unproven option\" — both proven. ad_24 cheapest. So fund ad_24 at $140.\n\nWait, but should I consider ad_25? ad_24 uses $5.38, cheaper. Fund ad_24. Baseline matches. So no deviation.\n\nLet me check: this seems straightforward. But let me check limits and creative since request mentions creative edits? The request asks for a plan before booking deadline. It asks \"can we commit the last $140 today\". No explicit test proposal or creative edit. Let me re-read.\n\nThe request: \"Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\"\n\nNo mention of a test or creative edit. So comparisons = [] and creative_recommendations = [].\n\nBut wait — \"delivery of the guide advertised to them is confirmed\" — this r"
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 336,
+    "prompt_tokens": 7234,
+    "total_tokens": 7570,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 33,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7040,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7040,
+    "prompt_cache_miss_tokens": 194
+   },
+   "latency_s": 1.675,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "No contribution terms. ad_24 has no limit issue.\n\nBoth candidates proven. Fund the cheaper ad_24 at $140. Baseline unchanged.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-02-18",
+    "limits": [
+     {
+      "limit_id": "ad-limit_110",
+      "scope_id": "scope_546",
+      "ad_id": "ad_25",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-02-17",
+      "reported_on": "2026-02-17",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_546",
+      "allocation_usd": 140.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_24",
+      "detail": "$5.38 per confirmed guide download (20 outcomes from $107.67), failed_guide_delivery_rate 5.83% within the 8% limit."
+     },
+     {
+      "source_id": "ad_25",
+      "detail": "Higher $9.79 per outcome (11 outcomes), so it loses to ad_24 on cost per outcome."
+     },
+     {
+      "source_id": "ad-limit_110",
+      "detail": "ad_25 capped at $70; ad_24 carries the $140 scope cap."
+     }
+    ],
+    "rationale": "Fund ad_24 at $140: $5.38 per confirmed download (20 outcomes) and 5.83% failed delivery, both within limits and both options clearing the 9-outcome bar. ad_25 is proven too but costs $9.79 per outcome, so it stays unfunded. No test or creative edit was requested; nothing pending before the booking deadline."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_110",
+  "ad_149",
+  "ad_150",
+  "ad_210",
+  "ad_211",
+  "ad_24",
+  "ad_25",
+  "ad_26",
+  "ad_27",
+  "campaign_05",
+  "case_421",
+  "delivery_1144",
+  "delivery_1145",
+  "outcome-report_2386",
+  "outcome-report_2388",
+  "scope_546",
+  "secondary-report_1213",
+  "secondary-report_1214"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "allocation_usd": 140.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "spend_usd": 107.67,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "spend_usd": 107.67,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_24",
+    "detail": "$5.38 per confirmed guide download (20 outcomes from $107.67), failed_guide_delivery_rate 5.83% within the 8% limit."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Higher $9.79 per outcome (11 outcomes), so it loses to ad_24 on cost per outcome."
+   },
+   {
+    "source_id": "ad-limit_110",
+    "detail": "ad_25 capped at $70; ad_24 carries the $140 scope cap."
+   },
+   {
+    "source_id": "case_421",
+    "detail": "$140 budget with evidence cut off on Feb 18; objective cost_per_outcome; failed_guide_delivery_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_546",
+    "detail": "Eligible United States placement (Instagram, instagram_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_1144",
+    "detail": "ad_24 delivery in United States on Feb 7: $107.67 spend, 9596 impressions."
+   },
+   {
+    "source_id": "outcome-report_2388",
+    "detail": "ad_24 in United States: 20 unique_confirmed_intended_guide_download from $107.67 spend (reported Feb 17)."
+   },
+   {
+    "source_id": "secondary-report_1213",
+    "detail": "ad_24 in United States: failed_guide_delivery_rate 7 of 120 (5.83%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2386",
+    "detail": "ad_25 in United States: 11 unique_confirmed_intended_guide_download from $107.67 spend (reported Feb 10)."
+   },
+   {
+    "source_id": "secondary-report_1214",
+    "detail": "ad_25 in United States: failed_guide_delivery_rate 6 of 103 (5.83%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_24 at $140: $5.38 per confirmed download (20 outcomes) and 5.83% failed delivery, both within limits and both options clearing the 9-outcome bar. ad_25 is proven too but costs $9.79 per outcome, so it stays unfunded. No test or creative edit was requested; nothing pending before the booking deadline.",
+  "source": "agent"
+ }
+}

@@ -1,0 +1,379 @@
+{
+ "case_id": "case_343",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_755",
+  "ad-limit_757",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_343",
+  "delivery_1075",
+  "delivery_1076",
+  "outcome-report_2230",
+  "outcome-report_2232",
+  "scope_500",
+  "scope_501",
+  "secondary-report_1144",
+  "secondary-report_1145"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 726,
+    "prompt_tokens": 6267,
+    "total_tokens": 6993,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 480,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1915
+   },
+   "latency_s": 2.957,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "compute_value",
+    "compute_value"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request wants net value for the two reservations (ad_81 and ad_82 in scope_500). Both have primary unavailable, but we compute net value via compute_value using signed contribution terms and incentive.\n\nWait, the rule 2 says fund a pair only when primary result is confirmed. But primary is net_value which is unavailable because it needs computation. Actually compute_value makes net value the primary metric. So we call compute_value for each pair.\n\nLet me compute.\n\nFor ad_81: contribution $6.10 per order, incentive $0.80, reservation $160. Historical outcomes 176, historical spend $683.04. Project whole outcomes = floor(160 * 176 / 683.04) = floor(28160/683.04) = floor(41.22) = 41.\n\nFor ad_82: contribution $9.40, incentive $0.80, reservation $160. Historical outcomes 128, spend $683.04. Projected = floor(160*128/683.04) = floor(20480/683.04) = floor(29.98) = 29.\n\nI'll call compute_value for both. Secondary rate: ad_81 8% <=10% confirmed; ad_82 7.23% <=10% confirmed. Both eligible.\n\nNow net value = total contribution - incentive - reservation.\n\nad_81: 41 * (6.10 - 0.80) - 160 = 41*5.30 - 160 = 217.3 - 160 = 57.3.\nad_82: 29 * (9.40 - 0.80) - 160 = 29*8.60 - 160 = 249.4 - 160 = 89.4.\n\nSo ad_82 is better. Use at most one. Fund ad_82 at $160 (full budget).\n\nLet me call compute_value to confirm. Reservation is the reservation price $160. Actually \"project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\" Yes.\n\nLet me call compute_value for both.\n\nThe tool signature: ad_id, scope_id, contribution_per_outcome_usd, incentive_per_outcome_usd, reservation_usd.\n\nLet me call both in parallel."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 603,
+    "prompt_tokens": 7231,
+    "total_tokens": 7834,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 257,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6912,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6912,
+    "prompt_cache_miss_tokens": 319
+   },
+   "latency_s": 2.746,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Both positive. ad_82 higher net value ($89.40 vs $57.30). Use at most one. Fund ad_82 at $160.\n\nSecondary: ad_82 7.23% <=10% confirmed. Good.\n\nBaseline plan was empty (no allocations). We deviate because request asks to evaluate the reservations and pick the bigger contribution. baseline_deviation: quote instruction.\n\nLet me submit. Evidence refs: limit records, compute. No completed comparisons. No creative change requested. So comparisons = [], creative_recommendations = [].\n\nEvidence refs: need source_ids. ad-limit_755, ad-limit_757 (terms used). Also the compute values? Source ids from reports maybe. Let me add limit records and the secondary reports. Actually code auto-adds outcome/secondary reports of compared pairs. But let's add limit records details.\n\nLet me write evidence_refs:\n- ad-limit_755: \"Signed contribution $6.10 per qualifying order before the $0.80 incentive for the ad_81 full $160 reservation.\"\n- ad-limit_757: \"Signed contribution $9.40 per qualifying order before the $0.80 incentive for the ad_82 full $160 reservation.\"\n\nRationale."
+  },
+  {
+   "turn": 3,
+   "usage": {
+    "completion_tokens": 372,
+    "prompt_tokens": 7908,
+    "total_tokens": 8280,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 28,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7680,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7680,
+    "prompt_cache_miss_tokens": 228
+   },
+   "latency_s": 1.296,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Need to quote request word for word. Quote \"Use at most one and leave the budget unallocated if neither offers positive net value.\""
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_81",
+    "scope_id": "scope_500",
+    "contribution_per_outcome_usd": 6.1,
+    "incentive_per_outcome_usd": 0.8,
+    "reservation_usd": 160
+   },
+   "result": {
+    "ad_id": "ad_81",
+    "scope_id": "scope_500",
+    "projected_outcomes": 41,
+    "net_value_usd": 57.3,
+    "net_value_per_dollar": 0.36,
+    "status": "projected",
+    "formula": "floor(160 x 176 / 683.04) = 41 outcomes; 41 x (6.1 - 0.8) - 160",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "compute_value",
+   "args": {
+    "ad_id": "ad_82",
+    "scope_id": "scope_500",
+    "contribution_per_outcome_usd": 9.4,
+    "incentive_per_outcome_usd": 0.8,
+    "reservation_usd": 160
+   },
+   "result": {
+    "ad_id": "ad_82",
+    "scope_id": "scope_500",
+    "projected_outcomes": 29,
+    "net_value_usd": 89.4,
+    "net_value_per_dollar": 0.56,
+    "status": "projected",
+    "formula": "floor(160 x 128 / 683.04) = 29 outcomes; 29 x (9.4 - 0.8) - 160",
+    "positive": true,
+    "secondary_meets_limit": true
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_500",
+      "allocation_usd": 160.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "baseline_deviation": "The request asks to pick the bigger net value of the two full-budget Atlanta reservations and fund at most one, so the empty baseline is replaced with the single higher-value booking.",
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_755",
+      "detail": "Signed contribution $6.10 per qualifying order before the $0.80 incentive for the ad_81 $160 reservation."
+     },
+     {
+      "source_id": "ad-limit_757",
+      "detail": "Signed contribution $9.40 per qualifying order before the $0.80 incentive for the ad_82 $160 reservation."
+     }
+    ],
+    "rationale": "Fund ad_82 at $160 in Atlanta: 29 projected orders give $89.40 net value at $0.56 per dollar, with substitution 7.23% inside the 10% limit. ad_81 is positive too ($57.30) but lower. Use one reservation only, so the rest stays unallocated."
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "E_DEVIATION: baseline_deviation must quote the request or a limit reason word for word (at least 4 consecutive words)."
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_500",
+      "allocation_usd": 160.0
+     }
+    ],
+    "baseline_deviation": "The request says \"Use at most one and leave the budget unallocated if neither offers positive net value,\" so the empty baseline is replaced with the single higher-value booking.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "Signed contribution $6.10 per qualifying order before the $0.80 incentive for the ad_81 $160 reservation.",
+      "source_id": "ad-limit_755"
+     },
+     {
+      "detail": "Signed contribution $9.40 per qualifying order before the $0.80 incentive for the ad_82 $160 reservation.",
+      "source_id": "ad-limit_757"
+     }
+    ],
+    "rationale": "Fund ad_82 at $160 in Atlanta: 29 projected orders give $89.40 net value at $0.56 per dollar, with substitution 7.23% inside the 10% limit. ad_81 is positive too ($57.30) but lower. Use one reservation only, so the rest stays unallocated."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  [
+   "E_DEVIATION: baseline_deviation must quote the request or a limit reason word for word (at least 4 consecutive words)."
+  ],
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "The request says \"Use at most one and leave the budget unallocated if neither offers positive net value,\" so the empty baseline is replaced with the single higher-value booking.",
+ "retrieved_ids": [
+  "ad-limit_755",
+  "ad-limit_757",
+  "ad_170",
+  "ad_220",
+  "ad_221",
+  "ad_81",
+  "ad_82",
+  "ad_83",
+  "ad_84",
+  "campaign_18",
+  "case_343",
+  "delivery_1075",
+  "delivery_1076",
+  "outcome-report_2230",
+  "outcome-report_2232",
+  "scope_500",
+  "scope_501",
+  "secondary-report_1144",
+  "secondary-report_1145"
+ ],
+ "computed_primary": {
+  "ad_81|scope_500": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 57.3,
+   "status": "projected"
+  },
+  "ad_82|scope_500": {
+   "name": "net_value",
+   "unit": "USD",
+   "value": 89.4,
+   "status": "projected"
+  }
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "allocation_usd": 160.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "spend_usd": 683.04,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 57.3,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "spend_usd": 683.04,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 89.4,
+     "status": "projected"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.23,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "detail": "Signed contribution $6.10 per qualifying order before the $0.80 incentive for the ad_81 $160 reservation.",
+    "source_id": "ad-limit_755"
+   },
+   {
+    "detail": "Signed contribution $9.40 per qualifying order before the $0.80 incentive for the ad_82 $160 reservation.",
+    "source_id": "ad-limit_757"
+   },
+   {
+    "source_id": "case_343",
+    "detail": "$160 budget with evidence cut off on Jul 3; objective net_value; substitution_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_500",
+    "detail": "Eligible Atlanta placement (Facebook, facebook_feed); scope cap $160."
+   },
+   {
+    "source_id": "delivery_1076",
+    "detail": "ad_82 delivery in Atlanta on Jun 20: $683.04 spend, 41741 impressions."
+   },
+   {
+    "source_id": "outcome-report_2232",
+    "detail": "ad_82 in Atlanta: 128 fulfilled_eligible_first_grocery_order from $683.04 spend (reported Jun 26)."
+   },
+   {
+    "source_id": "secondary-report_1145",
+    "detail": "ad_82 in Atlanta: substitution_rate 48 of 664 (7.23%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2230",
+    "detail": "ad_81 in Atlanta: 176 fulfilled_eligible_first_grocery_order from $683.04 spend (reported Jun 26)."
+   },
+   {
+    "source_id": "secondary-report_1144",
+    "detail": "ad_81 in Atlanta: substitution_rate 52 of 650 (8%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_82 at $160 in Atlanta: 29 projected orders give $89.40 net value at $0.56 per dollar, with substitution 7.23% inside the 10% limit. ad_81 is positive too ($57.30) but lower. Use one reservation only, so the rest stays unallocated.",
+  "source": "agent"
+ }
+}

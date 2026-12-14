@@ -1,0 +1,313 @@
+{
+ "case_id": "case_73",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_73",
+  "delivery_1985",
+  "delivery_1986",
+  "delivery_1988",
+  "outcome-report_4172",
+  "outcome-report_4174",
+  "scope_1099",
+  "scope_1100",
+  "scope_1101",
+  "secondary-report_2050",
+  "secondary-report_2051"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 361,
+    "prompt_tokens": 6238,
+    "total_tokens": 6599,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 302,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1886
+   },
+   "latency_s": 1.735,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. The client asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_1988 as the reference extract for this review.\"\n\nWe need to check delivery_1988. Probably a past campaign report overstating results, and we need to check whether it's a comparable benchmark. Let's fetch delivery_1988.\n\nAlso budget: request says budget_usd 125.0 (though brief says 660; but the request's budget is 125.0 and code uses budget_usd=125). Baseline funds ad_135 in scope_1100 with $125.\n\nWait, the brief says total budget 660, testing allowance 330. But request budget_usd is 125.0. Hmm. The request is authoritative per case. But the brief mentions testing allowance — maybe a proposed test is asked? \"where should we spend for first submitted reviews of passing agent changes?\" The main task: benchmark analysis (delivery_1988) and allocation.\n\nLet me fetch delivery_1988 and metrics. Also probably peer? No peer ads. Completed comparisons empty.\n\nLet's fetch get_delivery(\"delivery_1988\"). Also get_limits (limit_records_by_cutoff 0, but let's check). And get_creative for candidates maybe.\n\nLet me start with delivery_1988 and limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1723,
+    "prompt_tokens": 6930,
+    "total_tokens": 8653,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1354,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6528,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 402
+   },
+   "latency_s": 7.249,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "delivery_1988 is in scope_1099 which is ineligible (eligible: 0). It's a past campaign report showing clicks only (outbound_click 888), no qualifying outcomes, no secondary metrics, in an ineligible scope (scope_1099). So it does not give a usable benchmark: scope ineligible, different metric (clicks not qualifying outcomes), no review counts.\n\nQuestion: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes?\"\n\nSo we analyze: delivery_1988 is in an ineligible scope, reports only outbound clicks, no qualifying outcomes — not a usable benchmark for cost per first submitted review. Therefore fund based on current candidates: ad_135 in scope_1100 at $4.91, 76 outcomes, secondary 10% within 12%.\n\nBudget 125. ad_135 scope_1100 cap 125. Baseline funds ad_135 at $125. That's the whole budget. Good.\n\nBut should we also consider ad_136? Only one can be funded given budget 125 and both share scope_1100 cap of 125. Actually scope_1100 cap is $125 total shared by all ads. So can't fund both. ad_135 is cheaper ($4.91 vs $6.22). So fund ad_135 at $125.\n\nWait, ad_135 appears in scope_1099 (ineligible) and scope_1100 (eligible). Candidate only lists ad_135 in scope_1100 (the eligible pair). Good.\n\nNow, is there a test to propose? The request asks \"Does it give us a usable benchmark... and where should we spend...\" It doesn't explicitly ask to propose a test. The brief mentions testing allowance up to 330. But the question doesn't ask for a test design. The completed_comparisons is empty. So comparisons = [] probably. But the brief mentions testing allowance; the question is analysis + spend. Hmm.\n\nThe question: \"where should we spend for first submitted reviews of passing agent changes?\" That's the allocation. The past campaign report benchmark question is analysis — we report findings, not necessarily a test. No explicit \"propose a test.\"\n\nBut maybe we should mention "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1988"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_1988",
+     "scope_id": "scope_1099",
+     "delivery_date": "2026-09-08",
+     "impressions": 31320,
+     "clicks": 888,
+     "interactions": 1224,
+     "video_starts": 5196,
+     "spend_usd": 352.28,
+     "ad_id": "ad_135"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1099",
+     "case_id": "case_73",
+     "eligible": 0,
+     "country": "US",
+     "region": "Northeast",
+     "audience": "Developers preparing their first tested agent change",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "desktop",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4178",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 888,
+      "reported_on": "2026-09-09",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2026-09-02 through 2026-09-08."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-10",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_1100",
+      "allocation_usd": 125.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1988",
+      "detail": "delivery_1988 sits in ineligible scope_1099 and reports only 888 outbound clicks from $352.28, with no qualifying review outcomes or secondary metric, so it cannot benchmark cost per first submitted review."
+     },
+     {
+      "source_id": "outcome-report_4172",
+      "detail": "ad_135 records 76 first submitted reviews from $373.04, $4.91 per outcome."
+     },
+     {
+      "source_id": "secondary-report_2050",
+      "detail": "ad_135 first_exercise_test_failure_rate is 10.0%, within the 12% limit."
+     }
+    ],
+    "rationale": "Fund ad_135 in scope_1100 at $125: $4.91 per first submitted review (76 outcomes from $373.04), failure rate 10.0% under the 12% limit. delivery_1988 is no usable benchmark: ineligible scope_1099, only outbound clicks, no review outcomes. Hold back ad_136 at $6.22 under the shared $125 scope cap."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "ad_137",
+  "ad_138",
+  "ad_185",
+  "ad_186",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "case_73",
+  "delivery_1985",
+  "delivery_1986",
+  "delivery_1988",
+  "outcome-report_4172",
+  "outcome-report_4174",
+  "outcome-report_4178",
+  "scope_1099",
+  "scope_1100",
+  "scope_1101",
+  "secondary-report_2050",
+  "secondary-report_2051"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "allocation_usd": 125.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.22,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.8,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_1988",
+    "detail": "delivery_1988 sits in ineligible scope_1099 and reports only 888 outbound clicks from $352.28, with no qualifying review outcomes or secondary metric, so it cannot benchmark cost per first submitted review."
+   },
+   {
+    "source_id": "outcome-report_4172",
+    "detail": "ad_135 records 76 first submitted reviews from $373.04, $4.91 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2050",
+    "detail": "ad_135 first_exercise_test_failure_rate is 10.0%, within the 12% limit."
+   },
+   {
+    "source_id": "case_73",
+    "detail": "$125 budget with evidence cut off on Oct 10; objective cost_per_outcome; first_exercise_test_failure_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1100",
+    "detail": "Eligible Northeast placement (Facebook, facebook_feed); scope cap $125."
+   },
+   {
+    "source_id": "delivery_1985",
+    "detail": "ad_135 delivery in Northeast on Sep 29: $373.04 spend, 36416 impressions."
+   },
+   {
+    "source_id": "outcome-report_4174",
+    "detail": "ad_136 in Northeast: 60 first_submitted_review_of_passing_agent_change from $373.04 spend (reported Oct 3)."
+   },
+   {
+    "source_id": "secondary-report_2051",
+    "detail": "ad_136 in Northeast: first_exercise_test_failure_rate 20 of 204 (9.8%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_135 in scope_1100 at $125: $4.91 per first submitted review (76 outcomes from $373.04), failure rate 10.0% under the 12% limit. delivery_1988 is no usable benchmark: ineligible scope_1099, only outbound clicks, no review outcomes. Hold back ad_136 at $6.22 under the shared $125 scope cap.",
+  "source": "agent"
+ }
+}

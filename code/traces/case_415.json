@@ -1,0 +1,656 @@
+{
+ "case_id": "case_415",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_415",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "arm_01",
+  "arm_02",
+  "campaign_15",
+  "case_415",
+  "delivery_611",
+  "delivery_612",
+  "outcome-report_1278",
+  "outcome-report_1280",
+  "scope_185",
+  "scope_186",
+  "secondary-report_703",
+  "secondary-report_704"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 216,
+    "prompt_tokens": 5908,
+    "total_tokens": 6124,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 94,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1556
+   },
+   "latency_s": 1.212,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me review. Request: review A/B report, can team apply proposed creative edit in Greater London before next flight? Budget 145, scope 185 cap 145. Baseline funds ad_166 $145.\n\nI need to get the A/B test, creative of the ads involved. Let me call get_ab_test(ab-test_415), get_creative for ad_166 and ad_67 perhaps. Also limits (0 records). Let's fetch."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 4153,
+    "prompt_tokens": 8850,
+    "total_tokens": 13003,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 3496,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6016,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6016,
+    "prompt_cache_miss_tokens": 2834
+   },
+   "latency_s": 17.293,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The request: \"Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight?\"\n\nHmm. The test is a copy test: treatment added opening line \"Check participating retailers for the featured multipack before the holidays.\" vs control. Treatment better: $4.24 vs $6.96, both within 8% secondary. So yes, apply the creative edit — i.e., fund ad_166. Baseline already funds ad_166 $145.\n\nBut the question: \"Can the team apply the proposed creative edit in Greater London before the next flight?\" This asks whether the creative edit (the opening line) can be applied. That's the analyzed comparison and a creative recommendation. The proposed change: use the winning opening line as new first line. Actually the \"proposed creative edit\" is the treatment's added opening line. We should report analyzed comparison and perhaps provide a creative recommendation.\n\nWait — the request also asks to \"Plan this request\" and fund ads. Objective cost per outcome. Fund ad_166 in scope_185 at $145 (cap $145, budget $145). Budget is 145. ad_166 is cheaper per outcome and confirmed. So allocation ad_166 $145.\n\nBut is there a scope 186 for West Midlands? Not eligible, skip. Only ad_166 and ad_67 in scope 185. ad_166 better.\n\nNote: the request mentions \"proposed creative edit\" — is there a proposed test in the data? The completed comparison is the copy test. The creative edit to apply is the winning opening line. So no proposed new test needed? The request asks \"Can the team apply the proposed creative edit in Greater London before the next flight?\" This is about applying the completed test's winner, not designing a new test. But instructions say include proposed entry whenever request asks to propose/design/evaluate a test or an edit to try. Here it's an edit to apply. There's a creative edit recommendation. Should we include a proposed test? The request seems to ask whether to apply the edit, not to design a test. "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_415"
+   },
+   "result": {
+    "comparison_id": "ab-test_415",
+    "reported_on": "2026-12-08",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_611"
+      ],
+      "ad_id": "ad_67",
+      "scope_ids": [
+       "scope_185"
+      ],
+      "regions": [
+       "Greater London"
+      ],
+      "assignment_method": "Arm A drew its control group at random from “Shoppers adding drinks to a festive grocery order”. Red Bull ran this ad in Greater London on 2026-11-29.",
+      "changed_element": "This is the Red Bull control in Greater London. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”. Arm B contains the change. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-11-29.",
+      "spend_usd": 584.94,
+      "qualifying_outcomes": 84,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 6.96,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "stock_related_cancellation_rate",
+       "unit": "percent",
+       "value": 7.29,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       42,
+       576
+      ],
+      "report_ids": [
+       "outcome-report_1278",
+       "secondary-report_703"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_612"
+      ],
+      "ad_id": "ad_166",
+      "scope_ids": [
+       "scope_185"
+      ],
+      "regions": [
+       "Greater London"
+      ],
+      "assignment_method": "Arm B received a randomized share of “Shoppers adding drinks to a festive grocery order”. Red Bull ran this ad in Greater London on 2026-11-29.",
+      "changed_element": "This is the Red Bull treatment in Greater London. The caption opens with “Check participating retailers for the featured multipack before the holidays.” The button reads “Learn more”. Added an opening line to the existing ad copy.",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull treatment ran on Instagram feed in Greater London on 2026-11-29.",
+      "spend_usd": 584.94,
+      "qualifying_outcomes": 138,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 4.24,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "stock_related_cancellation_rate",
+       "unit": "percent",
+       "value": 6.6,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 8.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       42,
+       636
+      ],
+      "report_ids": [
+       "outcome-report_1280",
+       "secondary-report_704"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result": {
+    "ad_id": "ad_166",
+    "brand": "Red Bull",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_15",
+    "ad_copy": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+      "kind": "video",
+      "duration_s": 6.016,
+      "summary": "An illustrated holiday scene shows two winged, red-antlered people and two reindeer dancing beneath a string of lights, with a large Red Bull can appearing among them. The camera then zooms toward a reindeer drinking from the can, and finally shows the pink Forest Fruits Sugarfree Red Bull next to a larger Red Bull Zero can on a sleigh, with the tagline \"Red Bull gives you wiiings.\"",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Product first appears at 1.34 s as small cans held by the dancing figures",
+       "A full-size Red Bull can enters the foreground at 2.25 s",
+       "Close-up of a reindeer drinking from the can at 3.47 s",
+       "The pink Forest Fruits Sugarfree can appears at 4.25 s",
+       "Final pack shot of both cans on a sleigh at 5.87 s",
+       "Tagline \"Red Bull gives you wiiings.\" appears in the final frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Illustrated scene of two people with wings and red reindeer antlers dancing beside two dancing reindeer, with musical notes and a string of lights across the top",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.34,
+        "at": "00:01.3",
+        "shows": "Same dancing scene with the winged people and reindeer; one person holds a small can in each hand",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A large silver and blue Red Bull can is held in the foreground by a reindeer, while the winged dancers and other reindeer dance behind it",
+        "on_screen_text": [
+         "Red Bull"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.47,
+        "at": "00:03.5",
+        "shows": "Close-up of a reindeer with a pink-and-white scarf holding a silver and blue Red Bull can up to its mouth",
+        "on_screen_text": [
+         "Red Bull"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The reindeer with the red-and-white scarf stands beside a pink can labeled \"THE PINK EDITION SUGARFREE\" marked Forest Fruits, with part of the caption \"Red Bull giv\" at the bottom",
+        "on_screen_text": [
+         "THE PINK EDITION SUGARFREE",
+         "Forest Fruits",
+         "Red Bull giv"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.87,
+        "at": "00:05.9",
+        "shows": "A silver Red Bull Zero Calories can and a pink The Pink Edition Sugarfree Forest Fruits can sit together on an illustrated red sleigh",
+        "on_screen_text": [
+         "ZERO CALORIES",
+         "Red Bull",
+         "THE PINK EDITION SUGARFREE",
+         "Forest Fruits",
+         "Red Bull gives you wiiings."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_612",
+      "scope_id": "scope_185",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-29",
+      "spend_usd": 584.94,
+      "video_starts": 3978,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result": {
+    "ad_id": "ad_67",
+    "brand": "Red Bull",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_15",
+    "ad_copy": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+    "cta": "Learn more",
+    "media": [
+     {
+      "path": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+      "kind": "video",
+      "duration_s": 6.016,
+      "summary": "An illustrated holiday scene shows two winged, red-antlered people and two reindeer dancing beneath a string of lights, with a large Red Bull can appearing among them. The camera then zooms toward a reindeer drinking from the can, and finally shows the pink Forest Fruits Sugarfree Red Bull next to a larger Red Bull Zero can on a sleigh, with the tagline \"Red Bull gives you wiiings.\"",
+      "captions_or_sound_labels": [],
+      "notable_details": [
+       "Product first appears at 1.34 s as small cans held by the dancing figures",
+       "A full-size Red Bull can enters the foreground at 2.25 s",
+       "Close-up of a reindeer drinking from the can at 3.47 s",
+       "The pink Forest Fruits Sugarfree can appears at 4.25 s",
+       "Final pack shot of both cans on a sleigh at 5.87 s",
+       "Tagline \"Red Bull gives you wiiings.\" appears in the final frame"
+      ],
+      "timeline": [
+       {
+        "t": 0.25,
+        "at": "00:00.2",
+        "shows": "Illustrated scene of two people with wings and red reindeer antlers dancing beside two dancing reindeer, with musical notes and a string of lights across the top",
+        "on_screen_text": [],
+        "product_visible": false,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 1.34,
+        "at": "00:01.3",
+        "shows": "Same dancing scene with the winged people and reindeer; one person holds a small can in each hand",
+        "on_screen_text": [],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 2.25,
+        "at": "00:02.2",
+        "shows": "A large silver and blue Red Bull can is held in the foreground by a reindeer, while the winged dancers and other reindeer dance behind it",
+        "on_screen_text": [
+         "Red Bull"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 3.47,
+        "at": "00:03.5",
+        "shows": "Close-up of a reindeer with a pink-and-white scarf holding a silver and blue Red Bull can up to its mouth",
+        "on_screen_text": [
+         "Red Bull"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 4.25,
+        "at": "00:04.2",
+        "shows": "The reindeer with the red-and-white scarf stands beside a pink can labeled \"THE PINK EDITION SUGARFREE\" marked Forest Fruits, with part of the caption \"Red Bull giv\" at the bottom",
+        "on_screen_text": [
+         "THE PINK EDITION SUGARFREE",
+         "Forest Fruits",
+         "Red Bull giv"
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": false
+       },
+       {
+        "t": 5.87,
+        "at": "00:05.9",
+        "shows": "A silver Red Bull Zero Calories can and a pink The Pink Edition Sugarfree Forest Fruits can sit together on an illustrated red sleigh",
+        "on_screen_text": [
+         "ZERO CALORIES",
+         "Red Bull",
+         "THE PINK EDITION SUGARFREE",
+         "Forest Fruits",
+         "Red Bull gives you wiiings."
+        ],
+        "product_visible": true,
+        "phone_or_app_visible": false,
+        "call_to_action_visible": true
+       }
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_611",
+      "scope_id": "scope_185",
+      "region": "Greater London",
+      "eligible": true,
+      "delivery_date": "2026-11-29",
+      "spend_usd": 584.94,
+      "video_starts": 4746,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-12-19",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_166",
+      "scope_id": "scope_185",
+      "allocation_usd": 145.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_415",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "spend per arm"
+      ],
+      "finding": "Treatment ad_166 cost $4.24 per fulfilled featured multipack order (138 outcomes on $584.94) against control ad_67 at $6.96 (84 outcomes). Both arms met the 8% limit on stock-related cancellations, 6.6% for ad_166 and 7.29% for ad_67, and nothing is pending. The test changed only the opening copy line with audience, placement, media, offer, CTA and spend held fixed, so it isolates that edit."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_166",
+      "element": "first caption line",
+      "proposed_change": "Lead the caption with \"Check participating retailers for the featured multipack before the holidays.\" ahead of the existing \"Getting together over the holidays?\" line in the next Greater London flight.",
+      "reference": "Check participating retailers for the featured multipack before the holidays.",
+      "reason": "This opening cut cost per fulfilled order to $4.24 from the control's $6.96, with stock-related cancellations at 6.6%, inside the 8% limit.",
+      "source_id": "ad_166"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_415",
+      "detail": "Treatment ad_166 cost $4.24 per fulfilled order (138 outcomes) vs control ad_67 at $6.96 (84 outcomes); 6.6% vs 7.29% stock cancellations."
+     },
+     {
+      "source_id": "ad_166",
+      "detail": "Winning caption opens with \"Check participating retailers for the featured multipack before the holidays.\""
+     },
+     {
+      "source_id": "ad_67",
+      "detail": "Control caption lacked the opening line and ran at $6.96 per fulfilled order."
+     }
+    ],
+    "rationale": "Fund ad_166 in Greater London at $145: $4.24 per fulfilled multipack order (138 outcomes) and 6.6% stock cancellations, inside the 8% limit. The copy test beat control's $6.96, so apply the winning opening line. Nothing else is eligible; West Midlands is excluded."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ab-test_415",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "ad_69",
+  "ad_70",
+  "arm_01",
+  "arm_02",
+  "campaign_15",
+  "case_415",
+  "delivery_611",
+  "delivery_612",
+  "outcome-report_1278",
+  "outcome-report_1280",
+  "scope_185",
+  "scope_186",
+  "secondary-report_703",
+  "secondary-report_704"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "allocation_usd": 145.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "spend_usd": 584.94,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.6,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "spend_usd": 584.94,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 7.29,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "first caption line",
+    "proposed_change": "Lead the caption with \"Check participating retailers for the featured multipack before the holidays.\" ahead of the existing \"Getting together over the holidays?\" line in the next Greater London flight.",
+    "reference": "Check participating retailers for the featured multipack before the holidays.",
+    "reason": "This opening cut cost per fulfilled order to $4.24 from the control's $6.96, with stock-related cancellations at 6.6%, inside the 8% limit.",
+    "source_id": "ad_166"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_415",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening copy line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend per arm"
+    ],
+    "finding": "Treatment ad_166 cost $4.24 per fulfilled featured multipack order (138 outcomes on $584.94) against control ad_67 at $6.96 (84 outcomes). Both arms met the 8% limit on stock-related cancellations, 6.6% for ad_166 and 7.29% for ad_67, and nothing is pending. The test changed only the opening copy line with audience, placement, media, offer, CTA and spend held fixed, so it isolates that edit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_415",
+    "detail": "Treatment ad_166 cost $4.24 per fulfilled order (138 outcomes) vs control ad_67 at $6.96 (84 outcomes); 6.6% vs 7.29% stock cancellations."
+   },
+   {
+    "source_id": "ad_166",
+    "detail": "Winning caption opens with \"Check participating retailers for the featured multipack before the holidays.\""
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Control caption lacked the opening line and ran at $6.96 per fulfilled order."
+   },
+   {
+    "source_id": "case_415",
+    "detail": "$145 budget with evidence cut off on Dec 19; objective cost_per_outcome; stock_related_cancellation_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_185",
+    "detail": "Eligible Greater London placement (Instagram, instagram_feed); scope cap $145."
+   },
+   {
+    "source_id": "delivery_612",
+    "detail": "ad_166 delivery in Greater London on Nov 29: $584.94 spend, 45627 impressions."
+   },
+   {
+    "source_id": "outcome-report_1280",
+    "detail": "ad_166 in Greater London: 138 fulfilled_featured_multipack_order from $584.94 spend (reported Dec 4)."
+   },
+   {
+    "source_id": "secondary-report_704",
+    "detail": "ad_166 in Greater London: stock_related_cancellation_rate 42 of 636 (6.6%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1278",
+    "detail": "ad_67 in Greater London: 84 fulfilled_featured_multipack_order from $584.94 spend (reported Dec 4)."
+   },
+   {
+    "source_id": "secondary-report_703",
+    "detail": "ad_67 in Greater London: stock_related_cancellation_rate 42 of 576 (7.29%), within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_166 in Greater London at $145: $4.24 per fulfilled multipack order (138 outcomes) and 6.6% stock cancellations, inside the 8% limit. The copy test beat control's $6.96, so apply the winning opening line. Nothing else is eligible; West Midlands is excluded.",
+  "source": "agent"
+ }
+}

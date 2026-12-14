@@ -1,0 +1,666 @@
+{
+ "case_id": "case_455",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ab-test_455",
+  "ad-limit_921",
+  "ad-limit_922",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_455",
+  "delivery_2265",
+  "delivery_2266",
+  "outcome-report_5268",
+  "outcome-report_5269",
+  "scope_1301",
+  "scope_1302",
+  "secondary-report_2290",
+  "secondary-report_2291"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 281,
+    "prompt_tokens": 6889,
+    "total_tokens": 7170,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 159,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 2537
+   },
+   "latency_s": 1.334,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_ab_test",
+    "get_creative",
+    "get_creative",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze this case. Two near-identical first-order assets ad_216 and ad_217 in Hyderabad scope_1301. Actually they're not identical: ad_216 has English copy, ad_217 has Telugu copy. The limit reason says \"The current Hyderabad inventory requires the offer explanation in Telugu body copy.\" So ad_216 has English body copy, ad_217 has Telugu. This is key—need to check the actual delivered message (creative) and placement handoff.\n\nLet me fetch the A/B test, creative for both ads, limits, and possibly peers. Let me do parallel calls.\n\nLet me get_ab_test(\"ab-test_455\"), get_creative(\"ad_216\"), get_creative(\"ad_217\"), get_limits()."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 9381,
+    "prompt_tokens": 9365,
+    "total_tokens": 18746,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 8418,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 7168,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 7168,
+    "prompt_cache_miss_tokens": 2197
+   },
+   "latency_s": 39.971,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "I have what I need: the live signed handoff (ad-limit_921/922) requires the offer explanation in Telugu body copy, ad_216's English caption is superseded, and the comparison isolates caption language.",
+   "reasoning": "Key findings:\n\nThe signed live handoff (ad-limit_921 and ad-limit_922) requires the offer explanation in Telugu body copy. The English body copy is superseded (ad-limit_917, ad-limit_919 are not live). So the currently approved package requires Telugu body copy.\n\nNow the two ads:\n- ad_216: English body copy \"New to Flipkart? Check the first-order offer in the app...\" CTA Shop Now. Better cost per outcome ($5.47, 93 outcomes) but English body copy — does NOT meet the signed handoff Telugu requirement.\n- ad_217: Telugu body copy, same image, same CTA Shop Now. Cost per outcome $7.38 (69 outcomes). Meets the Telugu requirement.\n\nWait, but the question says \"Check the actual delivered message and the current placement handoff before releasing the budget. ... Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed.\"\n\nSo the \"currently approved\" language is Telugu. The live limit requires Telugu body copy. So only ad_217 satisfies the signed condition. Even though ad_216 has better cost per outcome, it can't go live today because its body copy is English and the signed handoff requires Telugu.\n\nHmm, but the rule says \"A cap limits only the new booking.\" And rule 2: fund a pair only when primary confirmed and secondary confirmed within limit. Both are fundable_on_evidence. But the signed condition requires Telugu. So restrict creative to ad_217.\n\nWait, but let me re-read: \"Restrict which creative may run only when the request names an ad ID or a signed condition (for example in a limit reason) requires it.\" Here the signed condition in the live limit requires the offer explanation in Telugu body copy. So we must restrict to Telugu → ad_217.\n\nBut ad_217 primary is $7.38, worse than ad_216 $5.47. But ad_216 cannot run (English body copy, violates signed condition). So fund ad_217 at $120 (scope cap 120, pair cap 120, budget 120).\n\nWait budget is 120. Scope cap 120. Pair cap 120. So allocation ad_217 scope_1301 $120.\n\nActually hold on. Let me r"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_455"
+   },
+   "result": {
+    "comparison_id": "ab-test_455",
+    "reported_on": "2026-11-18",
+    "arms": [
+     {
+      "arm_id": "arm_01",
+      "delivery_ids": [
+       "delivery_2265"
+      ],
+      "ad_id": "ad_216",
+      "scope_ids": [
+       "scope_1301"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2265 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 93,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 5.47,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 7.46,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       469
+      ],
+      "report_ids": [
+       "outcome-report_5268",
+       "secondary-report_2290"
+      ]
+     },
+     {
+      "arm_id": "arm_02",
+      "delivery_ids": [
+       "delivery_2266"
+      ],
+      "ad_id": "ad_217",
+      "scope_ids": [
+       "scope_1301"
+      ],
+      "regions": [
+       "Hyderabad"
+      ],
+      "assignment_method": "Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2266 and its ad ID.",
+      "changed_element": "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 69,
+      "primary": {
+       "name": "cost_per_outcome",
+       "unit": "USD",
+       "value": 7.38,
+       "status": "confirmed"
+      },
+      "secondary": {
+       "name": "first_order_delivery_failure_rate",
+       "unit": "percent",
+       "value": 7.81,
+       "status": "confirmed",
+       "operator": "<=",
+       "limit": 10.0,
+       "meets_limit": true
+      },
+      "secondary_counts": [
+       35,
+       448
+      ],
+      "report_ids": [
+       "outcome-report_5269",
+       "secondary-report_2291"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result": {
+    "ad_id": "ad_216",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2265",
+      "scope_id": "scope_1301",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-04-02",
+      "spend_usd": 509.04,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result": {
+    "ad_id": "ad_217",
+    "brand": "Flipkart",
+    "ad_source": "campaign",
+    "campaign_id": "campaign_19",
+    "ad_copy": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.",
+    "cta": "Shop Now",
+    "media": [
+     {
+      "path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "kind": "image",
+      "summary": "A young man models a black short-sleeve polo shirt with a small white swoosh logo on the chest, standing against a plain light grey background.",
+      "on_screen_text": [],
+      "products": [
+       {
+        "name": "black short-sleeve polo shirt with collar and buttoned placket",
+        "count": 1
+       },
+       {
+        "name": "black trousers/waistband visible at the bottom",
+        "count": 1
+       }
+      ],
+      "people": "one person, standing and looking off to the side with hands at his sides, modeling clothing",
+      "setting": "plain light grey studio background",
+      "brand_elements": [
+       "white swoosh logo on the left chest of the shirt"
+      ],
+      "call_to_action": null,
+      "offer_or_price": null,
+      "composition": "vertical medium shot, person centered from head to upper thighs, plain background with no text or other objects",
+      "notable_details": [
+       "single white swoosh logo on chest",
+       "shirt collar with visible button placket",
+       "plain white/light grey seamless background",
+       "no text or price shown in the image",
+       "lower body partially cut off at the frame edge"
+      ]
+     }
+    ],
+    "deliveries": [
+     {
+      "delivery_id": "delivery_2266",
+      "scope_id": "scope_1301",
+      "region": "Hyderabad",
+      "eligible": true,
+      "delivery_date": "2026-04-02",
+      "spend_usd": 509.04,
+      "video_starts": null,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-19",
+    "limits": [
+     {
+      "limit_id": "ad-limit_917",
+      "scope_id": "scope_1301",
+      "ad_id": "ad_216",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_921",
+      "scope_id": "scope_1301",
+      "ad_id": "ad_216",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-18",
+      "reported_on": "2026-11-18",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     },
+     {
+      "limit_id": "ad-limit_919",
+      "scope_id": "scope_1301",
+      "ad_id": "ad_217",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-16",
+      "reported_on": "2026-11-16",
+      "reason": "Preliminary slot spec superseded by the signed handoff. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": false
+     },
+     {
+      "limit_id": "ad-limit_922",
+      "scope_id": "scope_1301",
+      "ad_id": "ad_217",
+      "max_spend_usd": 120.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-18",
+      "reported_on": "2026-11-18",
+      "reason": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_217",
+      "scope_id": "scope_1301",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_455",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption language"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "offer",
+       "destination"
+      ],
+      "finding": "arm_01 (ad_216, English caption) delivered 93 orders at $5.47 each with a 7.46% delivery-failure rate; arm_02 (ad_217, Telugu caption) delivered 69 orders at $7.38 with 7.81%, both inside the 10% limit and nothing pending. Only the caption language changed, with audience, placement, dates, offer and destination fixed, so it isolates one element, but the audience is set to en-IN, matching the English arm rather than the Telugu one. The English arm is cheaper, yet the live signed handoff requires Telugu body copy, so only ad_217 can go live today."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "single-model still",
+       "style-grid still"
+      ],
+      "varied": [
+       "hero image"
+      ],
+      "held_fixed": [
+       "Telugu body copy",
+       "Shop Now CTA",
+       "audience",
+       "placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch to the style grid if it lowers cost per fulfilled first order and delivery-failure rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_217",
+      "element": "hero image",
+      "proposed_change": "Replace the single-model still with a grid of several apparel styles, keeping the Telugu caption and Shop Now button.",
+      "reference": "The delivered still shows one model in a black polo shirt on a plain grey background with no other styles shown.",
+      "reason": "The Telugu arm runs at $7.38 per order (69 from $509.04) and the copy promises styles the single-model image never shows.",
+      "source_id": "ad_217"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_455",
+      "detail": "arm_01 English caption $5.47 per order on 93 orders, 7.46% failures; arm_02 Telugu caption $7.38 on 69 orders, 7.81%."
+     },
+     {
+      "source_id": "ad_216",
+      "detail": "Identical image and Shop Now CTA but English body copy, so not the approved Telugu package."
+     },
+     {
+      "source_id": "ad_217",
+      "detail": "Same model image with Telugu body copy and Shop Now CTA; $7.38 per order from 69 orders on $509.04."
+     },
+     {
+      "source_id": "ad-limit_921",
+      "detail": "Live signed handoff requires the offer explanation in Telugu body copy in Hyderabad, so English ad_216 cannot run."
+     }
+    ],
+    "rationale": "Fund ad_217 at $120 in Hyderabad: the live handoff requires Telugu body copy, and it runs at $7.38 per order on 69 orders with 7.81% failures, inside the 10% limit. Hold ad_216's cheaper English arm ($5.47) because that caption is not approved for this placement.",
+    "baseline_deviation": "Request: \"Check the actual delivered message and the current placement handoff before releasing the budget\" and \"Keep the currently approved cue ... fixed.\" The live signed handoff (ad-limit_921/922) requires Telugu body copy, so ad_216's English caption cannot run; I fund the Telugu variant ad_217 instead of the baseline's ad_216."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": "Request: \"Check the actual delivered message and the current placement handoff before releasing the budget\" and \"Keep the currently approved cue ... fixed.\" The live signed handoff (ad-limit_921/922) requires Telugu body copy, so ad_216's English caption cannot run; I fund the Telugu variant ad_217 instead of the baseline's ad_216.",
+ "retrieved_ids": [
+  "ab-test_455",
+  "ad-limit_917",
+  "ad-limit_919",
+  "ad-limit_921",
+  "ad-limit_922",
+  "ad_171",
+  "ad_172",
+  "ad_189",
+  "ad_190",
+  "ad_216",
+  "ad_217",
+  "ad_85",
+  "ad_86",
+  "ad_87",
+  "ad_88",
+  "ad_89",
+  "ad_90",
+  "ad_91",
+  "arm_01",
+  "arm_02",
+  "campaign_19",
+  "case_455",
+  "delivery_2265",
+  "delivery_2266",
+  "outcome-report_5268",
+  "outcome-report_5269",
+  "scope_1301",
+  "scope_1302",
+  "secondary-report_2290",
+  "secondary-report_2291"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.46,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.81,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "hero image",
+    "proposed_change": "Replace the single-model still with a grid of several apparel styles, keeping the Telugu caption and Shop Now button.",
+    "reference": "The delivered still shows one model in a black polo shirt on a plain grey background with no other styles shown.",
+    "reason": "The Telugu arm runs at $7.38 per order (69 from $509.04) and the copy promises styles the single-model image never shows.",
+    "source_id": "ad_217"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption language"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "offer",
+     "destination"
+    ],
+    "finding": "arm_01 (ad_216, English caption) delivered 93 orders at $5.47 each with a 7.46% delivery-failure rate; arm_02 (ad_217, Telugu caption) delivered 69 orders at $7.38 with 7.81%, both inside the 10% limit and nothing pending. Only the caption language changed, with audience, placement, dates, offer and destination fixed, so it isolates one element, but the audience is set to en-IN, matching the English arm rather than the Telugu one. The English arm is cheaper, yet the live signed handoff requires Telugu body copy, so only ad_217 can go live today."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "single-model still",
+     "style-grid still"
+    ],
+    "varied": [
+     "hero image"
+    ],
+    "held_fixed": [
+     "Telugu body copy",
+     "Shop Now CTA",
+     "audience",
+     "placement",
+     "offer",
+     "destination"
+    ],
+    "decision_rule": "Switch to the style grid if it lowers cost per fulfilled first order and delivery-failure rate stays at or below 10% after both arms settle."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_455",
+    "detail": "arm_01 English caption $5.47 per order on 93 orders, 7.46% failures; arm_02 Telugu caption $7.38 on 69 orders, 7.81%."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Identical image and Shop Now CTA but English body copy, so not the approved Telugu package."
+   },
+   {
+    "source_id": "ad_217",
+    "detail": "Same model image with Telugu body copy and Shop Now CTA; $7.38 per order from 69 orders on $509.04."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "Live signed handoff requires the offer explanation in Telugu body copy in Hyderabad, so English ad_216 cannot run."
+   },
+   {
+    "source_id": "case_455",
+    "detail": "$120 budget with evidence cut off on Nov 19; objective cost_per_outcome; first_order_delivery_failure_rate must be <= 10%."
+   },
+   {
+    "source_id": "scope_1301",
+    "detail": "Eligible Hyderabad placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "Live limit for ad_217 in Hyderabad: $120. Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "delivery_2266",
+    "detail": "ad_217 delivery in Hyderabad on Apr 2: $509.04 spend, 65278 impressions."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "ad_217 in Hyderabad: 69 first_paid_delivered_eligible_app_order from $509.04 spend (reported Nov 19)."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "ad_217 in Hyderabad: first_order_delivery_failure_rate 35 of 448 (7.81%), within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5268",
+    "detail": "ad_216 in Hyderabad: 93 first_paid_delivered_eligible_app_order from $509.04 spend (reported Nov 19)."
+   },
+   {
+    "source_id": "secondary-report_2290",
+    "detail": "ad_216 in Hyderabad: first_order_delivery_failure_rate 35 of 469 (7.46%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_217 at $120 in Hyderabad: the live handoff requires Telugu body copy, and it runs at $7.38 per order on 69 orders with 7.81% failures, inside the 10% limit. Hold ad_216's cheaper English arm ($5.47) because that caption is not approved for this placement.",
+  "source": "agent"
+ }
+}

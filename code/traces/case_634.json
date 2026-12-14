@@ -1,0 +1,282 @@
+{
+ "case_id": "case_634",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_129",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_634",
+  "delivery_1310",
+  "delivery_1311",
+  "outcome-report_2759",
+  "outcome-report_2761",
+  "scope_653",
+  "secondary-report_1379",
+  "secondary-report_1380"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 434,
+    "prompt_tokens": 5981,
+    "total_tokens": 6415,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 411,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1629
+   },
+   "latency_s": 3.72,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Request: commit last $155 today. Require at least 8 confirmed outcomes before funding an unproven option. Both ads have confirmed outcomes: ad_37 19, ad_38 10, both ≥8. Both fundable.\n\nObjective cost_per_outcome lower better: ad_37 at $4.97 is better than ad_38 at $9.44. Budget $155. ad_37 has pair cap null (scope cap only, scope max_spend null), so can take full $155. ad_38 has pair cap $77.\n\nBaseline funds ad_37 $155. That's already the best. Keep it.\n\nWait, \"last $155\" - budget is $155. So allocate ad_37 $155.\n\nBut should we consider diversification? Objective is cost_per_outcome, lower better, so ad_37 wins. Baseline already ad_37 $155. Keep baseline, no deviation needed.\n\nLet me check limits though - limit records. ad_38's live limit is approved ceiling $77. ad_37 no limit. Let me call get_limits to check for any signed contribution terms or conditions. But budget just $155. No contribution terms in request (outcome_value null). \n\nDo we need creative recommendations? The question doesn't ask for a creative edit or test. \"Can we commit the last $155 today?\" No test request. completed_comparisons empty. So comparisons [] and creative_recommendations [].\n\nLet me verify with get_limits to ensure nothing else, and maybe get_creative? Not needed since no creative claims. But Tied? ad_37 vs ad_38 not tied.\n\nActually let me reconsider: \"Require at least 8 confirmed outcomes before funding an unproven option.\" Both meet ≥8. Fine.\n\nLet me just check limits quickly to be safe.\n\nActually the check may want evidence_refs including limit records used. I'll call get_limits.\n\nLet me call get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 483,
+    "prompt_tokens": 6547,
+    "total_tokens": 7030,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 82,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 147
+   },
+   "latency_s": 3.022,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only the ad_38 limit. ad_37 has no cap besides scope (null = no cap). Budget $155.\n\nBaseline: ad_37 $155. Keep. Both ads have ≥8 confirmed outcomes, so both \"proven\". ad_37 is cheaper ($4.97 vs $9.44). Fund ad_37 full $155.\n\nThis matches baseline, no deviation. Submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-11-04",
+    "limits": [
+     {
+      "limit_id": "ad-limit_129",
+      "scope_id": "scope_653",
+      "ad_id": "ad_38",
+      "max_spend_usd": 77.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-11-03",
+      "reported_on": "2026-11-03",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_653",
+      "allocation_usd": 155.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2761",
+      "detail": "ad_37 confirmed 19 outcomes from $94.36, $4.97 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1379",
+      "detail": "ad_37 invalid_estimate_rate 6.19% within the 8% limit."
+     },
+     {
+      "source_id": "outcome-report_2759",
+      "detail": "ad_38 confirmed 10 outcomes from $94.36, $9.44 per outcome."
+     },
+     {
+      "source_id": "secondary-report_1380",
+      "detail": "ad_38 invalid_estimate_rate 5.49% within the 8% limit."
+     },
+     {
+      "source_id": "ad-limit_129",
+      "detail": "ad_38 capped at $77 approved ceiling, but it is the costlier option anyway."
+     }
+    ],
+    "rationale": "Fund ad_37 in California with the full $155: $4.97 per estimate from 19 confirmed outcomes, invalid_estimate_rate 6.19% inside 8%. ad_38 is also proven (10 outcomes) but costs $9.44 per outcome and is capped at $77, so it loses on the lower-is-better objective. Nothing held back; no test requested."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_129",
+  "ad_154",
+  "ad_155",
+  "ad_214",
+  "ad_215",
+  "ad_37",
+  "ad_38",
+  "ad_39",
+  "ad_40",
+  "campaign_08",
+  "case_634",
+  "delivery_1310",
+  "delivery_1311",
+  "outcome-report_2759",
+  "outcome-report_2761",
+  "scope_653",
+  "secondary-report_1379",
+  "secondary-report_1380"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "allocation_usd": 155.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.19,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "outcome-report_2761",
+    "detail": "ad_37 confirmed 19 outcomes from $94.36, $4.97 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1379",
+    "detail": "ad_37 invalid_estimate_rate 6.19% within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2759",
+    "detail": "ad_38 confirmed 10 outcomes from $94.36, $9.44 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1380",
+    "detail": "ad_38 invalid_estimate_rate 5.49% within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_129",
+    "detail": "ad_38 capped at $77 approved ceiling, but it is the costlier option anyway."
+   },
+   {
+    "source_id": "case_634",
+    "detail": "$155 budget with evidence cut off on Nov 4; objective cost_per_outcome; invalid_estimate_rate must be <= 8%."
+   },
+   {
+    "source_id": "scope_653",
+    "detail": "Eligible California placement (Google Ads, google_display); scope cap none."
+   },
+   {
+    "source_id": "delivery_1310",
+    "detail": "ad_37 delivery in California on Oct 24: $94.36 spend, 10900 impressions."
+   }
+  ],
+  "rationale": "Fund ad_37 in California with the full $155: $4.97 per estimate from 19 confirmed outcomes, invalid_estimate_rate 6.19% inside 8%. ad_38 is also proven (10 outcomes) but costs $9.44 per outcome and is capped at $77, so it loses on the lower-is-better objective. Nothing held back; no test requested.",
+  "source": "agent"
+ }
+}

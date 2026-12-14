@@ -1,0 +1,331 @@
+{
+ "case_id": "case_502",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_502",
+  "delivery_2291",
+  "delivery_2292",
+  "delivery_2294",
+  "outcome-report_4812",
+  "outcome-report_4814",
+  "scope_1320",
+  "scope_1321",
+  "scope_1322",
+  "secondary-report_2311",
+  "secondary-report_2312"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 244,
+    "prompt_tokens": 6224,
+    "total_tokens": 6468,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 185,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1872
+   },
+   "latency_s": 1.341,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery",
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. The request: benchmark from past campaign report (delivery_2294 reference extract), and where to spend for verified eligible kit requests. Budget $120. Need to look at delivery_2294 to assess benchmark usability.\n\nLet me fetch delivery_2294, and possibly limits, peer ads. peer_ad_ids empty. completed_comparisons empty. Let me get delivery_2294.\n\nAlso the request mentions \"A past campaign report looks stronger. Does it give us a usable benchmark for this client\" — need to inspect delivery_2294 to see if goal/audience/window comparable.\n\nLet me call get_delivery(\"delivery_2294\"), get_limits(), and maybe get_creative for ad_01 and ad_05 for benchmark comparison. Actually the past campaign report might be a peer ad. Let me fetch delivery_2294 first.\n\nLet me do these together."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1404,
+    "prompt_tokens": 6879,
+    "total_tokens": 8283,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1086,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 479
+   },
+   "latency_s": 6.613,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "The reference extract delivery_2294 is in scope_1320, which is ineligible (eligible: 0). It has only funnel events (landing_engaged_session 100, landing_page_session 3168), no qualifying outcome, no secondary metric, and the scope is not eligible. Also it's a different scope (ineligible). So it doesn't give a usable benchmark: no qualifying confirmed outcomes, ineligible scope, and it's a past campaign in an ineligible scope.\n\nWait, this delivery is ad_01 in scope_1320. It only reports funnel events, no confirmed kit requests. So not comparable — no qualifying outcome, no secondary metric, scope ineligible. Also measured on a different date window (Dec 24-30, 2025), final day partial.\n\nSo for funding: baseline funds ad_01 in scope_1321 at $120. That's the best objective ($5.34 vs $7.12), both fundable, secondary within limit. Scope cap $120, budget $120. So keep baseline.\n\nQuestion: \"where should we spend for verified eligible kit requests\" — fund ad_01 in scope_1321. Baseline $120. Budget is $120. Keep baseline.\n\nNow the benchmark question. No peer ads. delivery_2294 is the reference extract. Assess it: it's ad_01 in scope_1320 (ineligible), only funnel events landing_page_session 3168, landing_engaged_session 100, no confirmed eligible kit requests, no rejection-rate metric. So not a usable benchmark: goal same campaign but measurement window partial and scope ineligible; no qualifying outcome.\n\nDo we need creative recommendations? The request doesn't ask for a creative edit. Question asks benchmark and where to spend. No test proposed. completed_comparisons empty. So comparisons [].\n\nLet me check get_creative for ad_01? Not necessarily needed. But maybe to confirm. The request doesn't ask for creative. No need.\n\nActually, let me reconsider: \"Use delivery_2294 as the reference extract for this review.\" It's a request to analyze whether the past report gives a usable benchmark. Maybe I should note details. The delivery has spend $322.76, impressions 24768, clicks 5"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2294"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2294",
+     "scope_id": "scope_1320",
+     "delivery_date": "2025-12-30",
+     "impressions": 24768,
+     "clicks": 500,
+     "interactions": 1072,
+     "video_starts": null,
+     "spend_usd": 322.76,
+     "ad_id": "ad_01"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1320",
+     "case_id": "case_502",
+     "eligible": 0,
+     "country": "US",
+     "region": "New York City",
+     "audience": "Households replacing missing IKEA wall anchors",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4818",
+      "event": "landing_engaged_session",
+      "stage": "funnel",
+      "count": 100,
+      "reported_on": "2025-12-31",
+      "settles_on": null,
+      "measurement_definition": "Engaged sessions. The final day is a partial export. Reporting window 2025-12-24 through 2025-12-30."
+     },
+     {
+      "report_id": "outcome-report_4819",
+      "event": "landing_page_session",
+      "stage": "funnel",
+      "count": 3168,
+      "reported_on": "2025-12-31",
+      "settles_on": null,
+      "measurement_definition": "Session denominator for this dashboard. The final day is incomplete."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-01-31",
+    "limits": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_1321",
+      "allocation_usd": 120.0
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2294",
+      "detail": "Past extract spent $322.76 for 24,768 impressions in ineligible scope_1320 but reports only funnel events, no confirmed eligible kit requests."
+     },
+     {
+      "source_id": "outcome-report_4819",
+      "detail": "3,168 landing_page_session sessions, labeled a session denominator with the final day incomplete."
+     },
+     {
+      "source_id": "outcome-report_4818",
+      "detail": "100 landing_engaged_session events over Dec 24-30 with a partial final day, no qualifying outcome."
+     }
+    ],
+    "rationale": "Fund ad_01 in New York City with $120: $5.34 per confirmed eligible kit request (64 from $341.72) and a 9.09% rejection rate, inside the 12% limit. It beats ad_05's $7.12. The delivery_2294 extract is not a usable benchmark: it sits in ineligible scope_1320 and reports only sessions, no confirmed kit requests or rejection rate."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_502",
+  "delivery_2291",
+  "delivery_2292",
+  "delivery_2294",
+  "outcome-report_4812",
+  "outcome-report_4814",
+  "outcome-report_4818",
+  "outcome-report_4819",
+  "scope_1320",
+  "scope_1321",
+  "scope_1322",
+  "secondary-report_2311",
+  "secondary-report_2312"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1321"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1321"
+    },
+    "spend_usd": 341.72,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.34,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_1321"
+    },
+    "spend_usd": 341.72,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.23,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2294",
+    "detail": "Past extract spent $322.76 for 24,768 impressions in ineligible scope_1320 but reports only funnel events, no confirmed eligible kit requests."
+   },
+   {
+    "source_id": "outcome-report_4819",
+    "detail": "3,168 landing_page_session sessions, labeled a session denominator with the final day incomplete."
+   },
+   {
+    "source_id": "outcome-report_4818",
+    "detail": "100 landing_engaged_session events over Dec 24-30 with a partial final day, no qualifying outcome."
+   },
+   {
+    "source_id": "case_502",
+    "detail": "$120 budget with evidence cut off on Jan 31; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1321",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_2291",
+    "detail": "ad_01 delivery in New York City on Jan 20: $341.72 spend, 22836 impressions."
+   },
+   {
+    "source_id": "outcome-report_4812",
+    "detail": "ad_01 in New York City: 64 confirmed_eligible_kit_request from $341.72 spend (reported Jan 23)."
+   },
+   {
+    "source_id": "secondary-report_2311",
+    "detail": "ad_01 in New York City: kit_eligibility_rejection_rate 16 of 176 (9.09%), within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4814",
+    "detail": "ad_05 in New York City: 48 confirmed_eligible_kit_request from $341.72 spend (reported Jan 23)."
+   },
+   {
+    "source_id": "secondary-report_2312",
+    "detail": "ad_05 in New York City: kit_eligibility_rejection_rate 18 of 195 (9.23%), within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_01 in New York City with $120: $5.34 per confirmed eligible kit request (64 from $341.72) and a 9.09% rejection rate, inside the 12% limit. It beats ad_05's $7.12. The delivery_2294 extract is not a usable benchmark: it sits in ineligible scope_1320 and reports only sessions, no confirmed kit requests or rejection rate.",
+  "source": "agent"
+ }
+}

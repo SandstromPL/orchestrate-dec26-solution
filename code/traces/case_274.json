@@ -1,0 +1,314 @@
+{
+ "case_id": "case_274",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_274",
+  "delivery_2129",
+  "delivery_2130",
+  "delivery_2132",
+  "outcome-report_4472",
+  "outcome-report_4474",
+  "scope_1201",
+  "scope_1202",
+  "scope_1203",
+  "secondary-report_2176",
+  "secondary-report_2177"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 508,
+    "prompt_tokens": 6224,
+    "total_tokens": 6732,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 462,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1872
+   },
+   "latency_s": 2.534,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_delivery"
+   ],
+   "text": "",
+   "reasoning": "Let me understand the request. Client asks: \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests? Use delivery_2132 as the reference extract for this review. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n\nSo we need to look at delivery_2132 as reference extract. The request names a delivery. We should call get_delivery(delivery_2132).\n\nAlso \"A past campaign report looks stronger. Does it give us a usable benchmark\" — this is a benchmark question. Need to check if the past campaign is comparable. That might involve peer ads or the delivery. Let me fetch.\n\nThe budget in request is 120.0 though brief says 600 total. The case budget_usd is 120.0. Use request budget 120.\n\nScopes: only scope_1202 eligible. ad_01 and ad_05 both in scope_1202, cap $120 shared. Baseline funds ad_01 $120.\n\nWe need to check delivery_2132 - reference extract. Let's get its record. Also maybe get creative for ad_01 and ad_05? The request doesn't explicitly ask for creative edit. It asks benchmark and where to spend. No creative recommendation needed unless test/edit asked. It asks \"Does it give us a usable benchmark\" — analysis.\n\nLet me call get_delivery(2132), and maybe get_ab_test? completed_comparisons is empty. No test.\n\nLet me fetch delivery_2132 first. Also get_limits? limit_records_by_cutoff is 0, but get_limits might reveal. Actually limit_records_by_cutoff: 0 means none. But the request mentions benchmark. Let me just get delivery_2132.\n\nLet me think what delivery_2132 is. It's the \"reference extract\" of a past campaign report. Probably a delivery from a past campaign that the client thinks looks stronger. Need to judge comparability: goal, audience, measurement window. If it's a different campaign/goal (e.g., purchases vs kit requests), it's not a usable benchmark.\n\nLet me call get_delivery."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 1892,
+    "prompt_tokens": 7039,
+    "total_tokens": 8931,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1450,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6656,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6656,
+    "prompt_cache_miss_tokens": 383
+   },
+   "latency_s": 7.143,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "delivery_2132 is in scope_1201, which is ineligible. It's ad_01 in an ineligible scope (eligible=0). Its date 2025-12-30, reporting window 2025-12-24 to 2025-12-30. It only reports outbound_click funnel event — no qualifying outcome (confirmed kit request). So this past campaign report shows clicks, not the qualifying outcome. It's not a usable benchmark for cost per confirmed eligible kit request because it reports only clicks, and it's in an ineligible scope. Also it's a single-week window.\n\nActually the \"past campaign report looks stronger\" — it shows 1180 clicks from $476.15, which is $0.40 per click maybe looks strong. But it doesn't measure the qualifying outcome. So not a usable benchmark.\n\nNow where to spend: scope_1202 eligible, ad_01 ($6.30 per confirmed outcome, 9.09% rejection) vs ad_05 ($8.40, 9.23%). ad_01 cheaper and lower rejection. Fund ad_01 at $120 (scope cap). Budget is $120. So fund ad_01 $120.\n\nBoth fundable on evidence. ad_01 cost per outcome $6.30 lower. Baseline is same. So no baseline deviation.\n\nWe should note ad_01 also delivered in scope_1201 (ineligible) and ad_05 also in scope_1203 (ineligible). Only scope_1202 eligible with both.\n\nNow what about \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\" That's the success event definition. We use confirmed outcomes. Both confirmed.\n\nNow we need evidence_refs: delivery_2132 (benchmark not usable, only outbound_click). Also perhaps ad creatives to judge? Request doesn't ask for creative change. We need not add creative recommendations. But maybe to decide between tied ads? Not tied — ad_01 lower cost. So no creative needed. But maybe need to check creativity for... no.\n\nActually, the request asks \"Does it give us a usable benchmark for this client\" — answer in rationale/finding? That's not a comparison. We report in rationale.\n\nWe should include no comparisons ([]), no creative_recommendations ([]).\n\nLet me double check: budget_usd = 120.0. Baseline allocates "
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2132"
+   },
+   "result": {
+    "delivery": {
+     "delivery_id": "delivery_2132",
+     "scope_id": "scope_1201",
+     "delivery_date": "2025-12-30",
+     "impressions": 40165,
+     "clicks": 1180,
+     "interactions": 1590,
+     "video_starts": null,
+     "spend_usd": 476.15,
+     "ad_id": "ad_01"
+    },
+    "ad_source": "campaign",
+    "scope": {
+     "scope_id": "scope_1201",
+     "case_id": "case_274",
+     "eligible": 0,
+     "country": "US",
+     "region": "New York City",
+     "audience": "Households replacing missing IKEA wall anchors",
+     "platform": "Facebook",
+     "channel": "facebook_feed",
+     "device": "mobile",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    "events": [
+     {
+      "report_id": "outcome-report_4478",
+      "event": "outbound_click",
+      "stage": "funnel",
+      "count": 1180,
+      "reported_on": "2025-12-31",
+      "settles_on": null,
+      "measurement_definition": "Paid outbound clicks. Reporting window 2025-12-24 through 2025-12-30."
+     }
+    ],
+    "secondary_metrics": []
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_1202",
+      "allocation_usd": 120.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2132",
+      "detail": "Reference extract sits in ineligible scope_1201 and reports only 1,180 outbound clicks from $476.15, with no confirmed kit requests, so it cannot benchmark cost per confirmed eligible kit request."
+     },
+     {
+      "source_id": "outcome-report_4472",
+      "detail": "ad_01 confirmed 80 qualifying outcomes from $504.15, a $6.30 cost per confirmed eligible kit request."
+     },
+     {
+      "source_id": "secondary-report_2176",
+      "detail": "ad_01 kit_eligibility_rejection_rate is 9.09%, within the 12% limit."
+     },
+     {
+      "source_id": "outcome-report_4474",
+      "detail": "ad_05 confirmed 60 qualifying outcomes from $504.15, a $8.40 cost per confirmed eligible kit request."
+     },
+     {
+      "source_id": "secondary-report_2177",
+      "detail": "ad_05 kit_eligibility_rejection_rate is 9.23%, within the 12% limit."
+     }
+    ],
+    "rationale": "Fund ad_01 in New York City at $120: $6.30 per confirmed kit request, 9.09% rejection, inside the 12% limit; ad_05 costs $8.40 at 9.23%. delivery_2132 is no benchmark: it sits in ineligible scope_1201 and reports outbound clicks only, no confirmed requests."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad_01",
+  "ad_02",
+  "ad_03",
+  "ad_04",
+  "ad_05",
+  "ad_143",
+  "ad_144",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "case_274",
+  "delivery_2129",
+  "delivery_2130",
+  "delivery_2132",
+  "outcome-report_4472",
+  "outcome-report_4474",
+  "outcome-report_4478",
+  "scope_1201",
+  "scope_1202",
+  "scope_1203",
+  "secondary-report_2176",
+  "secondary-report_2177"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "allocation_usd": 120.0
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "spend_usd": 504.15,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "spend_usd": 504.15,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.23,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "delivery_2132",
+    "detail": "Reference extract sits in ineligible scope_1201 and reports only 1,180 outbound clicks from $476.15, with no confirmed kit requests, so it cannot benchmark cost per confirmed eligible kit request."
+   },
+   {
+    "source_id": "outcome-report_4472",
+    "detail": "ad_01 confirmed 80 qualifying outcomes from $504.15, a $6.30 cost per confirmed eligible kit request."
+   },
+   {
+    "source_id": "secondary-report_2176",
+    "detail": "ad_01 kit_eligibility_rejection_rate is 9.09%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4474",
+    "detail": "ad_05 confirmed 60 qualifying outcomes from $504.15, a $8.40 cost per confirmed eligible kit request."
+   },
+   {
+    "source_id": "secondary-report_2177",
+    "detail": "ad_05 kit_eligibility_rejection_rate is 9.23%, within the 12% limit."
+   },
+   {
+    "source_id": "case_274",
+    "detail": "$120 budget with evidence cut off on Jan 31; objective cost_per_outcome; kit_eligibility_rejection_rate must be <= 12%."
+   },
+   {
+    "source_id": "scope_1202",
+    "detail": "Eligible New York City placement (Facebook, facebook_feed); scope cap $120."
+   },
+   {
+    "source_id": "delivery_2129",
+    "detail": "ad_01 delivery in New York City on Jan 20: $504.15 spend, 37035 impressions."
+   }
+  ],
+  "rationale": "Fund ad_01 in New York City at $120: $6.30 per confirmed kit request, 9.09% rejection, inside the 12% limit; ad_05 costs $8.40 at 9.23%. delivery_2132 is no benchmark: it sits in ineligible scope_1201 and reports outbound clicks only, no confirmed requests.",
+  "source": "agent"
+ }
+}

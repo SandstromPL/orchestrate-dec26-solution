@@ -1,0 +1,262 @@
+{
+ "case_id": "case_555",
+ "source": "agent",
+ "model": "deepseek-flash",
+ "prompt_version": "agent_system_v3",
+ "thinking": true,
+ "reasoning_effort": "low",
+ "preloaded_ids": [
+  "ad-limit_120",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_555",
+  "delivery_1257",
+  "delivery_1258",
+  "outcome-report_2638",
+  "outcome-report_2639",
+  "scope_619",
+  "secondary-report_1326",
+  "secondary-report_1327"
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "usage": {
+    "completion_tokens": 432,
+    "prompt_tokens": 5999,
+    "total_tokens": 6431,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 409,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 4352,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 1647
+   },
+   "latency_s": 2.347,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "get_limits"
+   ],
+   "text": "",
+   "reasoning": "Let me analyze. Only one scope, two candidates. ad_64 fundable, cap $70. ad_63 pending (primary pending until 2026-09-18, after decision deadline 2026-09-17). Budget $140.\n\nad_64 cap is $70. ad_63 not fundable on evidence. So need to decide.\n\nThe question: \"Can we commit the last $140 today?\" Require at least 10 confirmed outcomes before funding an unproven option. ad_63 has qualifying_outcomes null, pending. So cannot fund.\n\nad_64 currently spent $110.92, 12 outcomes, cap $70 (pair cap). We can allocate up to $70 more? Wait, pair_cap_usd is 70. The rule: \"A cap limits only the new booking: past spend above a cap does not disqualify a pair.\" So we can book up to $70 on ad_64. Scope cap is $140 shared.\n\nBaseline funds ad_64 $70. Since ad_63 isn't fundable, no other option. So allocate $70 to ad_64, $70 unallocated.\n\nShould I check limits for contribution terms? Let me get limits and maybe creative. The request doesn't mention contribution. But limit records might have terms. Let me call get_limits to be safe, and get_creative for ad_63/ad_64? The question asks about committing last $140 and mentions the creative \"eligible first app open\". No creative edit request. No test request. Completed_comparisons empty.\n\nActually the request says \"Require at least 10 confirmed outcomes before funding an unproven option.\" ad_63 has pending primary (null outcomes visible). ad_64 has 12 confirmed. So fund ad_64.\n\nLet me get limits to check if any condition affects ad_64. And maybe check get_ab_test? No completed comparisons exist. peer ads none.\n\nLet me call get_limits."
+  },
+  {
+   "turn": 2,
+   "usage": {
+    "completion_tokens": 447,
+    "prompt_tokens": 6563,
+    "total_tokens": 7010,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 177,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 6400,
+     "image_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 163
+   },
+   "latency_s": 2.036,
+   "cached": false,
+   "finish_reason": "tool_calls",
+   "tools": [
+    "submit_plan"
+   ],
+   "text": "",
+   "reasoning": "Only limit is ad_64 cap $70. So we fund ad_64 at $70. ad_63 pending until Sep 18, after deadline. Can't fund.\n\nLet me submit. No creative recommendations requested, no tests, no comparisons.\n\nRationale: Fund ad_64 at $70 ($9.24 per outcome, 12 outcomes, 2.0% rejection rate within 5%). ad_63's primary is pending until Sep 18, after the Sep 17 deadline, so its outcomes are unconfirmed and it can't meet the 10-confirmed-outcome bar. $70 stays unallocated.\n\nbaseline_deviation: not needed since matches baseline.\n\nEvidence refs: limit record ad-limit_120, maybe candidates outcome reports. Code auto-adds outcome/secondary reports. I should add limit record detail.\n\nLet me submit."
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "get_limits",
+   "args": {},
+   "result": {
+    "as_of": "2026-09-15",
+    "limits": [
+     {
+      "limit_id": "ad-limit_120",
+      "scope_id": "scope_619",
+      "ad_id": "ad_64",
+      "max_spend_usd": 70.0,
+      "remaining_capacity": null,
+      "effective_on": "2026-09-14",
+      "reported_on": "2026-09-14",
+      "reason": "Current approved ceiling for this delivery line.",
+      "in_force_at_cutoff": true,
+      "is_live_limit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "submit_plan",
+   "args": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_619",
+      "allocation_usd": 70.0
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_120",
+      "detail": "Live ceiling of $70 for ad_64, effective Sep 14, caps the new booking."
+     }
+    ],
+    "rationale": "Fund ad_64 at $70: $9.24 per eligible first app open from 12 confirmed outcomes, with a 2.0% rejection rate inside the 5% limit. ad_63 cannot be funded because its primary result is still pending until Sep 18, after the Sep 17 deadline, so it fails the 10-confirmed-outcome bar. The remaining $70 stays unallocated: no other eligible pair has confirmed results."
+   },
+   "result": {
+    "accepted": true,
+    "errors": []
+   }
+  }
+ ],
+ "gate_errors": [
+  []
+ ],
+ "fallback_reason": null,
+ "baseline_deviation": null,
+ "retrieved_ids": [
+  "ad-limit_120",
+  "ad_164",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "ad_65",
+  "ad_66",
+  "campaign_14",
+  "case_555",
+  "delivery_1257",
+  "delivery_1258",
+  "outcome-report_2638",
+  "outcome-report_2639",
+  "scope_619",
+  "secondary-report_1326",
+  "secondary-report_1327"
+ ],
+ "computed_primary": {},
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "allocation_usd": 70.0
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "decision_metrics": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.31,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.0,
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad-limit_120",
+    "detail": "Live ceiling of $70 for ad_64, effective Sep 14, caps the new booking."
+   },
+   {
+    "source_id": "case_555",
+    "detail": "$140 budget with evidence cut off on Sep 15; objective cost_per_outcome; install_eligibility_rejection_rate must be <= 5%."
+   },
+   {
+    "source_id": "scope_619",
+    "detail": "Eligible designated area A placement (Facebook, facebook_feed); scope cap $140."
+   },
+   {
+    "source_id": "delivery_1258",
+    "detail": "ad_64 delivery in designated area A on Sep 4: $110.92 spend, 8355 impressions."
+   },
+   {
+    "source_id": "outcome-report_2638",
+    "detail": "ad_64 in designated area A: 12 eligible_attributed_first_app_open from $110.92 spend (reported Sep 7)."
+   },
+   {
+    "source_id": "secondary-report_1327",
+    "detail": "ad_64 in designated area A: install_eligibility_rejection_rate 2 of 100 (2%), within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_2639",
+    "detail": "ad_63 in designated area A: eligible_attributed_first_app_open still pending at the cutoff; settles Sep 18."
+   },
+   {
+    "source_id": "secondary-report_1326",
+    "detail": "ad_63 in designated area A: install_eligibility_rejection_rate 3 of 130 (2.31%), within the 5% limit."
+   }
+  ],
+  "rationale": "Fund ad_64 at $70: $9.24 per eligible first app open from 12 confirmed outcomes, with a 2.0% rejection rate inside the 5% limit. ad_63 cannot be funded because its primary result is still pending until Sep 18, after the Sep 17 deadline, so it fails the 10-confirmed-outcome bar. The remaining $70 stays unallocated: no other eligible pair has confirmed results.",
+  "source": "agent"
+ }
+}
