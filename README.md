@@ -10,6 +10,16 @@ command, how the agent and its checks work, the evaluator, cost and results.
 reads each request and gathers evidence through tools. Code computes every number, enforces every client
 limit and rejects any plan that breaks one.
 
+**Final result: #138 of 4,448 participants (top 3.1%), with a score of 77.0 out of 100.**
+
+| Scored part | Score |
+|---|---|
+| Chat transcript | 4.4 / 10 |
+| AI interview | 23.4 / 30 |
+| Output CSV | 23.1 / 30 |
+| Code zip | 26.1 / 30 |
+| **Final score** | **77.0 / 100** |
+
 | Submitted run | Result |
 |---|---|
 | Plans written by the agent | 500 of 500, none fell back to the baseline |
